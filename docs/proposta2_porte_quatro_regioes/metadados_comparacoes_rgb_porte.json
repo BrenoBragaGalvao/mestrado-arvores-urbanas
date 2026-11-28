@@ -1,0 +1,126 @@
+{
+  "area1_caxias": {
+    "title": "Area1 — Caxias do Sul",
+    "bounds_UTM_m": [
+      481965.9796141586,
+      6772044.770391193,
+      485436.9796141586,
+      6775691.770391193
+    ],
+    "CRS": "EPSG:31982",
+    "RGB_contexto_shape": [
+      2000,
+      1903
+    ],
+    "RGB_contexto_pixel_UTM_m": [
+      1.8239621650026274,
+      1.8235
+    ],
+    "visualizacao_reduzida": true,
+    "data_aquisicao_RGB": "não verificada nesta etapa",
+    "classificacao_modificada": false,
+    "P1_n": 6196,
+    "P2_n": 9292,
+    "P3_n": 13987,
+    "zero_n": 25045,
+    "sem_dado_n": 0,
+    "fonte_RGB_sha256": "ab3d9b2dc82983a70a8ed940a37bb36707f3fc9bd224dadda9c79018ff0aa39f",
+    "fonte_porte_sha256": "0ff3cd4c4912791ce67e2358fa37bc4e4ef33d3e8aab88ae3c24aad23fda31eb",
+    "webp_sha256": "edf39256ef40b47dae8694f395288fb6c0400d04f39f39ed65049550ed187afe",
+    "webp_bytes": 937922,
+    "formato_web": "WebP qualidade 90, para apresentação no README; dados e GeoTIFFs preservados"
+  },
+  "sagrada_familia_caxias": {
+    "title": "Sagrada Família — Caxias do Sul",
+    "bounds_UTM_m": [
+      482066.4796141586,
+      6772069.270391193,
+      487277.4796141586,
+      6777297.270391193
+    ],
+    "CRS": "EPSG:31982",
+    "RGB_contexto_shape": [
+      2000,
+      1993
+    ],
+    "RGB_contexto_pixel_UTM_m": [
+      2.6146512794781738,
+      2.614
+    ],
+    "visualizacao_reduzida": true,
+    "data_aquisicao_RGB": "não verificada nesta etapa",
+    "classificacao_modificada": false,
+    "P1_n": 11328,
+    "P2_n": 20728,
+    "P3_n": 79444,
+    "zero_n": 49557,
+    "sem_dado_n": 0,
+    "fonte_RGB_sha256": "8811a50287d51623c7d81c9a6c9bdf32822604cf96858ab0b7d591ca553da115",
+    "fonte_porte_sha256": "604fdc02cef5c3c3bcdd5c20bb8aa8827b450dd7ee199f8d47244d93b5d417a0",
+    "webp_sha256": "25166b450c0953056df8504dbbd35d0d6d12a8e956d77036f17e753cabd21a4c",
+    "webp_bytes": 1006956,
+    "formato_web": "WebP qualidade 90, para apresentação no README; dados e GeoTIFFs preservados"
+  },
+  "lomba_grande_novo_hamburgo": {
+    "title": "Lomba Grande — Novo Hamburgo",
+    "bounds_UTM_m": [
+      491242.3209731818,
+      6705762.873159798,
+      499953.8209731818,
+      6713967.373159798
+    ],
+    "CRS": "EPSG:31982",
+    "RGB_contexto_shape": [
+      1884,
+      2000
+    ],
+    "RGB_contexto_pixel_UTM_m": [
+      4.35575,
+      4.354830148619958
+    ],
+    "visualizacao_reduzida": true,
+    "data_aquisicao_RGB": "não verificada nesta etapa",
+    "classificacao_modificada": false,
+    "P1_n": 15008,
+    "P2_n": 60065,
+    "P3_n": 168665,
+    "zero_n": 73917,
+    "sem_dado_n": 0,
+    "fonte_RGB_sha256": "fd26252cbc5c85d9af18907b1a0d0f489d16e99693678ac35ac404a5d93e17ca",
+    "fonte_porte_sha256": "5376de57ed0bf9bfe3bf5bca035c8a4da1180058e6511807d3e17cedbe695a61",
+    "webp_sha256": "1f918c28db40efb6637c264d4c338c33edbc26a9a15e8eb8d0da7101f0dbdcab",
+    "webp_bytes": 654060,
+    "formato_web": "WebP qualidade 90, para apresentação no README; dados e GeoTIFFs preservados"
+  },
+  "cristo_rei_sao_leopoldo": {
+    "title": "Cristo Rei — São Leopoldo",
+    "bounds_UTM_m": [
+      482650.7000000648,
+      6702083.525005451,
+      487855.7000000648,
+      6707348.525005451
+    ],
+    "CRS": "EPSG:31982",
+    "RGB_contexto_shape": [
+      2000,
+      1977
+    ],
+    "RGB_contexto_pixel_UTM_m": [
+      2.6327769347496206,
+      2.6325
+    ],
+    "visualizacao_reduzida": true,
+    "data_aquisicao_RGB": "não verificada nesta etapa",
+    "classificacao_modificada": false,
+    "P1_n": 8074,
+    "P2_n": 19065,
+    "P3_n": 145019,
+    "zero_n": 30807,
+    "sem_dado_n": 0,
+    "fonte_RGB_sha256": "e3f069d45af240051cc8d024e5859a6030d0e420e6fd57a8cacde67b01b31958",
+    "fonte_porte_sha256": "b2b677628779d595e80bd75f1d72715a67f87b2a3732299dd05b389ee4db94a0",
+    "webp_sha256": "578ad69843b362d8b23f82dff3ac2caf4d3fc074aa5d05999df6a78f3f597ae0",
+    "webp_bytes": 916154,
+    "formato_web": "WebP qualidade 90, para apresentação no README; dados e GeoTIFFs preservados"
+  }
+}

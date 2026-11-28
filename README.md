@@ -14,7 +14,7 @@ Esta pesquisa investiga como imagens de sensoriamento remoto podem contribuir pa
 | Proposta | Pergunta científica | Situação documentada |
 |---|---|---|
 | **🌳 Proposta 1 — Identificação de árvores e gramíneas** | Um classificador treinado em uma única área consegue discriminar essas duas classes e apresentar concordância com referências automáticas em outras regiões? | **Fase experimental computacional concluída e reproduzida**; validação visual humana independente **pendente** |
-| **⚡ Proposta 2 — Porte e proximidade com a rede elétrica** | A geometria dos segmentos, alturas modeladas de dossel e distâncias a postes permitem construir indicadores exploratórios? | **Estudos exploratórios executados**; **10 árvores na Candangolândia com CHMv2, ETH 2020 e cálculos manuais informados**, mapa e comparação descritiva; qualificação da referência independente e análise de risco elétrico permanecem pendentes |
+| **⚡ Proposta 2 — Porte e proximidade com a rede elétrica** | A geometria dos segmentos, alturas modeladas de dossel e distâncias a postes permitem construir indicadores exploratórios? | **Comparação exploratória com 10 estimativas HeightCzech na Candangolândia e mapas de porte executados nas quatro regiões**, com CHMv2 máximo em 5 m somente nas árvores previstas na Proposta 1; validação das três faixas de altura em campo e risco elétrico permanecem pendentes |
 
 Na **Proposta 1**, utilizamos o **Quickshift** para dividir as imagens em segmentos, processados em janelas de até **256 × 256 pixels**. Cada segmento foi analisado por meio dos atributos **HSV (componente V), Canny e NDVI**. No **experimento principal de transferência**, a Regressão Logística foi treinada exclusivamente com **510 pontos originais da Area1** (505 segmentos únicos) e aplicada a **Sagrada Família, Lomba Grande e Cristo Rei**, sem novos treinamentos; foram realizadas **30 divisões espaciais na Area1** e **30 reamostragens por região externa**, com referências automáticas **CHMv2** e blocos de **500 m**. **Posteriormente**, realizamos uma análise **complementar e exploratória de ablação de atributos**, com **treinamento e teste regionais** e 30 divisões por região/configuração; os resultados locais **não substituem** os da transferência geográfica do modelo congelado.
 
@@ -70,6 +70,7 @@ Na **Proposta 1**, utilizamos o **Quickshift** para dividir as imagens em segmen
   - [5.1. Objetivo e fundamentação](#sec-5-1)
   - [5.2. Candangolândia — 10 árvores, cálculos manuais e comparação exploratória](#sec-5-2)
   - [5.3. Alturas modeladas pelo CHMv2 na Area1](#sec-5-3)
+    - [5.3.1. Porte nas quatro regiões — RGB original e classificação lado a lado](#sec-5-3-1)
   - [5.4. Equações alométricas](#sec-5-4)
   - [5.5. Resultados e comparações — desempenho alométrico](#sec-5-5)
   - [5.6. Proximidade horizontal com postes](#sec-5-6)
@@ -118,7 +119,7 @@ Em uma segunda frente, estimar **porte arbóreo** por áreas segmentadas exige c
 
 A **Proposta 1** produz resultados de **classificação binária supervisionada** e avalia o comportamento do modelo fora de sua área de treinamento. A **Proposta 2** analisa **geometria de segmentos e estimativas modeladas de dossel** e retoma um ensaio histórico de distância a postes. São investigações relacionadas à vegetação urbana, mas **não formam uma comprovação integrada de risco elétrico**.
 
-A fase computacional da Proposta 1 está encerrada. A Proposta 2 tem experimentos exploratórios e uma comparação com **10 cálculos manuais informados**; a qualificação da referência de altura e a validação de interferência com fios permanecem pendentes.
+A fase computacional da Proposta 1 está encerrada. A Proposta 2 reúne a comparação com **10 estimativas HeightCzech informadas** e a aplicação do **CHMv2 máximo em 5 m às árvores previstas nas quatro regiões**. A qualificação da referência de campo, a validação das três faixas de altura e a comprovação de interferência com fios permanecem pendentes.
 
 <a id="sec-2"></a>
 ## 2. Áreas de estudo e dados utilizados
@@ -392,10 +393,11 @@ A **nova análise regional exploratória** dispõe de [240 F1 individuais](docs/
 <a id="sec-5-1"></a>
 ### 5.1. Objetivo e fundamentação
 
-A Proposta 2 articula **duas etapas complementares**:
+A Proposta 2 articula **três etapas complementares**:
 
 1. **Comparação empírica exploratória (Candangolândia, DF):** reunir, para as mesmas **10 árvores**, previsões **CHMv2/ETH 2020** e os cálculos manuais informados pelo pesquisador, quantificando sua concordância e documentando a qualidade da referência.
 2. **Análise alométrica computacional (Caxias do Sul, RS):** investigar se a área dos segmentos Quickshift, convertida em diâmetro circular equivalente, aproxima as **alturas modeladas pelo CHMv2**. Onze famílias são confrontadas com um controle constante e avaliadas fora do treinamento, com separação espacial.
+3. **Integração das propostas nas quatro regiões:** aplicar o **CHMv2 máximo em raio métrico de 5 m** somente aos segmentos previstos como **árvore** pela Regressão Logística da Proposta 1 e classificá-los em porte baixo, intermediário e alto. Os mapas mantêm o modelo de identificação congelado e os dados originais.
 
 A avaliação alométrica utiliza **CHMv2 como alvo**, não alturas reais. A comparação de Candangolândia utiliza **estimativas de campo informadas pelo pesquisador com o aplicativo HeightCzech**; os metadados de aquisição e a incerteza ainda precisam ser documentados. As duas referências e os dois conjuntos de árvores são distintos; seus resultados devem ser interpretados no respectivo protocolo.
 
@@ -496,10 +498,12 @@ python3 docs/proposta2_candangolandia/comparar_alturas_manuais.py
 
 **Extração máxima em 5 m e auditoria da execução:** a tabela por árvore, os recortes de entrada, os programas e os registros da reprodução integral estão na [pasta de resultados da Proposta 2 no Google Drive](https://drive.google.com/drive/folders/1Z23854rx-uI-wdZIizn41syPlCSJxdC4). O script acima reproduz a comparação original; a nova extração geoespacial está documentada no pacote de execução dessa pasta.
 
-**Situação atual:** seleção, mapa, dez valores manuais e comparação descritiva estão documentados. A **validação independente de altura real continua dependente da qualificação do método e da referência de campo**. A definição de faixas de altura para análise exploratória de porte permanece como etapa posterior, com critérios a explicitar. Altura isolada ou distância 2D a postes não demonstra risco elétrico.
+**Situação atual:** seleção, mapa, dez valores manuais e comparação descritiva estão documentados. A **validação independente de altura real continua dependente da qualificação do método e da referência de campo**. As três faixas de altura já foram aplicadas aos mapas das quatro regiões ([seção 5.3.1](#sec-5-3-1)); sua validação de campo, especialmente abaixo de 6 m, permanece pendente. Altura isolada ou distância 2D a postes não demonstra risco elétrico.
 
 <a id="sec-5-3"></a>
 ### 5.3. Estimativas de altura pelo Meta/WRI CHMv2
+
+O registro inicial abaixo preserva o experimento com **257 pontos de árvores da Area1**. A aplicação posterior aos **segmentos previstos como árvore nas quatro regiões** está na [seção 5.3.1](#sec-5-3-1). São conjuntos e protocolos documentados separadamente.
 
 O raster público de referência foi `2103121330.tif`, pertencente ao [conjunto CHMv2 de Meta/WRI](https://registry.opendata.aws/dataforgood-fb-forestsv2/). Os **257 pontos de árvores** da Area1 foram consultados de duas maneiras: valor **do pixel exato** e **máximo modelado em raio de 5 m**.
 
@@ -514,6 +518,75 @@ O raster público de referência foi `2103121330.tif`, pertencente ao [conjunto 
 **Interpretar com cautela:** zero no pixel não prova ausência da árvore, e o máximo a 5 m pode pertencer a outro indivíduo. A resolução espacial do mapa **não é uma medida de erro vertical**. O procedimento e os [257 valores originais](docs/v3_alturas_publicas/v3_meta_chmv2_estimativas_257_arvores.csv) são documentados em [alometria V3](docs/v3_alometria_caxias.md).
 
 **Comparação complementar ETH Zürich:** somente **139/257** pontos possuíam previsão disponível no raster ETH de aproximadamente 10 m; nos mesmos 139 pontos, as medianas eram **6 m no pixel Meta** e **14 m no pixel ETH**. Isso demonstra **divergência entre modelos**, e não que algum deles seja mais preciso. Consulte a [análise pareada](docs/v3_alturas_publicas/v3_meta_eth_comparacao_257.md).
+
+<a id="sec-5-3-1"></a>
+#### 5.3.1. Porte nas quatro regiões — integração com a Proposta 1
+
+**Execução de 28/11/2026.** O método adotado é o **CHMv2 máximo em raio métrico de 5 m**, aplicado a **Area1, Sagrada Família, Lomba Grande e Cristo Rei**. A **Proposta 1 fornece a máscara de árvores**; a **Proposta 2 atribui o porte somente a esses segmentos**. A identificação utiliza os mapas completos da **Regressão Logística congelada, treinada na Area1**, dos pacotes de 16/11/2026. As gramíneas previstas ficam fora do cálculo de porte; os quatro manifestos de execução referem-se ao mesmo modelo.
+
+Para cada segmento previsto como árvore, foi mantida a geometria Quickshift original, calculado um **ponto representativo interno** e selecionada a **maior altura entre centros de pixels CHMv2 nativos a até 5 m**, medidos em **SIRGAS 2000 / UTM 22S (EPSG:31982)**. Em caso de empate, escolheu-se o centro de pixel mais próximo. Os recortes CHMv2 foram obtidos dos tiles `2103121330` e `2103123110`, com máscara de validade e **sem reamostragem da altura**. Não houve novo treinamento, uso de rótulos externos para ajuste ou calibração adicional da altura.
+
+**Classes operacionais e cores adotadas:**
+
+| Classe | Nome operacional | Altura modelada | Cor no mapa |
+|---|---|---|---|
+| **P1** | Porte baixo | **0 < H < 3 m** | **Amarelo** |
+| **P2** | Porte intermediário | **3 ≤ H ≤ 6 m** | **Verde** |
+| **P3** | Porte alto | **H > 6 m** | **Vermelho** |
+
+O valor **zero modelado** é mantido como qualidade indeterminada, separado de P1. Zero, ausência de dado e gramíneas não recebem cor nestas figuras; os respectivos registros continuam nos CSVs e GeoPackages.
+
+**Resultados — quantidades de segmentos previstos como árvore:**
+
+| Região | Total previsto como árvore | P1 — amarelo | P2 — verde | P3 — vermelho | Máximo zero | Sem dado |
+|---|---:|---:|---:|---:|---:|---:|
+| **Area1 — Caxias do Sul** | 54.520 | **6.196** | **9.292** | **13.987** | 25.045 | 0 |
+| **Sagrada Família — Caxias do Sul** | 161.057 | **11.328** | **20.728** | **79.444** | 49.557 | 0 |
+| **Lomba Grande — Novo Hamburgo** | 317.655 | **15.008** | **60.065** | **168.665** | 73.917 | 0 |
+| **Cristo Rei — São Leopoldo** | 202.965 | **8.074** | **19.065** | **145.019** | 30.807 | 0 |
+
+As quantidades são **segmentos, não indivíduos arbóreos confirmados**. Segmentos podem representar partes de uma copa, mais de uma copa ou outras coberturas. As regiões têm extensões diferentes; as contagens não estabelecem desempenho comparativo nem generalização validada. Area1 e Sagrada Família se sobrepõem, portanto seus resultados não devem ser somados como árvores independentes.
+
+**RGB original e mapa de porte lado a lado.** Em cada figura, **A, à esquerda**, mostra a imagem RGB de contexto do próprio projeto; **B, à direita**, mostra o mesmo recorte em tons de cinza, com cores somente nas árvores previstas com porte definido. Os dois quadros têm **mesmos limites, orientação e escala**. São visualizações reduzidas; a data de aquisição do RGB não foi confirmada nesta etapa. As cores indicam **porte modelado**, não níveis de risco elétrico.
+
+**Area1 — Caxias do Sul**
+
+![Area1: à esquerda a ortoimagem RGB original do projeto; à direita as árvores previstas com P1 em amarelo, P2 em verde e P3 em vermelho](docs/proposta2_porte_quatro_regioes/area1_caxias_rgb_porte.webp)
+
+*Figura — Area1: 6.196 segmentos P1, 9.292 P2 e 13.987 P3; 25.045 máximos zero preservados fora da camada colorida.*
+
+**Sagrada Família — Caxias do Sul**
+
+![Sagrada Família: à esquerda a ortoimagem RGB original do projeto; à direita as árvores previstas divididas em P1, P2 e P3](docs/proposta2_porte_quatro_regioes/sagrada_familia_caxias_rgb_porte.webp)
+
+*Figura — Sagrada Família: 11.328 segmentos P1, 20.728 P2 e 79.444 P3; 49.557 máximos zero preservados fora da camada colorida. O mapa completo é aplicação descritiva; a exclusão da Area1 e do buffer de 25 m continua sendo exigida no protocolo de avaliação externa.*
+
+**Lomba Grande — Novo Hamburgo**
+
+![Lomba Grande: à esquerda a ortoimagem RGB original do projeto; à direita as árvores previstas divididas em P1, P2 e P3](docs/proposta2_porte_quatro_regioes/lomba_grande_novo_hamburgo_rgb_porte.webp)
+
+*Figura — Lomba Grande: 15.008 segmentos P1, 60.065 P2 e 168.665 P3; 73.917 máximos zero preservados fora da camada colorida.*
+
+**Cristo Rei — São Leopoldo**
+
+![Cristo Rei: à esquerda a ortoimagem RGB original do projeto; à direita as árvores previstas divididas em P1, P2 e P3](docs/proposta2_porte_quatro_regioes/cristo_rei_sao_leopoldo_rgb_porte.webp)
+
+*Figura — Cristo Rei: 8.074 segmentos P1, 19.065 P2 e 145.019 P3; 30.807 máximos zero preservados fora da camada colorida.*
+
+**Auditoria e limitações.** As contagens e áreas foram reconciliadas com os rasters; a checagem independente de **69 círculos nas três novas regiões** não apresentou divergência na verificação final. Outros **194 pixels nativos na sobreposição Area1/Sagrada** coincidiram com a consulta anterior. Isso verifica o processamento, sem substituir validação de campo. O classificador binário pode atribuir árvore ou gramínea a construções e vias; o máximo de 5 m pode pertencer a uma copa vizinha. A amostra HeightCzech contém dez referências, todas acima de 6 m, e não valida as três faixas ou a transferência de exatidão para estas regiões.
+
+**Arquivos e reprodução:** [CSV-resumo](docs/proposta2_porte_quatro_regioes/resumo_quatro_regioes.csv) · [Contagens e áreas por classe](docs/proposta2_porte_quatro_regioes/classes_areas_quatro_regioes.csv) · [Metodologia, fontes, verificações e pendências](docs/proposta2_porte_quatro_regioes/relatorio_quatro_regioes_porte.md) · [Auditoria estruturada](docs/proposta2_porte_quatro_regioes/verificacao_quatro_regioes.json) · [Metadados das comparações RGB](docs/proposta2_porte_quatro_regioes/metadados_comparacoes_rgb_porte.json) · [Programa que gera as figuras](docs/proposta2_porte_quatro_regioes/gerar_comparacoes_rgb_porte.py).
+
+Os pacotes abaixo preservam **GeoTIFF, CSV de todos os segmentos previstos como árvore, pontos internos em GeoPackage, recortes CHMv2/RGB, programas e verificações**. O acesso ao Drive segue as permissões existentes:
+
+| Região | Pacote georreferenciado |
+|---|---|
+| Area1 | [Arquivos da Area1](https://drive.google.com/file/d/1A8yG9GcMr0QRGsGShehPvcNtitZgs45_/view) |
+| Sagrada Família | [Arquivos de Sagrada Família](https://drive.google.com/file/d/14Xz5qDKb-WXPEEOoby-3WPn0kvC8GVEf/view) |
+| Lomba Grande | [Arquivos de Lomba Grande](https://drive.google.com/file/d/1MSOzmnsuNnDmC0lrzSoOuk040XdJKtNP/view) |
+| Cristo Rei | [Arquivos de Cristo Rei](https://drive.google.com/file/d/1sbaRN8NXRQZANRgKMuH9sTbtEifNgF8P/view) |
+
+O [diretório de resultados no Drive](https://drive.google.com/drive/folders/1Z23854rx-uI-wdZIizn41syPlCSJxdC4) também contém os mapas individuais e o painel das quatro regiões. Os cálculos e artefatos históricos foram preservados. **A aplicação às quatro imagens está executada; a validação das três faixas contra alturas reais permanece pendente.**
 
 <a id="sec-5-4"></a>
 ### 5.4. Equações alométricas e modelos avaliados
@@ -616,15 +689,18 @@ A análise empregou os pontos `postes.gpkg` para examinar distâncias **horizont
 
 A metodologia histórica está preservada no [notebook original](Segmentacao_area_completa.ipynb) e na [descrição dos índices empíricos](docs/allometria.md).
 
+**Aplicação atual na Area1 — máscara de árvores da Proposta 1.** A análise posterior utiliza os **54.520 segmentos previstos como árvore pela Regressão Logística**, o **CHMv2 máximo em 5 m** e a distância mínima 2D da geometria do segmento ao poste cadastrado mais próximo, em CRS métrico. Foram encontrados **1.541 segmentos com máximo >6 m e distância ao poste ≤5 m**. É um cenário exploratório de prioridade de inspeção; os 5 m de proximidade são um critério distinto do raio de 5 m usado para extrair a altura. Os pontos de postes foram verificados e utilizados na Area1; este cruzamento não foi extrapolado às outras três regiões. Sem a geometria dos cabos, a combinação de porte e proximidade não comprova interferência elétrica.
+
+
 
 <a id="sec-5-7"></a>
 ### 5.7. Limitações e situação atual da Proposta 2
 
-**O que foi efetivamente feito:** índices geométricos, amostragem de **257** alturas modeladas Meta/WRI, comparação de **onze famílias** com controles, análises históricas de distância a postes e, na **Candangolândia**, organização de **10 árvores**, mapa, coordenadas, previsões CHMv2/ETH 2020, transcrição dos cálculos manuais fornecidos e comparação descritiva pareada.
+**O que foi efetivamente feito:** índices geométricos, amostragem de **257** alturas modeladas Meta/WRI, comparação de **onze famílias** com controles, análises históricas de distância a postes e, na **Candangolândia**, organização de **10 árvores**, mapa, coordenadas, previsões CHMv2/ETH 2020, transcrição dos cálculos manuais fornecidos e comparação descritiva pareada. A etapa atual também aplicou o CHMv2 máximo em 5 m às máscaras de árvores da Proposta 1 nas **quatro regiões**, produziu as três classes de porte, mapas comparativos RGB/classificação, tabelas, GeoTIFFs, GeoPackages e verificações; na Area1, foi realizada triagem por proximidade aos postes.
 
 **O que permanece sem comprovação:** exatidão contra altura real individual de referência instrumental conhecida, delimitação botânica de copas, precisão local geral dos mapas, superioridade alométrica sobre o controle ou risco elétrico. Menor MAE perante os valores manuais fornecidos não demonstra essas propriedades.
 
-**Situação:** o registro manual e sua comparação exploratória já estão disponíveis. O pesquisador identificou o **HeightCzech** como aplicativo utilizado e a **CAN-08** como exemplo ilustrado. A qualificação da referência depende dos registros de aquisição, aparelho/versão, data, distância por árvore, repetibilidade, incerteza e correspondência do indivíduo. A seleção é intencional e o cegamento às previsões não foi demonstrado. A criação de faixas de altura para análise de porte é etapa posterior; critérios e limitações devem ser explicitados, sem equiparar altura a risco operacional.
+**Situação:** o registro manual e sua comparação exploratória já estão disponíveis. O pesquisador identificou o **HeightCzech** como aplicativo utilizado e a **CAN-08** como exemplo ilustrado. A qualificação da referência depende dos registros de aquisição, aparelho/versão, data, distância por árvore, repetibilidade, incerteza e correspondência do indivíduo. A seleção é intencional e o cegamento às previsões não foi demonstrado. As faixas **P1 (<3 m positiva), P2 (3–6 m) e P3 (>6 m)** já estão implementadas nas quatro regiões. Ainda faltam referências de campo nas duas faixas inferiores, revisão das predições de árvores, confirmação da atribuição dos máximos às copas e qualificação da incerteza de altura. As classes representam porte modelado; a análise elétrica permanece exploratória.
 
 <a id="sec-6"></a>
 ## 6. Discussão geral e contribuições científicas
@@ -633,7 +709,7 @@ A metodologia histórica está preservada no [notebook original](Segmentacao_are
 ### 6.1. Principais resultados
 
 - **Proposta 1:** no **experimento histórico de transferência**, a Regressão Logística apresentou F1 médio de **0,8421** na Area1 e concordância média CHMv2 entre **0,7584 e 0,7961** nas regiões externas. Na **ablação local exploratória** com HSV + Canny + NDVI, as médias foram **0,8438 / 0,8552 / 0,8108 / 0,8358** (Area1 / Sagrada Família / Lomba Grande / Cristo Rei, 30 avaliações cada), com **desvios-padrão 0,0406 / 0,0460 / 0,0734 / 0,0595**. Os experimentos **não têm protocolos equivalentes** e o treinamento local com CHMv2 não demonstra validade externa nem precisão humana.
-- **Proposta 2:** na **Candangolândia (DF)**, foram registrados **10 pares CHMv2/ETH 2020 e cálculos manuais informados**. Frente a esses cálculos, o MAE é **1,80 m para CHMv2 original**, **1,60 m para CHMv2 máximo em 5 m** e **2,76 m para ETH 2020**; a interpretação é descritiva e depende da qualificação do método manual e da atribuição do máximo à árvore ([seção 5.2](#sec-5-2)). Na **Area1**, onze famílias alométricas baseadas em área de superpixel não superaram o controle constante ao prever CHMv2 ([seção 5.5](#sec-5-5)). Essas evidências não demonstram risco elétrico.
+- **Proposta 2:** na **Candangolândia (DF)**, foram registrados **10 pares CHMv2/ETH 2020 e cálculos manuais informados**. Frente a esses cálculos, o MAE é **1,80 m para CHMv2 original**, **1,60 m para CHMv2 máximo em 5 m** e **2,76 m para ETH 2020**; a interpretação é descritiva e depende da qualificação do método manual e da atribuição do máximo à árvore ([seção 5.2](#sec-5-2)). Na **Area1**, onze famílias alométricas baseadas em área de superpixel não superaram o controle constante ao prever CHMv2 ([seção 5.5](#sec-5-5)). Essas evidências não demonstram risco elétrico. A integração com a Proposta 1 gerou **quatro mapas de porte**, somente nas árvores previstas, com RGB original e classificação lado a lado ([seção 5.3.1](#sec-5-3-1)).
 
 <a id="sec-6-2"></a>
 ### 6.2. Contribuições e limites
@@ -647,9 +723,9 @@ A metodologia histórica está preservada no [notebook original](Segmentacao_are
 
 O **experimento principal de transferência geográfica da Proposta 1 está encerrado**, com modelo original preservado e reprodução dos resultados históricos derivados verificada. Um **experimento complementar exploratório** comparou HSV + Canny versus HSV + Canny + NDVI em 30 avaliações por configuração e por região, com treino regional quando aplicável e resultados numéricos disponibilizados. A auditoria visual humana independente dos **180 recortes selecionados** continua pendente; o README **não confunde os pseudo-rótulos CHMv2 nem o treino regional com validação humana ou transferência geográfica confirmada**.
 
-A **Proposta 2** reúne a comparação das previsões CHMv2 e ETH 2020 com **dez cálculos manuais informados na Candangolândia**, além dos testes alométricos históricos da Area1. O **CHMv2 máximo em 5 m** apresentou menor MAE, RMSE e magnitude de viés entre os três protocolos comparados; os valores originais foram preservados. O resultado se restringe à amostra dirigida e à referência manual disponível, com incerteza de atribuição do máximo ao indivíduo, sem validação independente da altura real ou extrapolação para outras regiões. As onze famílias baseadas em superpixel não superaram o controle constante na Area1. Índices de porte e distâncias horizontais a postes não constituem diagnóstico de risco elétrico.
+A **Proposta 2** reúne a comparação das previsões CHMv2 e ETH 2020 com **dez cálculos manuais informados na Candangolândia**, além dos testes alométricos históricos da Area1. O **CHMv2 máximo em 5 m** apresentou menor MAE, RMSE e magnitude de viés entre os três protocolos comparados; os valores originais foram preservados. O resultado se restringe à amostra dirigida e à referência manual disponível, com incerteza de atribuição do máximo ao indivíduo, sem validação independente da altura real ou extrapolação para outras regiões. As onze famílias baseadas em superpixel não superaram o controle constante na Area1. Índices de porte e distâncias horizontais a postes não constituem diagnóstico de risco elétrico. A etapa cartográfica aplicou o máximo em 5 m às máscaras de árvores das quatro regiões e documentou P1/P2/P3, zeros e arquivos georreferenciados. A validação de campo das três faixas continua pendente, principalmente abaixo de 6 m.
 
-**Trabalhos futuros pertinentes**, sem alterar os resultados atuais: completar a anotação cega; considerar novas referências independentes de vegetação; documentar calibração radiométrica se houver novos ensaios; **qualificar o método e a incerteza dos cálculos manuais das dez árvores da Candangolândia, complementar referências independentes quando disponíveis e definir faixas de altura com critérios explícitos**; e, para qualquer análise elétrica operacional, obter a geometria dos cabos e os critérios técnicos aplicáveis.
+**Trabalhos futuros pertinentes**, sem alterar os resultados atuais: completar a anotação cega; considerar novas referências independentes de vegetação; documentar calibração radiométrica se houver novos ensaios; **qualificar o método e a incerteza dos cálculos manuais das dez árvores da Candangolândia, complementar referências independentes e validar em campo as três faixas de altura já implementadas**; e, para qualquer análise elétrica operacional, obter a geometria dos cabos e os critérios técnicos aplicáveis.
 
 <a id="sec-8"></a>
 ## 8. Reprodutibilidade e código-fonte
@@ -712,6 +788,8 @@ Os **ortomosaicos de grande volume e os arquivos privados** da Area1 não estão
 | Tabela completa das 257 árvores e modelos | [CSV de 74 colunas](docs/v3_alturas_publicas/v3_todos_modelos_meta_257_completo.csv) |
 | Onze famílias, controles e resultados | [Relatório científico de comparação](docs/v3_alturas_publicas/v3_11_familias_meta_relatorio.md) |
 | Comparação Meta/WRI × ETH nos mesmos pontos | [Análise dos 139 pares](docs/v3_alturas_publicas/v3_meta_eth_comparacao_257.md) |
+| Porte nas quatro regiões e RGB/classificação lado a lado | [Mapas e resultados](#sec-5-3-1) |
+| Quantidades, áreas e auditorias do porte | [Relatório das quatro regiões](docs/proposta2_porte_quatro_regioes/relatorio_quatro_regioes_porte.md) |
 | Documentação histórica integral | [README anterior](README_versao_outubro.md) |
 | Histórico de cinco imagens | [README técnico da validação externa](experimentos/validacao_externa_regioes/README.md) |
 
@@ -844,4 +922,4 @@ Por exemplo, na **árvore 1**, a Meta indica **16 m no pixel e 17 m no raio de 5
 
 **Arquivos preservados:** os experimentos e códigos originais permanecem no repositório; as tabelas acima são documentação histórica. O gráfico de 30 avaliações e o fluxograma principal representam os **resultados e o escopo atualmente adotados**.
 
-**Situação de publicação:** esta revisão se aplica exclusivamente à branch `feature/validacao-geografica-externa`. Não altera a `main`, não executa merge do PR #6 e não atualiza automaticamente o portal hospedado na pasta `docs`. A Proposta 2 incorpora **dez árvores CAN, cálculos manuais informados, mapa e comparação descritiva**; as estimativas históricas e os resultados da Proposta 1 permanecem preservados.
+**Situação de publicação:** esta revisão se aplica exclusivamente à branch `feature/validacao-geografica-externa`. Não altera a `main`, não executa merge do PR #6 e não atualiza automaticamente o portal hospedado na pasta `docs`. A Proposta 2 incorpora **dez árvores CAN e comparação HeightCzech/CHMv2/ETH 2020**, além de **quatro mapas de porte com RGB original e classificação lado a lado**. As estimativas históricas e os resultados da Proposta 1 permanecem preservados; a validação independente das três faixas de altura continua pendente.
