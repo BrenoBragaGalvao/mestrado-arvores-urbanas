@@ -476,18 +476,23 @@ A [ficha inicial de 12 candidatos CAND](experimentos/proposta2_candangolandia/po
 
 Foram comparados os **mesmos dez registros pareados**, sem treinamento, calibração ou alteração de coordenadas. A diferença assinada é **altura do modelo − altura manual informada**; valor positivo indica previsão acima do cálculo manual. MAE é a média das diferenças absolutas; RMSE é a raiz da média das diferenças quadráticas; viés é a média das diferenças assinadas.
 
-| Produto | n pareado | MAE frente ao manual (m) | RMSE frente ao manual (m) | Viés médio (m) |
-|---|---:|---:|---:|---:|
-| CHMv2 | 10 | 1,80 | 2,50 | -1,56 |
-| ETH 2020 | 10 | 2,76 | 3,32 | -1,26 |
+| Método | Erro absoluto médio | RMSE | Viés |
+|---|---:|---:|---:|
+| CHMv2 original | 1,80 m | 2,50 m | −1,56 m |
+| **CHMv2 máximo em 5 m** | **1,60 m** | **1,99 m** | **+0,14 m** |
+| ETH 2020 | 2,76 m | 3,32 m | −1,26 m |
 
-O CHMv2 ficou mais próximo do valor manual em **7 árvores**, o ETH 2020 em **2**, com **1 empate**. **Nesta amostra e em relação aos cálculos fornecidos**, CHMv2 apresentou menor MAE e RMSE; ETH apresentou menor magnitude de viés médio. Isso não estabelece superioridade geral, significância estatística ou precisão contra altura real conhecida.
+**Extração máxima em 5 m.** Por solicitação do pesquisador, foi acrescentada a maior altura CHMv2 entre centros de pixels nativos a até **5 m da coordenada original**, com distância calculada em projeção UTM local. Essa nova série complementa a consulta original, preservando as dez coordenadas, os valores históricos e as estimativas manuais. O máximo pode corresponder a uma copa vizinha; a redução de zeros não comprova, isoladamente, maior exatidão individual.
 
-**Reprodução e auditoria:** [diferenças por árvore](docs/proposta2_candangolandia/comparacao_pareada_10_can_manual.csv) · [resumo numérico](docs/proposta2_candangolandia/resumo_comparacao_manual_10_can.json) · [script executado, somente biblioteca padrão Python](docs/proposta2_candangolandia/comparar_alturas_manuais.py).
+Na comparação dos **valores originais**, CHMv2 ficou mais próximo do valor manual em **7 árvores**, ETH 2020 em **2**, com **1 empate**; ETH apresentou menor magnitude de viés que o CHMv2 original. Acrescentando a extração máxima em 5 m, essa série apresentou o menor MAE, RMSE e magnitude de viés entre os três protocolos **nesta amostra e em relação às estimativas HeightCzech informadas**. Isso não estabelece superioridade geral, significância estatística ou precisão contra altura real conhecida. Todas as dez referências de campo ultrapassam 6 m; portanto, esta amostra não valida as faixas inferiores de altura.
+
+**Reprodução da comparação original CHMv2/ETH 2020:** [diferenças por árvore](docs/proposta2_candangolandia/comparacao_pareada_10_can_manual.csv) · [resumo numérico](docs/proposta2_candangolandia/resumo_comparacao_manual_10_can.json) · [script executado, somente biblioteca padrão Python](docs/proposta2_candangolandia/comparar_alturas_manuais.py).
 
 ```bash
 python3 docs/proposta2_candangolandia/comparar_alturas_manuais.py
 ```
+
+**Extração máxima em 5 m e auditoria da execução:** a tabela por árvore, os recortes de entrada, os programas e os registros da reprodução integral estão na [pasta de resultados da Proposta 2 no Google Drive](https://drive.google.com/drive/folders/1Z23854rx-uI-wdZIizn41syPlCSJxdC4). O script acima reproduz a comparação original; a nova extração geoespacial está documentada no pacote de execução dessa pasta.
 
 **Situação atual:** seleção, mapa, dez valores manuais e comparação descritiva estão documentados. A **validação independente de altura real continua dependente da qualificação do método e da referência de campo**. A definição de faixas de altura para análise exploratória de porte permanece como etapa posterior, com critérios a explicitar. Altura isolada ou distância 2D a postes não demonstra risco elétrico.
 
@@ -626,7 +631,7 @@ A metodologia histórica está preservada no [notebook original](Segmentacao_are
 ### 6.1. Principais resultados
 
 - **Proposta 1:** no **experimento histórico de transferência**, a Regressão Logística apresentou F1 médio de **0,8421** na Area1 e concordância média CHMv2 entre **0,7584 e 0,7961** nas regiões externas. Na **ablação local exploratória** com HSV + Canny + NDVI, as médias foram **0,8438 / 0,8552 / 0,8108 / 0,8358** (Area1 / Sagrada Família / Lomba Grande / Cristo Rei, 30 avaliações cada), com **desvios-padrão 0,0406 / 0,0460 / 0,0734 / 0,0595**. Os experimentos **não têm protocolos equivalentes** e o treinamento local com CHMv2 não demonstra validade externa nem precisão humana.
-- **Proposta 2:** na **Candangolândia (DF)**, foram registrados **10 pares CHMv2/ETH 2020 e cálculos manuais informados**. Frente a esses cálculos, o MAE é **1,80 m para CHMv2** e **2,76 m para ETH 2020**; a interpretação é descritiva e depende da qualificação do método manual ([seção 5.2](#sec-5-2)). Na **Area1**, onze famílias alométricas baseadas em área de superpixel não superaram o controle constante ao prever CHMv2 ([seção 5.5](#sec-5-5)). Essas evidências não demonstram risco elétrico.
+- **Proposta 2:** na **Candangolândia (DF)**, foram registrados **10 pares CHMv2/ETH 2020 e cálculos manuais informados**. Frente a esses cálculos, o MAE é **1,80 m para CHMv2 original**, **1,60 m para CHMv2 máximo em 5 m** e **2,76 m para ETH 2020**; a interpretação é descritiva e depende da qualificação do método manual e da atribuição do máximo à árvore ([seção 5.2](#sec-5-2)). Na **Area1**, onze famílias alométricas baseadas em área de superpixel não superaram o controle constante ao prever CHMv2 ([seção 5.5](#sec-5-5)). Essas evidências não demonstram risco elétrico.
 
 <a id="sec-6-2"></a>
 ### 6.2. Contribuições e limites
@@ -640,7 +645,7 @@ A metodologia histórica está preservada no [notebook original](Segmentacao_are
 
 O **experimento principal de transferência geográfica da Proposta 1 está encerrado**, com modelo original preservado e reprodução dos resultados históricos derivados verificada. Um **experimento complementar exploratório** comparou HSV + Canny versus HSV + Canny + NDVI em 30 avaliações por configuração e por região, com treino regional quando aplicável e resultados numéricos disponibilizados. A auditoria visual humana independente dos **180 recortes selecionados** continua pendente; o README **não confunde os pseudo-rótulos CHMv2 nem o treino regional com validação humana ou transferência geográfica confirmada**.
 
-A **Proposta 2** reúne a comparação das previsões CHMv2 e ETH 2020 com **dez cálculos manuais informados na Candangolândia**, além dos testes alométricos históricos da Area1. CHMv2 apresentou menor MAE e RMSE frente aos valores fornecidos; ETH apresentou menor magnitude de viés. O resultado se restringe à amostra dirigida e à referência manual disponível, sem validação independente da altura real ou extrapolação para outras regiões. As onze famílias baseadas em superpixel não superaram o controle constante na Area1. Índices de porte e distâncias horizontais a postes não constituem diagnóstico de risco elétrico.
+A **Proposta 2** reúne a comparação das previsões CHMv2 e ETH 2020 com **dez cálculos manuais informados na Candangolândia**, além dos testes alométricos históricos da Area1. O **CHMv2 máximo em 5 m** apresentou menor MAE, RMSE e magnitude de viés entre os três protocolos comparados; os valores originais foram preservados. O resultado se restringe à amostra dirigida e à referência manual disponível, com incerteza de atribuição do máximo ao indivíduo, sem validação independente da altura real ou extrapolação para outras regiões. As onze famílias baseadas em superpixel não superaram o controle constante na Area1. Índices de porte e distâncias horizontais a postes não constituem diagnóstico de risco elétrico.
 
 **Trabalhos futuros pertinentes**, sem alterar os resultados atuais: completar a anotação cega; considerar novas referências independentes de vegetação; documentar calibração radiométrica se houver novos ensaios; **qualificar o método e a incerteza dos cálculos manuais das dez árvores da Candangolândia, complementar referências independentes quando disponíveis e definir faixas de altura com critérios explícitos**; e, para qualquer análise elétrica operacional, obter a geometria dos cabos e os critérios técnicos aplicáveis.
 
