@@ -1,7 +1,7 @@
 {
   "atualizacao_documental": "2026-11-28",
-  "metodo_manual": "Não informado",
-  "instrumento_manual": "Não informado",
+  "metodo_manual": "Estimativa de altura por smartphone, com distância informada e apontamento pela mira, segundo relato do pesquisador",
+  "instrumento_manual": "Aplicativo HeightCzech; aparelho e versão não informados",
   "data_levantamento": "Não informada",
   "fonte_manual": "Fotografia de folha de anotação fornecida pelo pesquisador; original preservado fora do repositório",
   "fonte_manual_sha256": "7a5d53e086e2aba2fa6d7e3be32c189089650dd0a0535734689d73145e6399ac",
@@ -92,5 +92,57 @@
     "CAN-09",
     "CAN-10"
   ],
-  "nenhum_dado_original_sobrescrito": true
+  "nenhum_dado_original_sobrescrito": true,
+  "confirmacao_metodo_manual": {
+    "fonte": "Relato do pesquisador na conversa",
+    "data_declaracao": "2026-11-28",
+    "data_declaracao_e_data_de_campo_distintas": true,
+    "distancias_por_arvore": "Não documentadas",
+    "repeticoes": "Um valor informado por árvore; série de leituras independentes não documentada",
+    "incerteza_m": null,
+    "documentacao_oficial": "https://iscanforest.fld.czu.cz/heightczech/",
+    "consulta_documentacao": "2026-11-28",
+    "escopo_documentacao": "Funcionamento geral com câmera, sensores de movimento e distância conhecida; não estabelece a exatidão deste levantamento"
+  },
+  "exemplo_CAN_08": {
+    "identificacao": "Atual CAN-08, identificada pelo pesquisador; antiga CAN-10 da folha; VERM-05",
+    "altura_manual_informada_m": "10,20",
+    "fonte_altura": "Folha de anotação transcrita anteriormente; valor não extraído da ilustração editada",
+    "distancia_exibida_no_exemplo_m": 20,
+    "obtencao_da_distancia": "Não documentada; valor exibido não comprova distância medida",
+    "natureza_imagem": "Ilustração editada para apresentação, com ajuste da mira e do valor exibido, conforme histórico de edição na conversa",
+    "captura_bruta_de_aquisicao": false,
+    "rotulo_AVG_3s": "Texto da interface ilustrada; não comprova três leituras independentes",
+    "uso_cientifico": "Explicação do procedimento informado; não constitui medição adicional ou evidência independente da altura"
+  },
+  "imagens_do_procedimento": [
+    {
+      "arquivo": "heightczech_can08_ilustracao.webp",
+      "origem": "Imagem fornecida pelo pesquisador na conversa de 28/11/2026",
+      "nome_arquivo_recebido": "Medição de altura da árvore com interface ativa.png",
+      "sha256_recebido": "02ff7f12cfcea29745e65f5069863e6fd6d569d7640856aaa4f2e1a9d361aef4",
+      "sha256_publicado": "5cf7da5a7d5b172627c1ab4968dc7f9a92da7781403ff990bd9fa921d1e54dd1",
+      "bytes_publicados": 226414,
+      "dimensoes_px": [
+        941,
+        1672
+      ],
+      "natureza": "Ilustração editada do procedimento na CAN-08; não captura bruta",
+      "preparacao_para_publicacao": "Conversão de PNG para WebP, mesma resolução e enquadramento; sem nova alteração de conteúdo"
+    },
+    {
+      "arquivo": "heightczech_icone.jpg",
+      "origem": "Imagem fornecida pelo pesquisador na conversa de 28/11/2026",
+      "nome_arquivo_recebido": "WhatsApp Image 2026-11-28 at 12.38.01.jpeg",
+      "sha256_recebido": "e4aaaea020d5758c60829a5c744b2cc3247a23d6bd032f11069f3b541af41268",
+      "sha256_publicado": "e4aaaea020d5758c60829a5c744b2cc3247a23d6bd032f11069f3b541af41268",
+      "bytes_publicados": 11728,
+      "dimensoes_px": [
+        305,
+        413
+      ],
+      "natureza": "Identificação visual do aplicativo; não registro de medição",
+      "preparacao_para_publicacao": "Cópia idêntica do JPEG recebido, somente nome do arquivo alterado"
+    }
+  ]
 }

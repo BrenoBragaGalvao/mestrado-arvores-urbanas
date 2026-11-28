@@ -23,7 +23,7 @@ def main():
         errors['CHMv2'].append(dm);errors['ETH2020'].append(de)
         closest='Empate'if abs(abs(dm)-abs(de))<1e-12 else('CHMv2'if abs(dm)<abs(de)else'ETH2020')
         paired.append({'arvore':r['arvore'],'manual_informado_m':manual,'CHMv2_m':meta,'ETH2020_m':eth,'diferenca_CHMv2_m':round(dm,12),'diferenca_ETH2020_m':round(de,12),'absoluta_CHMv2_m':round(abs(dm),12),'absoluta_ETH2020_m':round(abs(de),12),'mais_proximo_do_manual':closest})
-    summary={'n':len(rows),'referencia':'Cálculos manuais informados pelo pesquisador; método e incerteza não informados','sinal_diferenca':'modelo - manual informado','unidade':'m','escopo':'Comparação descritiva da amostra dirigida; não validação independente de altura real','ajuste_de_modelos':False,'modelos':{}}
+    summary={'n':len(rows),'referencia':'Estimativas manuais com HeightCzech, segundo relato do pesquisador; metadados de aquisição e incerteza não documentados','sinal_diferenca':'modelo - manual informado','unidade':'m','escopo':'Comparação descritiva da amostra dirigida; não validação independente de altura real','ajuste_de_modelos':False,'modelos':{}}
     for name,es in errors.items():
         summary['modelos'][name]={'n':len(es),'MAE_m':math.fsum(abs(e)for e in es)/len(es),'RMSE_m':math.sqrt(math.fsum(e*e for e in es)/len(es)),'vies_m':math.fsum(es)/len(es)}
     summary['mais_proximo_do_manual']={name:sum(r['mais_proximo_do_manual']==name for r in paired)for name in['CHMv2','ETH2020','Empate']}

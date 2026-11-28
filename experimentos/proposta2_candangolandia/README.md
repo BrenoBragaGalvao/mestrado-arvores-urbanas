@@ -1,6 +1,6 @@
 # Proposta 2 — Ficha de campo e validação HeightCzech (Candangolândia)
 
-> **Atualização de 28/11/2026 — contexto histórico deste diretório.** A ficha e o validador abaixo preservam o planejamento inicial de **12 candidatos CAND**, com três leituras HeightCzech previstas. A amostra atualmente documentada reúne **10 árvores CAN-01 a CAN-10 e cálculos manuais informados**, com método ainda não confirmado: consulte a [seção 5.2 do README principal](../../README.md#sec-5-2) e os [dados e cálculos atuais](../../docs/proposta2_candangolandia/README.md). O validador desta ficha inicial conserva seus IDs e exigências; os dez cálculos fornecidos não foram convertidos em três leituras HeightCzech.
+> **Atualização de 28/11/2026 — contexto histórico deste diretório.** A ficha e o validador abaixo preservam o planejamento inicial de **12 candidatos CAND**, com três leituras HeightCzech previstas. A amostra atualmente documentada reúne **10 árvores CAN-01 a CAN-10 e estimativas manuais com HeightCzech, segundo relato do pesquisador**: consulte a [seção 5.2 do README principal](../../README.md#sec-5-2) e os [dados e cálculos atuais](../../docs/proposta2_candangolandia/README.md). O pesquisador identificou a atual CAN-08 como exemplo ilustrado; a imagem editada é explicativa e os metadados de aquisição permanecem incompletos. O validador desta ficha inicial conserva seus IDs e exigências; os dez valores fornecidos não foram convertidos em três leituras HeightCzech.
 
 
 ## Objetivo do planejamento inicial

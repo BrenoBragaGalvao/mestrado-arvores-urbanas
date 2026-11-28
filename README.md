@@ -397,7 +397,7 @@ A Proposta 2 articula **duas etapas complementares**:
 1. **Comparação empírica exploratória (Candangolândia, DF):** reunir, para as mesmas **10 árvores**, previsões **CHMv2/ETH 2020** e os cálculos manuais informados pelo pesquisador, quantificando sua concordância e documentando a qualidade da referência.
 2. **Análise alométrica computacional (Caxias do Sul, RS):** investigar se a área dos segmentos Quickshift, convertida em diâmetro circular equivalente, aproxima as **alturas modeladas pelo CHMv2**. Onze famílias são confrontadas com um controle constante e avaliadas fora do treinamento, com separação espacial.
 
-A avaliação alométrica utiliza **CHMv2 como alvo**, não alturas reais. A comparação de Candangolândia utiliza **valores manuais informados**, cujo método e incerteza ainda precisam ser qualificados. As duas referências e os dois conjuntos de árvores são distintos; seus resultados devem ser interpretados no respectivo protocolo.
+A avaliação alométrica utiliza **CHMv2 como alvo**, não alturas reais. A comparação de Candangolândia utiliza **estimativas de campo informadas pelo pesquisador com o aplicativo HeightCzech**; os metadados de aquisição e a incerteza ainda precisam ser documentados. As duas referências e os dois conjuntos de árvores são distintos; seus resultados devem ser interpretados no respectivo protocolo.
 
 **Pergunta científica operacional:** *Qual é a concordância de CHMv2 e ETH 2020 com os cálculos manuais fornecidos para as dez árvores, e o que os testes alométricos mostram sobre a limitação de prever altura modelada a partir de área de superpixel?*
 
@@ -420,7 +420,7 @@ As três colunas de altura têm naturezas diferentes:
 
 1. **Meta/WRI CHMv2:** previsão de altura do dossel extraída anteriormente do [produto público Meta/WRI](https://registry.opendata.aws/dataforgood-fb-forestsv2/).
 2. **ETH 2020:** previsão extraída anteriormente do [modelo de altura da ETH Zürich](https://langnico.github.io/globalcanopyheight/). Assim como CHMv2, representa um produto modelado, com suporte espacial e época próprios.
-3. **Manual informado:** cálculo de altura fornecido pelo pesquisador em fotografia de uma folha de levantamento. **O método, o instrumento/aplicativo, a data efetiva do levantamento e a incerteza não foram informados no registro recebido.** Esses valores não são apresentados automaticamente como altura real de precisão conhecida.
+3. **Manual informado:** estimativa de altura transcrita da folha de levantamento. Em **28/11/2026**, o pesquisador informou que utilizou o **HeightCzech**, inserindo a distância à árvore e realizando o apontamento com a mira do aplicativo. A data efetiva de cada medição, o aparelho, a versão do aplicativo, as repetições e a incerteza permanecem sem documentação. Esses valores são estimativas de campo por smartphone, sem precisão instrumental estabelecida neste levantamento.
 
 #### 5.2.1. Tabela e mapa das dez árvores analisadas
 
@@ -445,9 +445,21 @@ As três colunas de altura têm naturezas diferentes:
 
 **Arquivos da amostra atual:** [CSV com alturas e localizações](docs/proposta2_candangolandia/alturas_10_can_chmv2_eth_manual.csv) · [Mapa](docs/proposta2_candangolandia/mapa_10_can.webp) · [KML](docs/proposta2_candangolandia/localizacoes_10_can.kml) · [GeoJSON](docs/proposta2_candangolandia/localizacoes_10_can.geojson) · [Procedência e correspondência dos IDs](docs/proposta2_candangolandia/proveniencia_10_can.json).
 
-#### 5.2.2. Registro manual recebido e limites do protocolo
+#### 5.2.2. HeightCzech, exemplo da CAN-08 e limites do protocolo
 
-O planejamento anterior previa **HeightCzech e três leituras por indivíduo**. O registro recebido agora contém **um valor manual por árvore**, sem comprovação do aplicativo utilizado, distância, ângulos, leituras repetidas ou sua mediana. Portanto, não foi atribuído retrospectivamente o método HeightCzech a esses números nem foram inventadas medições adicionais.
+**Método informado pelo pesquisador.** O levantamento utilizou o **HeightCzech**: informa-se a distância à árvore e utiliza-se a mira para realizar o apontamento e obter a estimativa de altura. Segundo a [documentação oficial do HeightCzech, iScanForest/CZU](https://iscanforest.fld.czu.cz/heightczech/), o aplicativo combina câmera e sensores de movimento do smartphone com uma distância conhecida. Essa descrição do funcionamento não estabelece, por si só, a exatidão das leituras deste levantamento.
+
+**Exemplo — atual CAN-08.** O pesquisador identificou a árvore das imagens abaixo como **CAN-08**, correspondente à antiga **CAN-10 da folha** e ao ponto **VERM-05**. Seu valor manual informado permanece **10,20 m**, na localização **-15.85894650, -47.95490313**. A interface ilustrada exibe distância de **20 m**; esse valor não comprova como a distância foi obtida nem documenta as distâncias das demais árvores.
+
+<img src="docs/proposta2_candangolandia/heightczech_can08_ilustracao.webp" alt="Ilustração editada do procedimento informado para CAN-08, com altura exibida de 10,20 m e distância de 20 m" width="420">
+
+*Figura — Ilustração editada do procedimento na CAN-08, fornecida pelo pesquisador. A mira e o valor exibido foram ajustados em edição para apresentação; esta figura não é uma captura bruta de aquisição. O valor de 10,20 m utilizado na tabela provém da anotação manual informada e não foi extraído da imagem editada.*
+
+<img src="docs/proposta2_candangolandia/heightczech_icone.jpg" alt="Ícone e nome do aplicativo HeightCzech, em imagem fornecida pelo pesquisador" width="160">
+
+*Figura — Identificação do aplicativo HeightCzech em imagem fornecida pelo pesquisador; não representa uma medição adicional.*
+
+O planejamento anterior previa **três leituras independentes por indivíduo**. O conjunto recebido contém **um valor manual por árvore**, sem série de leituras ou mediana documentada. O texto **AVG 3s** exibido na ilustração não comprova três repetições independentes. A identificação do aplicativo e do exemplo foi acrescentada a partir do relato do pesquisador, sem modificar as dez alturas ou presumir repetições.
 
 A [ficha inicial de 12 candidatos CAND](experimentos/proposta2_candangolandia/pontos_12_coleta_heightczech.csv) e o [validador do protocolo planejado](experimentos/proposta2_candangolandia/README.md) permanecem como documentação da etapa anterior. Esse validador exige os IDs e metadados daquela ficha; a comparação descritiva atual utiliza os dez registros CAN e o script específico abaixo.
 
@@ -455,7 +467,8 @@ A [ficha inicial de 12 candidatos CAND](experimentos/proposta2_candangolandia/po
 
 - A amostra é **intencional**, definida pelo pesquisador; não é uma amostra aleatória da cidade. As exclusões e a renumeração estão registradas.
 - A folha fornecida mostra as previsões junto aos valores manuais; **não está demonstrado que o levantamento tenha sido cego às previsões**.
-- Identificação do mesmo indivíduo, condições de visada, instrumento, distância e repetibilidade precisam ser documentados para qualificar a referência manual.
+- O aplicativo foi identificado pelo pesquisador; ainda precisam ser documentados o aparelho e a versão, a data efetiva, a obtenção da distância por árvore, as condições de visada, a identificação do indivíduo, as repetições e a incerteza. A data desta atualização documental não é a data comprovada das medições.
+- A ilustração editada da CAN-08 tem finalidade explicativa; os arquivos brutos de aquisição, quando disponíveis, devem ser preservados separadamente e vinculados aos respectivos indivíduos.
 - As diferenças de época e suporte espacial dos mapas, além da correspondência entre copa, pixel e tronco, limitam a interpretação individual. Resolução espacial não equivale a erro vertical.
 - Os novos valores manuais não substituem os registros originais nem os resultados históricos de alometria da Area1.
 
@@ -604,7 +617,7 @@ A metodologia histórica está preservada no [notebook original](Segmentacao_are
 
 **O que permanece sem comprovação:** exatidão contra altura real individual de referência instrumental conhecida, delimitação botânica de copas, precisão local geral dos mapas, superioridade alométrica sobre o controle ou risco elétrico. Menor MAE perante os valores manuais fornecidos não demonstra essas propriedades.
 
-**Situação:** o registro manual e sua comparação exploratória já estão disponíveis. A qualificação da referência depende de documentação de método, instrumento, data, repetibilidade, incerteza e correspondência do indivíduo. A seleção é intencional e o cegamento às previsões não foi demonstrado. A criação de faixas de altura para análise de porte é etapa posterior; critérios e limitações devem ser explicitados, sem equiparar altura a risco operacional.
+**Situação:** o registro manual e sua comparação exploratória já estão disponíveis. O pesquisador identificou o **HeightCzech** como aplicativo utilizado e a **CAN-08** como exemplo ilustrado. A qualificação da referência depende dos registros de aquisição, aparelho/versão, data, distância por árvore, repetibilidade, incerteza e correspondência do indivíduo. A seleção é intencional e o cegamento às previsões não foi demonstrado. A criação de faixas de altura para análise de porte é etapa posterior; critérios e limitações devem ser explicitados, sem equiparar altura a risco operacional.
 
 <a id="sec-6"></a>
 ## 6. Discussão geral e contribuições científicas
