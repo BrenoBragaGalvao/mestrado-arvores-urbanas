@@ -1,0 +1,195 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.94901704,
+          -15.85344927
+        ]
+      },
+      "properties": {
+        "arvore": "CAN-01",
+        "codigo_na_folha": "CAN-01",
+        "CHMv2_m": 12.0,
+        "ETH2020_m": 12.0,
+        "manual_informado_m": 13.0,
+        "fonte_manual": "Foto de anotação fornecida pelo pesquisador",
+        "google_maps": "https://www.google.com/maps/search/?api=1&query=-15.85344927%2C-47.94901704"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.95126177,
+          -15.85640769
+        ]
+      },
+      "properties": {
+        "arvore": "CAN-02",
+        "codigo_na_folha": "CAN-02",
+        "CHMv2_m": 22.0,
+        "ETH2020_m": 17.0,
+        "manual_informado_m": 22.6,
+        "fonte_manual": "Foto de anotação fornecida pelo pesquisador",
+        "google_maps": "https://www.google.com/maps/search/?api=1&query=-15.85640769%2C-47.95126177"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.94998299,
+          -15.85572076
+        ]
+      },
+      "properties": {
+        "arvore": "CAN-03",
+        "codigo_na_folha": "CAN-03",
+        "CHMv2_m": 15.0,
+        "ETH2020_m": 14.0,
+        "manual_informado_m": 15.5,
+        "fonte_manual": "Foto de anotação fornecida pelo pesquisador",
+        "google_maps": "https://www.google.com/maps/search/?api=1&query=-15.85572076%2C-47.94998299"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.95129829,
+          -15.85250612
+        ]
+      },
+      "properties": {
+        "arvore": "CAN-04",
+        "codigo_na_folha": "CAN-05",
+        "CHMv2_m": 8.0,
+        "ETH2020_m": 4.0,
+        "manual_informado_m": 9.0,
+        "fonte_manual": "Foto de anotação fornecida pelo pesquisador",
+        "google_maps": "https://www.google.com/maps/search/?api=1&query=-15.85250612%2C-47.95129829"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.95153397,
+          -15.85652138
+        ]
+      },
+      "properties": {
+        "arvore": "CAN-05",
+        "codigo_na_folha": "CAN-06",
+        "CHMv2_m": 15.0,
+        "ETH2020_m": 16.0,
+        "manual_informado_m": 14.3,
+        "fonte_manual": "Foto de anotação fornecida pelo pesquisador",
+        "google_maps": "https://www.google.com/maps/search/?api=1&query=-15.85652138%2C-47.95153397"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.95460572,
+          -15.85839138
+        ]
+      },
+      "properties": {
+        "arvore": "CAN-06",
+        "codigo_na_folha": "CAN-08",
+        "CHMv2_m": 13.0,
+        "ETH2020_m": 11.0,
+        "manual_informado_m": 12.5,
+        "fonte_manual": "Foto de anotação fornecida pelo pesquisador",
+        "google_maps": "https://www.google.com/maps/search/?api=1&query=-15.85839138%2C-47.95460572"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.95479144,
+          -15.85885286
+        ]
+      },
+      "properties": {
+        "arvore": "CAN-07",
+        "codigo_na_folha": "CAN-09",
+        "CHMv2_m": 6.0,
+        "ETH2020_m": 11.0,
+        "manual_informado_m": 9.5,
+        "fonte_manual": "Foto de anotação fornecida pelo pesquisador",
+        "google_maps": "https://www.google.com/maps/search/?api=1&query=-15.85885286%2C-47.95479144"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.95490313,
+          -15.8589465
+        ]
+      },
+      "properties": {
+        "arvore": "CAN-08",
+        "codigo_na_folha": "CAN-10",
+        "CHMv2_m": 4.0,
+        "ETH2020_m": 11.0,
+        "manual_informado_m": 10.2,
+        "fonte_manual": "Foto de anotação fornecida pelo pesquisador",
+        "google_maps": "https://www.google.com/maps/search/?api=1&query=-15.85894650%2C-47.95490313"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.95137356,
+          -15.85762112
+        ]
+      },
+      "properties": {
+        "arvore": "CAN-09",
+        "codigo_na_folha": "CAN-11",
+        "CHMv2_m": 5.0,
+        "ETH2020_m": 2.0,
+        "manual_informado_m": 7.5,
+        "fonte_manual": "Foto de anotação fornecida pelo pesquisador",
+        "google_maps": "https://www.google.com/maps/search/?api=1&query=-15.85762112%2C-47.95137356"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.95077427,
+          -15.85828115
+        ]
+      },
+      "properties": {
+        "arvore": "CAN-10",
+        "codigo_na_folha": "CAN-12",
+        "CHMv2_m": 5.0,
+        "ETH2020_m": 10.0,
+        "manual_informado_m": 6.5,
+        "fonte_manual": "Foto de anotação fornecida pelo pesquisador",
+        "google_maps": "https://www.google.com/maps/search/?api=1&query=-15.85828115%2C-47.95077427"
+      }
+    }
+  ]
+}

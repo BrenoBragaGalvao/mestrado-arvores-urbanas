@@ -1,0 +1,96 @@
+{
+  "atualizacao_documental": "2026-11-28",
+  "metodo_manual": "Não informado",
+  "instrumento_manual": "Não informado",
+  "data_levantamento": "Não informada",
+  "fonte_manual": "Fotografia de folha de anotação fornecida pelo pesquisador; original preservado fora do repositório",
+  "fonte_manual_sha256": "7a5d53e086e2aba2fa6d7e3be32c189089650dd0a0535734689d73145e6399ac",
+  "transcricoes_com_rasura": {
+    "CAN-01": "13 m após rasura na primeira linha",
+    "CAN-06": "12,5 m na linha CAN-08 da folha original"
+  },
+  "CAN_04_atual": "Corresponde à CAN-05 da folha original; mantida conforme instrução textual",
+  "ids_e_coordenadas": [
+    {
+      "arvore": "CAN-01",
+      "codigo_na_folha": "CAN-01",
+      "codigo_original": "CAND-002",
+      "latitude": "-15.85344927",
+      "longitude": "-47.94901704"
+    },
+    {
+      "arvore": "CAN-02",
+      "codigo_na_folha": "CAN-02",
+      "codigo_original": "CAND-004",
+      "latitude": "-15.85640769",
+      "longitude": "-47.95126177"
+    },
+    {
+      "arvore": "CAN-03",
+      "codigo_na_folha": "CAN-03",
+      "codigo_original": "CAND-007",
+      "latitude": "-15.85572076",
+      "longitude": "-47.94998299"
+    },
+    {
+      "arvore": "CAN-04",
+      "codigo_na_folha": "CAN-05",
+      "codigo_original": "CAND-013",
+      "latitude": "-15.85250612",
+      "longitude": "-47.95129829"
+    },
+    {
+      "arvore": "CAN-05",
+      "codigo_na_folha": "CAN-06",
+      "codigo_original": "CAND-015",
+      "latitude": "-15.85652138",
+      "longitude": "-47.95153397"
+    },
+    {
+      "arvore": "CAN-06",
+      "codigo_na_folha": "CAN-08",
+      "codigo_original": "VERM-03",
+      "latitude": "-15.85839138",
+      "longitude": "-47.95460572"
+    },
+    {
+      "arvore": "CAN-07",
+      "codigo_na_folha": "CAN-09",
+      "codigo_original": "VERM-04",
+      "latitude": "-15.85885286",
+      "longitude": "-47.95479144"
+    },
+    {
+      "arvore": "CAN-08",
+      "codigo_na_folha": "CAN-10",
+      "codigo_original": "VERM-05",
+      "latitude": "-15.85894650",
+      "longitude": "-47.95490313"
+    },
+    {
+      "arvore": "CAN-09",
+      "codigo_na_folha": "CAN-11",
+      "codigo_original": "VERM-13",
+      "latitude": "-15.85762112",
+      "longitude": "-47.95137356"
+    },
+    {
+      "arvore": "CAN-10",
+      "codigo_na_folha": "CAN-12",
+      "codigo_original": "VERM-16",
+      "latitude": "-15.85828115",
+      "longitude": "-47.95077427"
+    }
+  ],
+  "fonte_mapa": "Esri World Imagery; Esri, Vantor, Earthstar Geographics e comunidade GIS",
+  "consulta_fundo": "2026-11-28",
+  "aquisicao_fundo": "Não verificada",
+  "posicoes_derivadas_de_imagem_aproximadas": [
+    "CAN-06",
+    "CAN-07",
+    "CAN-08",
+    "CAN-09",
+    "CAN-10"
+  ],
+  "nenhum_dado_original_sobrescrito": true
+}

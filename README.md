@@ -4,7 +4,7 @@
 **Área de treinamento:** Area1, Caxias do Sul (RS)  
 **Repositório:** `BrenoBragaGalvao/mestrado-arvores-urbanas`  
 **Documento:** apresentação científica do projeto — branch `feature/validacao-geografica-externa`  
-**Atualização documental:** 20 de novembro de 2026
+**Atualização documental:** 28 de novembro de 2026
 
 <a id="resumo"></a>
 ## Resumo executivo
@@ -14,7 +14,7 @@ Esta pesquisa investiga como imagens de sensoriamento remoto podem contribuir pa
 | Proposta | Pergunta científica | Situação documentada |
 |---|---|---|
 | **🌳 Proposta 1 — Identificação de árvores e gramíneas** | Um classificador treinado em uma única área consegue discriminar essas duas classes e apresentar concordância com referências automáticas em outras regiões? | **Fase experimental computacional concluída e reproduzida**; validação visual humana independente **pendente** |
-| **⚡ Proposta 2 — Porte e proximidade com a rede elétrica** | A geometria dos segmentos, alturas modeladas de dossel e distâncias a postes permitem construir indicadores exploratórios? | **Estudos exploratórios executados**; **12 árvores na Candangolândia selecionadas para medição com HeightCzech**, ainda sem alturas de campo nem demonstração de risco elétrico |
+| **⚡ Proposta 2 — Porte e proximidade com a rede elétrica** | A geometria dos segmentos, alturas modeladas de dossel e distâncias a postes permitem construir indicadores exploratórios? | **Estudos exploratórios executados**; **10 árvores na Candangolândia com CHMv2, ETH 2020 e cálculos manuais informados**, mapa e comparação descritiva; qualificação da referência independente e análise de risco elétrico permanecem pendentes |
 
 Na **Proposta 1**, utilizamos o **Quickshift** para dividir as imagens em segmentos, processados em janelas de até **256 × 256 pixels**. Cada segmento foi analisado por meio dos atributos **HSV (componente V), Canny e NDVI**. No **experimento principal de transferência**, a Regressão Logística foi treinada exclusivamente com **510 pontos originais da Area1** (505 segmentos únicos) e aplicada a **Sagrada Família, Lomba Grande e Cristo Rei**, sem novos treinamentos; foram realizadas **30 divisões espaciais na Area1** e **30 reamostragens por região externa**, com referências automáticas **CHMv2** e blocos de **500 m**. **Posteriormente**, realizamos uma análise **complementar e exploratória de ablação de atributos**, com **treinamento e teste regionais** e 30 divisões por região/configuração; os resultados locais **não substituem** os da transferência geográfica do modelo congelado.
 
@@ -68,7 +68,7 @@ Na **Proposta 1**, utilizamos o **Quickshift** para dividir as imagens em segmen
   - [4.9. Reprodutibilidade, limitações e conclusão](#sec-4-9)
 - [5. Proposta 2 — Porte das árvores e proximidade com a rede elétrica](#sec-5)
   - [5.1. Objetivo e fundamentação](#sec-5-1)
-  - [5.2. Candangolândia — 12 árvores, CHMv2, ETH 2020 e plano de campo](#sec-5-2)
+  - [5.2. Candangolândia — 10 árvores, cálculos manuais e comparação exploratória](#sec-5-2)
   - [5.3. Alturas modeladas pelo CHMv2 na Area1](#sec-5-3)
   - [5.4. Equações alométricas](#sec-5-4)
   - [5.5. Resultados e comparações — desempenho alométrico](#sec-5-5)
@@ -118,7 +118,7 @@ Em uma segunda frente, estimar **porte arbóreo** por áreas segmentadas exige c
 
 A **Proposta 1** produz resultados de **classificação binária supervisionada** e avalia o comportamento do modelo fora de sua área de treinamento. A **Proposta 2** analisa **geometria de segmentos e estimativas modeladas de dossel** e retoma um ensaio histórico de distância a postes. São investigações relacionadas à vegetação urbana, mas **não formam uma comprovação integrada de risco elétrico**.
 
-A fase computacional da Proposta 1 está encerrada. A Proposta 2 tem experimentos exploratórios documentados e **não deve ser descrita como validação de alturas reais ou de interferência com fios**.
+A fase computacional da Proposta 1 está encerrada. A Proposta 2 tem experimentos exploratórios e uma comparação com **10 cálculos manuais informados**; a qualificação da referência de altura e a validação de interferência com fios permanecem pendentes.
 
 <a id="sec-2"></a>
 ## 2. Áreas de estudo e dados utilizados
@@ -392,14 +392,14 @@ A **nova análise regional exploratória** dispõe de [240 F1 individuais](docs/
 <a id="sec-5-1"></a>
 ### 5.1. Objetivo e fundamentação
 
-A Proposta 2 foi organizada em **duas etapas complementares**:
+A Proposta 2 articula **duas etapas complementares**:
 
-1. **Validação empírica planejada (Candangolândia, DF):** selecionar **12 árvores acessíveis**, preservar suas estimativas **CHMv2 e ETH 2020** e realizar, posteriormente, **medições presenciais com HeightCzech**, de modo a comparar as previsões à altura observada e avaliar **qual modelo apresenta menor erro na amostra**.
-2. **Análise alométrica computacional (Caxias do Sul, RS):** investigar se a área dos segmentos Quickshift, convertida em diâmetro circular equivalente, permite aproximar as **alturas modeladas pelo CHMv2**. O desempenho de onze famílias de equações é confrontado com um **controle constante** e avaliado fora do treinamento, com separação espacial.
+1. **Comparação empírica exploratória (Candangolândia, DF):** reunir, para as mesmas **10 árvores**, previsões **CHMv2/ETH 2020** e os cálculos manuais informados pelo pesquisador, quantificando sua concordância e documentando a qualidade da referência.
+2. **Análise alométrica computacional (Caxias do Sul, RS):** investigar se a área dos segmentos Quickshift, convertida em diâmetro circular equivalente, aproxima as **alturas modeladas pelo CHMv2**. Onze famílias são confrontadas com um controle constante e avaliadas fora do treinamento, com separação espacial.
 
-A **hipótese a testar** é que a altura diretamente estimada por um modelo de dossel, especialmente o **CHMv2**, possa ser mais útil para esses indivíduos do que inferir altura apenas pela área de um superpixel. **Isso não é conclusão antecipada:** o experimento alométrico usa **CHMv2 como alvo**, não alturas medidas; e somente as futuras medições presenciais poderão indicar se **CHMv2 ou ETH 2020** se aproxima mais das árvores selecionadas. A avaliação da **distância horizontal até postes** é uma linha histórica adicional, que **não mede risco elétrico**.
+A avaliação alométrica utiliza **CHMv2 como alvo**, não alturas reais. A comparação de Candangolândia utiliza **valores manuais informados**, cujo método e incerteza ainda precisam ser qualificados. As duas referências e os dois conjuntos de árvores são distintos; seus resultados devem ser interpretados no respectivo protocolo.
 
-**Pergunta científica operacional:** *Qual é a concordância de CHMv2 e ETH 2020 com as alturas observadas presencialmente nas 12 árvores selecionadas, e o que os resultados da avaliação alométrica sugerem sobre as limitações de estimar porte a partir da área dos segmentos?*
+**Pergunta científica operacional:** *Qual é a concordância de CHMv2 e ETH 2020 com os cálculos manuais fornecidos para as dez árvores, e o que os testes alométricos mostram sobre a limitação de prever altura modelada a partir de área de superpixel?*
 
 **Alometria** estuda relações matemáticas entre dimensões. Aqui é indispensável distinguir:
 
@@ -407,71 +407,76 @@ A **hipótese a testar** é que a altura diretamente estimada por um modelo de d
 - A **largura real de copa**, medida em estudos dendrométricos, **não disponível** nos 257 pontos.
 - A **altura de dossel modelada pelo CHMv2**, **não equivalente** à altura real individual.
 
-As seis configurações empíricas **C1–C6** do notebook original são hipóteses próprias do experimento, e **não** coeficientes transferidos de literatura já calibrada para Caxias do Sul.
+As seis configurações empíricas **C1–C6** do notebook original são hipóteses próprias do experimento, e **não** coeficientes transferidos de literatura já calibrada para Caxias do Sul. A distância horizontal até postes permanece uma linha histórica exploratória, sem diagnóstico de risco elétrico.
 
 <a id="sec-5-2"></a>
-### 5.2. Plano de validação de campo — 12 árvores na Candangolândia (DF)
+### 5.2. Candangolândia (DF) — 10 árvores, cálculos manuais e comparação exploratória
 
-**Motivação e objetivo.** A pedido do orientador, foi organizada uma avaliação local para investigar se as **alturas estimadas por sensoriamento remoto** correspondem à **altura de árvores observadas presencialmente**. Foram selecionados **12 candidatos a árvores em locais de acesso relativamente fácil na Candangolândia (Distrito Federal)**, permitindo visitar as coordenadas e verificar a identidade de cada indivíduo. O novo estudo complementa, sem substituir, os experimentos com 257 pontos em Caxias do Sul.
+**Atualização de 28/11/2026.** A Proposta 2 incorpora agora uma amostra de **10 árvores**, com as previsões **Meta/WRI CHMv2**, **ETH 2020** e os **valores calculados manualmente e informados pelo pesquisador**. A folha de anotações foi transcrita sem ajustar os modelos ou escolher novos pixels para melhorar a concordância. Esta etapa complementa os experimentos com 257 pontos da Area1, em Caxias do Sul.
 
-**Relação entre as etapas:** a análise na Area1 mostrou que **nenhuma das onze equações alométricas avaliadas superou o controle constante** ao prever o **CHMv2** a partir da área do superpixel. Em consequência, a visita às 12 árvores da Candangolândia pretende verificar **se as alturas disponibilizadas diretamente pelos modelos CHMv2 e ETH 2020 se aproximam das observações de campo**. O objetivo não é procurar medições que confirmem previamente um modelo, mas **testar a hipótese de maior concordância do CHMv2**, relatando também os casos em que o ETH for mais próximo. **Não há previsões alométricas calculadas para as 12 árvores CAND**, de modo que a etapa de campo não realiza uma comparação numérica direta entre as onze equações e os dois modelos nessas árvores.
+**Seleção e identificação.** A seleção foi revista pelo pesquisador por acessibilidade e exclusões expressamente solicitadas. Na folha com 12 árvores, foram excluídas as antigas **CAN-04 e CAN-07**; as dez mantidas foram renumeradas de **CAN-01 a CAN-10**, na mesma ordem. O conjunto atual inclui pontos CAND da seleção inicial e pontos VERM provenientes das marcações nas imagens. A [correspondência com os códigos da folha](docs/proposta2_candangolandia/correspondencia_ids_folha_10_can.csv) e os [IDs de origem](docs/proposta2_candangolandia/proveniencia_10_can.json) preservam a rastreabilidade; as coordenadas e alturas de cada ponto foram mantidas.
 
-Serão confrontadas **três referências para os mesmos locais**:
+As três colunas de altura têm naturezas diferentes:
 
-1. **Meta/WRI CHMv2:** estimativas originais da altura do dossel, obtidas previamente do mapa público de [altura de copas do Meta/WRI](https://registry.opendata.aws/dataforgood-fb-forestsv2/). As 12 alturas abaixo são os **valores previamente registrados**, não medições em campo.
-2. **ETH Global Canopy Height 2020:** estimativas do modelo da [ETH Zürich para o ano de 2020](https://langnico.github.io/globalcanopyheight/), de **aproximadamente 10 m de resolução espacial**, produzidas a partir de imagens Sentinel-2 e informações de altura do GEDI. Os 12 números abaixo foram fornecidos como valores previamente extraídos e **não foram recalculados nesta atualização do README**.
-3. **Medição presencial com [HeightCzech](https://iscanforest.fld.czu.cz/heightczech/):** aplicativo para smartphone (disponível para [iPhone](https://apps.apple.com/us/app/heightczech/id6748539466) e [Android](https://play.google.com/store/apps/details?id=com.psurovy.flutterSensorApp)) que usa **câmera e sensores de orientação** para estimar altura a partir de **distância conhecida e visadas para a base e o topo da árvore**. O aplicativo é um **instrumento de estimativa em campo**, sujeito a erros de distância, ângulo e visibilidade, não uma aferição instrumental de precisão comprovada para esta amostra.
+1. **Meta/WRI CHMv2:** previsão de altura do dossel extraída anteriormente do [produto público Meta/WRI](https://registry.opendata.aws/dataforgood-fb-forestsv2/).
+2. **ETH 2020:** previsão extraída anteriormente do [modelo de altura da ETH Zürich](https://langnico.github.io/globalcanopyheight/). Assim como CHMv2, representa um produto modelado, com suporte espacial e época próprios.
+3. **Manual informado:** cálculo de altura fornecido pelo pesquisador em fotografia de uma folha de levantamento. **O método, o instrumento/aplicativo, a data efetiva do levantamento e a incerteza não foram informados no registro recebido.** Esses valores não são apresentados automaticamente como altura real de precisão conhecida.
 
-#### 5.2.1. Árvores selecionadas e alturas a conferir
+#### 5.2.1. Tabela e mapa das dez árvores analisadas
 
-**Coordenadas WGS84 (EPSG:4326); alturas em metros.** As coordenadas e as duas colunas de previsões foram mantidas **exatamente como fornecidas**; os links da primeira coluna abrem a localização aproximada no Google Maps. **A medição manual ainda está em branco, pois a visita de campo não ocorreu.**
+**Coordenadas WGS84 (EPSG:4326); alturas em metros.** Os links dos identificadores abrem o Google Maps. A coluna manual contém os valores transcritos, incluindo a escrita **10,20 m** (numericamente 10,2 m). Nas linhas com rasuras, a leitura adotada foi **13 m para CAN-01** e **12,5 m para a atual CAN-06**, antiga CAN-08 da folha.
 
-**IDs preservados:** cada linha usa o identificador original do conjunto CAND-001 a CAND-025, sem renumeração por ordem de visita. Para executar a etapa de campo, utilize a [ficha de 12 árvores (CSV)](experimentos/proposta2_candangolandia/pontos_12_coleta_heightczech.csv) e o [procedimento automatizado de validação HeightCzech](experimentos/proposta2_candangolandia/README.md). Nenhuma altura presencial foi preenchida nesta ficha.
-
-| Árvore / localização | Latitude (WGS84) | Longitude (WGS84) | CHMv2 original (m) | ETH 2020 (m) | Medição manual — HeightCzech (m) |
+| Árvore / localização | Latitude | Longitude | CHMv2 (m) | ETH 2020 (m) | Manual informado (m) |
 |---|---:|---:|---:|---:|---:|
-| [CAND-002](https://www.google.com/maps/search/?api=1&query=-15.85344927%2C-47.94901704) | -15.85344927 | -47.94901704 | 12 | 12 | **Pendente** |
-| [CAND-004](https://www.google.com/maps/search/?api=1&query=-15.85640769%2C-47.95126177) | -15.85640769 | -47.95126177 | 22 | 17 | **Pendente** |
-| [CAND-006](https://www.google.com/maps/search/?api=1&query=-15.85769557%2C-47.94820182) | -15.85769557 | -47.94820182 | 12 | 16 | **Pendente** |
-| [CAND-007](https://www.google.com/maps/search/?api=1&query=-15.85572076%2C-47.94998299) | -15.85572076 | -47.94998299 | 15 | 14 | **Pendente** |
-| [CAND-008](https://www.google.com/maps/search/?api=1&query=-15.85791926%2C-47.94967912) | -15.85791926 | -47.94967912 | 21 | 22 | **Pendente** |
-| [CAND-012](https://www.google.com/maps/search/?api=1&query=-15.85557351%2C-47.94952372) | -15.85557351 | -47.94952372 | 22 | 13 | **Pendente** |
-| [CAND-013](https://www.google.com/maps/search/?api=1&query=-15.85250612%2C-47.95129829) | -15.85250612 | -47.95129829 | 8 | 4 | **Pendente** |
-| [CAND-015](https://www.google.com/maps/search/?api=1&query=-15.85652138%2C-47.95153397) | -15.85652138 | -47.95153397 | 15 | 16 | **Pendente** |
-| [CAND-016](https://www.google.com/maps/search/?api=1&query=-15.85475037%2C-47.94763657) | -15.85475037 | -47.94763657 | 20 | 17 | **Pendente** |
-| [CAND-019](https://www.google.com/maps/search/?api=1&query=-15.85791200%2C-47.94822363) | -15.85791200 | -47.94822363 | 16 | 16 | **Pendente** |
-| [CAND-020](https://www.google.com/maps/search/?api=1&query=-15.85495867%2C-47.94825533) | -15.85495867 | -47.94825533 | 29 | 18 | **Pendente** |
-| [CAND-023](https://www.google.com/maps/search/?api=1&query=-15.85650280%2C-47.94892150) | -15.85650280 | -47.94892150 | 25 | 18 | **Pendente** |
+| [CAN-01](https://www.google.com/maps/search/?api=1&query=-15.85344927%2C-47.94901704) | -15.85344927 | -47.94901704 | 12 | 12 | 13 |
+| [CAN-02](https://www.google.com/maps/search/?api=1&query=-15.85640769%2C-47.95126177) | -15.85640769 | -47.95126177 | 22 | 17 | 22,6 |
+| [CAN-03](https://www.google.com/maps/search/?api=1&query=-15.85572076%2C-47.94998299) | -15.85572076 | -47.94998299 | 15 | 14 | 15,5 |
+| [CAN-04](https://www.google.com/maps/search/?api=1&query=-15.85250612%2C-47.95129829) | -15.85250612 | -47.95129829 | 8 | 4 | 9 |
+| [CAN-05](https://www.google.com/maps/search/?api=1&query=-15.85652138%2C-47.95153397) | -15.85652138 | -47.95153397 | 15 | 16 | 14,3 |
+| [CAN-06](https://www.google.com/maps/search/?api=1&query=-15.85839138%2C-47.95460572) | -15.85839138 | -47.95460572 | 13 | 11 | 12,5 |
+| [CAN-07](https://www.google.com/maps/search/?api=1&query=-15.85885286%2C-47.95479144) | -15.85885286 | -47.95479144 | 6 | 11 | 9,5 |
+| [CAN-08](https://www.google.com/maps/search/?api=1&query=-15.85894650%2C-47.95490313) | -15.85894650 | -47.95490313 | 4 | 11 | 10,20 |
+| [CAN-09](https://www.google.com/maps/search/?api=1&query=-15.85762112%2C-47.95137356) | -15.85762112 | -47.95137356 | 5 | 2 | 7,5 |
+| [CAN-10](https://www.google.com/maps/search/?api=1&query=-15.85828115%2C-47.95077427) | -15.85828115 | -47.95077427 | 5 | 10 | 6,5 |
 
-**Distinção importante:** as duas colunas modeladas representam **estimativas diferentes para cobertura vegetal**; nenhuma é, por si, a altura real. A ETH 2020 utiliza um pixel da ordem de 10 m e pode integrar mais de uma copa e vizinhança; o CHMv2 tem resolução mais fina e também não garante identificação individual. As datas de referência e a resolução diferentes podem explicar parte das divergências. Antes de medir, será verificado se o ponto corresponde **à mesma árvore** nas imagens e no terreno, se ela está presente e se houve poda ou supressão.
+![Mapa das dez árvores analisadas na Candangolândia, com numeração CAN-01 a CAN-10](docs/proposta2_candangolandia/mapa_10_can.webp)
 
-**Comparação preliminar entre modelos, sem medidas de campo:** os 12 valores fornecidos diferem em até **11 m** entre CHMv2 e ETH 2020; o **desvio absoluto médio entre as duas séries é 3,83 m** e a **diferença média (CHMv2 − ETH) é +2,83 m**. Esses números avaliam **discordância entre modelos**, **não** erro contra a realidade nem acurácia. As maiores diferenças concentram-se em CAND-11 (29 × 18 m), CAND-06 (22 × 13 m) e CAND-12 (25 × 18 m), pontos prioritários para observação, **sem excluir** os demais da amostra.
+*Mapa — As mesmas dez posições da tabela. Os rótulos apontam para as coordenadas; seu deslocamento gráfico não move a árvore. CAN-06 a CAN-10 têm posições aproximadas derivadas de marcações em imagens, sem levantamento de tronco por GNSS. Fundo Esri World Imagery, consultado em 28/11/2026; aquisição da imagem de fundo não verificada. Créditos: Esri, Vantor, Earthstar Geographics e comunidade GIS.*
 
-#### 5.2.2. Protocolo planejado de medição com HeightCzech
+**Arquivos da amostra atual:** [CSV com alturas e localizações](docs/proposta2_candangolandia/alturas_10_can_chmv2_eth_manual.csv) · [Mapa](docs/proposta2_candangolandia/mapa_10_can.webp) · [KML](docs/proposta2_candangolandia/localizacoes_10_can.kml) · [GeoJSON](docs/proposta2_candangolandia/localizacoes_10_can.geojson) · [Procedência e correspondência dos IDs](docs/proposta2_candangolandia/proveniencia_10_can.json).
 
-1. **Localização e identificação:** navegar até as coordenadas e conferir por fotografia e inspeção da copa/tronco se o indivíduo encontrado corresponde ao ponto; registrar eventual mudança ou ambiguidade, sem deslocar silenciosamente o ponto para a árvore mais próxima.
-2. **Posicionamento:** escolher local seguro e com visada clara da base do tronco e do ápice; medir e registrar a **distância horizontal real** até a base com trena ou medidor apropriado, evitando estimá-la apenas pelo GPS. Registrar inclinação do terreno, obstáculos, copas sobrepostas e condições de observação.
-3. **Aquisição:** utilizar o **HeightCzech** para apontar a câmera à base e ao topo, informando a distância conforme o fluxo do aplicativo; manter o aparelho firme e seguir as instruções/calibração fornecidas pela versão utilizada.
-4. **Repetição:** realizar preferencialmente **três leituras por árvore**, reposicionando o aparelho e repetindo as visadas; registrar as três alturas, a **mediana** (valor principal), a amplitude entre as leituras e a distância empregada. Se a base ou o topo não puder ser visto, registrar **não mensurável**, sem inventar estimativa.
-5. **Registro e controle de qualidade:** anotar identificação, data/hora, modelo do smartphone, versão do aplicativo, coordenada conferida, distância, condições de terreno, fotos da árvore e motivo de exclusão/ressalva. Se possível, aferir parte das medidas com instrumento florestal ou referência de altura conhecida para avaliar o método do smartphone. Evitar consultar os valores dos mapas durante a leitura para reduzir viés de confirmação.
+#### 5.2.2. Registro manual recebido e limites do protocolo
 
-**Observação metodológica:** a medição em campo com smartphone será tratada como **referência de validação observacional de precisão limitada**, e não como verdade absoluta. As comparações serão feitas **somente entre as mesmas árvores efetivamente identificadas**; casos não mensuráveis ou com correspondência incerta serão destacados, nunca substituídos retrospectivamente por indivíduos de melhor concordância.
+O planejamento anterior previa **HeightCzech e três leituras por indivíduo**. O registro recebido agora contém **um valor manual por árvore**, sem comprovação do aplicativo utilizado, distância, ângulos, leituras repetidas ou sua mediana. Portanto, não foi atribuído retrospectivamente o método HeightCzech a esses números nem foram inventadas medições adicionais.
 
-#### 5.2.3. Análise planejada após a visita
+A [ficha inicial de 12 candidatos CAND](experimentos/proposta2_candangolandia/pontos_12_coleta_heightczech.csv) e o [validador do protocolo planejado](experimentos/proposta2_candangolandia/README.md) permanecem como documentação da etapa anterior. Esse validador exige os IDs e metadados daquela ficha; a comparação descritiva atual utiliza os dez registros CAN e o script específico abaixo.
 
-Para cada árvore mensurável, comparar as alturas do **CHMv2** e **ETH 2020** com a **mediana das três leituras presenciais**. Para cada modelo separadamente, calcular:
+**Ressalvas para interpretação:**
 
-- **Erro assinado (m):** altura do modelo − altura de campo (positivo = superestimação).
-- **Erro absoluto por árvore (m):** valor absoluto do erro assinado.
-- **MAE (m):** média dos erros absolutos.
-- **RMSE (m):** raiz da média dos erros ao quadrado.
-- **Viés médio (m):** média dos erros assinados, para identificar tendência de superestimação ou subestimação.
+- A amostra é **intencional**, definida pelo pesquisador; não é uma amostra aleatória da cidade. As exclusões e a renumeração estão registradas.
+- A folha fornecida mostra as previsões junto aos valores manuais; **não está demonstrado que o levantamento tenha sido cego às previsões**.
+- Identificação do mesmo indivíduo, condições de visada, instrumento, distância e repetibilidade precisam ser documentados para qualificar a referência manual.
+- As diferenças de época e suporte espacial dos mapas, além da correspondência entre copa, pixel e tronco, limitam a interpretação individual. Resolução espacial não equivale a erro vertical.
+- Os novos valores manuais não substituem os registros originais nem os resultados históricos de alometria da Area1.
 
-Registrar também o número de árvores efetivamente mensuradas (**n ≤ 12**), dispersão das medidas repetidas e casos divergentes; se possível, apresentar tabela pareada e gráfico de dispersão com a linha 1:1. O modelo com menor MAE nesta amostra estará **mais próximo das leituras presenciais deste protocolo**, não necessariamente validado para o Distrito Federal. A escolha por facilidade de acesso define uma **amostra intencional**, sem representatividade estatística garantida.
+#### 5.2.3. Comparação descritiva com os cálculos manuais informados
 
-**Regra de interpretação da validação:** somente após as leituras de campo, comparar **MAE, RMSE e viés**, nas **mesmas árvores válidas**, para decidir **qual dos dois produtos (CHMv2 ou ETH 2020) apresenta menor erro nesta amostra**. O CHMv2 será considerado mais concordante **apenas se seus erros observados forem menores**, reconhecendo a incerteza do HeightCzech e o tamanho limitado da amostra. A confirmação ou rejeição da hipótese deve ser registrada independentemente do resultado.
+Foram comparados os **mesmos dez registros pareados**, sem treinamento, calibração ou alteração de coordenadas. A diferença assinada é **altura do modelo − altura manual informada**; valor positivo indica previsão acima do cálculo manual. MAE é a média das diferenças absolutas; RMSE é a raiz da média das diferenças quadráticas; viés é a média das diferenças assinadas.
 
-**Estado atual:** a seleção das 12 coordenadas e os valores **CHMv2/ETH 2020** estão documentados; as **medições presenciais e as métricas de erro contra campo permanecem pendentes**. Esta etapa não informa distância aos cabos elétricos nem comprova risco de interferência na rede.
+| Produto | n pareado | MAE frente ao manual (m) | RMSE frente ao manual (m) | Viés médio (m) |
+|---|---:|---:|---:|---:|
+| CHMv2 | 10 | 1,80 | 2,50 | -1,56 |
+| ETH 2020 | 10 | 2,76 | 3,32 | -1,26 |
+
+O CHMv2 ficou mais próximo do valor manual em **7 árvores**, o ETH 2020 em **2**, com **1 empate**. **Nesta amostra e em relação aos cálculos fornecidos**, CHMv2 apresentou menor MAE e RMSE; ETH apresentou menor magnitude de viés médio. Isso não estabelece superioridade geral, significância estatística ou precisão contra altura real conhecida.
+
+**Reprodução e auditoria:** [diferenças por árvore](docs/proposta2_candangolandia/comparacao_pareada_10_can_manual.csv) · [resumo numérico](docs/proposta2_candangolandia/resumo_comparacao_manual_10_can.json) · [script executado, somente biblioteca padrão Python](docs/proposta2_candangolandia/comparar_alturas_manuais.py).
+
+```bash
+python3 docs/proposta2_candangolandia/comparar_alturas_manuais.py
+```
+
+**Situação atual:** seleção, mapa, dez valores manuais e comparação descritiva estão documentados. A **validação independente de altura real continua dependente da qualificação do método e da referência de campo**. A definição de faixas de altura para análise exploratória de porte permanece como etapa posterior, com critérios a explicitar. Altura isolada ou distância 2D a postes não demonstra risco elétrico.
 
 <a id="sec-5-3"></a>
 ### 5.3. Estimativas de altura pelo Meta/WRI CHMv2
@@ -548,13 +553,13 @@ A tabela a seguir apresenta **as 15 primeiras árvores de Caxias do Sul na ordem
 | 14 | 1,00 | 8,00 | 2,39 | 5,40 | 2,50 | 5,47 | 2,44 | 5,46 | 2,29 | 5,39 | 8,13 | 12,31 |
 | 15 | 6,00 | 9,00 | 2,77 | 5,83 | 2,79 | 5,86 | 2,79 | 5,85 | 2,60 | 5,67 | 14,23 | 16,94 |
 
-*Tabela — As colunas de pixel e raio de 5 m correspondem a alvos distintos. Uma diferença em relação ao CHMv2 **não é um erro contra altura medida em campo**. A tabela pertence à **Area1, em Caxias do Sul**, e não à amostra de 12 árvores da Candangolândia.*
+*Tabela — As colunas de pixel e raio de 5 m correspondem a alvos distintos. Uma diferença em relação ao CHMv2 **não é um erro contra altura medida em campo**. A tabela pertence à **Area1, em Caxias do Sul**, e não à amostra atual de 10 árvores da Candangolândia.*
 
 **Base integral:** [257 árvores e 74 colunas](docs/v3_alturas_publicas/v3_todos_modelos_meta_257_completo.csv).
 
 #### 5.5.2. Evidências individuais das demais famílias — cinco primeiras árvores da Area1
 
-Para mostrar concretamente o motivo da etapa de campo, são reproduzidas abaixo **as cinco primeiras árvores na ordem original do experimento com 257 pontos de Caxias do Sul**, sem escolher exemplos por maior ou menor erro. As previsões das onze famílias foram obtidas **fora do treinamento (OOF), com blocos espaciais de 250 m**, usando como referência o **CHMv2 no pixel exato**; a coluna de **máximo em 5 m** é mostrada apenas para contexto. **Estas árvores não são as 12 árvores CAND da Candangolândia.**
+Para mostrar concretamente o motivo da etapa de campo, são reproduzidas abaixo **as cinco primeiras árvores na ordem original do experimento com 257 pontos de Caxias do Sul**, sem escolher exemplos por maior ou menor erro. As previsões das onze famílias foram obtidas **fora do treinamento (OOF), com blocos espaciais de 250 m**, usando como referência o **CHMv2 no pixel exato**; a coluna de **máximo em 5 m** é mostrada apenas para contexto. **Estas árvores não são as 10 árvores CAN da Candangolândia.**
 
 **Tabela 5A — CHMv2 e primeiras seis famílias (m):**
 
@@ -595,11 +600,11 @@ A metodologia histórica está preservada no [notebook original](Segmentacao_are
 <a id="sec-5-7"></a>
 ### 5.7. Limitações e situação atual da Proposta 2
 
-**O que foi efetivamente feito:** cálculo de índices geométricos, amostragem de **257** alturas modeladas Meta/WRI, comparação de **onze famílias** com controles, análises históricas de distância a postes e **documentação de 12 árvores na Candangolândia com valores CHMv2 e ETH 2020 fornecidos para posterior conferência presencial**.
+**O que foi efetivamente feito:** índices geométricos, amostragem de **257** alturas modeladas Meta/WRI, comparação de **onze famílias** com controles, análises históricas de distância a postes e, na **Candangolândia**, organização de **10 árvores**, mapa, coordenadas, previsões CHMv2/ETH 2020, transcrição dos cálculos manuais fornecidos e comparação descritiva pareada.
 
-**O que não foi comprovado:** altura real dos indivíduos, delimitação botânica de copas, precisão local dos mapas Meta/ETH, superioridade de famílias alométricas sobre o controle constante, maior acurácia do CHMv2 em relação ao ETH 2020 ou risco elétrico a partir dos pontos de postes.
+**O que permanece sem comprovação:** exatidão contra altura real individual de referência instrumental conhecida, delimitação botânica de copas, precisão local geral dos mapas, superioridade alométrica sobre o controle ou risco elétrico. Menor MAE perante os valores manuais fornecidos não demonstra essas propriedades.
 
-**Situação:** existe uma **base exploratória documentada** e um **protocolo de medição presencial planejado para 12 árvores na Candangolândia**. Até o preenchimento e conferência das medições com HeightCzech, o projeto **não dispõe de validação de altura por campo**; também não há validação operacional de segurança elétrica.
+**Situação:** o registro manual e sua comparação exploratória já estão disponíveis. A qualificação da referência depende de documentação de método, instrumento, data, repetibilidade, incerteza e correspondência do indivíduo. A seleção é intencional e o cegamento às previsões não foi demonstrado. A criação de faixas de altura para análise de porte é etapa posterior; critérios e limitações devem ser explicitados, sem equiparar altura a risco operacional.
 
 <a id="sec-6"></a>
 ## 6. Discussão geral e contribuições científicas
@@ -608,7 +613,7 @@ A metodologia histórica está preservada no [notebook original](Segmentacao_are
 ### 6.1. Principais resultados
 
 - **Proposta 1:** no **experimento histórico de transferência**, a Regressão Logística apresentou F1 médio de **0,8421** na Area1 e concordância média CHMv2 entre **0,7584 e 0,7961** nas regiões externas. Na **ablação local exploratória** com HSV + Canny + NDVI, as médias foram **0,8438 / 0,8552 / 0,8108 / 0,8358** (Area1 / Sagrada Família / Lomba Grande / Cristo Rei, 30 avaliações cada), com **desvios-padrão 0,0406 / 0,0460 / 0,0734 / 0,0595**. Os experimentos **não têm protocolos equivalentes** e o treinamento local com CHMv2 não demonstra validade externa nem precisão humana.
-- **Proposta 2:** **12 árvores acessíveis na Candangolândia (DF)** têm coordenadas e estimativas **CHMv2 e ETH 2020** registradas para comparação futura com medições presenciais pelo **HeightCzech** ([seção 5.2](#sec-5-2)). **Hipótese ainda não testada:** o CHMv2 poderá demonstrar menor erro perante as medidas de campo; não é possível afirmá-lo antes da coleta. Complementarmente, na **Area1 (Caxias do Sul)**, onze famílias de equações alométricas baseadas na **área do superpixel** não melhoraram a referência constante para prever a **altura modelada pelo CHMv2**; as discrepâncias individuais estão documentadas na [seção 5.5](#sec-5-5). Nem esses resultados nem as distâncias a postes demonstram risco elétrico.
+- **Proposta 2:** na **Candangolândia (DF)**, foram registrados **10 pares CHMv2/ETH 2020 e cálculos manuais informados**. Frente a esses cálculos, o MAE é **1,80 m para CHMv2** e **2,76 m para ETH 2020**; a interpretação é descritiva e depende da qualificação do método manual ([seção 5.2](#sec-5-2)). Na **Area1**, onze famílias alométricas baseadas em área de superpixel não superaram o controle constante ao prever CHMv2 ([seção 5.5](#sec-5-5)). Essas evidências não demonstram risco elétrico.
 
 <a id="sec-6-2"></a>
 ### 6.2. Contribuições e limites
@@ -622,9 +627,9 @@ A metodologia histórica está preservada no [notebook original](Segmentacao_are
 
 O **experimento principal de transferência geográfica da Proposta 1 está encerrado**, com modelo original preservado e reprodução dos resultados históricos derivados verificada. Um **experimento complementar exploratório** comparou HSV + Canny versus HSV + Canny + NDVI em 30 avaliações por configuração e por região, com treino regional quando aplicável e resultados numéricos disponibilizados. A auditoria visual humana independente dos **180 recortes selecionados** continua pendente; o README **não confunde os pseudo-rótulos CHMv2 nem o treino regional com validação humana ou transferência geográfica confirmada**.
 
-A **Proposta 2 articula uma hipótese verificável e uma evidência experimental complementar**: foi selecionada uma **amostra de 12 árvores na Candangolândia (DF)** para comparar as estimativas **CHMv2 e ETH 2020** com futuras leituras de **HeightCzech**; em outra análise, as onze famílias alométricas testadas com área de superpixel não superaram o controle constante ao prever CHMv2 na Area1. **Somente essas leituras poderão sustentar uma preferência empírica entre os dois produtos na amostra**, sem extrapolação automática para outras regiões; os dados de altura de campo ainda não existem. Índices de porte e distâncias horizontais a postes não constituem medidas de risco elétrico.
+A **Proposta 2** reúne a comparação das previsões CHMv2 e ETH 2020 com **dez cálculos manuais informados na Candangolândia**, além dos testes alométricos históricos da Area1. CHMv2 apresentou menor MAE e RMSE frente aos valores fornecidos; ETH apresentou menor magnitude de viés. O resultado se restringe à amostra dirigida e à referência manual disponível, sem validação independente da altura real ou extrapolação para outras regiões. As onze famílias baseadas em superpixel não superaram o controle constante na Area1. Índices de porte e distâncias horizontais a postes não constituem diagnóstico de risco elétrico.
 
-**Trabalhos futuros pertinentes**, sem alterar os resultados atuais: completar a anotação cega; considerar novas referências independentes de vegetação; documentar calibração radiométrica se houver novos ensaios; **executar o levantamento das 12 árvores da Candangolândia com o HeightCzech e analisar as diferenças contra CHMv2 e ETH 2020**; e, para qualquer análise elétrica operacional, obter a geometria dos cabos e os critérios técnicos aplicáveis.
+**Trabalhos futuros pertinentes**, sem alterar os resultados atuais: completar a anotação cega; considerar novas referências independentes de vegetação; documentar calibração radiométrica se houver novos ensaios; **qualificar o método e a incerteza dos cálculos manuais das dez árvores da Candangolândia, complementar referências independentes quando disponíveis e definir faixas de altura com critérios explícitos**; e, para qualquer análise elétrica operacional, obter a geometria dos cabos e os critérios técnicos aplicáveis.
 
 <a id="sec-8"></a>
 ## 8. Reprodutibilidade e código-fonte
@@ -819,4 +824,4 @@ Por exemplo, na **árvore 1**, a Meta indica **16 m no pixel e 17 m no raio de 5
 
 **Arquivos preservados:** os experimentos e códigos originais permanecem no repositório; as tabelas acima são documentação histórica. O gráfico de 30 avaliações e o fluxograma principal representam os **resultados e o escopo atualmente adotados**.
 
-**Situação de publicação:** esta revisão se aplica exclusivamente à branch `feature/validacao-geografica-externa`. Não altera a `main`, não executa merge do PR #6 e não atualiza automaticamente o portal hospedado na pasta `docs`. A Proposta 2 incorpora agora um **protocolo de validação em campo planejado para 12 árvores da Candangolândia**; as estimativas históricas e os resultados da Proposta 1 permanecem preservados.
+**Situação de publicação:** esta revisão se aplica exclusivamente à branch `feature/validacao-geografica-externa`. Não altera a `main`, não executa merge do PR #6 e não atualiza automaticamente o portal hospedado na pasta `docs`. A Proposta 2 incorpora **dez árvores CAN, cálculos manuais informados, mapa e comparação descritiva**; as estimativas históricas e os resultados da Proposta 1 permanecem preservados.

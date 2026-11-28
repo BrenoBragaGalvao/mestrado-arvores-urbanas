@@ -1,10 +1,13 @@
 # Proposta 2 — Ficha de campo e validação HeightCzech (Candangolândia)
 
-## Objetivo da próxima etapa
+> **Atualização de 28/11/2026 — contexto histórico deste diretório.** A ficha e o validador abaixo preservam o planejamento inicial de **12 candidatos CAND**, com três leituras HeightCzech previstas. A amostra atualmente documentada reúne **10 árvores CAN-01 a CAN-10 e cálculos manuais informados**, com método ainda não confirmado: consulte a [seção 5.2 do README principal](../../README.md#sec-5-2) e os [dados e cálculos atuais](../../docs/proposta2_candangolandia/README.md). O validador desta ficha inicial conserva seus IDs e exigências; os dez cálculos fornecidos não foram convertidos em três leituras HeightCzech.
+
+
+## Objetivo do planejamento inicial
 
 Avaliar, **após a visita**, a concordância de **CHMv2 (Meta/WRI)** e **ETH 2020** com a altura observada em **12 árvores intencionalmente selecionadas na Candangolândia (DF)**. Os cálculos só devem ocorrer quando as leituras reais estiverem preenchidas. A diferença entre produtos de satélite, isoladamente, **não é um erro de validação**.
 
-A seleção atual preserva os **IDs originais dos 25 candidatos**: CAND-002, 004, 006, 007, 008, 012, 013, 015, 016, 019, 020 e 023. Os 25 registros originais não foram alterados. **Não renumerar** essas árvores para CAND-01…CAND-12: isto compromete o vínculo com a base original. O README agora usa os mesmos IDs completos.
+A seleção inicial deste protocolo preserva os **IDs originais dos 25 candidatos**: CAND-002, 004, 006, 007, 008, 012, 013, 015, 016, 019, 020 e 023. Os 25 registros originais não foram alterados. **Não renumerar** essas árvores para CAND-01…CAND-12: isto compromete o vínculo com a base original. O README agora usa os mesmos IDs completos.
 
 ## Arquivos
 
@@ -38,7 +41,7 @@ Saídas: `comparacao_pareada_12_arvores.csv` (medianas e erros assinados individ
 
 **Regras científicas:**
 
-- **Sem medições de campo:** `AGUARDA_CAMPO`, (n=0), métricas = `null`. É a condição atual.
+- **Sem medições de campo:** `AGUARDA_CAMPO`, (n=0), métricas = `null`. É a condição da ficha inicial preservada.
 - **Uma ou duas árvores válidas:** `MEDICOES_INSUFICIENTES`, sem MAE/RMSE agregados.
 - **De três a onze:** `PARCIAL_EXPLORATORIO`, com métricas apenas descritivas e `n` explícito.
 - **Doze:** `MEDICOES_COMPLETAS_REQUER_REVISAO` — exige revisão científica/visual antes de apresentar conclusão.

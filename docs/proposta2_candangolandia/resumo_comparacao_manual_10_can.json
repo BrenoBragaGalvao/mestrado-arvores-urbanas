@@ -1,0 +1,27 @@
+{
+  "n": 10,
+  "referencia": "Cálculos manuais informados pelo pesquisador; método e incerteza não informados",
+  "sinal_diferenca": "modelo - manual informado",
+  "unidade": "m",
+  "escopo": "Comparação descritiva da amostra dirigida; não validação independente de altura real",
+  "ajuste_de_modelos": false,
+  "modelos": {
+    "CHMv2": {
+      "n": 10,
+      "MAE_m": 1.8,
+      "RMSE_m": 2.5007998720409437,
+      "vies_m": -1.56
+    },
+    "ETH2020": {
+      "n": 10,
+      "MAE_m": 2.7600000000000002,
+      "RMSE_m": 3.3187346986464585,
+      "vies_m": -1.2600000000000002
+    }
+  },
+  "mais_proximo_do_manual": {
+    "CHMv2": 7,
+    "ETH2020": 2,
+    "Empate": 1
+  }
+}

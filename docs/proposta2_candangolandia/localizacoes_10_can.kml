@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='utf-8'?>
+<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>10 árvores analisadas - CAN-01 a CAN-10</name><Placemark><name>CAN-01</name><description>CAN-01
+Código na folha original: CAN-01
+CHMv2 previsto: 12 m
+ETH 2020 previsto: 12 m
+Altura calculada manualmente informada: 13 m
+Método e incerteza não informados.
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=-15.85344927%2C-47.94901704</description><Point><altitudeMode>clampToGround</altitudeMode><coordinates>-47.94901704,-15.85344927,0</coordinates></Point></Placemark><Placemark><name>CAN-02</name><description>CAN-02
+Código na folha original: CAN-02
+CHMv2 previsto: 22 m
+ETH 2020 previsto: 17 m
+Altura calculada manualmente informada: 22,6 m
+Método e incerteza não informados.
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=-15.85640769%2C-47.95126177</description><Point><altitudeMode>clampToGround</altitudeMode><coordinates>-47.95126177,-15.85640769,0</coordinates></Point></Placemark><Placemark><name>CAN-03</name><description>CAN-03
+Código na folha original: CAN-03
+CHMv2 previsto: 15 m
+ETH 2020 previsto: 14 m
+Altura calculada manualmente informada: 15,5 m
+Método e incerteza não informados.
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=-15.85572076%2C-47.94998299</description><Point><altitudeMode>clampToGround</altitudeMode><coordinates>-47.94998299,-15.85572076,0</coordinates></Point></Placemark><Placemark><name>CAN-04</name><description>CAN-04
+Código na folha original: CAN-05
+CHMv2 previsto: 8 m
+ETH 2020 previsto: 4 m
+Altura calculada manualmente informada: 9 m
+Método e incerteza não informados.
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=-15.85250612%2C-47.95129829</description><Point><altitudeMode>clampToGround</altitudeMode><coordinates>-47.95129829,-15.85250612,0</coordinates></Point></Placemark><Placemark><name>CAN-05</name><description>CAN-05
+Código na folha original: CAN-06
+CHMv2 previsto: 15 m
+ETH 2020 previsto: 16 m
+Altura calculada manualmente informada: 14,3 m
+Método e incerteza não informados.
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=-15.85652138%2C-47.95153397</description><Point><altitudeMode>clampToGround</altitudeMode><coordinates>-47.95153397,-15.85652138,0</coordinates></Point></Placemark><Placemark><name>CAN-06</name><description>CAN-06
+Código na folha original: CAN-08
+CHMv2 previsto: 13 m
+ETH 2020 previsto: 11 m
+Altura calculada manualmente informada: 12,5 m
+Método e incerteza não informados.
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=-15.85839138%2C-47.95460572</description><Point><altitudeMode>clampToGround</altitudeMode><coordinates>-47.95460572,-15.85839138,0</coordinates></Point></Placemark><Placemark><name>CAN-07</name><description>CAN-07
+Código na folha original: CAN-09
+CHMv2 previsto: 6 m
+ETH 2020 previsto: 11 m
+Altura calculada manualmente informada: 9,5 m
+Método e incerteza não informados.
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=-15.85885286%2C-47.95479144</description><Point><altitudeMode>clampToGround</altitudeMode><coordinates>-47.95479144,-15.85885286,0</coordinates></Point></Placemark><Placemark><name>CAN-08</name><description>CAN-08
+Código na folha original: CAN-10
+CHMv2 previsto: 4 m
+ETH 2020 previsto: 11 m
+Altura calculada manualmente informada: 10,20 m
+Método e incerteza não informados.
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=-15.85894650%2C-47.95490313</description><Point><altitudeMode>clampToGround</altitudeMode><coordinates>-47.95490313,-15.85894650,0</coordinates></Point></Placemark><Placemark><name>CAN-09</name><description>CAN-09
+Código na folha original: CAN-11
+CHMv2 previsto: 5 m
+ETH 2020 previsto: 2 m
+Altura calculada manualmente informada: 7,5 m
+Método e incerteza não informados.
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=-15.85762112%2C-47.95137356</description><Point><altitudeMode>clampToGround</altitudeMode><coordinates>-47.95137356,-15.85762112,0</coordinates></Point></Placemark><Placemark><name>CAN-10</name><description>CAN-10
+Código na folha original: CAN-12
+CHMv2 previsto: 5 m
+ETH 2020 previsto: 10 m
+Altura calculada manualmente informada: 6,5 m
+Método e incerteza não informados.
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=-15.85828115%2C-47.95077427</description><Point><altitudeMode>clampToGround</altitudeMode><coordinates>-47.95077427,-15.85828115,0</coordinates></Point></Placemark></Document></kml>
