@@ -1,0 +1,29 @@
+name: Limpeza unica da branch feature ja incorporada
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/apagar-feature-mesclada-uma-vez.yml'
+permissions:
+  contents: write
+jobs:
+  remover-feature:
+    if: github.repository == 'BrenoBragaGalvao/mestrado-arvores-urbanas'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verificar integracao e excluir apenas a branch antiga
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo="$GITHUB_REPOSITORY"
+          branch='feature/validacao-geografica-externa'
+          expected='40026c023e90338f42c44dfb9b5dd65973cd100a'
+          current="$(gh api "repos/$repo/git/ref/heads/$branch" --jq '.object.sha')"
+          if [[ "$current" != "$expected" ]]; then echo 'Branch mudou; nao excluir.'; exit 1; fi
+          status="$(gh api "repos/$repo/compare/$current...main" --jq '.status')"
+          if [[ "$status" != 'ahead' && "$status" != 'identical' ]]; then echo 'Branch nao foi integrada; nao excluir.'; exit 1; fi
+          gh api -X DELETE "repos/$repo/git/refs/heads/$branch"
+          echo 'Branch feature antiga excluida; historico preservado na main.'
