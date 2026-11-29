@@ -77,6 +77,7 @@ Na **Proposta 1**, utilizamos o **Quickshift** para dividir as imagens em segmen
     - [5.6.1. Area1 — postes e árvores acima de 6 m](#sec-5-6-1)
     - [5.6.2. Area1 — rede aérea cadastral ANEEL/RGE](#sec-5-6-2)
     - [5.6.3. Area1 — árvores altas próximas à rede aérea](#sec-5-6-3)
+    - [5.6.4. Triagem nas quatro regiões](#sec-5-6-4)
   - [5.7. Limitações e situação atual](#sec-5-7)
 - [6. Discussão geral e contribuições científicas](#sec-6)
   - [6.1. Principais resultados](#sec-6-1)
@@ -785,6 +786,25 @@ A Regressão Logística da Proposta 1 identificou os segmentos de árvore. Para 
 Um segmento Quickshift pode representar parte de uma copa ou abranger mais de uma árvore. A sobreposição em planta orienta a vistoria. A confirmação de interferência exige verificar a distância real entre a vegetação e os cabos em campo.
 
 [Mapa anterior com as classes agrupadas](https://drive.google.com/file/d/1XpdzPm0vpz34Yt2jcUs6AHFh573-iS1N/view) · [PDF do mapa com as classes agrupadas](https://drive.google.com/file/d/1GJ6SYUoHKDIGn0jSIsmGM9DHKDlvu3fs/view)
+
+<a id="sec-5-6-4"></a>
+
+#### 5.6.4. Triagem de árvores altas próximas à rede aérea nas quatro regiões
+
+Aplicamos às quatro imagens o critério da [seção 5.6.3](#sec-5-6-3). Entre os segmentos classificados como árvore pela Regressão Logística da Proposta 1, selecionamos aqueles com altura estimada **acima de 6 m pelo CHMv2 máximo em um raio de 5 m** e distância horizontal mínima **de até 3 m** entre o polígono e a rede aérea cadastrada na BDGD ANEEL/RGE de 31/12/2025. Cada segmento entra uma vez por região, mesmo quando está próximo de vários trechos de rede.
+
+| Região | Segmentos acima de 6 m | 🔴 Interseção em planta (0 m) | 🟠 Proximidade lateral (> 0 a 3 m, inclusive) | Selecionados | % dos segmentos acima de 6 m |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Area1 — Caxias do Sul | 13.987 | 1.533 | 725 | 2.258 | 16,14% |
+| Sagrada Família — Caxias do Sul | 79.444 | 3.063 | 1.595 | 4.658 | 5,86% |
+| Lomba Grande — Novo Hamburgo | 168.665 | 1.678 | 1.002 | 2.680 | 1,59% |
+| Cristo Rei — São Leopoldo | 145.019 | 3.425 | 1.954 | 5.379 | 3,71% |
+
+[![Mapas de Area1, Sagrada Família, Lomba Grande e Cristo Rei. Vermelho indica segmentos que tocam ou cruzam o traçado em planta. Laranja indica separação horizontal de até 3 m.](docs/proposta2_triagem_quatro_regioes/comparacao_quatro_regioes.jpg)](https://drive.google.com/file/d/1aUutIxEtlKFTcgFidmxOyyBIyFUNsLgF/view?usp=drivesdk)
+
+Cristo Rei apresentou a maior contagem de segmentos selecionados (5.379). A Area1 apresentou a maior proporção entre os segmentos acima de 6 m (16,14%). Como a Area1 e Sagrada Família se sobrepõem parcialmente, uma contagem conjunta exige descontar a área comum. Um segmento pode representar parte de uma copa ou abranger mais de uma árvore. A confirmação de contato físico com os cabos exige vistoria em campo.
+
+[PDF com um mapa por página](https://drive.google.com/file/d/1aUutIxEtlKFTcgFidmxOyyBIyFUNsLgF/view?usp=drivesdk) · [Pacote com mapas individuais, tabelas CSV, camadas para QGIS, metodologia e código](https://drive.google.com/file/d/17d46BmNakxazJprRXxz3YvXSb5PHX4e-/view?usp=drivesdk)
 
 <a id="sec-5-7"></a>
 ### 5.7. Limitações e situação atual da Proposta 2
