@@ -1,0 +1,81 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1188" height="912" viewBox="0 0 1188 912" role="img" aria-labelledby="titulo descricao">
+  <title id="titulo">Fluxo das duas propostas: identificação de árvores, estimativa de porte e proximidade da rede aérea</title>
+  <desc id="descricao">À esquerda, a classificação supervisionada produz as máscaras de árvores da Área 1, Sagrada Família, Lomba Grande e Cristo Rei. À direita, a comparação de dez árvores com o HeightCzech fundamenta a escolha do máximo CHMv2 em cinco metros. Uma seta liga as máscaras à atribuição das classes de porte. Os ramos tracejados indicam a avaliação espacial da classificação e o teste separado de alometria contra altura modelada. Só os segmentos altos passam ao cálculo da distância horizontal ao traçado aéreo da BDGD.</desc>
+  <rect x="8" y="7" width="549" height="710" rx="11" fill="#f0f8f4" stroke="#a9cbbd" stroke-width="1.7" />
+  <rect x="9" y="8" width="547" height="88" rx="10" fill="#14664b" stroke="none" stroke-width="1" />
+  <rect x="9" y="78" width="547" height="18" rx="0" fill="#14664b" stroke="none" stroke-width="1" />
+  <text x="30" y="37" font-family="Liberation Sans, Arial, sans-serif" font-size="21" font-weight="bold" fill="#ffffff" text-anchor="start">PROPOSTA 1</text>
+  <text x="30" y="77" font-family="Liberation Sans, Arial, sans-serif" font-size="35" font-weight="bold" fill="#ffffff" text-anchor="start">Árvores e gramíneas</text>
+  <rect x="23" y="115" width="519" height="125" rx="7" fill="#ffffff" stroke="#a9cbbd" stroke-width="1.7" />
+  <rect x="23" y="266" width="519" height="125" rx="7" fill="#ffffff" stroke="#a9cbbd" stroke-width="1.7" />
+  <rect x="23" y="417" width="519" height="125" rx="7" fill="#ffffff" stroke="#a9cbbd" stroke-width="1.7" />
+  <rect x="23" y="568" width="519" height="125" rx="7" fill="#ffffff" stroke="#a9cbbd" stroke-width="1.7" />
+  <path d="M282.5 240 V256" fill="none" stroke="#14664b" stroke-width="3.6" />
+  <path d="M275.5 253 L282.5 263 L289.5 253 Z" fill="#14664b" />
+  <path d="M282.5 391 V407" fill="none" stroke="#14664b" stroke-width="3.6" />
+  <path d="M275.5 404 L282.5 414 L289.5 404 Z" fill="#14664b" />
+  <path d="M282.5 542 V558" fill="none" stroke="#14664b" stroke-width="3.6" />
+  <path d="M275.5 555 L282.5 565 L289.5 555 Z" fill="#14664b" />
+  <rect x="631" y="7" width="549" height="710" rx="11" fill="#fcf4ed" stroke="#d9b69f" stroke-width="1.7" />
+  <rect x="632" y="8" width="547" height="88" rx="10" fill="#92471f" stroke="none" stroke-width="1" />
+  <rect x="632" y="78" width="547" height="18" rx="0" fill="#92471f" stroke="none" stroke-width="1" />
+  <text x="653" y="37" font-family="Liberation Sans, Arial, sans-serif" font-size="21" font-weight="bold" fill="#ffffff" text-anchor="start">PROPOSTA 2</text>
+  <text x="653" y="77" font-family="Liberation Sans, Arial, sans-serif" font-size="35" font-weight="bold" fill="#ffffff" text-anchor="start">Porte e proximidade da rede</text>
+  <rect x="646" y="115" width="519" height="125" rx="7" fill="#ffffff" stroke="#d9b69f" stroke-width="1.7" />
+  <rect x="646" y="266" width="519" height="125" rx="7" fill="#ffffff" stroke="#d9b69f" stroke-width="1.7" />
+  <rect x="646" y="417" width="519" height="125" rx="7" fill="#ffffff" stroke="#d9b69f" stroke-width="1.7" />
+  <rect x="646" y="568" width="519" height="125" rx="7" fill="#ffffff" stroke="#d9b69f" stroke-width="1.7" />
+  <path d="M905.5 240 V256" fill="none" stroke="#92471f" stroke-width="3.6" />
+  <path d="M898.5 253 L905.5 263 L912.5 253 Z" fill="#92471f" />
+  <path d="M905.5 391 V407" fill="none" stroke="#92471f" stroke-width="3.6" />
+  <path d="M898.5 404 L905.5 414 L912.5 404 Z" fill="#92471f" />
+  <path d="M905.5 542 V558" fill="none" stroke="#92471f" stroke-width="3.6" />
+  <path d="M898.5 555 L905.5 565 L912.5 555 Z" fill="#92471f" />
+  <text x="42" y="152" font-family="Liberation Sans, Arial, sans-serif" font-size="30" font-weight="bold" fill="#172c37" text-anchor="start">Área 1 · 510 pontos de referência</text>
+  <text x="42" y="190" font-family="Liberation Sans, Arial, sans-serif" font-size="25" font-weight="normal" fill="#2c4650" text-anchor="start">257 árvores e 253 gramíneas.</text>
+  <text x="42" y="220" font-family="Liberation Sans, Arial, sans-serif" font-size="25" font-weight="normal" fill="#2c4650" text-anchor="start">Imagem multiespectral de quatro bandas.</text>
+  <text x="42" y="303" font-family="Liberation Sans, Arial, sans-serif" font-size="30" font-weight="bold" fill="#172c37" text-anchor="start">Quickshift na imagem RGB</text>
+  <text x="42" y="341" font-family="Liberation Sans, Arial, sans-serif" font-size="25" font-weight="normal" fill="#2c4650" text-anchor="start">Brilho (V do HSV), bordas Canny no NIR</text>
+  <text x="42" y="371" font-family="Liberation Sans, Arial, sans-serif" font-size="25" font-weight="normal" fill="#2c4650" text-anchor="start">e NDVI por segmento.</text>
+  <text x="42" y="454" font-family="Liberation Sans, Arial, sans-serif" font-size="30" font-weight="bold" fill="#172c37" text-anchor="start">Treino em 505 segmentos únicos</text>
+  <text x="42" y="492" font-family="Liberation Sans, Arial, sans-serif" font-size="25" font-weight="normal" fill="#2c4650" text-anchor="start">Padronização seguida de regressão</text>
+  <text x="42" y="522" font-family="Liberation Sans, Arial, sans-serif" font-size="25" font-weight="normal" fill="#2c4650" text-anchor="start">logística (C = 0,1).</text>
+  <text x="42" y="605" font-family="Liberation Sans, Arial, sans-serif" font-size="30" font-weight="bold" fill="#172c37" text-anchor="start">Máscaras de árvores no RS</text>
+  <text x="42" y="643" font-family="Liberation Sans, Arial, sans-serif" font-size="25" font-weight="normal" fill="#2c4650" text-anchor="start">Área 1 e três regiões externas.</text>
+  <text x="42" y="673" font-family="Liberation Sans, Arial, sans-serif" font-size="25" font-weight="normal" fill="#2c4650" text-anchor="start">Mesmo classificador, sem novo ajuste.</text>
+  <text x="665" y="152" font-family="Liberation Sans, Arial, sans-serif" font-size="30" font-weight="bold" fill="#172c37" text-anchor="start">Dez árvores na Candangolândia</text>
+  <text x="665" y="190" font-family="Liberation Sans, Arial, sans-serif" font-size="25" font-weight="normal" fill="#2c4650" text-anchor="start">HeightCzech comparado ao CHMv2 no</text>
+  <text x="665" y="220" font-family="Liberation Sans, Arial, sans-serif" font-size="25" font-weight="normal" fill="#2c4650" text-anchor="start">pixel, ao máximo em 5 m e ao ETH 2020.</text>
+  <text x="665" y="303" font-family="Liberation Sans, Arial, sans-serif" font-size="30" font-weight="bold" fill="#172c37" text-anchor="start">Altura adotada no mapeamento</text>
+  <text x="665" y="341" font-family="Liberation Sans, Arial, sans-serif" font-size="25" font-weight="normal" fill="#2c4650" text-anchor="start">CHMv2 máximo em raio de 5 m.</text>
+  <text x="665" y="371" font-family="Liberation Sans, Arial, sans-serif" font-size="25" font-weight="normal" fill="#2c4650" text-anchor="start">MAE de 1,60 m nas dez árvores.</text>
+  <text x="665" y="454" font-family="Liberation Sans, Arial, sans-serif" font-size="30" font-weight="bold" fill="#172c37" text-anchor="start">Porte por segmento de árvore</text>
+  <text x="665" y="492" font-family="Liberation Sans, Arial, sans-serif" font-size="25" font-weight="normal" fill="#2c4650" text-anchor="start">Ponto interno do segmento, H em metros.</text>
+  <rect x="665" y="505" width="11" height="16" rx="0" fill="#d2a326" stroke="none" stroke-width="1" />
+  <text x="684" y="520" font-family="Liberation Sans, Arial, sans-serif" font-size="21" font-weight="bold" fill="#172c37" text-anchor="start">P1   0 &lt; H &lt; 3</text>
+  <rect x="845" y="505" width="11" height="16" rx="0" fill="#29834d" stroke="none" stroke-width="1" />
+  <text x="864" y="520" font-family="Liberation Sans, Arial, sans-serif" font-size="21" font-weight="bold" fill="#172c37" text-anchor="start">P2   3 ≤ H ≤ 6</text>
+  <rect x="1025" y="505" width="11" height="16" rx="0" fill="#bb4235" stroke="none" stroke-width="1" />
+  <text x="1044" y="520" font-family="Liberation Sans, Arial, sans-serif" font-size="21" font-weight="bold" fill="#172c37" text-anchor="start">P3   H &gt; 6</text>
+  <text x="665" y="605" font-family="Liberation Sans, Arial, sans-serif" font-size="30" font-weight="bold" fill="#172c37" text-anchor="start">Segmentos P3 e rede aérea</text>
+  <text x="665" y="643" font-family="Liberation Sans, Arial, sans-serif" font-size="25" font-weight="normal" fill="#2c4650" text-anchor="start">Traçado aéreo da BDGD (ANEEL/RGE).</text>
+  <text x="665" y="673" font-family="Liberation Sans, Arial, sans-serif" font-size="25" font-weight="normal" fill="#2c4650" text-anchor="start">Interseção d = 0 ou lateral 0 &lt; d ≤ 3 m.</text>
+  <path d="M542 628 H586.0 Q594.0 628 594.0 620 V488 Q594.0 480 602.0 480 H637" fill="none" stroke="#165f75" stroke-width="4.4" stroke-linejoin="round" />
+  <circle cx="542" cy="628" r="4.4" fill="#165f75" />
+  <path d="M635 473 L646 480 L635 487 Z" fill="#165f75" />
+  <path d="M23 473 H14 V729 H39 V744" fill="none" stroke="#14664b" stroke-width="2.6" stroke-dasharray="7 5" stroke-linejoin="round" />
+  <path d="M33 740 L39 748 L45 740 Z" fill="#14664b" />
+  <rect x="8" y="750" width="549" height="155" rx="7" fill="#ffffff" stroke="#14664b" stroke-width="1.7" />
+  <path d="M1165 322 H1174 V729 H1149 V744" fill="none" stroke="#92471f" stroke-width="2.6" stroke-dasharray="7 5" stroke-linejoin="round" />
+  <path d="M1143 740 L1149 748 L1155 740 Z" fill="#92471f" />
+  <rect x="631" y="750" width="549" height="155" rx="7" fill="#ffffff" stroke="#92471f" stroke-width="1.7" />
+  <text x="29" y="786" font-family="Liberation Sans, Arial, sans-serif" font-size="28" font-weight="bold" fill="#172c37" text-anchor="start">Avaliação da classificação</text>
+  <text x="29" y="822" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="normal" fill="#2c4650" text-anchor="start">Área 1 · 8 modelos em blocos de 250 e 500 m.</text>
+  <text x="29" y="853" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="normal" fill="#2c4650" text-anchor="start">Externas · concordância com o CHMv2.</text>
+  <text x="29" y="884" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="normal" fill="#2c4650" text-anchor="start">A ablação com treino local foi avaliada à parte.</text>
+  <text x="652" y="786" font-family="Liberation Sans, Arial, sans-serif" font-size="28" font-weight="bold" fill="#172c37" text-anchor="start">Teste da alometria</text>
+  <text x="652" y="822" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="normal" fill="#2c4650" text-anchor="start">11 famílias em 257 pontos da Área 1.</text>
+  <text x="652" y="853" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="normal" fill="#2c4650" text-anchor="start">Teste com um município fora do ajuste.</text>
+  <text x="652" y="884" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="normal" fill="#2c4650" text-anchor="start">O CHMv2 foi o alvo das equações.</text>
+</svg>
