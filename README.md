@@ -774,17 +774,17 @@ Na Area1, em Caxias do Sul, **2.258 dos 13.987 segmentos classificados como árv
 
 A Regressão Logística da Proposta 1 identificou os segmentos de árvore. Para estimar a altura, usamos o maior valor do Meta/WRI CHMv2 em um raio de **5 m** do ponto representativo de cada segmento. Para avaliar a proximidade, calculamos a menor distância horizontal entre **o polígono do segmento e o traçado aéreo** em SIRGAS 2000 / UTM 22S. Adotamos **3 m** como critério exploratório para selecionar locais de vistoria.
 
-| Posição em relação ao traçado aéreo | Segmentos |
-| --- | ---: |
-| O polígono toca ou cruza a linha no mapa (0 m) | 1.533 |
-| O polígono fica a mais de 0 m e até 3 m da linha | 725 |
-| **Total selecionado** | **2.258** |
+| Classe no mapa | Distância horizontal ao traçado aéreo | Segmentos |
+| --- | --- | ---: |
+| 🔴 **Interseção em planta** | 0 m. O polígono toca ou cruza o traçado na vista de cima. | 1.533 |
+| 🟠 **Proximidade lateral** | Maior que 0 m e até 3 m, inclusive. | 725 |
+| **Total selecionado** | **Até 3 m** | **2.258** |
 
-[![Triagem na Area1. Os segmentos selecionados aparecem em vermelho, a rede aérea em amarelo e os postes em azul. ](docs/proposta2_rede_cadastral_area1/area1_triagem_arvores_rede_3m.webp)](https://drive.google.com/file/d/1XpdzPm0vpz34Yt2jcUs6AHFh573-iS1N/view)
+[![Area1 com os segmentos em interseção em planta em vermelho e os segmentos em proximidade lateral em laranja.](docs/proposta2_rede_cadastral_area1/area1_intersecao_e_proximidade_lateral.webp)](docs/proposta2_rede_cadastral_area1/area1_intersecao_e_proximidade_lateral.webp)
 
 Um segmento Quickshift pode representar parte de uma copa ou abranger mais de uma árvore. A sobreposição em planta orienta a vistoria. A confirmação de interferência exige verificar a distância real entre a vegetação e os cabos em campo.
 
-[Ampliar a imagem](https://drive.google.com/file/d/1XpdzPm0vpz34Yt2jcUs6AHFh573-iS1N/view) · [Abrir o mapa em PDF](https://drive.google.com/file/d/1GJ6SYUoHKDIGn0jSIsmGM9DHKDlvu3fs/view)
+[Mapa anterior com as classes agrupadas](https://drive.google.com/file/d/1XpdzPm0vpz34Yt2jcUs6AHFh573-iS1N/view) · [PDF do mapa com as classes agrupadas](https://drive.google.com/file/d/1GJ6SYUoHKDIGn0jSIsmGM9DHKDlvu3fs/view)
 
 <a id="sec-5-7"></a>
 ### 5.7. Limitações e situação atual da Proposta 2
