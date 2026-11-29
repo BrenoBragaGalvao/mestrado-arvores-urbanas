@@ -4,22 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#063b77">
-  <meta name="description" content="Portal acadêmico do mestrado de Breno Braga Galvão: classificação de vegetação urbana, análise espacial, aprendizagem de máquina e alometria em Caxias do Sul.">
-  <meta property="og:title" content="Atlas Urbano | Portal do Mestrado">
-  <meta property="og:description" content="Explore capítulos, resultados, gráficos e os 257 pontos da pesquisa.">
-  <title>Atlas Urbano | Portal do Mestrado</title>
+  <meta name="description" content="Portal acadêmico do mestrado de Breno Braga Galvão: classificação de vegetação urbana, análise espacial, aprendizagem de máquina e porte e rede elétrica em quatro recortes do Rio Grande do Sul, com referência de campo na Candangolândia.">
+  <meta property="og:title" content="Identificação de Árvores Urbanas e Análise Exploratória de Porte e Proximidade com a Rede Elétrica | Atlas Urbano">
+  <meta property="og:description" content="Resultados regionais, dez árvores medidas em campo e mapas de proximidade com a rede aérea.">
+  <title>Identificação de Árvores Urbanas e Análise Exploratória de Porte e Proximidade com a Rede Elétrica | Atlas Urbano</title>
   <link rel="stylesheet" href="./mestrado-site/styles.css">
   <link rel="stylesheet" href="./mestrado-site/portal.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./mestrado-site/research-dashboard.css?v=20261103-5">
-  <script src="./mestrado-site/readme-content.js?v=20261103-sync4" defer></script>
-  <script src="./mestrado-site/portal.js?v=20261103-sync4" defer></script>
+  <script src="./mestrado-site/readme-content.js?v=20261129-altura" defer></script>
+  <script src="./mestrado-site/portal.js?v=20261129-altura" defer></script>
   <script src="./mestrado-site/search.js?v=20261103-2" defer></script>
   <script src="./mestrado-site/app.js?v=20261103-sync1" defer></script>
   <script type="module" src="./mestrado-site/diagrams.js?v=20261103-3"></script>
-</head>
+<style>.atlas-results{margin:2rem 0}.atlas-results>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:1rem}.atlas-results a{display:block;color:inherit;text-decoration:none;background:white;border:1px solid #c9d5df;border-radius:.65rem;overflow:hidden}.atlas-results a:hover strong{text-decoration:underline}.atlas-results img{display:block;width:100%;aspect-ratio:1.65;object-fit:contain;background:#f5f8fa}.atlas-results strong,.atlas-results p{display:block;margin:.8rem 1rem}.atlas-results p{line-height:1.5}.readme-article img{max-width:100%;height:auto}</style></head>
 <body>
   <a href="#area-principal" class="skip-link">Ir para o conteúdo</a>
   <div class="portal-layout">
@@ -44,7 +44,7 @@
           <a href="#inicio" class="sidebar-home-link">Início</a>
         </nav>
         <p class="sidebar-caption sidebar-caption-secondary">ACESSO À PESQUISA</p>
-        <a class="sidebar-github-button" href="https://github.com/BrenoBragaGalvao/mestrado-arvores-urbanas" target="_blank" rel="noopener noreferrer" aria-label="Abrir repositório completo da pesquisa no GitHub">
+        <a class="sidebar-github-button" href="https://github.com/BrenoBragaGalvao/mestrado-arvores-urbanas/tree/feature/validacao-geografica-externa" target="_blank" rel="noopener noreferrer" aria-label="Abrir repositório completo da pesquisa no GitHub">
           <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M12 .8A11.2 11.2 0 0 0 8.46 22.63c.56.11.77-.24.77-.54v-1.94c-3.13.68-3.8-1.33-3.8-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.12.08 1.7 1.15 1.7 1.15.99 1.7 2.59 1.21 3.22.93.1-.72.39-1.21.71-1.49-2.5-.29-5.13-1.25-5.13-5.55 0-1.23.44-2.23 1.15-3.02-.12-.28-.5-1.43.11-2.98 0 0 .94-.3 3.08 1.15A10.8 10.8 0 0 1 12 6.38c.95 0 1.9.13 2.79.37 2.14-1.45 3.08-1.15 3.08-1.15.61 1.55.23 2.7.11 2.98.72.79 1.15 1.79 1.15 3.02 0 4.31-2.63 5.26-5.14 5.54.4.35.75 1.03.75 2.08v3.08c0 .3.2.66.78.54A11.2 11.2 0 0 0 12 .8Z"/></svg>
           <span>Repositório GitHub</span>
           <span class="github-external" aria-hidden="true">↗</span>
@@ -52,7 +52,7 @@
       </div>
       <div class="sidebar-bottom">
         <strong>Breno Braga Galvão</strong>
-        <small>Caxias do Sul · Rio Grande do Sul</small>
+        <small>Rio Grande do Sul · Distrito Federal</small>
       </div>
     </aside>
 
@@ -62,7 +62,7 @@
           <button type="button" id="sidebar-toggle" class="sidebar-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Abrir menu lateral"><span></span><span></span><span></span></button>
           <div class="breadcrumbs"><span>Pesquisa de mestrado</span><b aria-hidden="true">/</b><strong id="breadcrumb-current">Início</strong></div>
         </div>
-        <div class="topbar-right"><span class="topbar-location"><i></i> Area1 · Caxias do Sul</span><a href="https://github.com/BrenoBragaGalvao/mestrado-arvores-urbanas" target="_blank" rel="noopener noreferrer">Repositório <span aria-hidden="true">↗</span></a></div>
+        <div class="topbar-right"><span class="topbar-location"><i></i> Rio Grande do Sul · Distrito Federal</span><a href="https://github.com/BrenoBragaGalvao/mestrado-arvores-urbanas/tree/feature/validacao-geografica-externa" target="_blank" rel="noopener noreferrer">Repositório <span aria-hidden="true">↗</span></a></div>
       </header>
 
       <main id="area-principal" class="portal-main" tabindex="-1">
@@ -76,7 +76,7 @@
               <span class="statement-marker">TÍTULO DO PROJETO</span>
               <span class="statement-category">PESQUISA DE MESTRADO</span>
             </div>
-            <h1 id="official-project-title">Combinação de Características de Brilho, Bordas e NDVI para Detecção de Árvores Urbanas e Avaliação de Proximidade com Linhas de Energia</h1>
+            <h1 id="official-project-title">Identificação de Árvores Urbanas e Análise Exploratória de Porte e Proximidade com a Rede Elétrica</h1>
             <div class="project-academics" aria-label="Pesquisador e orientador">
               <div class="project-academic">
                 <span class="academic-label">PESQUISADOR</span>
@@ -92,17 +92,18 @@
           <div class="home-section-caption"><span>O PROJETO EM NÚMEROS</span><span>Dados extraídos da documentação da pesquisa</span></div>
           <div class="home-stats">
             <div class="home-stat"><span>REFERÊNCIAS CONHECIDAS</span><strong>510</strong><small>257 árvores e 253 gramíneas</small></div>
-            <div class="home-stat"><span>GRADE DE PROCESSAMENTO</span><strong>812</strong><small>Quadrantes de até 256 px</small></div>
-            <div class="home-stat"><span>COMPARAÇÃO CONTROLADA</span><strong>119</strong><small>Recortes com pontos conhecidos</small></div>
-            <div class="home-stat"><span>AVALIAÇÃO ALOMÉTRICA</span><strong>257</strong><small>Pontos com referência Meta/WRI</small></div>
+            <div class="home-stat"><span>ÁREAS MAPEADAS</span><strong>4</strong><small>Três municípios no Rio Grande do Sul</small></div>
+            <div class="home-stat"><span>CLASSIFICADORES</span><strong>8</strong><small>Comparados com testes espaciais</small></div>
+            <div class="home-stat"><span>ÁRVORES MEDIDAS</span><strong>10</strong><small>Candangolândia, Distrito Federal</small></div>
           </div>
 
+          <section class="atlas-results"><h2>Resultados da pesquisa</h2><div><a href="#sec-4-6"><img src="./proposta1_brilho_canny_ndvi_area1.png" alt="Recorte da Área 1 com RGB, brilho, bordas e NDVI"><strong>Identificação de árvores</strong><p>Na Área 1, acrescentar NDVI elevou o F1-macro médio de 0,7698 para 0,8438 em 30 divisões espaciais.</p></a><a href="#sec-5-2"><img src="./proposta2_candangolandia/mapa_10_can.webp" alt="Mapa das dez árvores medidas"><strong>Altura confrontada com o campo</strong><p>O CHMv2 máximo em 5 m apresentou o menor erro absoluto médio nas dez árvores: 1,60 m.</p></a><a href="#sec-5-6-4"><img src="./proposta2_rede_cadastral_area1/area1_intersecao_e_proximidade_lateral.webp" alt="Mapa com segmentos de porte alto junto à rede cadastrada"><strong>Triagem junto à rede aérea</strong><p>Mapas das quatro regiões mostram os segmentos acima de 6 m que interceptam o traçado em planta ou ficam a até 3 m dele.</p></a></div></section>
           <div class="home-section-caption"><span>CAPÍTULOS DA PESQUISA</span><span>Selecione uma área para explorar seus subtópicos</span></div>
           <div id="home-chapters" class="home-chapter-grid"></div>
 
           <div class="home-insight">
-            <div><span class="home-insight-kicker">CRITÉRIOS DE INTERPRETAÇÃO</span><h2>O que os resultados permitem concluir?</h2><p>Os experimentos com classificadores e modelos alométricos seguem protocolos diferentes. As alturas Meta/WRI são estimativas, não medições em campo; a distância a postes não comprova risco elétrico.</p></div>
-            <a href="#topico-5">Ler as conclusões <span aria-hidden="true">→</span></a>
+            <div><span class="home-insight-kicker">CRITÉRIOS DE INTERPRETAÇÃO</span><h2>O que os resultados permitem concluir?</h2><p>A validação interna usa referências originais da Área 1. Nas outras regiões, a comparação usa rótulos automáticos. A altura e a distância horizontal à rede orientam vistorias para confirmar a situação de cada copa.</p></div>
+            <a href="#sec-7">Ler as conclusões <span aria-hidden="true">→</span></a>
           </div>
           <footer class="portal-footer"><span>Pesquisa independente em desenvolvimento · Este não é um portal institucional da UnB nem da FGV.</span><span>Dados e código disponíveis no repositório</span></footer>
         </section>
@@ -164,3 +165,4 @@
   </div>
 </body>
 </html>
+
