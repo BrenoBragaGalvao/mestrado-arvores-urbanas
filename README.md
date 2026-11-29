@@ -732,9 +732,13 @@ Foi obtido e processado o arquivo oficial **RGE_396_2025-12-31_V11_20260821-0032
 
 As linhas desta versão são as **geometrias registradas na BDGD**, com os campos de conexão `PN_CON_1` e `PN_CON_2` preservados. O traçado não foi reconstruído ligando postes vizinhos. Foram mantidos os **7.722 pontos de postes do arquivo original**, nas mesmas coordenadas, e os **13.987 segmentos previstos como árvores com CHMv2 máximo em 5 m >6 m**, sem novo treinamento, ajuste de altura ou filtro por distância à rede.
 
-**Mapa geral — Area1 completa:**
+**Comparação das duas versões — Area1 completa:**
 
-[![Area1 — rede aérea cadastral ANEEL/RGE em amarelo, postes em azul-ciano e árvores previstas acima de 6 m em vermelho](docs/proposta2_rede_cadastral_area1/area1_rede_aerea_geral.webp)](https://drive.google.com/file/d/1e5oGzV88q4VgVF085OmwU0pgPKjSN9hS/view)
+| Imagem anterior — postes e árvores >6 m | Imagem atual — rede aérea, postes e árvores >6 m |
+|---|---|
+| [![Area1 — versão anterior com postes em azul-ciano e segmentos previstos como árvores acima de 6 m em vermelho](docs/proposta2_postes_arvores_altas/area1_postes_arvores_acima_6m.webp)](https://drive.google.com/file/d/1-4eF5e2tAkkbG9RmdyRFyVeFQpodTKHs/view) | [![Area1 — versão atual com rede aérea cadastrada em amarelo, postes em azul-ciano e segmentos previstos como árvores acima de 6 m em vermelho](docs/proposta2_rede_cadastral_area1/area1_rede_aerea_geral.webp)](https://drive.google.com/file/d/1e5oGzV88q4VgVF085OmwU0pgPKjSN9hS/view) |
+
+*As duas versões mantêm os mesmos **13.987 segmentos previstos como árvore com CHMv2 máximo em 5 m >6 m** e os mesmos **7.722 pontos de postes**. A imagem à direita acrescenta os **12.893 trechos aéreos cadastrados na BDGD/ANEEL-RGE, base 31/12/2025**. Clique em cada imagem para abrir sua versão ampliada.*
 
 **Detalhe central de 1 km × 1 km — visualização das ligações cadastradas:**
 
