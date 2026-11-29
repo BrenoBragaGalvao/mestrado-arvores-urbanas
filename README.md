@@ -326,9 +326,9 @@ Os valores foram recalculados a partir de **240 avaliações individuais**: **2 
 
 ##### Brilho, bordas e NDVI na Área 1 e comparação com Qian et al. (2020)
 
-![O mesmo recorte de 64 × 64 m da Área 1 em RGB, brilho HSV, bordas Canny e NDVI, com um segmento de árvore e outro de gramínea. Abaixo, médias dos atributos e F1-macro dos dois modelos.](docs/proposta1_brilho_canny_ndvi_area1.png)
+![Recorte contínuo de 64 × 64 m da Área 1 em RGB, brilho HSV, bordas Canny e NDVI. Os contornos acompanham a árvore em azul e a gramínea em laranja. A tabela descreve esses segmentos e o gráfico reúne as 30 divisões espaciais da Área 1.](docs/proposta1_brilho_canny_ndvi_area1.png)
 
-*Figura 3B — Os contornos acompanham a árvore (azul) e a gramínea (laranja) nos quatro painéis. Nesse par de referências, escolhido para ilustrar segmentos de brilho semelhante (0,0103 e 0,0108), o NDVI médio foi 0,710 na árvore e 0,488 na gramínea. Os valores de F1-macro à direita provêm de toda a avaliação espacial da Área 1.*
+*Figura 3B — No mesmo recorte de Caxias do Sul, a árvore (referência 244, azul) apresentou brilho médio de 0,0097 e NDVI médio de 0,691. Na gramínea (referência 15, laranja), os valores foram 0,0127 e 0,516. O Canny detectou bordas em 56 dos 357 pixels do segmento de árvore (15,7%) e em 48 dos 882 pixels do segmento de gramínea (5,4%). O par ilustra um contraste local. O gráfico à direita resume a avaliação espacial de toda a Área 1.*
 
 Nas mesmas 30 divisões em blocos de 500 m, acrescentar o NDVI ao brilho HSV e às bordas Canny elevou o F1-macro médio da regressão logística de **0,7698 para 0,8438**. A diferença média, calculada antes do arredondamento, foi de **7,41 pontos percentuais** na escala de 0 a 100. O modelo com NDVI obteve F1 maior em 29 das 30 divisões. [Resultados por divisão](docs/proposta1_ablacao_regional_240_avaliacoes_20261120.csv).
 
