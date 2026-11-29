@@ -76,6 +76,7 @@ Na **Proposta 1**, utilizamos o **Quickshift** para dividir as imagens em segmen
   - [5.6. Proximidade horizontal com postes](#sec-5-6)
     - [5.6.1. Area1 — postes e árvores acima de 6 m](#sec-5-6-1)
     - [5.6.2. Area1 — rede aérea cadastral ANEEL/RGE](#sec-5-6-2)
+    - [5.6.3. Area1 — árvores altas próximas à rede aérea](#sec-5-6-3)
   - [5.7. Limitações e situação atual](#sec-5-7)
 - [6. Discussão geral e contribuições científicas](#sec-6)
   - [6.1. Principais resultados](#sec-6-1)
@@ -764,6 +765,26 @@ Os tipos foram identificados explicitamente pelo campo `TIP_INST`: `RD_AER_URB` 
 - [Catálogo oficial ANEEL — BDGD](https://dadosabertos.aneel.gov.br/dataset/base-de-dados-geografica-da-distribuidora-bdgd) e [metadados do arquivo RGE utilizado](https://www.arcgis.com/sharing/rest/content/items/19380ec7194a49409c429a149e2c50be?f=pjson).
 
 *Fonte da rede: ANEEL/RGE, BDGD, base 31/12/2025; licença ODbL indicada no catálogo oficial. SHA-256 do ZIP original: `48b86175c59683f5639dd013e1708a2ef64648ede7771bf91302d7d40f000c68`. O arquivo original e os resultados anteriores permanecem preservados.*
+
+<a id="sec-5-6-3"></a>
+
+#### 5.6.3. Area1 — árvores altas próximas à rede aérea
+
+Na Area1, em Caxias do Sul, **2.258 dos 13.987 segmentos classificados como árvore com altura estimada acima de 6 m (16,1%)** ficam a até 3 m da rede aérea cadastrada pela ANEEL/RGE na BDGD de 31/12/2025.
+
+A Regressão Logística da Proposta 1 identificou os segmentos de árvore. Para estimar a altura, usamos o maior valor do Meta/WRI CHMv2 em um raio de **5 m** do ponto representativo de cada segmento. Para avaliar a proximidade, calculamos a menor distância horizontal entre **o polígono do segmento e o traçado aéreo** em SIRGAS 2000 / UTM 22S. Adotamos **3 m** como critério exploratório para selecionar locais de vistoria.
+
+| Posição em relação ao traçado aéreo | Segmentos |
+| --- | ---: |
+| O polígono toca ou cruza a linha no mapa (0 m) | 1.533 |
+| O polígono fica a mais de 0 m e até 3 m da linha | 725 |
+| **Total selecionado** | **2.258** |
+
+[![Triagem na Area1. Os segmentos selecionados aparecem em vermelho, a rede aérea em amarelo e os postes em azul. ](docs/proposta2_rede_cadastral_area1/area1_triagem_arvores_rede_3m.webp)](https://drive.google.com/file/d/1XpdzPm0vpz34Yt2jcUs6AHFh573-iS1N/view)
+
+Um segmento Quickshift pode representar parte de uma copa ou abranger mais de uma árvore. A sobreposição em planta orienta a vistoria. A confirmação de interferência exige verificar a distância real entre a vegetação e os cabos em campo.
+
+[Ampliar a imagem](https://drive.google.com/file/d/1XpdzPm0vpz34Yt2jcUs6AHFh573-iS1N/view) · [Abrir o mapa em PDF](https://drive.google.com/file/d/1GJ6SYUoHKDIGn0jSIsmGM9DHKDlvu3fs/view)
 
 <a id="sec-5-7"></a>
 ### 5.7. Limitações e situação atual da Proposta 2
