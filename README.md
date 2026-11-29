@@ -808,7 +808,18 @@ A Regressão Logística da Proposta 1 identificou os segmentos de árvore. Para 
 | 🟠 **Proximidade lateral** | Maior que 0 m e até 3 m, inclusive. | 725 |
 | **Total selecionado** | **Até 3 m** | **2.258** |
 
+**Mapa atualizado de triagem — somente segmentos de porte alto (CHMv2 >6 m) a até 3 m do traçado aéreo, com postes e linhas cadastradas:**
+
+[![Area1: somente os 2.258 segmentos acima de 6 m e a até 3 m da rede aérea em vermelho, postes cadastrados em azul-ciano e linhas aéreas em amarelo.](docs/proposta2_rede_cadastral_area1/area1_triagem_arvores_rede_3m.webp)](docs/proposta2_rede_cadastral_area1/area1_triagem_arvores_rede_3m.webp)
+
+*Figura — Triagem espacial: 1.533 segmentos intersectam o traçado em planta e 725 ficam a mais de 0 m e até 3 m. A cor vermelha identifica seleção para vistoria, não risco elétrico comprovado.*
+
+<details>
+<summary><strong>Ver mapa complementar: interseção em planta (vermelho) e proximidade lateral (laranja)</strong></summary>
+
 [![Area1 com os segmentos em interseção em planta em vermelho e os segmentos em proximidade lateral em laranja.](docs/proposta2_rede_cadastral_area1/area1_intersecao_e_proximidade_lateral.webp)](docs/proposta2_rede_cadastral_area1/area1_intersecao_e_proximidade_lateral.webp)
+
+</details>
 
 Um segmento Quickshift pode representar parte de uma copa ou abranger mais de uma árvore. A sobreposição em planta orienta a vistoria. A confirmação de interferência exige verificar a distância real entre a vegetação e os cabos em campo.
 
