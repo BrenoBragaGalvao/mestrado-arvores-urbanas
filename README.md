@@ -740,12 +740,6 @@ As linhas desta versão são as **geometrias registradas na BDGD**, com os campo
 
 *As duas versões mantêm os mesmos **13.987 segmentos previstos como árvore com CHMv2 máximo em 5 m >6 m** e os mesmos **7.722 pontos de postes**. A imagem à direita acrescenta os **12.893 trechos aéreos cadastrados na BDGD/ANEEL-RGE, base 31/12/2025**. Clique em cada imagem para abrir sua versão ampliada.*
 
-**Detalhe central de 1 km × 1 km — visualização das ligações cadastradas:**
-
-[![Detalhe central da Area1 — traçado aéreo cadastral entre os postes e segmentos de árvores previstos com altura acima de 6 m](docs/proposta2_rede_cadastral_area1/area1_rede_aerea_detalhe_central.webp)](https://drive.google.com/file/d/1PFRXvq_uA8cruIUBeM65q0cHdjhUtvnT/view)
-
-*Amarelo: rede aérea cadastrada. Azul-ciano: postes do arquivo original. Vermelho: segmentos previstos como árvore com altura modelada >6 m. O detalhe central foi definido pelo enquadramento, sem seleção pela qualidade dos resultados.*
-
 | Camada cadastral da rede no enquadramento | Trechos aéreos desenhados | Trechos subterrâneos preservados nos dados |
 |---|---:|---:|
 | SSDBT — baixa tensão | 7.766 | 67 |
