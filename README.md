@@ -322,6 +322,26 @@ Os valores foram recalculados a partir de **240 avaliações individuais**: **2 
 
 **Interpretação:** nesta **bateria de avaliações locais** o uso de NDVI coincide com valores médios maiores de F1 nas quatro regiões, mas a contribuição varia. O ganho de Sagrada Família (**+1,84 p.p.**) aparece com um **modelo de maior flexibilidade, incluindo interações**, após exploração de alternativas. Portanto, não constitui comprovação isolada de que acrescentar NDVI melhora um modelo idêntico treinado somente na Area1. Na avaliação externa congelada, os ganhos com NDVI **não foram uniformes**.
 
+<a id="brilho-canny-ndvi-qian"></a>
+
+##### Brilho, bordas e NDVI na Área 1 e comparação com Qian et al. (2020)
+
+![O mesmo recorte de 64 × 64 m da Área 1 em RGB, brilho HSV, bordas Canny e NDVI, com um segmento de árvore e outro de gramínea. Abaixo, médias dos atributos e F1-macro dos dois modelos.](docs/proposta1_brilho_canny_ndvi_area1.png)
+
+*Figura 3B — Os contornos acompanham a árvore (azul) e a gramínea (laranja) nos quatro painéis. Nesse par de referências, escolhido para ilustrar segmentos de brilho semelhante (0,0103 e 0,0108), o NDVI médio foi 0,710 na árvore e 0,488 na gramínea. Os valores de F1-macro à direita provêm de toda a avaliação espacial da Área 1.*
+
+Nas mesmas 30 divisões em blocos de 500 m, acrescentar o NDVI ao brilho HSV e às bordas Canny elevou o F1-macro médio da regressão logística de **0,7698 para 0,8438**. A diferença média, calculada antes do arredondamento, foi de **7,41 pontos percentuais** na escala de 0 a 100. O modelo com NDVI obteve F1 maior em 29 das 30 divisões. [Resultados por divisão](docs/proposta1_ablacao_regional_240_avaliacoes_20261120.csv).
+
+Qian et al. avaliaram a distinção entre árvores e gramíneas numa imagem GeoEye-1 de Pequim. Eles já incluíam o NDVI entre os atributos espectrais da classificação supervisionada e testaram o acréscimo do índice TGDI, que combina brilho e bordas. A tabela abaixo apresenta a acurácia global publicada e o F1-macro que reconstruímos a partir dos acertos por classe da Tabela 2, com 100 amostras de teste de árvore e 100 de gramínea. [Artigo de Qian et al. (2020)](https://doi.org/10.1016/j.ufug.2020.126661).
+
+| Método de Qian et al. | Acurácia global publicada | F1-macro recalculado |
+|---|---:|---:|
+| SVM sem TGDI | 84,0% | 0,8392 |
+| SVM com TGDI | 88,0% | 0,8797 |
+| Classificação por limiar de TGDI | 90,5% | 0,9050 |
+
+O **0,8438** da regressão logística em Caxias do Sul superou numericamente o SVM de referência de Qian (**0,8392**) e ficou abaixo dos dois métodos com TGDI. Em um experimento histórico distinto com 119 recortes da Área 1, o SVM RBF atingiu **0,9341** em cinco divisões de 250 m, acima dos três valores reconstruídos. Para o mesmo SVM e a mesma segmentação em quadrantes, a média caiu para **0,8641** com blocos de 500 m. Qian usou amostragem aleatória em Pequim e esta pesquisa separou os testes por blocos espaciais. A superioridade entre métodos exigiria avaliá-los nas mesmas imagens, com os mesmos rótulos e divisões. [Experimento histórico de segmentação](docs/comparacao_controlada_segmentacao_512_vs_256.md).
+
 #### 4.6.2. Resultados históricos preservados — transferência do modelo original da Area1
 
 Esta tabela, anteriormente exibida como resultado principal do README, **continua válida para outro protocolo**: 30 divisões espaciais na Area1 e 30 *bootstraps* de blocos de 500 m por região externa, mantendo **sem retreinar** o modelo original de três atributos. Os **120 F1 originais** continuam em [CSV histórico](docs/proposta1_f1_30_avaliacoes_4_regioes.csv) e são descritos no [relatório técnico de encerramento](experimentos/validacao_externa_regioes/PROPOSTA1_ENCERRAMENTO_EXPERIMENTAL_30_AVALIACOES_500M.md).
