@@ -1,0 +1,339 @@
+{
+  "regioes": {
+    "area1_caxias": {
+      "regiao": "area1_caxias",
+      "modelo": "Regressão logística da Proposta 1; pacote 16/11/2026",
+      "arvores_previstas_n": 54520,
+      "gramineas_excluidas_n": 77256,
+      "classes": [
+        {
+          "regiao": "area1_caxias",
+          "classe": "P1",
+          "segmentos_n": 6196,
+          "area_segmentos_m2": 529890.5,
+          "area_segmentos_ha": 52.98905
+        },
+        {
+          "regiao": "area1_caxias",
+          "classe": "P2",
+          "segmentos_n": 9292,
+          "area_segmentos_m2": 762515.25,
+          "area_segmentos_ha": 76.251525
+        },
+        {
+          "regiao": "area1_caxias",
+          "classe": "P3",
+          "segmentos_n": 13987,
+          "area_segmentos_m2": 1085155.5,
+          "area_segmentos_ha": 108.51555
+        },
+        {
+          "regiao": "area1_caxias",
+          "classe": "ZERO_MODELADO",
+          "segmentos_n": 25045,
+          "area_segmentos_m2": 2196356.75,
+          "area_segmentos_ha": 219.635675
+        },
+        {
+          "regiao": "area1_caxias",
+          "classe": "SEM_DADO",
+          "segmentos_n": 0,
+          "area_segmentos_m2": 0.0,
+          "area_segmentos_ha": 0.0
+        }
+      ],
+      "dados_reaproveitados_da_Area1": true,
+      "mascaras_independentes_n": 30,
+      "auditoria_anterior_conjunta_Area1_e_Candangolandia_n": 40,
+      "divergencias_mascaras_n": 0,
+      "distancia_maxima_pixel_escolhido_m": 4.999928535323092,
+      "gramineas_coloridas_n": 0,
+      "areas_raster_e_segmentos_reconciliadas": true,
+      "altura_zero_e_sem_dado_preservados_no_csv": true,
+      "validacao_externa_de_altura_real": false,
+      "postes_cruzados_nesta_regiao": "análise anterior disponível; estes mapas representam somente porte"
+    },
+    "sagrada_familia_caxias": {
+      "regiao": "sagrada_familia_caxias",
+      "modelo": "Regressão logística da Proposta 1; treino Area1; pacote 16/11/2026",
+      "arvores_previstas_n": 161057,
+      "gramineas_excluidas_n": 157773,
+      "classes": [
+        {
+          "regiao": "sagrada_familia_caxias",
+          "classe": "P1",
+          "segmentos_n": 11328,
+          "area_segmentos_m2": 922197.25,
+          "area_segmentos_ha": 92.219725
+        },
+        {
+          "regiao": "sagrada_familia_caxias",
+          "classe": "P2",
+          "segmentos_n": 20728,
+          "area_segmentos_m2": 1625937.0,
+          "area_segmentos_ha": 162.5937
+        },
+        {
+          "regiao": "sagrada_familia_caxias",
+          "classe": "P3",
+          "segmentos_n": 79444,
+          "area_segmentos_m2": 5548113.75,
+          "area_segmentos_ha": 554.811375
+        },
+        {
+          "regiao": "sagrada_familia_caxias",
+          "classe": "ZERO_MODELADO",
+          "segmentos_n": 49557,
+          "area_segmentos_m2": 4186523.0,
+          "area_segmentos_ha": 418.6523
+        },
+        {
+          "regiao": "sagrada_familia_caxias",
+          "classe": "SEM_DADO",
+          "segmentos_n": 0,
+          "area_segmentos_m2": 0.0,
+          "area_segmentos_ha": 0.0
+        }
+      ],
+      "mascaras_independentes_n": 23,
+      "divergencias_mascaras_n": 0,
+      "distancia_maxima_pixel_escolhido_m": 4.999976172603329,
+      "pixels_por_codigo": {
+        "0": 76587440,
+        "1": 3688789,
+        "2": 6503748,
+        "3": 22192455
+      },
+      "gramineas_coloridas_n": 0,
+      "areas_raster_e_segmentos_reconciliadas": true,
+      "maximos_positivos_fora_do_segmento_n": 43867,
+      "altura_zero_e_sem_dado_preservados_no_csv": true,
+      "postes_cruzados_nesta_regiao": false,
+      "validacao_externa_de_altura_real": false,
+      "fonte_CHMv2": {
+        "url": "https://dataforgood-fb-data.s3.amazonaws.com/forests/v2/global/dinov3_global_chm_v2_ml3/chm/2103121330.tif",
+        "tile": "2103121330",
+        "accessed_UTC": "2026-11-28T17:42:46.930328+00:00",
+        "window": {
+          "col_off": 13350,
+          "row_off": 22458,
+          "width": 5085,
+          "height": 5127
+        },
+        "native_crs": "EPSG:3857",
+        "native_resolution": [
+          1.1943285669559032,
+          1.1943285669559174
+        ],
+        "native_scales": [
+          1.0
+        ],
+        "native_offsets": [
+          0.0
+        ],
+        "resampling": false,
+        "valid_pixels_n": 26070795,
+        "crop_sha256": "8e2738675cfe86f40e44c06036ecf9e0de351fc8417f1f897367d463eb4b56fd"
+      },
+      "auditoria_circulo_quad_segs": 4096
+    },
+    "lomba_grande_novo_hamburgo": {
+      "regiao": "lomba_grande_novo_hamburgo",
+      "modelo": "Regressão logística da Proposta 1; treino Area1; pacote 16/11/2026",
+      "arvores_previstas_n": 317655,
+      "gramineas_excluidas_n": 296375,
+      "classes": [
+        {
+          "regiao": "lomba_grande_novo_hamburgo",
+          "classe": "P1",
+          "segmentos_n": 15008,
+          "area_segmentos_m2": 1198522.75,
+          "area_segmentos_ha": 119.852275
+        },
+        {
+          "regiao": "lomba_grande_novo_hamburgo",
+          "classe": "P2",
+          "segmentos_n": 60065,
+          "area_segmentos_m2": 4551880.5,
+          "area_segmentos_ha": 455.18805
+        },
+        {
+          "regiao": "lomba_grande_novo_hamburgo",
+          "classe": "P3",
+          "segmentos_n": 168665,
+          "area_segmentos_m2": 12032757.0,
+          "area_segmentos_ha": 1203.2757
+        },
+        {
+          "regiao": "lomba_grande_novo_hamburgo",
+          "classe": "ZERO_MODELADO",
+          "segmentos_n": 73917,
+          "area_segmentos_m2": 5873862.75,
+          "area_segmentos_ha": 587.386275
+        },
+        {
+          "regiao": "lomba_grande_novo_hamburgo",
+          "classe": "SEM_DADO",
+          "segmentos_n": 0,
+          "area_segmentos_m2": 0.0,
+          "area_segmentos_ha": 0.0
+        }
+      ],
+      "mascaras_independentes_n": 23,
+      "divergencias_mascaras_n": 0,
+      "distancia_maxima_pixel_escolhido_m": 4.999978151445392,
+      "pixels_por_codigo": {
+        "0": 214761366,
+        "1": 4794091,
+        "2": 18207522,
+        "3": 48131028
+      },
+      "gramineas_coloridas_n": 0,
+      "areas_raster_e_segmentos_reconciliadas": true,
+      "maximos_positivos_fora_do_segmento_n": 87127,
+      "altura_zero_e_sem_dado_preservados_no_csv": true,
+      "postes_cruzados_nesta_regiao": false,
+      "validacao_externa_de_altura_real": false,
+      "fonte_CHMv2": {
+        "url": "https://dataforgood-fb-data.s3.amazonaws.com/forests/v2/global/dinov3_global_chm_v2_ml3/chm/2103123110.tif",
+        "tile": "2103123110",
+        "accessed_UTC": "2026-11-28T17:42:51.179418+00:00",
+        "window": {
+          "col_off": 22096,
+          "row_off": 18094,
+          "width": 8485,
+          "height": 8036
+        },
+        "native_crs": "EPSG:3857",
+        "native_resolution": [
+          1.1943285669559032,
+          1.1943285669559174
+        ],
+        "native_scales": [
+          1.0
+        ],
+        "native_offsets": [
+          0.0
+        ],
+        "resampling": false,
+        "valid_pixels_n": 68185460,
+        "crop_sha256": "1ceaf64c805f46dc0fe0d8d4bc860fd5fbfcb7df1ef0007920b2fa8cfec2a9c1"
+      },
+      "auditoria_circulo_quad_segs": 4096
+    },
+    "cristo_rei_sao_leopoldo": {
+      "regiao": "cristo_rei_sao_leopoldo",
+      "modelo": "Regressão logística da Proposta 1; treino Area1; pacote 16/11/2026",
+      "arvores_previstas_n": 202965,
+      "gramineas_excluidas_n": 132663,
+      "classes": [
+        {
+          "regiao": "cristo_rei_sao_leopoldo",
+          "classe": "P1",
+          "segmentos_n": 8074,
+          "area_segmentos_m2": 657915.5,
+          "area_segmentos_ha": 65.79155
+        },
+        {
+          "regiao": "cristo_rei_sao_leopoldo",
+          "classe": "P2",
+          "segmentos_n": 19065,
+          "area_segmentos_m2": 1502033.25,
+          "area_segmentos_ha": 150.203325
+        },
+        {
+          "regiao": "cristo_rei_sao_leopoldo",
+          "classe": "P3",
+          "segmentos_n": 145019,
+          "area_segmentos_m2": 9924904.5,
+          "area_segmentos_ha": 992.49045
+        },
+        {
+          "regiao": "cristo_rei_sao_leopoldo",
+          "classe": "ZERO_MODELADO",
+          "segmentos_n": 30807,
+          "area_segmentos_m2": 2723143.25,
+          "area_segmentos_ha": 272.314325
+        },
+        {
+          "regiao": "cristo_rei_sao_leopoldo",
+          "classe": "SEM_DADO",
+          "segmentos_n": 0,
+          "area_segmentos_m2": 0.0,
+          "area_segmentos_ha": 0.0
+        }
+      ],
+      "mascaras_independentes_n": 23,
+      "divergencias_mascaras_n": 0,
+      "distancia_maxima_pixel_escolhido_m": 4.999986935483759,
+      "pixels_por_codigo": {
+        "0": 61277887,
+        "1": 2631662,
+        "2": 6008133,
+        "3": 39699618
+      },
+      "gramineas_coloridas_n": 0,
+      "areas_raster_e_segmentos_reconciliadas": true,
+      "maximos_positivos_fora_do_segmento_n": 68081,
+      "altura_zero_e_sem_dado_preservados_no_csv": true,
+      "postes_cruzados_nesta_regiao": false,
+      "validacao_externa_de_altura_real": false,
+      "fonte_CHMv2": {
+        "url": "https://dataforgood-fb-data.s3.amazonaws.com/forests/v2/global/dinov3_global_chm_v2_ml3/chm/2103123110.tif",
+        "tile": "2103123110",
+        "accessed_UTC": "2026-11-28T17:42:52.380787+00:00",
+        "window": {
+          "col_off": 13806,
+          "row_off": 24496,
+          "width": 5111,
+          "height": 5194
+        },
+        "native_crs": "EPSG:3857",
+        "native_resolution": [
+          1.1943285669559032,
+          1.1943285669559174
+        ],
+        "native_scales": [
+          1.0
+        ],
+        "native_offsets": [
+          0.0
+        ],
+        "resampling": false,
+        "valid_pixels_n": 26546534,
+        "crop_sha256": "3a2ac51f7e45420927989a0164601c0153cf1b2ee8c55e1d13a67926c832a408"
+      },
+      "auditoria_circulo_quad_segs": 4096,
+      "diagnostico_aproximacao_do_circulo": {
+        "casos_verificados": 23,
+        "diferencas_com_256": [
+          {
+            "segmento_id": 46596262,
+            "CHMv2_max5m_m": 19.0,
+            "mascara_256_m": 18.0,
+            "mascara_4096_m": 19.0,
+            "distancia_m": 4.999986935483759,
+            "distancia_recalculada_m": 4.999986935483759,
+            "pixel_contido_circulo_poligonal_256": false
+          }
+        ],
+        "diferencas_com_4096": 0
+      },
+      "explicacao_verificacao": "O polígono de teste com 256 partes por quadrante excluía um centro a 4,999986935 m, dentro do raio métrico. Aumentou-se a precisão apenas da máscara de checagem. A extração por distância euclidiana e a altura de 19 m permaneceram inalteradas."
+    }
+  },
+  "sobreposicao_nativa": {
+    "pixels_nativos_comparados": 194,
+    "divergencias_n": 0,
+    "consulta_Sagrada_compativel_com_Area1_previa": true
+  },
+  "cores": {
+    "P1": "amarelo",
+    "P2": "verde",
+    "P3": "vermelho"
+  },
+  "somente_arvores_proposta1": true,
+  "postes": "análise de proximidade anterior somente Area1; não extrapolada",
+  "readme_modificado_nesta_etapa": false,
+  "github_modificado_nesta_etapa": false
+}

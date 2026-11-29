@@ -1,0 +1,366 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1350" viewBox="0 0 1800 1350" role="img" aria-labelledby="titulo descricao">
+<title id="titulo">Da imagem à rede elétrica — fluxograma das duas propostas</title>
+<desc id="descricao">A classificação de árvores e gramíneas em quatro recortes no Rio Grande do Sul se une à comparação de alturas nas dez árvores da Candangolândia. O CHMv2 máximo em cinco metros fornece o porte. Só os segmentos acima de seis metros seguem para a triagem de proximidade horizontal às linhas aéreas. Na base, as avaliações da classificação e da alometria.</desc>
+<defs>
+  <linearGradient id="faixa1" x1="0%" y1="0%" x2="100%" y2="25%"><stop stop-color="#143F32"/><stop offset="1" stop-color="#29644C"/></linearGradient>
+  <linearGradient id="faixa2" x1="0%" y1="0%" x2="100%" y2="20%"><stop stop-color="#7C3D29"/><stop offset="1" stop-color="#A35C33"/></linearGradient>
+  <linearGradient id="ceu" x1="0%" y1="20%" x2="100%" y2="100%"><stop stop-color="#EBEFE0"/><stop offset="1" stop-color="#F6DEB3"/></linearGradient>
+  <clipPath id="cena"><rect x="0" y="0" width="474" height="163" rx="18"/></clipPath>
+  <clipPath id="cab1"><path d="M66 322V238Q66 214 90 214H855Q879 214 879 238V322Z"/></clipPath>
+  <clipPath id="cab2"><path d="M921 322V238Q921 214 945 214H1710Q1734 214 1734 238V322Z"/></clipPath>
+</defs>
+<rect x="0" y="0" width="1800" height="1350" rx="0" fill="#FBF9F2" stroke="none" stroke-width="1"/>
+<g transform="translate(1256 24)">
+<g clip-path="url(#cena)">
+<rect x="0" y="0" width="474" height="163" rx="0" fill="url(#ceu)" stroke="none" stroke-width="1"/>
+<circle cx="355" cy="29" r="17" fill="#E9B864" stroke="none" stroke-width="1"/>
+<path d="M-6 94 Q45 63 100 76 Q162 91 209 65 Q267 39 316 64 Q389 89 481 47 L480 165 H-6Z" fill="#D1D9BC" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-10 100 Q42 81 99 89 T189 93 Q253 69 314 78 Q385 91 486 70 L486 165 H-10Z" fill="#AFC5A5" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-5 115 Q69 88 135 102 Q239 122 307 94 Q398 72 481 83 L479 175 H-5Z" fill="#8FAF90" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<g transform="translate(104 92) scale(0.75)">
+<rect x="4" y="-16" width="32" height="17" rx="0" fill="#F3DBB7" stroke="none" stroke-width="1"/>
+<path d="M0 -14 L17 -28 39 -14Z" fill="#B77958" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="20" y="-11" width="7" height="12" rx="0" fill="#866F50" stroke="none" stroke-width="1"/>
+<rect x="10" y="-10" width="5" height="5" rx="0" fill="#F3E6C6" stroke="none" stroke-width="1"/>
+</g>
+<g transform="translate(131 89) scale(0.61)">
+<rect x="4" y="-16" width="32" height="17" rx="0" fill="#EBD3AB" stroke="none" stroke-width="1"/>
+<path d="M0 -14 L17 -28 39 -14Z" fill="#B87D5F" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="20" y="-11" width="7" height="12" rx="0" fill="#866F50" stroke="none" stroke-width="1"/>
+<rect x="10" y="-10" width="5" height="5" rx="0" fill="#F3E6C6" stroke="none" stroke-width="1"/>
+</g>
+<g transform="translate(162 94) scale(0.74)">
+<rect x="4" y="-16" width="32" height="17" rx="0" fill="#EFDDBD" stroke="none" stroke-width="1"/>
+<path d="M0 -14 L17 -28 39 -14Z" fill="#A66D50" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="20" y="-11" width="7" height="12" rx="0" fill="#866F50" stroke="none" stroke-width="1"/>
+<rect x="10" y="-10" width="5" height="5" rx="0" fill="#F3E6C6" stroke="none" stroke-width="1"/>
+</g>
+<g transform="translate(281 92) scale(0.9)">
+<rect x="4" y="-16" width="32" height="17" rx="0" fill="#E6C093" stroke="none" stroke-width="1"/>
+<path d="M0 -14 L17 -28 39 -14Z" fill="#B97B56" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="20" y="-11" width="7" height="12" rx="0" fill="#866F50" stroke="none" stroke-width="1"/>
+<rect x="10" y="-10" width="5" height="5" rx="0" fill="#F3E6C6" stroke="none" stroke-width="1"/>
+</g>
+<g transform="translate(301 87) scale(0.63)">
+<rect x="4" y="-16" width="32" height="17" rx="0" fill="#F0DAB6" stroke="none" stroke-width="1"/>
+<path d="M0 -14 L17 -28 39 -14Z" fill="#996347" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="20" y="-11" width="7" height="12" rx="0" fill="#866F50" stroke="none" stroke-width="1"/>
+<rect x="10" y="-10" width="5" height="5" rx="0" fill="#F3E6C6" stroke="none" stroke-width="1"/>
+</g>
+<path d="M-8 129 Q99 94 170 121 Q215 137 271 115 Q369 82 484 99 L480 165 H-8Z" fill="#73987A" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-7 156 Q75 123 144 137 Q222 156 286 129 Q385 91 486 107 L485 166 H-7Z" fill="#B6C499" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M172 165 Q228 134 275 128 Q335 119 351 108 Q357 104 365 101 Q354 114 337 119 Q320 127 272 139 Q238 148 213 166Z" fill="#E2CD9E" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<g transform="translate(56 45) scale(0.74)">
+<path d="M34 96 C32 90 20 88 17 77 C8 72 11 62 15 58 C10 48 14 38 21 35 C19 25 26 19 28 18 C29 10 33 5 37 0 C41 9 46 14 46 22 C57 30 56 38 58 43 C65 50 62 56 62 60 C69 72 59 84 52 86 C50 94 41 97 34 96Z" fill="#477862" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M17 75 C11 68 17 58 23 55 C19 48 24 39 29 38 C28 27 37 20 38 14 C42 29 38 34 45 39 C48 47 46 56 49 62 C48 74 37 83 32 89 C25 88 21 84 17 75Z" fill="#679370" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M34 123 Q36 98 36 76 L34 52 L38 33 Q36 69 40 83 L42 123Z" fill="#5C5940" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M37 87 Q29 76 23 71 M38 74 Q47 67 51 60 M36 63 L29 54" fill="none" stroke="#5C5940" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M20 64 Q19 60 22 56 M27 40 L29 35 M50 51 Q53 54 52 58" fill="none" stroke="#97AF83" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g transform="translate(4 51) scale(0.78)">
+<path d="M15 77 C5 74 2 64 8 56 C2 45 12 37 20 35 C19 23 28 16 39 19 C47 11 60 17 62 27 C75 26 80 38 75 47 C84 58 76 70 68 72 C64 82 54 85 46 83 C35 88 23 83 15 77Z" fill="#3F6D59" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M14 64 C8 54 18 45 25 44 C21 34 32 29 38 32 C40 23 50 23 55 28 C66 28 69 37 64 42 C73 50 65 61 58 62 C52 68 43 66 37 72 C29 75 18 73 14 64Z" fill="#5D8769" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M35 112 L38 83 Q39 73 34 59 Q41 68 42 74 L50 57 L46 78 L44 112Z" fill="#4E583E" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M39 85 Q30 76 23 73 M44 76 Q56 70 60 66" fill="none" stroke="#4E583E" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M20 53 Q21 49 25 48 M31 37 Q34 35 37 36 M51 35 Q55 35 57 38 M55 55 Q58 52 60 52" fill="none" stroke="#8DAD80" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g transform="translate(80 74) scale(0.46)">
+<path d="M15 77 C5 74 2 64 8 56 C2 45 12 37 20 35 C19 23 28 16 39 19 C47 11 60 17 62 27 C75 26 80 38 75 47 C84 58 76 70 68 72 C64 82 54 85 46 83 C35 88 23 83 15 77Z" fill="#537D60" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M14 64 C8 54 18 45 25 44 C21 34 32 29 38 32 C40 23 50 23 55 28 C66 28 69 37 64 42 C73 50 65 61 58 62 C52 68 43 66 37 72 C29 75 18 73 14 64Z" fill="#7F9F74" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M35 112 L38 83 Q39 73 34 59 Q41 68 42 74 L50 57 L46 78 L44 112Z" fill="#585C43" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M39 85 Q30 76 23 73 M44 76 Q56 70 60 66" fill="none" stroke="#585C43" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M20 53 Q21 49 25 48 M31 37 Q34 35 37 36 M51 35 Q55 35 57 38 M55 55 Q58 52 60 52" fill="none" stroke="#ACC392" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g transform="translate(350 65) scale(0.49)">
+<path d="M15 77 C5 74 2 64 8 56 C2 45 12 37 20 35 C19 23 28 16 39 19 C47 11 60 17 62 27 C75 26 80 38 75 47 C84 58 76 70 68 72 C64 82 54 85 46 83 C35 88 23 83 15 77Z" fill="#537D60" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M14 64 C8 54 18 45 25 44 C21 34 32 29 38 32 C40 23 50 23 55 28 C66 28 69 37 64 42 C73 50 65 61 58 62 C52 68 43 66 37 72 C29 75 18 73 14 64Z" fill="#73996F" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M35 112 L38 83 Q39 73 34 59 Q41 68 42 74 L50 57 L46 78 L44 112Z" fill="#5D6147" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M39 85 Q30 76 23 73 M44 76 Q56 70 60 66" fill="none" stroke="#5D6147" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M20 53 Q21 49 25 48 M31 37 Q34 35 37 36 M51 35 Q55 35 57 38 M55 55 Q58 52 60 52" fill="none" stroke="#A3B78D" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g transform="translate(322 77) scale(0.42)">
+<path d="M34 96 C32 90 20 88 17 77 C8 72 11 62 15 58 C10 48 14 38 21 35 C19 25 26 19 28 18 C29 10 33 5 37 0 C41 9 46 14 46 22 C57 30 56 38 58 43 C65 50 62 56 62 60 C69 72 59 84 52 86 C50 94 41 97 34 96Z" fill="#4E765D" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M17 75 C11 68 17 58 23 55 C19 48 24 39 29 38 C28 27 37 20 38 14 C42 29 38 34 45 39 C48 47 46 56 49 62 C48 74 37 83 32 89 C25 88 21 84 17 75Z" fill="#75996F" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M34 123 Q36 98 36 76 L34 52 L38 33 Q36 69 40 83 L42 123Z" fill="#535F43" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M37 87 Q29 76 23 71 M38 74 Q47 67 51 60 M36 63 L29 54" fill="none" stroke="#535F43" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M20 64 Q19 60 22 56 M27 40 L29 35 M50 51 Q53 54 52 58" fill="none" stroke="#A1B888" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g transform="translate(4 94) scale(0.58)">
+<path d="M8 77 C0 72 0 60 7 54 C2 46 6 37 15 35 C12 24 20 15 29 16 C34 3 48 5 53 12 C63 8 72 16 72 25 C86 27 88 40 84 48 C94 57 89 71 78 73 C75 85 61 90 51 86 C43 92 31 91 26 84 C18 86 12 83 8 77Z" fill="#315E4C" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M8 67 C5 58 14 52 18 51 C12 41 21 32 29 34 C26 22 35 17 42 20 C44 12 54 14 58 20 C68 17 73 27 69 33 C80 37 79 46 73 50 C79 57 72 66 64 66 C56 66 51 71 45 73 C33 76 28 69 24 73 C17 75 12 73 8 67Z" fill="#507A5A" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M37 123 Q42 99 42 82 L39 64 Q44 69 46 78 Q49 69 54 61 L50 81 L48 123Z" fill="#475540" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M43 91 Q34 82 25 79 M47 84 Q58 78 65 70 M41 75 L33 66" fill="none" stroke="#475540" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M15 54 Q16 50 20 48 M22 36 Q23 32 27 32 M38 26 Q42 22 47 24 M59 30 Q63 28 66 31 M59 51 Q62 48 65 48 M27 63 L31 60" fill="none" stroke="#809E74" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g transform="translate(185 123) scale(0.65)">
+<path d="M-2 0 L1 -87 L5 -87 L5 0Z" fill="#685B49" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-11,-75 L17,-75" fill="none" stroke="#5D5042" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-7,-84 L14,-84" fill="none" stroke="#5D5042" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-9,-76 L-9,-80" fill="none" stroke="#5D5042" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="-9" cy="-81" r="1.9" fill="#796B53" stroke="none" stroke-width="1"/>
+<path d="M15,-76 L15,-80" fill="none" stroke="#5D5042" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="15" cy="-81" r="1.9" fill="#796B53" stroke="none" stroke-width="1"/>
+<path d="M-5,-85 L-5,-89" fill="none" stroke="#5D5042" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="-5" cy="-90" r="1.9" fill="#796B53" stroke="none" stroke-width="1"/>
+<path d="M12,-85 L12,-89" fill="none" stroke="#5D5042" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="12" cy="-90" r="1.9" fill="#796B53" stroke="none" stroke-width="1"/>
+<path d="M-6,-74 L2,-67" fill="none" stroke="#6D5C47" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M14,-74 L4,-66" fill="none" stroke="#6D5C47" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g transform="translate(276 114) scale(0.72)">
+<path d="M-2 0 L1 -87 L5 -87 L5 0Z" fill="#685B49" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-11,-75 L17,-75" fill="none" stroke="#5D5042" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-7,-84 L14,-84" fill="none" stroke="#5D5042" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-9,-76 L-9,-80" fill="none" stroke="#5D5042" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="-9" cy="-81" r="1.9" fill="#796B53" stroke="none" stroke-width="1"/>
+<path d="M15,-76 L15,-80" fill="none" stroke="#5D5042" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="15" cy="-81" r="1.9" fill="#796B53" stroke="none" stroke-width="1"/>
+<path d="M-5,-85 L-5,-89" fill="none" stroke="#5D5042" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="-5" cy="-90" r="1.9" fill="#796B53" stroke="none" stroke-width="1"/>
+<path d="M12,-85 L12,-89" fill="none" stroke="#5D5042" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="12" cy="-90" r="1.9" fill="#796B53" stroke="none" stroke-width="1"/>
+<path d="M-6,-74 L2,-67" fill="none" stroke="#6D5C47" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M14,-74 L4,-66" fill="none" stroke="#6D5C47" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g transform="translate(429 112) scale(1.02)">
+<path d="M-2 0 L1 -87 L5 -87 L5 0Z" fill="#685B49" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-11,-75 L17,-75" fill="none" stroke="#5D5042" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-7,-84 L14,-84" fill="none" stroke="#5D5042" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-9,-76 L-9,-80" fill="none" stroke="#5D5042" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="-9" cy="-81" r="1.9" fill="#796B53" stroke="none" stroke-width="1"/>
+<path d="M15,-76 L15,-80" fill="none" stroke="#5D5042" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="15" cy="-81" r="1.9" fill="#796B53" stroke="none" stroke-width="1"/>
+<path d="M-5,-85 L-5,-89" fill="none" stroke="#5D5042" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="-5" cy="-90" r="1.9" fill="#796B53" stroke="none" stroke-width="1"/>
+<path d="M12,-85 L12,-89" fill="none" stroke="#5D5042" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="12" cy="-90" r="1.9" fill="#796B53" stroke="none" stroke-width="1"/>
+<path d="M-6,-74 L2,-67" fill="none" stroke="#6D5C47" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M14,-74 L4,-66" fill="none" stroke="#6D5C47" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<path d="M179 65 Q227 84 271 49 Q350 68 425 21 Q450 29 483 20" fill="none" stroke="#776B53" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M179 69 Q227 88 271 53 Q350 72 425 25 Q450 33 483 24" fill="none" stroke="#776B53" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M179 73 Q227 92 271 57 Q350 76 425 29 Q450 37 483 28" fill="none" stroke="#776B53" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-1 161 Q36 148 77 151 M378 142 Q421 135 463 137" fill="none" stroke="#91A882" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+</g>
+<text x="66" y="62" fill="#174B3B" font-family="Noto Sans" font-size="18" font-weight="700" letter-spacing="2.8">FLUXOGRAMA DA PESQUISA</text>
+<text x="62" y="131" fill="#203D33" font-family="Noto Serif" font-size="69" font-weight="700" letter-spacing="0">Da imagem à rede elétrica</text>
+<text x="67" y="175" fill="#3D5146" font-family="Noto Sans" font-size="25" font-weight="400" letter-spacing="0">Quatro recortes no Rio Grande do Sul e dez árvores medidas na Candangolândia (DF).</text>
+<rect x="67" y="218" width="813" height="484" rx="24" fill="#EAE8DB" stroke="none" stroke-width="1"/>
+<rect x="66" y="214" width="813" height="484" rx="24" fill="#FFFEF9" stroke="#C8CEBF" stroke-width="1.6"/>
+<path d="M66 322 V238 Q66 214 90 214 H855 Q879 214 879 238 V322Z" fill="url(#faixa1)" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<g clip-path="url(#cab1)">
+<path d="M621 336 Q582 279 641 251 T742 246 Q794 246 814 196" fill="none" stroke="#ADD2A8" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity=".32"/>
+<path d="M633 336 Q594 279 653 251 T754 246 Q806 246 826 196" fill="none" stroke="#ADD2A8" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity=".32"/>
+<path d="M645 336 Q606 279 665 251 T766 246 Q818 246 838 196" fill="none" stroke="#ADD2A8" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity=".32"/>
+<path d="M657 336 Q618 279 677 251 T778 246 Q830 246 850 196" fill="none" stroke="#ADD2A8" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity=".32"/>
+<path d="M669 336 Q630 279 689 251 T790 246 Q842 246 862 196" fill="none" stroke="#ADD2A8" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity=".32"/>
+<path d="M681 336 Q642 279 701 251 T802 246 Q854 246 874 196" fill="none" stroke="#ADD2A8" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity=".32"/>
+<path d="M693 336 Q654 279 713 251 T814 246 Q866 246 886 196" fill="none" stroke="#ADD2A8" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity=".32"/>
+<path d="M705 336 Q666 279 725 251 T826 246 Q878 246 898 196" fill="none" stroke="#ADD2A8" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity=".32"/>
+</g>
+<text x="96" y="253" fill="#E2ECD0" font-family="Noto Sans" font-size="18" font-weight="700" letter-spacing="2.6">PROPOSTA 1</text>
+<text x="94" y="298" fill="#FFFFFF" font-family="Noto Sans" font-size="38" font-weight="700" letter-spacing="0">Árvores e gramíneas</text>
+<rect x="922" y="218" width="813" height="484" rx="24" fill="#EAE8DB" stroke="none" stroke-width="1"/>
+<rect x="921" y="214" width="813" height="484" rx="24" fill="#FFFEF9" stroke="#C8CEBF" stroke-width="1.6"/>
+<path d="M921 322 V238 Q921 214 945 214 H1710 Q1734 214 1734 238 V322Z" fill="url(#faixa2)" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<g clip-path="url(#cab2)">
+<path d="M1424 333 Q1462 307 1506 298 Q1570 280 1546 244 T1555 205" fill="none" stroke="#F4C08A" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity=".35"/>
+<path d="M1437 333 Q1475 307 1519 298 Q1583 280 1559 244 T1568 205" fill="none" stroke="#F4C08A" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity=".35"/>
+<path d="M1450 333 Q1488 307 1532 298 Q1596 280 1572 244 T1581 205" fill="none" stroke="#F4C08A" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity=".35"/>
+<path d="M1463 333 Q1501 307 1545 298 Q1609 280 1585 244 T1594 205" fill="none" stroke="#F4C08A" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity=".35"/>
+<path d="M1476 333 Q1514 307 1558 298 Q1622 280 1598 244 T1607 205" fill="none" stroke="#F4C08A" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity=".35"/>
+<path d="M1489 333 Q1527 307 1571 298 Q1635 280 1611 244 T1620 205" fill="none" stroke="#F4C08A" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity=".35"/>
+<path d="M1502 333 Q1540 307 1584 298 Q1648 280 1624 244 T1633 205" fill="none" stroke="#F4C08A" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity=".35"/>
+<path d="M1515 333 Q1553 307 1597 298 Q1661 280 1637 244 T1646 205" fill="none" stroke="#F4C08A" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity=".35"/>
+</g>
+<text x="951" y="253" fill="#FFE2BF" font-family="Noto Sans" font-size="18" font-weight="700" letter-spacing="2.6">PROPOSTA 2</text>
+<text x="949" y="298" fill="#FFFFFF" font-family="Noto Sans" font-size="38" font-weight="700" letter-spacing="0">Porte e proximidade da rede</text>
+<path d="M129,408 L129,463" fill="none" stroke="#CEDCCB" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M124 447 l5 6 5 -6" fill="none" stroke="#174B3B" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M187,446 L848,446" fill="none" stroke="#CEDCCB" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="129" cy="376" r="39" fill="#E6EEDF" stroke="none" stroke-width="1"/>
+<g transform="translate(102 349)">
+<path d="M5 25 L27 14 L51 26 L28 39Z" fill="#B0CEAF" stroke="#174B3B" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M5 31 L28 43 L51 32 M5 37 L28 49 L51 38" fill="none" stroke="#174B3B" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M35 13 C35 18 29 24 27 27 C24 23 18 18 18 13 A8.5 8.5 0 1 1 35 13Z" fill="#FFFEF9" stroke="#174B3B" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="26.6" cy="12.8" r="3.1" fill="#174B3B" stroke="none" stroke-width="1"/>
+</g>
+<text x="189" y="369" fill="#203D33" font-family="Noto Sans" font-size="30" font-weight="700" letter-spacing="0">Referência da Área 1</text>
+<text x="189" y="403" fill="#3D5146" font-family="Noto Sans" font-size="23" font-weight="400" letter-spacing="0">510 pontos em imagem multiespectral de quatro bandas.</text>
+<text x="189" y="434" fill="#3D5146" font-family="Noto Sans" font-size="23" font-weight="400" letter-spacing="0">257 árvores e 253 gramíneas.</text>
+<path d="M129,528 L129,583" fill="none" stroke="#CEDCCB" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M124 567 l5 6 5 -6" fill="none" stroke="#174B3B" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M187,566 L848,566" fill="none" stroke="#CEDCCB" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="129" cy="496" r="39" fill="#E6EEDF" stroke="none" stroke-width="1"/>
+<g transform="translate(102 469)">
+<path d="M6 8 L48 8 L48 46 L6 46Z" fill="#ECF2E4" stroke="#174B3B" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M6 8 H24 L20 20 L6 25Z" fill="#A6C6A6" stroke="#174B3B" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M24 8 H43 L35 23 L20 20Z" fill="#D1E0B6" stroke="#174B3B" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M6 25 L20 20 L31 33 L17 46 H6Z" fill="#C0D4AD" stroke="#174B3B" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M20 20 L35 23 L48 18 V37 L31 33Z" fill="#9CBE9D" stroke="#174B3B" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M31 33 L48 37 V46 H17Z" fill="#E2EBD3" stroke="#174B3B" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<text x="189" y="489" fill="#203D33" font-family="Noto Sans" font-size="30" font-weight="700" letter-spacing="0">Quickshift na imagem RGB</text>
+<text x="189" y="523" fill="#3D5146" font-family="Noto Sans" font-size="23" font-weight="400" letter-spacing="0">Para cada segmento, brilho (V do HSV),</text>
+<text x="189" y="554" fill="#3D5146" font-family="Noto Sans" font-size="23" font-weight="400" letter-spacing="0">bordas Canny no NIR e NDVI.</text>
+<circle cx="129" cy="616" r="39" fill="#E6EEDF" stroke="none" stroke-width="1"/>
+<g transform="translate(102 589)">
+<path d="M5 10 H17 V22 H5Z M36 7 H49 V18 H36Z M36 23 H49 V34 H36Z M36 39 H49 V50 H36Z" fill="#D5E5CD" stroke="#174B3B" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M17 16 H25 Q28 16 28 20 V43 M28 13 V20 M28 13 H36 M28 28.5 H36 M28 44.5 H36" fill="none" stroke="#174B3B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="28" cy="28.5" r="3" fill="#174B3B" stroke="none" stroke-width="1"/>
+</g>
+<text x="189" y="609" fill="#203D33" font-family="Noto Sans" font-size="30" font-weight="700" letter-spacing="0">Treino e transferência</text>
+<text x="189" y="643" fill="#3D5146" font-family="Noto Sans" font-size="23" font-weight="400" letter-spacing="0">505 segmentos únicos. Padronização e regressão</text>
+<text x="189" y="674" fill="#3D5146" font-family="Noto Sans" font-size="23" font-weight="400" letter-spacing="0">logística (C = 0,1). Mesmo modelo nos quatro recortes.</text>
+<path d="M984,408 L984,463" fill="none" stroke="#E5D5C5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M979 447 l5 6 5 -6" fill="none" stroke="#924B2C" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M1042,446 L1703,446" fill="none" stroke="#E5D5C5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="984" cy="376" r="39" fill="#F7EAD7" stroke="none" stroke-width="1"/>
+<g transform="translate(957 349)">
+<path d="M4 31 C1 26 4 20 9 19 C7 11 12 7 17 9 C20 2 29 3 32 9 C40 10 40 15 39 18 C46 22 41 32 35 32 Q29 37 22 34 C15 36 10 37 4 31Z" fill="#D5A46D" stroke="#924B2C" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M20 47 Q22 37 21 25 M22 37 L14 30 M21 33 L29 23" fill="none" stroke="#924B2C" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M44 5 H51 V46 H44Z" fill="#F7E6C6" stroke="#924B2C" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M46,11 L50,11" fill="none" stroke="#924B2C" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M46,17 L50,17" fill="none" stroke="#924B2C" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M46,23 L50,23" fill="none" stroke="#924B2C" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M46,29 L50,29" fill="none" stroke="#924B2C" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M46,35 L50,35" fill="none" stroke="#924B2C" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M46,41 L50,41" fill="none" stroke="#924B2C" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M4,48 L40,48" fill="none" stroke="#924B2C" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<text x="1044" y="369" fill="#203D33" font-family="Noto Sans" font-size="30" font-weight="700" letter-spacing="0">Medição em campo</text>
+<text x="1044" y="403" fill="#3D5146" font-family="Noto Sans" font-size="23" font-weight="400" letter-spacing="0">Alturas de dez árvores na Candangolândia (DF),</text>
+<text x="1044" y="434" fill="#3D5146" font-family="Noto Sans" font-size="23" font-weight="400" letter-spacing="0">estimadas com o aplicativo HeightCzech.</text>
+<path d="M984,528 L984,583" fill="none" stroke="#E5D5C5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M979 567 l5 6 5 -6" fill="none" stroke="#924B2C" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M1042,566 L1703,566" fill="none" stroke="#E5D5C5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="984" cy="496" r="39" fill="#F7EAD7" stroke="none" stroke-width="1"/>
+<g transform="translate(957 469)">
+<path d="M5 35 L27 26 L50 36 L27 46Z" fill="#EDD4B7" stroke="#924B2C" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M5 26 L27 17 L50 27 L27 37Z" fill="#D7A77C" stroke="#924B2C" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M5 16 L27 7 L50 17 L27 27Z" fill="#F2DCBE" stroke="#924B2C" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M15 14 Q20 13 23 10 T30 9 M29 19 L40 14" fill="none" stroke="#B87B48" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<text x="1044" y="489" fill="#203D33" font-family="Noto Sans" font-size="30" font-weight="700" letter-spacing="0">Comparação das alturas</text>
+<text x="1044" y="523" fill="#3D5146" font-family="Noto Sans" font-size="23" font-weight="400" letter-spacing="0">CHMv2 no pixel, CHMv2 máximo em 5 m e ETH 2020,</text>
+<text x="1044" y="554" fill="#3D5146" font-family="Noto Sans" font-size="23" font-weight="400" letter-spacing="0">comparados com as estimativas de campo.</text>
+<circle cx="984" cy="616" r="39" fill="#F7EAD7" stroke="none" stroke-width="1"/>
+<g transform="translate(957 589)">
+<circle cx="27" cy="29" r="18" fill="#FAEAD4" stroke="#924B2C" stroke-width="2.0"/>
+<path d="M27 29 L43 21" fill="none" stroke="#924B2C" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M37 20.5 L43 21 L40 26" fill="none" stroke="#924B2C" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="27" cy="29" r="3.2" fill="#924B2C" stroke="none" stroke-width="1"/>
+<path d="M8 14 Q12 7 20 5 M6 26 L6 29 M30 49 L34 48" fill="none" stroke="#924B2C" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<text x="1044" y="609" fill="#203D33" font-family="Noto Sans" font-size="30" font-weight="700" letter-spacing="0">Altura adotada</text>
+<text x="1044" y="643" fill="#3D5146" font-family="Noto Sans" font-size="23" font-weight="400" letter-spacing="0">Maior valor do CHMv2 em um raio de 5 m.</text>
+<text x="1044" y="674" fill="#3D5146" font-family="Noto Sans" font-size="23" font-weight="400" letter-spacing="0">Erro absoluto médio de 1,60 m nas dez árvores.</text>
+<path d="M473 699 V719 Q473 732 486 732 H552 Q569 732 569 745" fill="none" stroke="#4A7865" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M1327 699 V719 Q1327 732 1314 732 H586 Q569 732 569 745" fill="none" stroke="#B37249" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="473" cy="698" r="3.8" fill="#4A7865" stroke="none" stroke-width="1"/>
+<circle cx="1327" cy="698" r="3.8" fill="#B37249" stroke="none" stroke-width="1"/>
+<path d="M569,745 L569,760" fill="none" stroke="#174B3B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M561 754 L569 767 L577 754Z" fill="#174B3B" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="67" y="775" width="1018" height="307" rx="22" fill="#E9E8DA" stroke="none" stroke-width="1"/>
+<rect x="66" y="771" width="1018" height="307" rx="22" fill="#FFFEF9" stroke="#BCCCB9" stroke-width="1.6"/>
+<rect x="1144" y="775" width="590" height="307" rx="22" fill="#EBE7D9" stroke="none" stroke-width="1"/>
+<rect x="1144" y="771" width="590" height="307" rx="22" fill="#FFFEF9" stroke="#D7C5AD" stroke-width="1.6"/>
+<text x="96" y="827" fill="#203D33" font-family="Noto Serif" font-size="36" font-weight="700" letter-spacing="0">Porte nos segmentos classificados como árvore</text>
+<text x="97" y="865" fill="#3D5146" font-family="Noto Sans" font-size="22" font-weight="400" letter-spacing="0">H é o máximo do CHMv2 em um raio de 5 m a partir de um ponto interno do segmento.</text>
+<rect x="94" y="891" width="311" height="132" rx="13" fill="#FBF3D7" stroke="#D7BB6C" stroke-width="1.1"/>
+<g transform="translate(118.35 927.6) scale(0.7)">
+<path d="M15 77 C5 74 2 64 8 56 C2 45 12 37 20 35 C19 23 28 16 39 19 C47 11 60 17 62 27 C75 26 80 38 75 47 C84 58 76 70 68 72 C64 82 54 85 46 83 C35 88 23 83 15 77Z" fill="#C89E39" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M14 64 C8 54 18 45 25 44 C21 34 32 29 38 32 C40 23 50 23 55 28 C66 28 69 37 64 42 C73 50 65 61 58 62 C52 68 43 66 37 72 C29 75 18 73 14 64Z" fill="#DEB853" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M35 112 L38 83 Q39 73 34 59 Q41 68 42 74 L50 57 L46 78 L44 112Z" fill="#7F642E" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M39 85 Q30 76 23 73 M44 76 Q56 70 60 66" fill="none" stroke="#7F642E" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M20 53 Q21 49 25 48 M31 37 Q34 35 37 36 M51 35 Q55 35 57 38 M55 55 Q58 52 60 52" fill="none" stroke="#F4D98D" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<path d="M108,1007 L188,1007" fill="none" stroke="#D7BB6C" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+<text x="203" y="922" fill="#775B13" font-family="Noto Sans" font-size="20" font-weight="700" letter-spacing="1">P1</text>
+<text x="202" y="956" fill="#203D33" font-family="Noto Sans" font-size="27" font-weight="700" letter-spacing="0">Baixo</text>
+<text x="203" y="990" fill="#775B13" font-family="Noto Sans" font-size="25" font-weight="700" letter-spacing="0">0 &lt; H &lt; 3 m</text>
+<rect x="419" y="891" width="311" height="132" rx="13" fill="#EDF3E6" stroke="#ABC5A2" stroke-width="1.1"/>
+<g transform="translate(434.56 912.52) scale(0.76)">
+<path d="M8 77 C0 72 0 60 7 54 C2 46 6 37 15 35 C12 24 20 15 29 16 C34 3 48 5 53 12 C63 8 72 16 72 25 C86 27 88 40 84 48 C94 57 89 71 78 73 C75 85 61 90 51 86 C43 92 31 91 26 84 C18 86 12 83 8 77Z" fill="#5B8964" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M8 67 C5 58 14 52 18 51 C12 41 21 32 29 34 C26 22 35 17 42 20 C44 12 54 14 58 20 C68 17 73 27 69 33 C80 37 79 46 73 50 C79 57 72 66 64 66 C56 66 51 71 45 73 C33 76 28 69 24 73 C17 75 12 73 8 67Z" fill="#7AA27A" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M37 123 Q42 99 42 82 L39 64 Q44 69 46 78 Q49 69 54 61 L50 81 L48 123Z" fill="#506B4A" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M43 91 Q34 82 25 79 M47 84 Q58 78 65 70 M41 75 L33 66" fill="none" stroke="#506B4A" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M15 54 Q16 50 20 48 M22 36 Q23 32 27 32 M38 26 Q42 22 47 24 M59 30 Q63 28 66 31 M59 51 Q62 48 65 48 M27 63 L31 60" fill="none" stroke="#B0CAA1" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<path d="M433,1007 L513,1007" fill="none" stroke="#ABC5A2" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+<text x="528" y="922" fill="#365F41" font-family="Noto Sans" font-size="20" font-weight="700" letter-spacing="1">P2</text>
+<text x="527" y="956" fill="#203D33" font-family="Noto Sans" font-size="27" font-weight="700" letter-spacing="0">Intermediário</text>
+<text x="528" y="990" fill="#365F41" font-family="Noto Sans" font-size="25" font-weight="700" letter-spacing="0">3 ≤ H ≤ 6 m</text>
+<rect x="744" y="891" width="311" height="132" rx="13" fill="#F8EAE1" stroke="#DCA996" stroke-width="1.1"/>
+<g transform="translate(754.88 885.46) scale(0.98)">
+<path d="M8 77 C0 72 0 60 7 54 C2 46 6 37 15 35 C12 24 20 15 29 16 C34 3 48 5 53 12 C63 8 72 16 72 25 C86 27 88 40 84 48 C94 57 89 71 78 73 C75 85 61 90 51 86 C43 92 31 91 26 84 C18 86 12 83 8 77Z" fill="#B85342" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M8 67 C5 58 14 52 18 51 C12 41 21 32 29 34 C26 22 35 17 42 20 C44 12 54 14 58 20 C68 17 73 27 69 33 C80 37 79 46 73 50 C79 57 72 66 64 66 C56 66 51 71 45 73 C33 76 28 69 24 73 C17 75 12 73 8 67Z" fill="#CE705B" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M37 123 Q42 99 42 82 L39 64 Q44 69 46 78 Q49 69 54 61 L50 81 L48 123Z" fill="#784B37" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M43 91 Q34 82 25 79 M47 84 Q58 78 65 70 M41 75 L33 66" fill="none" stroke="#784B37" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M15 54 Q16 50 20 48 M22 36 Q23 32 27 32 M38 26 Q42 22 47 24 M59 30 Q63 28 66 31 M59 51 Q62 48 65 48 M27 63 L31 60" fill="none" stroke="#EEA58B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<path d="M758,1007 L838,1007" fill="none" stroke="#DCA996" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+<text x="853" y="922" fill="#9B4033" font-family="Noto Sans" font-size="20" font-weight="700" letter-spacing="1">P3</text>
+<text x="852" y="956" fill="#203D33" font-family="Noto Sans" font-size="27" font-weight="700" letter-spacing="0">Alto</text>
+<text x="853" y="990" fill="#9B4033" font-family="Noto Sans" font-size="25" font-weight="700" letter-spacing="0">H &gt; 6 m</text>
+<text x="97" y="1055" fill="#546157" font-family="Noto Sans" font-size="20" font-weight="400" letter-spacing="0">Valor zero e ausência de dado ficam sem classe de porte.</text>
+<path d="M1085 945 H1134" fill="none" stroke="#A6513B" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M1128 937 L1141 945 L1128 953Z" fill="#A6513B" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<text x="1173" y="827" fill="#203D33" font-family="Noto Serif" font-size="36" font-weight="700" letter-spacing="0">Triagem junto à rede</text>
+<text x="1175" y="864" fill="#3D5146" font-family="Noto Sans" font-size="22" font-weight="400" letter-spacing="0">Somente segmentos de porte alto (P3).</text>
+<g transform="translate(1175 884)">
+<rect x="0" y="0" width="91" height="53" rx="7" fill="#F0F0E5" stroke="none" stroke-width="1"/>
+<path d="M15 24 C9 17 16 11 24 12 C28 5 42 7 45 14 C53 14 55 22 51 27 C54 36 43 42 36 37 C29 42 17 39 18 33 C10 33 11 26 15 24Z" fill="#E0A18B" stroke="#9D5747" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M5,44 L85,8" fill="none" stroke="#515C50" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g transform="translate(1175 951)">
+<rect x="0" y="0" width="91" height="53" rx="7" fill="#F0F0E5" stroke="none" stroke-width="1"/>
+<path d="M9 22 C4 17 9 11 16 12 C21 5 29 7 32 11 C40 13 41 19 37 24 C38 30 29 35 24 31 C17 35 10 32 12 28 C5 28 6 24 9 22Z" fill="#E7AA64" stroke="#A56932" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M33,47 L86,15" fill="none" stroke="#515C50" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M35 27 l11 11" fill="none" stroke="#7C5A2D" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 3"/>
+</g>
+<text x="1283" y="908" fill="#203D33" font-family="Noto Sans" font-size="25" font-weight="700" letter-spacing="0">Interseção em planta</text>
+<text x="1284" y="934" fill="#3D5146" font-family="Noto Sans" font-size="22" font-weight="400" letter-spacing="0">d = 0 m</text>
+<text x="1283" y="974" fill="#203D33" font-family="Noto Sans" font-size="25" font-weight="700" letter-spacing="0">Proximidade lateral</text>
+<text x="1284" y="1001" fill="#3D5146" font-family="Noto Sans" font-size="22" font-weight="400" letter-spacing="0">0 &lt; d ≤ 3 m</text>
+<text x="1175" y="1037" fill="#536157" font-family="Noto Sans" font-size="19" font-weight="400" letter-spacing="0">d é a distância horizontal à linha aérea cadastrada</text>
+<text x="1175" y="1062" fill="#536157" font-family="Noto Sans" font-size="19" font-weight="400" letter-spacing="0">na BDGD (ANEEL/RGE).</text>
+<text x="66" y="1145" fill="#203D33" font-family="Noto Serif" font-size="35" font-weight="700" letter-spacing="0">Avaliações complementares</text>
+<path d="M630,1135 L1733,1135" fill="none" stroke="#C5CDBE" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M899,1177 L899,1313" fill="none" stroke="#D2D5C6" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="67" y="1165" width="58" height="58" rx="15" fill="#E2EBDD" stroke="none" stroke-width="1"/>
+<g transform="translate(75 1171) scale(.83)">
+<g transform="translate(0 0)">
+<rect x="5" y="7" width="12" height="12" rx="1.5" fill="#E2EBDD" stroke="#174B3B" stroke-width="1.3"/>
+<rect x="5" y="23" width="12" height="12" rx="1.5" fill="#E2EBDD" stroke="#174B3B" stroke-width="1.3"/>
+<rect x="5" y="39" width="12" height="12" rx="1.5" fill="#E2EBDD" stroke="#174B3B" stroke-width="1.3"/>
+<rect x="21" y="7" width="12" height="12" rx="1.5" fill="#6E9E81" stroke="#174B3B" stroke-width="1.3"/>
+<rect x="21" y="23" width="12" height="12" rx="1.5" fill="#6E9E81" stroke="#174B3B" stroke-width="1.3"/>
+<rect x="21" y="39" width="12" height="12" rx="1.5" fill="#E2EBDD" stroke="#174B3B" stroke-width="1.3"/>
+<rect x="37" y="7" width="12" height="12" rx="1.5" fill="#E2EBDD" stroke="#174B3B" stroke-width="1.3"/>
+<rect x="37" y="23" width="12" height="12" rx="1.5" fill="#E2EBDD" stroke="#174B3B" stroke-width="1.3"/>
+<rect x="37" y="39" width="12" height="12" rx="1.5" fill="#E2EBDD" stroke="#174B3B" stroke-width="1.3"/>
+</g>
+</g>
+<text x="143" y="1205" fill="#203D33" font-family="Noto Sans" font-size="28" font-weight="700" letter-spacing="0">Classificação da vegetação</text>
+<text x="68" y="1248" fill="#3D5146" font-family="Noto Sans" font-size="23" font-weight="400" letter-spacing="0">Oito modelos em blocos de 250 e 500 m na Área 1.</text>
+<text x="68" y="1280" fill="#3D5146" font-family="Noto Sans" font-size="23" font-weight="400" letter-spacing="0">Nas áreas externas, concordância com referências do CHMv2.</text>
+<text x="68" y="1312" fill="#3D5146" font-family="Noto Sans" font-size="23" font-weight="400" letter-spacing="0">O efeito do NDVI com treino local foi avaliado à parte.</text>
+<rect x="932" y="1165" width="58" height="58" rx="15" fill="#F7E9D7" stroke="none" stroke-width="1"/>
+<g transform="translate(940 1171) scale(.83)">
+<g transform="translate(0 0)">
+<path d="M7 5 V47 H49" fill="none" stroke="#924B2C" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M10 43 Q29 13 48 10" fill="none" stroke="#924B2C" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="14" cy="37" r="2.8" fill="#C68F69" stroke="#924B2C" stroke-width="1"/>
+<circle cx="22" cy="32" r="2.8" fill="#C68F69" stroke="#924B2C" stroke-width="1"/>
+<circle cx="28" cy="22" r="2.8" fill="#C68F69" stroke="#924B2C" stroke-width="1"/>
+<circle cx="35" cy="20" r="2.8" fill="#C68F69" stroke="#924B2C" stroke-width="1"/>
+<circle cx="44" cy="12" r="2.8" fill="#C68F69" stroke="#924B2C" stroke-width="1"/>
+</g>
+</g>
+<text x="1008" y="1205" fill="#203D33" font-family="Noto Sans" font-size="28" font-weight="700" letter-spacing="0">Equações alométricas</text>
+<text x="933" y="1248" fill="#3D5146" font-family="Noto Sans" font-size="23" font-weight="400" letter-spacing="0">Onze famílias de equações em 257 pontos da Área 1.</text>
+<text x="933" y="1280" fill="#3D5146" font-family="Noto Sans" font-size="23" font-weight="400" letter-spacing="0">Na transferência, um município ficou fora do ajuste por vez.</text>
+<text x="933" y="1312" fill="#3D5146" font-family="Noto Sans" font-size="23" font-weight="400" letter-spacing="0">O alvo das equações foi a altura modelada pelo CHMv2.</text>
+</svg>
