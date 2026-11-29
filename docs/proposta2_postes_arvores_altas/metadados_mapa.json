@@ -1,0 +1,40 @@
+{
+  "regiao": "Area1 — Caxias do Sul",
+  "origem_classe": "Regressão Logística congelada da Proposta 1",
+  "origem_altura": "Meta/WRI CHMv2 máximo em círculo métrico de raio 5 m no ponto interno de cada segmento",
+  "criterio": "altura modelada estritamente >6 m; manter todos os segmentos que atendem, sem filtro de distância ao poste",
+  "segmentos_destacados_maior6m": 13987,
+  "postes_dentro_imagem_n": 7722,
+  "postes_fonte_contexto100m_n": 8219,
+  "postes_fora_do_enquadramento_n": 497,
+  "altura_min_destacada_m": 7.0,
+  "altura_max_destacada_m": 57.0,
+  "area_segmentos_destacados_ha": 108.51555,
+  "crs": "EPSG:31982",
+  "geometria_dos_cabos_usada": false,
+  "ligacoes_entre_postes_inferidas": false,
+  "natureza": "segmentos previstos como árvore; altura modelada, não indivíduos confirmados",
+  "verificacoes": {
+    "fontes_conferidas_sha256": true,
+    "nenhum_segmento_menor_ou_igual6m": true,
+    "P3_do_geopackage_corresponde_ao_filtro": true,
+    "area_vetorial_e_raster_concordam_001m2": true,
+    "gpkg_ids_e_alturas_reabertos_e_conferidos": true,
+    "postes_ids_reabertos_e_conferidos": true,
+    "mascara_raster_reaberta_e_conferida": true
+  },
+  "hashes_fontes": {
+    "AREA1_PORTE_CHMV2_MAX5M.gpkg": "74e48a1dae99a7874857aedfc6b203acdb8e775a074e7d77ef27a7fde0bf4bb9",
+    "AREA1_PORTE_MAX5M_regressao_logistica.tif": "e729e1b141fc8d46cb7cfee6adc26eff423262cd0d4fde6547cf9179de764fa7",
+    "RGB_contexto.tif": "ab3d9b2dc82983a70a8ed940a37bb36707f3fc9bd224dadda9c79018ff0aa39f"
+  },
+  "fontes_duraveis": {
+    "Area1_classes_zip_library_id": "libfile_513de69fe600819185fc24fe1a7ab077",
+    "Area1_RGB_pacote_Drive_id": "1A8yG9GcMr0QRGsGShehPvcNtitZgs45_"
+  },
+  "imagem_publicada": {
+    "bytes": 694314,
+    "git_blob_sha": "cd6bafd601e929c31a3ce2d7411082d0b13205ab",
+    "sha256": "a86c0e288575676b32942dbf471ac0d415e027cd4c5de498bf3953d769b7f2aa"
+  }
+}

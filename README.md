@@ -74,6 +74,7 @@ Na **Proposta 1**, utilizamos o **Quickshift** para dividir as imagens em segmen
   - [5.4. Equações alométricas](#sec-5-4)
   - [5.5. Resultados e comparações — desempenho alométrico](#sec-5-5)
   - [5.6. Proximidade horizontal com postes](#sec-5-6)
+    - [5.6.1. Area1 — postes e árvores acima de 6 m](#sec-5-6-1)
   - [5.7. Limitações e situação atual](#sec-5-7)
 - [6. Discussão geral e contribuições científicas](#sec-6)
   - [6.1. Principais resultados](#sec-6-1)
@@ -691,7 +692,34 @@ A metodologia histórica está preservada no [notebook original](Segmentacao_are
 
 **Aplicação atual na Area1 — máscara de árvores da Proposta 1.** A análise posterior utiliza os **54.520 segmentos previstos como árvore pela Regressão Logística**, o **CHMv2 máximo em 5 m** e a distância mínima 2D da geometria do segmento ao poste cadastrado mais próximo, em CRS métrico. Foram encontrados **1.541 segmentos com máximo >6 m e distância ao poste ≤5 m**. É um cenário exploratório de prioridade de inspeção; os 5 m de proximidade são um critério distinto do raio de 5 m usado para extrair a altura. Os pontos de postes foram verificados e utilizados na Area1; este cruzamento não foi extrapolado às outras três regiões. Sem a geometria dos cabos, a combinação de porte e proximidade não comprova interferência elétrica.
 
+<a id="sec-5-6-1"></a>
+#### 5.6.1. Area1 — postes e árvores com altura modelada acima de 6 m
 
+O mapa integra a **máscara de árvores da Proposta 1, produzida pela Regressão Logística**, com o **CHMv2 máximo em raio métrico de 5 m** e os pontos de postes cadastrados. São destacados **todos os segmentos previstos como árvore com altura estritamente >6 m**, sem filtro de distância ao poste.
+
+[![Area1 — postes cadastrados em azul-ciano e segmentos previstos como árvores com CHMv2 máximo em 5 m acima de 6 m em vermelho](docs/proposta2_postes_arvores_altas/area1_postes_arvores_acima_6m.webp)](https://drive.google.com/file/d/1-4eF5e2tAkkbG9RmdyRFyVeFQpodTKHs/view)
+
+*Vermelho: segmentos previstos como árvore com altura modelada >6 m. Azul-ciano: pontos de postes. O RGB permanece como fundo de referência; gramíneas, demais alturas, zeros modelados e outras coberturas não recebem destaque temático.*
+
+| Elemento no mapa | Quantidade / critério |
+|---|---|
+| Segmentos previstos como árvore destacados | **13.987**, com CHMv2 máximo em 5 m **>6 m** |
+| Postes dentro do enquadramento retangular da imagem | **7.722 pontos cadastrados** |
+| Fonte dos postes no contexto de 100 m | 8.219 pontos; 497 estão fora do enquadramento |
+| Intervalo das alturas modeladas destacadas | 7–57 m; valores preservados |
+| Área dos segmentos destacados | 108,51555 ha; não equivale a área de copas confirmadas |
+| Referência espacial | SIRGAS 2000 / UTM 22S — EPSG:31982 |
+
+**Escopo:** os 13.987 registros são **segmentos**, não indivíduos arbóreos confirmados. O máximo em 5 m pode pertencer a uma copa vizinha. Este mapa mantém todas as árvores previstas >6 m, próximas ou distantes dos postes; portanto, seu total difere da triagem de **1.541 segmentos com H>6 m e distância ao poste ≤5 m**, descrita acima.
+
+**Conectividade elétrica:** a figura mostra a posição dos postes; o traçado dos condutores não está incluído. A conectividade entre postes depende de registros de trechos da rede, com geometria documentada e/ou identificação dos pontos conectados. A inclusão dessas linhas requer uma camada cadastral compatível. A figura atual não mede distância aos cabos nem comprova risco elétrico.
+
+**Arquivos verificados:**
+
+- [Imagem JPG — 1,47 MB](https://drive.google.com/file/d/1-4eF5e2tAkkbG9RmdyRFyVeFQpodTKHs/view).
+- [PDF leve, uma página — 0,94 MB](https://drive.google.com/file/d/1YaTxJml2bUZsWPoBQ37EfinhKtDfHOpJ/view).
+- [Pacote de dados e mapas — 28,28 MB](https://drive.google.com/file/d/1DRvaU7tb_LJi5oeB9-sJvPXnp53rumrK/view): GeoPackage com árvores >6 m e postes, GeoTIFF de máscara a 0,5 m, CSVs, RGB de contexto, PNG integral, código e verificações.
+- [Metadados da publicação e critérios](docs/proposta2_postes_arvores_altas/metadados_mapa.json).
 
 <a id="sec-5-7"></a>
 ### 5.7. Limitações e situação atual da Proposta 2
@@ -789,6 +817,7 @@ Os **ortomosaicos de grande volume e os arquivos privados** da Area1 não estão
 | Onze famílias, controles e resultados | [Relatório científico de comparação](docs/v3_alturas_publicas/v3_11_familias_meta_relatorio.md) |
 | Comparação Meta/WRI × ETH nos mesmos pontos | [Análise dos 139 pares](docs/v3_alturas_publicas/v3_meta_eth_comparacao_257.md) |
 | Porte nas quatro regiões e RGB/classificação lado a lado | [Mapas e resultados](#sec-5-3-1) |
+| Area1 — postes e árvores com CHMv2 máximo em 5 m >6 m | [Mapa e arquivos](#sec-5-6-1) |
 | Quantidades, áreas e auditorias do porte | [Relatório das quatro regiões](docs/proposta2_porte_quatro_regioes/relatorio_quatro_regioes_porte.md) |
 | Documentação histórica integral | [README anterior](README_versao_outubro.md) |
 | Histórico de cinco imagens | [README técnico da validação externa](experimentos/validacao_externa_regioes/README.md) |
@@ -923,3 +952,4 @@ Por exemplo, na **árvore 1**, a Meta indica **16 m no pixel e 17 m no raio de 5
 **Arquivos preservados:** os experimentos e códigos originais permanecem no repositório; as tabelas acima são documentação histórica. O gráfico de 30 avaliações e o fluxograma principal representam os **resultados e o escopo atualmente adotados**.
 
 **Situação de publicação:** esta revisão se aplica exclusivamente à branch `feature/validacao-geografica-externa`. Não altera a `main`, não executa merge do PR #6 e não atualiza automaticamente o portal hospedado na pasta `docs`. A Proposta 2 incorpora **dez árvores CAN e comparação HeightCzech/CHMv2/ETH 2020**, além de **quatro mapas de porte com RGB original e classificação lado a lado**. As estimativas históricas e os resultados da Proposta 1 permanecem preservados; a validação independente das três faixas de altura continua pendente.
+
