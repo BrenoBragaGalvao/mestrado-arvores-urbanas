@@ -2,10 +2,9 @@ name: Inventario remoto ZIP RAR regioes
 on:
   push:
     branches:
-      - feature/validacao-geografica-externa
+      - main
     paths:
       - 'experimentos/validacao_externa_regioes/inspecionar_arquivos_remotos.py'
-      - '.github/workflows/inventario-remoto-drive.yml'
   workflow_dispatch:
 
 permissions:

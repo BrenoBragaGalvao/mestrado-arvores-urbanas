@@ -1,10 +1,5 @@
 name: Verificar acesso ao Drive sem login
 on:
-  push:
-    branches:
-      - feature/validacao-geografica-externa
-    paths:
-      - '.github/workflows/verificar-acesso-drive-sem-login.yml'
   workflow_dispatch:
 
 permissions:

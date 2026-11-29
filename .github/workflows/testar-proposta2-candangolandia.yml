@@ -1,14 +1,12 @@
 name: Proposta 2 - Validacao da ficha HeightCzech Candangolandia
 on:
   push:
-    branches: [feature/validacao-geografica-externa]
+    branches: [main]
     paths:
       - 'experimentos/proposta2_candangolandia/**'
-      - '.github/workflows/testar-proposta2-candangolandia.yml'
   pull_request:
     paths:
       - 'experimentos/proposta2_candangolandia/**'
-      - '.github/workflows/testar-proposta2-candangolandia.yml'
   workflow_dispatch:
 permissions:
   contents: read

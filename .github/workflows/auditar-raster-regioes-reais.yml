@@ -2,10 +2,9 @@ name: Auditar rasters geograficos reais
 on:
   push:
     branches:
-      - feature/validacao-geografica-externa
+      - main
     paths:
       - 'experimentos/validacao_externa_regioes/auditar_rasters_reais.py'
-      - '.github/workflows/auditar-raster-regioes-reais.yml'
   workflow_dispatch:
 
 permissions:

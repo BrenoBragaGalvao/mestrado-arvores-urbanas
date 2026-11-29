@@ -1,9 +1,8 @@
 name: Avaliar 600 pontos cegos LR A versus C CHMv2 500m
 on:
   push:
-    branches: [feature/validacao-geografica-externa]
+    branches: [main]
     paths:
-      - ".github/workflows/avaliar-600-pontos-regressao-logistica-500m.yml"
       - "experimentos/validacao_externa_regioes/chmv2_verificacao/avaliar_600_pontos_C_vs_A_500m.py"
   workflow_dispatch:
 permissions:

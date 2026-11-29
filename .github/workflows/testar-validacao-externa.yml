@@ -2,11 +2,10 @@ name: Testes da validacao geografica externa
 on:
   push:
     branches:
-      - feature/validacao-geografica-externa
+      - main
     paths:
       - 'experimentos/validacao_externa_regioes/**/*.py'
       - 'experimentos/validacao_externa_regioes/requirements.txt'
-      - '.github/workflows/testar-validacao-externa.yml'
   workflow_dispatch:
 
 jobs:

@@ -2,9 +2,8 @@ name: Proposta 1 - F1 em 600 pontos originais (Regressao Logistica)
 on:
   push:
     branches:
-      - feature/validacao-geografica-externa
+      - main
     paths:
-      - ".github/workflows/proposta1-f1-600-pontos-original-vs-filtrado.yml"
       - "experimentos/validacao_externa_regioes/chmv2_verificacao/avaliar_600_pontos_C_vs_A_500m.py"
       - "experimentos/validacao_externa_regioes/chmv2_verificacao/600_pontos_cegos_CHMv2_congelados.csv"
   workflow_dispatch:
