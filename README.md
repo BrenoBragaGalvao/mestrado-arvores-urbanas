@@ -75,6 +75,7 @@ Na **Proposta 1**, utilizamos o **Quickshift** para dividir as imagens em segmen
   - [5.5. Resultados e comparações — desempenho alométrico](#sec-5-5)
   - [5.6. Proximidade horizontal com postes](#sec-5-6)
     - [5.6.1. Area1 — postes e árvores acima de 6 m](#sec-5-6-1)
+    - [5.6.2. Area1 — rede aérea cadastral ANEEL/RGE](#sec-5-6-2)
   - [5.7. Limitações e situação atual](#sec-5-7)
 - [6. Discussão geral e contribuições científicas](#sec-6)
   - [6.1. Principais resultados](#sec-6-1)
@@ -178,6 +179,8 @@ Na avaliação externa, foram reservados **200 pontos por região** (600 ao todo
 O **Meta/World Resources Institute Canopy Height Map v2 (CHMv2)** é um mapa de **altura de dossel modelada**, e não um levantamento de campo. Na Proposta 1, seus valores servem como **pseudo-rótulos automáticos** para a comparação externa; na Proposta 2, são usados como **estimativas de altura** nos pontos das árvores da Area1. Essas duas utilizações não devem ser confundidas.
 
 O `postes.gpkg` contém **pontos de postes** da Area1, utilizados no estudo histórico de proximidade horizontal. Não existe, nos dados de entrada descritos no [inventário da Area1](data/README.md), uma camada que represente a posição tridimensional dos **cabos condutores**.
+
+**Ampliação posterior da Proposta 2:** foi obtida a **BDGD oficial da ANEEL/RGE, base 31/12/2025**, com geometrias **horizontais** de trechos da rede e seus pontos de conexão. O recorte, a separação de instalações aéreas/subterrâneas e a comparação com os postes originais estão documentados na [seção 5.6.2](#sec-5-6-2). Essa camada complementa o inventário original e não fornece a geometria tridimensional dos condutores.
 
 <a id="sec-3"></a>
 ## 3. Visão geral da metodologia
@@ -690,7 +693,7 @@ A análise empregou os pontos `postes.gpkg` para examinar distâncias **horizont
 
 A metodologia histórica está preservada no [notebook original](Segmentacao_area_completa.ipynb) e na [descrição dos índices empíricos](docs/allometria.md).
 
-**Aplicação atual na Area1 — máscara de árvores da Proposta 1.** A análise posterior utiliza os **54.520 segmentos previstos como árvore pela Regressão Logística**, o **CHMv2 máximo em 5 m** e a distância mínima 2D da geometria do segmento ao poste cadastrado mais próximo, em CRS métrico. Foram encontrados **1.541 segmentos com máximo >6 m e distância ao poste ≤5 m**. É um cenário exploratório de prioridade de inspeção; os 5 m de proximidade são um critério distinto do raio de 5 m usado para extrair a altura. Os pontos de postes foram verificados e utilizados na Area1; este cruzamento não foi extrapolado às outras três regiões. Sem a geometria dos cabos, a combinação de porte e proximidade não comprova interferência elétrica.
+**Aplicação atual na Area1 — máscara de árvores da Proposta 1.** A análise posterior utiliza os **54.520 segmentos previstos como árvore pela Regressão Logística**, o **CHMv2 máximo em 5 m** e a distância mínima 2D da geometria do segmento ao poste cadastrado mais próximo, em CRS métrico. Foram encontrados **1.541 segmentos com máximo >6 m e distância ao poste ≤5 m**. É um cenário exploratório de prioridade de inspeção; os 5 m de proximidade são um critério distinto do raio de 5 m usado para extrair a altura. Os pontos de postes foram verificados e utilizados na Area1; este cruzamento não foi extrapolado às outras três regiões. Sem a geometria tridimensional dos cabos, a combinação de porte e proximidade não comprova interferência elétrica.
 
 <a id="sec-5-6-1"></a>
 #### 5.6.1. Area1 — postes e árvores com altura modelada acima de 6 m
@@ -712,7 +715,7 @@ O mapa integra a **máscara de árvores da Proposta 1, produzida pela Regressão
 
 **Escopo:** os 13.987 registros são **segmentos**, não indivíduos arbóreos confirmados. O máximo em 5 m pode pertencer a uma copa vizinha. Este mapa mantém todas as árvores previstas >6 m, próximas ou distantes dos postes; portanto, seu total difere da triagem de **1.541 segmentos com H>6 m e distância ao poste ≤5 m**, descrita acima.
 
-**Conectividade elétrica:** a figura mostra a posição dos postes; o traçado dos condutores não está incluído. A conectividade entre postes depende de registros de trechos da rede, com geometria documentada e/ou identificação dos pontos conectados. A inclusão dessas linhas requer uma camada cadastral compatível. A figura atual não mede distância aos cabos nem comprova risco elétrico.
+**Conectividade elétrica nesta figura:** esta versão mostra somente os postes e a vegetação selecionada. A versão posterior com o traçado aéreo cadastral da ANEEL/RGE está na [seção 5.6.2](#sec-5-6-2). Os mapas não medem distância tridimensional aos cabos nem comprovam risco elétrico.
 
 **Arquivos verificados:**
 
@@ -721,8 +724,53 @@ O mapa integra a **máscara de árvores da Proposta 1, produzida pela Regressão
 - [Pacote de dados e mapas — 28,28 MB](https://drive.google.com/file/d/1DRvaU7tb_LJi5oeB9-sJvPXnp53rumrK/view): GeoPackage com árvores >6 m e postes, GeoTIFF de máscara a 0,5 m, CSVs, RGB de contexto, PNG integral, código e verificações.
 - [Metadados da publicação e critérios](docs/proposta2_postes_arvores_altas/metadados_mapa.json).
 
+
+<a id="sec-5-6-2"></a>
+#### 5.6.2. Area1 — rede aérea cadastral ANEEL/RGE, postes e árvores acima de 6 m
+
+Foi obtido e processado o arquivo oficial **RGE_396_2025-12-31_V11_20260821-0032.gdb.zip**, disponibilizado pela ANEEL. A tabela interna `BASE` confirma a distribuidora **396**, o período de **01/01/2025 a 31/12/2025** e `DAT_EXT=01/01/2026`. O ano-base da rede não representa a data de aquisição do RGB ou do CHMv2.
+
+As linhas desta versão são as **geometrias registradas na BDGD**, com os campos de conexão `PN_CON_1` e `PN_CON_2` preservados. O traçado não foi reconstruído ligando postes vizinhos. Foram mantidos os **7.722 pontos de postes do arquivo original**, nas mesmas coordenadas, e os **13.987 segmentos previstos como árvores com CHMv2 máximo em 5 m >6 m**, sem novo treinamento, ajuste de altura ou filtro por distância à rede.
+
+**Mapa geral — Area1 completa:**
+
+[![Area1 — rede aérea cadastral ANEEL/RGE em amarelo, postes em azul-ciano e árvores previstas acima de 6 m em vermelho](docs/proposta2_rede_cadastral_area1/area1_rede_aerea_geral.webp)](https://drive.google.com/file/d/1e5oGzV88q4VgVF085OmwU0pgPKjSN9hS/view)
+
+**Detalhe central de 1 km × 1 km — visualização das ligações cadastradas:**
+
+[![Detalhe central da Area1 — traçado aéreo cadastral entre os postes e segmentos de árvores previstos com altura acima de 6 m](docs/proposta2_rede_cadastral_area1/area1_rede_aerea_detalhe_central.webp)](https://drive.google.com/file/d/1PFRXvq_uA8cruIUBeM65q0cHdjhUtvnT/view)
+
+*Amarelo: rede aérea cadastrada. Azul-ciano: postes do arquivo original. Vermelho: segmentos previstos como árvore com altura modelada >6 m. O detalhe central foi definido pelo enquadramento, sem seleção pela qualidade dos resultados.*
+
+| Camada cadastral da rede no enquadramento | Trechos aéreos desenhados | Trechos subterrâneos preservados nos dados |
+|---|---:|---:|
+| SSDBT — baixa tensão | 7.766 | 67 |
+| SSDMT — média tensão | 5.051 | 482 |
+| SSDAT — alta tensão da distribuição | 76 | 0 |
+| **Total** | **12.893** | **549** |
+
+Os tipos foram identificados explicitamente pelo campo `TIP_INST`: `RD_AER_URB` e `LD_AER_AT` para os trechos aéreos, e `RD_SUBT_URB` para os subterrâneos. Os **13.442 registros totais** permanecem no GeoPackage e nos CSVs. As contagens são de trechos cadastrais, não de circuitos ou pares únicos de postes; os 549 subterrâneos não são desenhados como cabos aéreos.
+
+**Compatibilidade entre os cadastros:** **7.427 dos 7.722 postes** possuem o mesmo `COD_ID` no PONNOT de 2025; **295** não têm correspondência por esse identificador. Entre os IDs correspondentes, 7.317 têm diferença de posição de até 0,01 m, 109 apresentam diferença >1 m e 88, >5 m; a mediana é 0 m e o máximo, aproximadamente 33,39 m. As posições originais foram preservadas, inclusive nas divergências. Ausência de correspondência por ID não comprova desaparecimento físico nem ausência de conexão elétrica.
+
+**Limite científico:** esta é uma **representação cadastral horizontal**. A sobreposição não mede altura ou flecha dos condutores, distância tridimensional de segurança, contato com copas ou risco elétrico validado. Os segmentos de vegetação continuam sendo predições e não copas individuais confirmadas; o máximo CHMv2 em 5 m pode captar uma árvore vizinha. Os códigos `SITCONT` foram preservados, sem inferir energização atual.
+
+**Arquivos e proveniência:**
+
+- [Mapa geral em JPG — 1,58 MB](https://drive.google.com/file/d/1e5oGzV88q4VgVF085OmwU0pgPKjSN9hS/view).
+- [Detalhe central em JPG — 1,00 MB](https://drive.google.com/file/d/1PFRXvq_uA8cruIUBeM65q0cHdjhUtvnT/view).
+- [PDF leve, mapa geral e detalhe — duas páginas, 1,58 MB](https://drive.google.com/file/d/1p63uYzeLaV8XRSD8FA5E5oDj9okWW7fq/view).
+- [Pacote de dados e mapas — 39,95 MB](https://drive.google.com/file/d/1hwueZq1BLgUL9jIwJVb0UV4fuo6x6A9G/view): GeoPackages de rede/postes/árvores, tabelas de conexões e compatibilidade, RGB, figuras, código, versões e hashes.
+- [Metodologia, resultados e limitações](docs/proposta2_rede_cadastral_area1/metodologia_e_limitacoes.md).
+- [Auditoria do recorte, correspondência dos postes e fonte](docs/proposta2_rede_cadastral_area1/metadados_rede_area1.json).
+- [Catálogo oficial ANEEL — BDGD](https://dadosabertos.aneel.gov.br/dataset/base-de-dados-geografica-da-distribuidora-bdgd) e [metadados do arquivo RGE utilizado](https://www.arcgis.com/sharing/rest/content/items/19380ec7194a49409c429a149e2c50be?f=pjson).
+
+*Fonte da rede: ANEEL/RGE, BDGD, base 31/12/2025; licença ODbL indicada no catálogo oficial. SHA-256 do ZIP original: `48b86175c59683f5639dd013e1708a2ef64648ede7771bf91302d7d40f000c68`. O arquivo original e os resultados anteriores permanecem preservados.*
+
 <a id="sec-5-7"></a>
 ### 5.7. Limitações e situação atual da Proposta 2
+
+**Nova camada cadastral executada na Area1:** o traçado aéreo da BDGD/ANEEL-RGE foi obtido, recortado e sobreposto aos postes e às árvores previstas acima de 6 m ([seção 5.6.2](#sec-5-6-2)). As divergências entre cadastros foram preservadas e quantificadas; a geometria horizontal não resolve as pendências de altura dos cabos, folga tridimensional ou validação de risco.
 
 **O que foi efetivamente feito:** índices geométricos, amostragem de **257** alturas modeladas Meta/WRI, comparação de **onze famílias** com controles, análises históricas de distância a postes e, na **Candangolândia**, organização de **10 árvores**, mapa, coordenadas, previsões CHMv2/ETH 2020, transcrição dos cálculos manuais fornecidos e comparação descritiva pareada. A etapa atual também aplicou o CHMv2 máximo em 5 m às máscaras de árvores da Proposta 1 nas **quatro regiões**, produziu as três classes de porte, mapas comparativos RGB/classificação, tabelas, GeoTIFFs, GeoPackages e verificações; na Area1, foi realizada triagem por proximidade aos postes.
 
@@ -818,6 +866,7 @@ Os **ortomosaicos de grande volume e os arquivos privados** da Area1 não estão
 | Comparação Meta/WRI × ETH nos mesmos pontos | [Análise dos 139 pares](docs/v3_alturas_publicas/v3_meta_eth_comparacao_257.md) |
 | Porte nas quatro regiões e RGB/classificação lado a lado | [Mapas e resultados](#sec-5-3-1) |
 | Area1 — postes e árvores com CHMv2 máximo em 5 m >6 m | [Mapa e arquivos](#sec-5-6-1) |
+| Area1 — rede aérea cadastral ANEEL/RGE, postes e árvores >6 m | [Mapa geral, detalhe e dados](#sec-5-6-2) |
 | Quantidades, áreas e auditorias do porte | [Relatório das quatro regiões](docs/proposta2_porte_quatro_regioes/relatorio_quatro_regioes_porte.md) |
 | Documentação histórica integral | [README anterior](README_versao_outubro.md) |
 | Histórico de cinco imagens | [README técnico da validação externa](experimentos/validacao_externa_regioes/README.md) |

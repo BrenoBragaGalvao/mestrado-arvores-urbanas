@@ -1,0 +1,241 @@
+{
+  "regiao": "Area1 — Caxias do Sul",
+  "rede_data_base": "2025-12-31",
+  "fonte_rede": "ANEEL/BDGD — RGE, código 396",
+  "item_arcgis": "19380ec7194a49409c429a149e2c50be",
+  "nome_arquivo": "RGE_396_2025-12-31_V11_20260821-0032.gdb.zip",
+  "base_interna": [
+    {
+      "DIST": 396,
+      "DAT_INC": "01/01/2025",
+      "DAT_FNL": "31/12/2025",
+      "DAT_EXT": "01/01/2026",
+      "DESCR": ""
+    }
+  ],
+  "por_camada": [
+    {
+      "camada": "SSDBT",
+      "n_trechos_recortados": 7833,
+      "comprimento_km": 193.64103446885164,
+      "n_aereos": 7766,
+      "n_subterraneos": 67,
+      "n_tipo_nao_identificado": 0,
+      "TIP_INST_contagens": {
+        "RD_AER_URB": 7766,
+        "RD_SUBT_URB": 67
+      }
+    },
+    {
+      "camada": "SSDMT",
+      "n_trechos_recortados": 5533,
+      "comprimento_km": 135.50991103574674,
+      "n_aereos": 5051,
+      "n_subterraneos": 482,
+      "n_tipo_nao_identificado": 0,
+      "TIP_INST_contagens": {
+        "RD_AER_URB": 5051,
+        "RD_SUBT_URB": 482
+      }
+    },
+    {
+      "camada": "SSDAT",
+      "n_trechos_recortados": 76,
+      "comprimento_km": 5.809614683645839,
+      "n_aereos": 76,
+      "n_subterraneos": 0,
+      "n_tipo_nao_identificado": 0,
+      "TIP_INST_contagens": {
+        "LD_AER_AT": 76
+      }
+    }
+  ],
+  "total_trechos_no_enquadramento": 13442,
+  "total_trechos_aereos": 12893,
+  "total_trechos_demais_tipos": 549,
+  "comprimento_cadastral_total_km": 334.9605601882442,
+  "segmentos_arvores_preservados": 13987,
+  "postes_originais_preservados": 7722,
+  "postes_mesmo_COD_ID_BDGD2025_n": 7427,
+  "postes_sem_mesmo_COD_ID_BDGD2025_n": 295,
+  "diferenca_posicao_postes_mesmo_ID_mediana_m": 0.0,
+  "diferenca_posicao_postes_mesmo_ID_max_m": 33.3931031749575,
+  "postes_com_ID_em_extremidades_de_trechos": 7364,
+  "trechos_contexto_com_ambas_extremidades_nos_postes_originais": 8989,
+  "postes_distancia_2D_ate1m_do_tracado_n": 7156,
+  "postes_distancia_2D_ate5m_do_tracado_n": 7648,
+  "geometria_rede_inferida_de_vizinhos": false,
+  "geometria_cadastral_horizontal": true,
+  "geometria_3d_cabos_disponivel": false,
+  "altura_cabos_calculada": false,
+  "risco_eletrico_validado": false,
+  "coordenadas_postes_originais_alteradas": false,
+  "alturas_CHMv2_alteradas": false,
+  "arvores_filtradas_por_distancia": false,
+  "fontes_info": {
+    "SSDBT": {
+      "n_total_fonte": 1245627,
+      "crs_original": "EPSG:4674",
+      "campos": [
+        "COD_ID",
+        "PN_CON_1",
+        "PN_CON_2",
+        "UNI_TR_MT",
+        "CTMT",
+        "CT_COD_OP",
+        "UNI_TR_AT",
+        "SUB",
+        "CONJ",
+        "ARE_LOC",
+        "FAS_CON",
+        "DIST",
+        "PAC_1",
+        "PAC_2",
+        "TIP_INST",
+        "TIP_CND",
+        "POS",
+        "ODI",
+        "TI",
+        "CM",
+        "SITCONT",
+        "COMP",
+        "DESCR",
+        "Shape_Length"
+      ],
+      "n_contexto100m": 8632,
+      "COD_ID_duplicados_contexto": 0
+    },
+    "SSDMT": {
+      "n_total_fonte": 1600034,
+      "crs_original": "EPSG:4674",
+      "campos": [
+        "COD_ID",
+        "PN_CON_1",
+        "PN_CON_2",
+        "CTMT",
+        "CT_COD_OP",
+        "UNI_TR_AT",
+        "SUB",
+        "CONJ",
+        "ARE_LOC",
+        "DIST",
+        "PAC_1",
+        "PAC_2",
+        "FAS_CON",
+        "TIP_INST",
+        "TIP_CND",
+        "POS",
+        "ODI",
+        "TI",
+        "CM",
+        "SITCONT",
+        "COMP",
+        "DESCR",
+        "Shape_Length"
+      ],
+      "n_contexto100m": 6269,
+      "COD_ID_duplicados_contexto": 0
+    },
+    "SSDAT": {
+      "n_total_fonte": 19233,
+      "crs_original": "EPSG:4674",
+      "campos": [
+        "COD_ID",
+        "PN_CON_1",
+        "PN_CON_2",
+        "CTAT",
+        "CT_COD_OP",
+        "CONJ",
+        "ARE_LOC",
+        "DIST",
+        "PAC_1",
+        "PAC_2",
+        "FAS_CON",
+        "TIP_INST",
+        "TIP_CND",
+        "POS",
+        "ODI",
+        "TI",
+        "CM",
+        "SITCONT",
+        "COMP",
+        "DESCR",
+        "Shape_Length"
+      ],
+      "n_contexto100m": 79,
+      "COD_ID_duplicados_contexto": 0
+    },
+    "PONNOT": {
+      "n_total_fonte": 2289890,
+      "crs_original": "EPSG:4674",
+      "campos": [
+        "COD_ID",
+        "DIST",
+        "TIP_PN",
+        "TIP_INST",
+        "POS",
+        "ESTR",
+        "MAT",
+        "ESF",
+        "ALT",
+        "ARE_LOC",
+        "CONJ",
+        "MUN",
+        "ODI",
+        "TI",
+        "CM",
+        "TUC",
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "UAR",
+        "SITCONT",
+        "DESCR"
+      ],
+      "n_contexto100m": 10418,
+      "COD_ID_duplicados_contexto": 0
+    }
+  },
+  "publicacao_licenca_BDGD": "ODbL, conforme catálogo oficial ANEEL; atribuição ANEEL/RGE",
+  "fonte_catalogo_licenca": "https://dadosabertos.aneel.gov.br/dataset/base-de-dados-geografica-da-distribuidora-bdgd",
+  "postes_distancia_2d_ate1m_rede_aerea_n": 7138,
+  "postes_distancia_2d_ate5m_rede_aerea_n": 7628,
+  "postes_mesmo_ID_diferenca_ate001m_n": 7317,
+  "postes_mesmo_ID_diferenca_maior1m_n": 109,
+  "postes_mesmo_ID_diferenca_maior5m_n": 88,
+  "SITCONT_rede_aerea_contagens": {
+    "AT1": 12708,
+    "0": 185
+  },
+  "comprimento_interpretacao": "Soma das geometrias dos trechos, sem eliminar sobreposições entre circuitos ou níveis de tensão; não extensão única de corredores",
+  "fonte_zip": {
+    "item_id": "19380ec7194a49409c429a149e2c50be",
+    "titulo": "RGE_396_2025-12-31_V11_20260821-0032",
+    "owner": "aneel_aneel",
+    "data_base_indicada_titulo": "2025-12-31",
+    "url_metadados": "https://www.arcgis.com/sharing/rest/content/items/19380ec7194a49409c429a149e2c50be?f=pjson",
+    "url_dados": "https://www.arcgis.com/sharing/rest/content/items/19380ec7194a49409c429a149e2c50be/data",
+    "nome_arquivo": "RGE_396_2025-12-31_V11_20260821-0032.gdb.zip",
+    "bytes": 920692886,
+    "sha256": "48b86175c59683f5639dd013e1708a2ef64648ede7771bf91302d7d40f000c68",
+    "provedor": "ANEEL — BDGD, arquivo da distribuidora RGE, código 396",
+    "nenhuma_ligacao_inferida_de_vizinhos": true
+  },
+  "imagens_publicadas": [
+    {
+      "repo_path": "docs/proposta2_rede_cadastral_area1/area1_rede_aerea_geral.webp",
+      "bytes": 722706,
+      "git_blob_sha": "8c9e1f015b32ea8ddb05baf8ffa16c4fc01c47f8",
+      "sha256": "4682907a318d4eb350e710abb152407297aa4cdcf640a696f54ee16ded9860d1"
+    },
+    {
+      "repo_path": "docs/proposta2_rede_cadastral_area1/area1_rede_aerea_detalhe_central.webp",
+      "bytes": 433152,
+      "git_blob_sha": "337c31176c18174ed240d3354748f1dfffc87fb7",
+      "sha256": "bec07cb373f3862fe367eefba540407e5ef89c894fccaa30a4894eaa6d9762e1"
+    }
+  ]
+}
