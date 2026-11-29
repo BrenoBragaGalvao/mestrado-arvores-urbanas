@@ -3,8 +3,8 @@
 **Pesquisador:** Breno Braga Galvão  
 **Área de treinamento:** Area1, Caxias do Sul (RS)  
 **Repositório:** `BrenoBragaGalvao/mestrado-arvores-urbanas`  
-**Documento:** apresentação científica do projeto — branch `feature/validacao-geografica-externa`  
-**Atualização documental:** 28 de novembro de 2026
+**Documento:** apresentação científica do projeto — branch principal `main`  
+**Atualização documental:** 29 de novembro de 2026
 
 <a id="resumo"></a>
 ## Resumo executivo
@@ -1077,5 +1077,5 @@ Por exemplo, na **árvore 1**, a Meta indica **16 m no pixel e 17 m no raio de 5
 
 **Arquivos preservados:** os experimentos e códigos originais permanecem no repositório; as tabelas acima são documentação histórica. O gráfico de 30 avaliações e o fluxograma principal representam os **resultados e o escopo atualmente adotados**.
 
-**Situação de publicação:** esta revisão se aplica exclusivamente à branch `feature/validacao-geografica-externa`. Não altera a `main`, não executa merge do PR #6 e não atualiza automaticamente o portal hospedado na pasta `docs`. A Proposta 2 incorpora **dez árvores CAN e comparação HeightCzech/CHMv2/ETH 2020**, além de **quatro mapas de porte com RGB original e classificação lado a lado**. As estimativas históricas e os resultados da Proposta 1 permanecem preservados; a validação independente das três faixas de altura continua pendente.
+**Situação de publicação:** a versão consolidada está na branch **`main`**. O PR #6 foi mesclado, a branch de desenvolvimento foi encerrada e o **Atlas Urbano público** é publicado pelo GitHub Pages a partir da pasta `docs` da `main`. A Proposta 2 incorpora **dez árvores CAN e comparação HeightCzech/CHMv2/ETH 2020**, além de **quatro mapas de porte com RGB original e classificação lado a lado**. As estimativas históricas e os resultados da Proposta 1 permanecem preservados; a validação independente das três faixas de altura continua pendente.
 
