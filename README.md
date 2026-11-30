@@ -802,6 +802,32 @@ Na Area1, em Caxias do Sul, **2.258 dos 13.987 segmentos classificados como árv
 
 A Regressão Logística da Proposta 1 identificou os segmentos de árvore. Para estimar a altura, usamos o maior valor do Meta/WRI CHMv2 em um raio de **5 m** do ponto representativo de cada segmento. Para avaliar a proximidade, calculamos a menor distância horizontal entre **o polígono do segmento e o traçado aéreo** em SIRGAS 2000 / UTM 22S. Adotamos **3 m** como critério exploratório para selecionar locais de vistoria.
 
+**Como funciona a triagem: duas classificações sucessivas**
+
+**Etapa 1 — Classificação pelo porte.** Para os segmentos previstos como árvore pela Regressão Logística, define-se a altura (H) pelo máximo do CHMv2 em um raio de 5 m do ponto representativo.
+
+| Classe | Altura estimada | Cor |
+| --- | --- | --- |
+| P1 — Baixo | 0 < H < 3 m | 🟡 Amarelo |
+| P2 — Intermediário | 3 ≤ H ≤ 6 m | 🟢 Verde |
+| P3 — Alto | H > 6 m | 🔴 Vermelho |
+
+Alturas iguais a zero ou sem dados permanecem sem classe de porte.
+
+**Etapa 2 — Triagem junto à rede aérea.** Somente os segmentos P3 (H > 6 m) entram nesta etapa. Calcula-se a distância horizontal mínima (d) entre o polígono do segmento e o traçado aéreo cadastrado (BDGD/ANEEL/RGE).
+
+| Categoria | Critério | Cor no mapa de triagem |
+| --- | --- | --- |
+| Interseção em planta | d = 0 m: toca ou cruza o traçado na vista superior | 🔴 Vermelho |
+| Proximidade lateral | 0 < d ≤ 3 m | 🟠 Amarelo-alaranjado |
+| Fora da triagem | d > 3 m | Não destacado |
+
+As cores da segunda etapa representam proximidade, não porte: um segmento amarelo-alaranjado nesta etapa continua sendo P3. O resultado orienta vistorias e não comprova contato físico ou risco elétrico.
+
+![Esquema ilustrativo das quatro operações da triagem junto à rede aérea](docs/proposta2_rede_cadastral_area1/triagem_espacial_rede_eletrica.webp)
+
+*Figura — Esquema didático da triagem, elaborado com auxílio de IA. A figura original foi preservada conforme solicitado; para a classificação efetivamente adotada, vale a tabela acima: H = 3 m pertence a P2 e P1 é amarelo, P2 verde e P3 vermelho. Os desenhos são esquemáticos, não mapas de medição.*
+
 | Classe no mapa | Distância horizontal ao traçado aéreo | Segmentos |
 | --- | --- | ---: |
 | 🔴 **Interseção em planta** | 0 m. O polígono toca ou cruza o traçado na vista de cima. | 1.533 |
