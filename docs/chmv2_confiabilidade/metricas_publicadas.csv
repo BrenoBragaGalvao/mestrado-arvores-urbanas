@@ -1,0 +1,5 @@
+referencia,mae_m,rmse_m,r2,bias_m
+SatLidar_v2,3.0,,0.86,0.0
+NAIP_3DEP,1.4,,0.93,
+GEDI,3.1,6.4,0.70,
+ICESat_2,2.9,5.63,0.60,

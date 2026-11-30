@@ -585,6 +585,68 @@ python3 docs/proposta2_candangolandia/comparar_alturas_manuais.py
 
 **Situação atual:** seleção, mapa, dez valores manuais e comparação descritiva estão documentados. A **validação independente de altura real continua dependente da qualificação do método e da referência de campo**. As três faixas de altura já foram aplicadas aos mapas das quatro regiões ([seção 5.3.1](#sec-5-3-1)); sua validação de campo, especialmente abaixo de 6 m, permanece pendente. Altura isolada ou distância 2D a postes não demonstra risco elétrico.
 
+
+#### Fundamentação científica e avaliação da confiabilidade do CHMv2
+
+O CHMv2 (Canopy Height Map version 2), da Meta/WRI, anunciado em 10/03/2026, estima alturas por imagens ópticas com DINOv3 supervisionado por mapas LiDAR aerotransportados (ALS). O produto global tem resolução nominal de aproximadamente 1 m (1,2 m no equador; varia com a latitude) e valores em metros inteiros. Resolução horizontal não é exatidão vertical. Brandt et al. (2026), Scientific Data 13:1613, publicaram a validação técnica em 28/07/2026.
+
+A versão 2 foi confirmada documentalmente nos scripts de extração de 600/2010 pontos, que consultam `forests/v2/global/dinov3_global_chm_v2_ml3/chm/`, e no registro `docs/v3_alturas_publicas/v3_meta_chmv2_resumo.json` (quadkey 2103121330, EPSG:3857, uint8, consulta de 02/11/2026). O relatório de reprodução da Proposta 2 documenta o máximo entre centros de pixels nativos em raio métrico de 5 m. Trata-se de confirmação de procedência por código e registros, não de nova auditoria integral dos GeoTIFFs originais.
+
+**Evolução no SatLidar v2 (Tabela 3)**
+
+| Indicador | CHMv1 | CHMv2 |
+| --- | --- | --- |
+| Resolução nominal | 1 m | 1 m |
+| R² por blocos | 0,53 | 0,86 |
+| MAE (m) | 4,30 | 3,00 |
+| Viés (m) | 2,60 | 0,00 |
+
+**Avaliações publicadas do CHMv2 (Tabela 3 e comparação orbital)**
+
+| Referência | MAE (m) | RMSE (m) | R² | Viés (m) |
+| --- | --- | --- | --- | --- |
+| SatLidar v2 | 3,00 | — | 0,86 | 0,00 |
+| NAIP-3DEP | 1,40 | — | 0,93 | — |
+| GEDI | 3,10 | 6,40 | 0,70 | — |
+| ICESat-2 | 2,90 | 5,63 | 0,60 | — |
+
+**Produtos globais — SatLidar v2 (Tabela 2)**
+
+| Produto | Resolução nominal | MAE (m) |
+| --- | --- | --- |
+| CHMv2 | 1 m | 3,00 |
+| CHMv1 | 1 m | 4,30 |
+| Potapov et al. | 30 m | 4,90 |
+| Pauls et al. | 10 m | 7,50 |
+| ETH/Lang et al. | 10 m | 8,40 |
+
+**Candangolândia — dez estimativas HeightCzech (resultados preservados)**
+
+| Método | MAE (m) | RMSE (m) | Viés (m) |
+| --- | --- | --- | --- |
+| CHMv2 original (série histórica) | 1,80 | 2,50 | −1,56 |
+| CHMv2 pixel nativo (auditoria posterior) | 2,06 | 2,69 | −1,96 |
+| CHMv2 máximo em 5 m | 1,60 | 1,99 | +0,14 |
+| ETH 2020 | 2,76 | 3,32 | −1,26 |
+
+— = não informado nas tabelas/seção citadas. SatLidar v2 e NAIP-3DEP comparam estimativas com CHMs derivados de ALS; NAIP-3DEP cobre os EUA contíguos e utiliza imagens aéreas. O R² da Tabela 3 usa blocos de 50 × 50 pixels, não acertos por árvore. GEDI (37 milhões de observações) e ICESat-2 (11 milhões) comparam RH98 com o percentil 98 do CHMv2 em raios de 12 m e 7 m, respectivamente, após filtros; 66% e 78% das amostras foram excluídas. Os autores zeraram a referência em classes urbanas, solo exposto e água: esse teste global não valida diretamente árvores urbanas. As datas das imagens, a geometria de aquisição e o alinhamento também afetam a qualidade. O viés 0,0 m é arredondado e não implica ausência de erros.
+
+![Comparação de MAE](docs/chmv2_confiabilidade/chmv2_mae_satlidar.svg)
+
+![Comparação de MAE](docs/chmv2_confiabilidade/chmv2_mae_candangolandia.svg)
+
+O MAE do CHMv2 no SatLidar v2 diminuiu 30,2% em relação ao CHMv1. O CHMv2 teve menor MAE entre os produtos comparados nessa referência ALS; a comparação local também favorece o CHMv2 máximo em 5 m perante ETH 2020, sem estabelecer superioridade universal. A série histórica de 1,80 m foi preservada; a consulta posterior ao pixel nativo (MAE 2,06 m) está documentada no relatório de reprodução e não deve ser confundida com ela. Não se recalcularam alturas nem métricas.
+
+Para eᵢ = Ĥᵢ − Hᵢ, MAE = Σ|eᵢ|/n, RMSE = √(Σeᵢ²/n), viés = Σeᵢ/n; R² = 1 − Σeᵢ²/Σ(Hᵢ − H̄)², na escala de avaliação especificada. Ĥ é a altura estimada, H é a referência e n é o número de observações. Exatidão é proximidade à referência; precisão metrológica é repetibilidade (não demonstrada por um MAE ou viés isolado). Acurácia de classificação = (VP+VN)/n e precisão de classe = VP/(VP+FP); F1-macro e AUC-ROC medem classificação/discriminação, não erro vertical.
+
+Tolan et al. (2024), para CHMv1, relataram RMSE 4,25 m e viés +0,72 m perante dados do Inventário Florestal Nacional no Espírito Santo. Alonzo e Corton (2026) avaliaram a cobertura arbórea (não altura vertical) da versão de 2024 em 15 cidades: acurácia geral 86,2% e balanceada 79,7%. Dong et al. (2025) documentaram limitações de produtos de altura em ambientes construídos, incluindo viés em copas baixas e altas. Não são validações do CHMv2.
+
+Na Proposta 1, CHMv2 fornece pseudo-rótulos externos (não referência humana); na Proposta 2, fornece alturas modeladas, alvo dos testes alométricos e porte para triagem horizontal. O máximo de 5 m é uma operação nossa, não um algoritmo de extração validado pela Meta. As dez referências HeightCzech são dirigidas, sem incerteza instrumental quantificada, todas acima de 6 m. O máximo pode incluir copa vizinha, e erros podem alterar as classes próximas a 3 e 6 m. Não comprova contato ou risco elétrico. As magnitudes dos erros globais e locais não são diretamente comparáveis. Não foi localizada validação independente específica do CHMv2 para nossos recortes e método de 5 m.
+
+**Fontes:** [Brandt et al. (2026) — artigo final](https://doi.org/10.1038/s41597-026-07882-0) · [Meta — anúncio de 10/03/2026](https://ai.meta.com/blog/world-resources-institute-dino-canopy-height-maps-v2/) · [AWS — catálogo oficial CHMv2](https://registry.opendata.aws/dataforgood-fb-forestsv2/) · [Tolan et al. (2024)](https://doi.org/10.1016/j.rse.2023.113888) · [Alonzo e Corton (2026)](https://doi.org/10.1016/j.ufug.2026.129503) · [Dong et al. (2025)](https://doi.org/10.1016/j.jag.2025.104791).
+
+[Relatório de reprodução da Proposta 2](https://drive.google.com/file/d/1V2MypHObQYTqFXdxC9nOtJLVAs9s_1X_/view).
+
 <a id="sec-5-3"></a>
 ### 5.3. Estimativas de altura pelo Meta/WRI CHMv2
 
