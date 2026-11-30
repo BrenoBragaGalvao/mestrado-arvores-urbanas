@@ -187,6 +187,8 @@ O `postes.gpkg` contém **pontos de postes** da Area1, utilizados no estudo hist
 <a id="sec-3"></a>
 ## 3. Visão geral da metodologia
 
+**Métricas de avaliação: classificação e regressão.** A Proposta 1 resolve um problema de classificação binária (árvore ou gramínea), apesar do nome Regressão Logística; avalia-se a decisão com acurácia, precisão, revocação e F1-macro, e a discriminação com AUC-ROC. A Proposta 2 avalia estimativas quantitativas de altura (em metros), incluindo regressões alométricas e produtos de dossel, com MAE, RMSE e viés; o R² complementa a comparação exploratória das dez árvores. As definições e resultados estão nas seções 4.7 e 5.2.
+
 <a id="sec-3-1"></a>
 ### 3.1. Fluxograma completo da pesquisa
 
@@ -561,11 +563,13 @@ A [ficha inicial de 12 candidatos CAND](experimentos/proposta2_candangolandia/po
 
 Foram comparados os **mesmos dez registros pareados**, sem treinamento, calibração ou alteração de coordenadas. A diferença assinada é **altura do modelo − altura manual informada**; valor positivo indica previsão acima do cálculo manual. MAE é a média das diferenças absolutas; RMSE é a raiz da média das diferenças quadráticas; viés é a média das diferenças assinadas.
 
-| Método | Erro absoluto médio | RMSE | Viés |
-|---|---:|---:|---:|
-| CHMv2 original | 1,80 m | 2,50 m | −1,56 m |
-| **CHMv2 máximo em 5 m** | **1,60 m** | **1,99 m** | **+0,14 m** |
-| ETH 2020 | 2,76 m | 3,32 m | −1,26 m |
+| Método | MAE | RMSE | Viés | R² |
+|---|---:|---:|---:|---:|
+| CHMv2 original (série histórica) | 1,80 m | 2,50 m | −1,56 m | 0,6875 |
+| **CHMv2 máximo em 5 m** | **1,60 m** | **1,99 m** | **+0,14 m** | **0,8014** |
+| ETH 2020 | 2,76 m | 3,32 m | −1,26 m | 0,4496 |
+
+O R² exploratório foi calculado nas mesmas dez referências HeightCzech, sem ajuste dos estimadores, por 1 − SSE/SST (SST = 200,104 m²). Não é porcentagem de acertos nem validação independente: a própria amostra orientou a escolha do máximo de 5 m. [Dados pareados e cálculo reproduzível](docs/proposta2_candangolandia/r2_exploratorio_10_can.csv) · [Script](docs/proposta2_candangolandia/calcular_r2_exploratorio.py).
 
 **Extração máxima em 5 m.** Por solicitação do pesquisador, foi acrescentada a maior altura CHMv2 entre centros de pixels nativos a até **5 m da coordenada original**, com distância calculada em projeção UTM local. Essa nova série complementa a consulta original, preservando as dez coordenadas, os valores históricos e as estimativas manuais. O máximo pode corresponder a uma copa vizinha; a redução de zeros não comprova, isoladamente, maior exatidão individual.
 
@@ -624,12 +628,7 @@ Na Candangolândia, conferiu-se adicionalmente o notebook original, o JSON de me
 
 **Candangolândia — dez estimativas HeightCzech (resultados preservados)**
 
-| Método | MAE (m) | RMSE (m) | Viés (m) |
-| --- | --- | --- | --- |
-| CHMv2 original (série histórica) | 1,80 | 2,50 | −1,56 |
-| CHMv2 pixel nativo (auditoria posterior) | 2,06 | 2,69 | −1,96 |
-| CHMv2 máximo em 5 m | 1,60 | 1,99 | +0,14 |
-| ETH 2020 | 2,76 | 3,32 | −1,26 |
+Os resultados locais completos (MAE, RMSE, viés e R² exploratório) estão na tabela da seção 5.2.3, acima. A consulta posterior ao pixel nativo (auditoria) teve MAE 2,06 m, RMSE 2,69 m e viés −1,96 m; não foi incluída no novo cálculo de R², restrito às três séries pareadas disponíveis no CSV.
 
 — = não informado nas tabelas/seção citadas. SatLidar v2 e NAIP-3DEP comparam estimativas com CHMs derivados de ALS; NAIP-3DEP cobre os EUA contíguos e utiliza imagens aéreas. O R² da Tabela 3 usa blocos de 50 × 50 pixels, não acertos por árvore. GEDI (37 milhões de observações) e ICESat-2 (11 milhões) comparam RH98 com o percentil 98 do CHMv2 em raios de 12 m e 7 m, respectivamente, após filtros; 66% e 78% das amostras foram excluídas. Os autores zeraram a referência em classes urbanas, solo exposto e água: esse teste global não valida diretamente árvores urbanas. As datas das imagens, a geometria de aquisição e o alinhamento também afetam a qualidade. O viés 0,0 m é arredondado e não implica ausência de erros.
 
