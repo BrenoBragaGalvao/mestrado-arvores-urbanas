@@ -386,6 +386,58 @@ Nas duas classes deste experimento, uma **matriz de confusão** compara a classe
 
 As duas tabelas acima representam **cada conjunto externo original de pontos elegíveis avaliado pelo modelo congelado**, e **não** os novos modelos locais nem a matriz média das 30 reamostragens. Somar as matrizes de divisões/reamostragens repetidas seria contar os mesmos objetos várias vezes; não fazemos essa interpretação. **Não é possível atualizar essas contagens usando apenas médias e desvios-padrão de F1**: seriam necessárias as previsões individuais fora do treino dos novos modelos, sem duplicação de objetos.
 
+#### Curvas ROC e AUC-ROC — experimento de transferência geográfica
+
+O F1 de uma classe é a média harmônica da precisão e da revocação: $P=VP/(VP+FP)$, $R=VP/(VP+FN)$ e $F1=2PR/(P+R)$. O F1-macro é $(F1_{\mathrm{árvore}}+F1_{\mathrm{gramínea}})/2$, dando peso igual às classes. VP, FP, FN e VN são verdadeiros positivos, falsos positivos, falsos negativos e verdadeiros negativos, respectivamente.
+
+A curva ROC utiliza as probabilidades de árvore obtidas com `predict_proba()` da Regressão Logística (HSV + Canny + NDVI, $C=0,1$). A cada limiar, a taxa de verdadeiros positivos é $TPR=VP/(VP+FN)$ (sensibilidade) e a taxa de falsos positivos é $FPR=FP/(FP+VN)$ (1 − especificidade). A ROC representa TPR em função de FPR. A área sob essa curva (AUC-ROC) mede a capacidade de ordenar uma referência positiva acima de uma negativa (empates contam meio); 0,5 indica discriminação equivalente à aleatória e 1 indica ordenação perfeita. A AUC-ROC não é acurácia, que corresponde a $(VP+VN)/(VP+VN+FP+FN)$. O F1-macro usa a decisão no limiar adotado (0,5); a AUC avalia o conjunto de limiares, sendo complementar.
+
+| Região | Segmentos/pontos únicos | F1-macro | AUC-ROC |
+|---|---:|---:|---:|
+| Área 1 — Caxias do Sul | 505 | 0,8421 | 0,9133 |
+| Sagrada Família | 179 | 0,7597 | 0,8345 |
+| Lomba Grande | 183 | 0,7785 | 0,8924 |
+| Cristo Rei | 181 | 0,8042 | 0,8374 |
+
+Na Área 1, os valores são médias de 30 divisões com retreinamento, blocos de 500 m e embargo geométrico de 25 m (505 segmentos únicos na base; média de 107,4 por teste). Nas três regiões externas, os indicadores são agregados nos pontos elegíveis (179, 183 e 181), com o classificador e o padronizador congelados após o treino na Área 1. Não são médias das 30 reamostragens externas nem resultados de treinamento regional. A referência externa é o pseudo-rótulo CHMv2, não uma anotação humana independente.
+
+![Curvas ROC reais da regressão logística nas quatro regiões](docs/roc_proposta1/roc_comparativa.png)
+
+*Faixa azul: média da TPR ± 1 desvio-padrão amostral, truncada a [0,1], nas 30 divisões da Área 1. A AUC indicada é a média das AUCs por divisão, não a área recalculada da curva média interpolada. A diagonal representa um classificador aleatório.*
+
+| AUC-ROC — Área 1, 30 divisões | Resultado |
+|---|---:|
+| Média | 0,9133 |
+| Desvio-padrão amostral | 0,0272 |
+| Mínimo | 0,8575 |
+| Máximo | 0,9653 |
+
+A Área 1 teve a maior AUC-ROC (0,9133); Lomba Grande liderou entre as regiões externas (0,8924), enquanto Cristo Rei teve o maior F1-macro externo (0,8042) da regressão logística. Todas as AUCs superaram 0,80. Esses valores descrevem a discriminação perante os respectivos rótulos; não demonstram superioridade estatística entre áreas nem acurácia de campo. A AUC pode superar numericamente o F1-macro porque mede ordenação em todos os limiares, e não os acertos ou o equilíbrio de precisão e revocação em um limiar fixo.
+
+<details>
+<summary>Curvas ROC individuais das quatro regiões</summary>
+
+**Área 1**
+
+![Curva ROC — Área 1](docs/roc_proposta1/roc_area1.png)
+
+**Sagrada Família**
+
+![Curva ROC — Sagrada Família](docs/roc_proposta1/roc_sagrada_familia_caxias.png)
+
+**Lomba Grande**
+
+![Curva ROC — Lomba Grande](docs/roc_proposta1/roc_lomba_grande_novo_hamburgo.png)
+
+**Cristo Rei**
+
+![Curva ROC — Cristo Rei](docs/roc_proposta1/roc_cristo_rei_sao_leopoldo.png)
+
+</details>
+
+[PDF vetorial das cinco curvas](docs/roc_proposta1/curvas_ROC_todas.pdf) · [CSV-resumo](docs/roc_proposta1/resumo_metricas.csv) · [30 divisões da Área 1](docs/roc_proposta1/area1_30_divisoes.csv) · [Pacote original com probabilidades e dados das curvas](docs/roc_proposta1/ROC_Proposta1_resultados.zip).
+
+
 <a id="sec-4-8"></a>
 ### 4.8. Discussão da transferência geográfica
 
