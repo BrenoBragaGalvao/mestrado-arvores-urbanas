@@ -4,7 +4,7 @@
 **Área de treinamento:** Area1, Caxias do Sul (RS)  
 **Repositório:** `BrenoBragaGalvao/mestrado-arvores-urbanas`  
 **Documento:** apresentação científica do projeto — branch principal `main`  
-**Atualização documental:** 29 de novembro de 2026
+**Atualização documental:** 30 de novembro de 2026
 
 <a id="resumo"></a>
 ## Resumo executivo
@@ -591,6 +591,8 @@ python3 docs/proposta2_candangolandia/comparar_alturas_manuais.py
 O CHMv2 (Canopy Height Map version 2), da Meta/WRI, anunciado em 10/03/2026, estima alturas por imagens ópticas com DINOv3 supervisionado por mapas LiDAR aerotransportados (ALS). O produto global tem resolução nominal de aproximadamente 1 m (1,2 m no equador; varia com a latitude) e valores em metros inteiros. Resolução horizontal não é exatidão vertical. Brandt et al. (2026), Scientific Data 13:1613, publicaram a validação técnica em 28/07/2026.
 
 A versão 2 foi confirmada documentalmente nos scripts de extração de 600/2010 pontos, que consultam `forests/v2/global/dinov3_global_chm_v2_ml3/chm/`, e no registro `docs/v3_alturas_publicas/v3_meta_chmv2_resumo.json` (quadkey 2103121330, EPSG:3857, uint8, consulta de 02/11/2026). O relatório de reprodução da Proposta 2 documenta o máximo entre centros de pixels nativos em raio métrico de 5 m. Trata-se de confirmação de procedência por código e registros, não de nova auditoria integral dos GeoTIFFs originais.
+
+Na Candangolândia, conferiu-se adicionalmente o notebook original, o JSON de metadados da fonte (quadkey 2101312313, caminho oficial v2, EPSG:3857, uint8) e o GeoTIFF derivado `chmv2_candangolandia_600m.tif` (532 × 529 pixels, EPSG:3857, espaçamento de grade projetado de 1,1943286 m; float32, NoData −9999; tags Meta/WRI CHMv2, altura prevista em metros). A auditoria de 28/11/2026 registra 40 consultas verificadas por máscara independente sem divergência e MAE de 1,60 m no máximo de 5 m. Isso confirma a procedência documental e a coerência do recorte, não a exatidão vertical de todos os pixels nem a identidade de cada copa.
 
 **Evolução no SatLidar v2 (Tabela 3)**
 
