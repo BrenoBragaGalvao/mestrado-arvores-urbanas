@@ -16,29 +16,31 @@ Esta pesquisa investiga como imagens de sensoriamento remoto podem contribuir pa
 | **🌳 Proposta 1 — Identificação de árvores e gramíneas** | Um classificador treinado em uma única área consegue discriminar essas duas classes e apresentar concordância com referências automáticas em outras regiões? | **Fase experimental computacional concluída e reproduzida**; validação visual humana independente **pendente** |
 | **⚡ Proposta 2 — Porte e proximidade com a rede elétrica** | Que segmentos previstos como árvore têm porte alto e ficam a até 3 m do traçado aéreo? | Dez estimativas de campo na Candangolândia orientaram a escolha do CHMv2 máximo em 5 m. O porte e a proximidade horizontal foram mapeados nas quatro imagens. A folga até os condutores depende de vistoria. |
 
-Na **Proposta 1**, utilizamos o **Quickshift** para dividir as imagens em segmentos, processados em janelas de até **256 × 256 pixels**. Cada segmento foi analisado por meio dos atributos **HSV (componente V), Canny e NDVI**. No **experimento principal de transferência**, a Regressão Logística foi treinada exclusivamente com **510 pontos originais da Area1** (505 segmentos únicos) e aplicada a **Sagrada Família, Lomba Grande e Cristo Rei**, sem novos treinamentos; foram realizadas **30 divisões espaciais na Area1** e **30 reamostragens por região externa**, com referências automáticas **CHMv2** e blocos de **500 m**. **Posteriormente**, realizamos uma análise **complementar e exploratória de ablação de atributos**, com **treinamento e teste regionais** e 30 divisões por região/configuração; os resultados locais **não substituem** os da transferência geográfica do modelo congelado.
+Na **Proposta 1**, utilizamos Quickshift, brilho HSV, Canny e NDVI. Experimento 1 — treinamento regional: 100 divisões por recorte, blocos de 500 m, cerca de 20% dos grupos reservados e embargo geométrico de 25 m. São 800 avaliações com e sem NDVI nos mesmos testes. Nas regiões externas, pseudo-rótulos também no treino. Experimento 2 — transferência geográfica: a Área 1 usa as mesmas 100 divisões internas. O modelo e o padronizador são ajustados nos 505 segmentos originais e congelados. Nas regiões externas, 100 reamostragens de blocos de 500 m com reposição, previsões fixas, sem retreinamento. As reamostragens não são independentes.
 
-![Infográfico atualizado da Proposta 1: seis etapas desde a Area1, segmentação Quickshift, 510 pontos de referência, 505 segmentos únicos, atributos HSV/Canny/NDVI, treinamento da Regressão Logística e aplicação sem novo treinamento a Sagrada Família, Lomba Grande e Cristo Rei, com 200 pontos de avaliação por região](docs/proposta1_fluxo_seis_etapas_aplicacao_externa_20261120.webp)
+### Resultados principais da Proposta 1 — 505 segmentos e 100 avaliações
 
-*Figura — Etapas do **experimento principal de transferência geográfica** da Proposta 1. Na avaliação histórica, a Area1 utiliza 30 divisões espaciais de treino/teste; as três regiões externas utilizam 30 reamostragens por região, com o modelo original congelado. O experimento complementar de treinamento regional é descrito na seção 4.6.*
+**Experimento 2 — transferência geográfica (principal)**
 
+| Região | Segmentos | Avaliações | F1-macro | DP F1 | AUC-ROC |
+| --- | --- | --- | --- | --- | --- |
+| Área 1 | 505 | 100 | 0,8503 | 0,0441 | 0,9247 |
+| Sagrada Família | 505 | 100 | 0,7392 | 0,0193 | 0,7742 |
+| Lomba Grande | 505 | 100 | 0,8180 | 0,0187 | 0,8692 |
+| Cristo Rei | 505 | 100 | 0,8012 | 0,0162 | 0,8522 |
 
-### Resultados principais da Proposta 1 — nova análise exploratória
+**Experimento 1 — treinamento regional (complementar)**
 
-**HSV + Canny + NDVI**, com **30 avaliações por região**; desvio-padrão **amostral** (`n−1`) calculado sobre os 30 F1 individuais.
+| Região | Segmentos | Avaliações | F1-macro | DP F1 | AUC-ROC |
+| --- | --- | --- | --- | --- | --- |
+| Área 1 | 505 | 100 | 0,8503 | 0,0441 | 0,9247 |
+| Sagrada Família | 505 | 100 | 0,7752 | 0,0308 | 0,8422 |
+| Lomba Grande | 505 | 100 | 0,8232 | 0,0374 | 0,8917 |
+| Cristo Rei | 505 | 100 | 0,8565 | 0,0304 | 0,9187 |
 
-| Região | F1-macro médio (n=30) | Desvio-padrão | Procedimento da **nova análise** |
-|---|---:|---:|---|
-| **Area1 — Caxias do Sul** | **0,8438** | **0,0406** | Validação espacial aninhada, seleção interna de regularização |
-| **Sagrada Família — Caxias do Sul** | **0,8552** | **0,0460** | Treino e teste regionais com CHMv2; seleção interna de regularização/balanceamento/interações |
-| **Lomba Grande — Novo Hamburgo** | **0,8108** | **0,0734** | Treino e teste regionais com CHMv2; Regressão Logística `C=0,1` |
-| **Cristo Rei — São Leopoldo** | **0,8358** | **0,0595** | Treino e teste regionais com CHMv2; Regressão Logística `C=0,1` |
+As referências externas são pseudo-rótulos CHMv2, não rótulos humanos ou de campo. A máscara ESA WorldCover ainda não foi aplicada; alturas zero podem incluir superfícies não vegetadas. A amostragem balanceada não estima a prevalência de classes na imagem inteira.
 
-> **Não confundir protocolos:** a Area1 utiliza rótulos originais e seleção aninhada; nas três outras regiões há **treinamento local com pseudo-rótulos CHMv2**, e Sagrada Família utiliza uma família de modelos mais flexível. Os quatro F1 não demonstram que o **modelo original treinado apenas na Area1** generalizou com esses índices. A antiga transferência geográfica e suas matrizes de confusão continuam documentadas na seção 4.6–4.7.
-
-**Comparação de atributos (treinamento regional exploratório):** [médias, desvios e ganho do NDVI](#sec-4-6) · [240 avaliações individuais](docs/proposta1_ablacao_regional_240_avaliacoes_20261120.csv) · [CSV-resumo](docs/proposta1_ablacao_regional_resumo_20261120.csv)
-
-
+[Resumo numérico](docs/proposta1_505_100/resumo.csv).
 
 ---
 
@@ -133,7 +135,7 @@ A fase computacional da Proposta 1 está encerrada. A Proposta 2 reúne a compar
 
 | Região | Município / estado | Função no protocolo final |
 |---|---|---|
-| **Area1** | Caxias do Sul — RS | Origem dos pontos humanos de referência, treinamento do modelo e 30 divisões espaciais internas |
+| **Area1** | Caxias do Sul — RS | Origem dos pontos humanos de referência, treinamento do modelo e 100 divisões espaciais internas; treino regional |
 | **Sagrada Família** | Caxias do Sul — RS | Avaliação externa; pontos de teste selecionados **fora da Area1 e do buffer de 25 m** |
 | **Lomba Grande** | Novo Hamburgo — RS | Avaliação externa em outra região |
 | **Cristo Rei** | São Leopoldo — RS | Avaliação externa em outra cidade |
@@ -173,18 +175,24 @@ As bandas espectrais utilizadas são: **R (Red)** – vermelho (banda 3); **G (G
 
 A diferença decorre da **associação espacial dos pontos aos segmentos e da deduplicação**: mais de um ponto pode referenciar o mesmo objeto segmentado. Os pontos originais não foram transferidos para outras cidades, nem substituídos pelos rótulos CHMv2 para treinar o modelo principal.
 
-Na avaliação externa, foram reservados **200 pontos por região** (600 ao todo). Apenas os casos com pseudo-rótulo conservador CHMv2 de árvore ou gramínea entraram no cálculo do F1: **179** em Sagrada, **183** em Lomba Grande e **181** em Cristo Rei.
+A Área 1 preserva os 510 pontos originais (257 árvores e 253 gramíneas), correspondentes a 505 segmentos únicos. Em cada recorte externo, foram sorteados 4.000 segmentos candidatos distribuídos em blocos de 250 m, sem seleção por HSV, Canny, NDVI ou previsão. O máximo CHMv2 em raio de 5 m definiu candidatos: até 0,5 m para gramínea e a partir de 5 m para árvore; alturas intermediárias e dados inválidos excluídos. O sorteio por classe completou 257 árvores e 248 gramíneas candidatas por recorte. Em Sagrada Família, excluíram-se a sobreposição com a Área 1 e o entorno de 25 m.
 
-**Como os pontos foram selecionados:** amostragem espacial cega sobre o raster de identificadores dos segmentos Quickshift, com um ponto por bloco de **250 m**, sem repetir segmentos e sem seleção direta por valores de HSV, Canny, NDVI ou pela classe prevista. Os atributos caracterizam os segmentos para classificação; não definem os pseudo-rótulos externos. A elegibilidade foi determinada pelo **máximo CHMv2 em raio de 5 m**: até 0,5 m = gramínea candidata; a partir de 5 m = árvore candidata; alturas intermediárias excluídas. Os blocos de **500 m** são usados nas reamostragens de avaliação, não na seleção inicial.
+| Região | Árvore* | Gramínea* | Total |
+| --- | --- | --- | --- |
+| Área 1 | 257 | 248 | 505 |
+| Sagrada Família | 257 | 248 | 505 |
+| Lomba Grande | 257 | 248 | 505 |
+| Cristo Rei | 257 | 248 | 505 |
 
-| Região | Reservados | Elegíveis CHMv2 | Excluídos |
-|---|---:|---:|---:|
-| Sagrada Família | 200 | 179 | 21 |
-| Lomba Grande | 200 | 183 | 17 |
-| Cristo Rei | 200 | 181 | 19 |
-| **Total** | **600** | **543** | **57** |
+*Nas externas, classes candidatas.*
 
-Os 543 pontos não são uma contagem de árvores: são referências automáticas elegíveis das duas classes; não constituem validação humana independente.
+| Região | Candidatos | Árvores candidatas | Gramíneas candidatas | Incertos |
+| --- | --- | --- | --- | --- |
+| Sagrada Família | 4.000 | 1.601 | 1.994 | 405 |
+| Lomba Grande | 4.000 | 1.535 | 2.095 | 370 |
+| Cristo Rei | 4.000 | 1.950 | 1.599 | 451 |
+
+As referências externas são pseudo-rótulos CHMv2, não rótulos humanos ou de campo. A máscara ESA WorldCover ainda não foi aplicada; alturas zero podem incluir superfícies não vegetadas. A amostragem balanceada não estima a prevalência de classes na imagem inteira.
 
 <a id="sec-2-4"></a>
 ### 2.4. Dados auxiliares: CHMv2 e postes
@@ -209,7 +217,7 @@ A máscara de árvores produzida na primeira proposta define **quais segmentos r
 
 *Figura 2 — Da imagem à rede elétrica. A máscara de árvores e a altura estimada pelo CHMv2 definem o porte dos segmentos. Os de porte alto (P3) seguem para a triagem de proximidade com a rede aérea.* [Abrir em PDF](docs/fluxograma_arvores_e_rede_fundo_branco_2026.pdf) · [Baixar a figura em PNG](docs/fluxograma_arvores_e_rede_fundo_branco_2026.png) · [Versão anterior (SVG)](docs/fluxograma_integrado.svg) · [Consultar o fluxograma histórico](docs/fluxograma_completo_da_pesquisa.png).
 
-- **Classificação.** Os 510 pontos originais (257 árvores e 253 gramíneas) correspondem a 505 segmentos únicos. A padronização precede a regressão logística (C = 0,1). O modelo ajustado na Area1 gera as máscaras de Area1, Sagrada Família, Lomba Grande e Cristo Rei. A avaliação externa exclui a Area1 e seu entorno de 25 m em Sagrada Família. Entre 600 pontos reservados nas três imagens externas, 543 têm pseudo-rótulo CHMv2 elegível. A validação com anotação humana independente segue pendente. [Protocolo de transferência](#sec-4-5) · [Ablação com treino local](#sec-4-6).
+- **Classificação.** Os 510 pontos originais (257 árvores e 253 gramíneas) correspondem a 505 segmentos únicos. A padronização precede a regressão logística (C = 0,1). O modelo ajustado na Area1 gera as máscaras de Area1, Sagrada Família, Lomba Grande e Cristo Rei. A avaliação externa exclui a Area1 e seu entorno de 25 m em Sagrada Família. São 505 referências candidatas CHMv2 por imagem externa; 2.020 segmentos nas quatro bases. A validação com anotação humana independente segue pendente. [Protocolo de transferência](#sec-4-5) · [Ablação com treino local](#sec-4-6).
 - **Altura.** Na Candangolândia, o CHMv2 máximo em 5 m apresentou MAE de 1,60 m frente às estimativas HeightCzech. Nos mapas do RS, o centro de busca é um ponto interno do segmento previsto como árvore. Gramíneas ficam fora da atribuição de porte. Zeros e ausência de dado são registrados separadamente das três classes. [Comparação de campo](#sec-5-2) · [Classes de porte](#sec-5-3-1).
 - **Rede aérea.** Para cada polígono P3 (H > 6 m), calcula-se a distância mínima em planta ao traçado cadastrado da BDGD ANEEL/RGE. Interseção corresponde a d = 0 e proximidade lateral a 0 < d ≤ 3 m. Os postes contextualizam a infraestrutura. O levantamento histórico a 1, 3 e 5 m de postes e o teste de alometria pertencem a análises separadas. [Triagem nas quatro regiões](#sec-5-6-4) · [Testes alométricos](#sec-5-5).
 
@@ -291,196 +299,145 @@ make_pipeline(
 - **Regularização L2 do modelo original de transferência:** controla a magnitude dos coeficientes; neste protocolo o parâmetro permanece **fixo em C=0,1**.
 - **Inferência externa no experimento original:** usa o **modelo final congelado**, sem reajustar parâmetros, padronizador ou classes com os pontos das regiões externas.
 
-**Experimento complementar (não é transferência):** na Area1, a regularização é selecionada por validação interna; em Sagrada Família também se avaliam regularização, balanceamento e interações de atributos; em Lomba Grande e Cristo Rei aplica-se o classificador local com `C=0,1`. Esses modelos **não são a mesma configuração fixa** acima, e os pseudo-rótulos CHMv2 são utilizados nos treinos regionais.
+Experimento 1 — treinamento regional: 100 divisões por recorte, blocos de 500 m, cerca de 20% dos grupos reservados e embargo geométrico de 25 m. São 800 avaliações com e sem NDVI nos mesmos testes. Nas regiões externas, pseudo-rótulos também no treino.
 
 <a id="sec-4-5"></a>
-### 4.5. Validação espacial — blocos de 500 m e 30 avaliações
+### 4.5. Validação espacial — 100 avaliações
 
-**Area1 — 30 divisões com retreinamento.** Os segmentos são agrupados em células geográficas de **500 m**. Em cada divisão, aproximadamente 20% dos **grupos** ficam reservados para teste; a porcentagem efetiva de segmentos pode diferir. Do conjunto de treino são excluídos segmentos cujas geometrias estejam a **25 m ou menos** dos objetos de teste. O F1-macro é calculado sobre o teste.
+Na Área 1, os oito classificadores foram confrontados em 100 divisões por escala (250 e 500 m) com hiperparâmetros fixos, os mesmos testes nas duas configurações e embargo geométrico de 25 m. O padronizador foi ajustado no treino. São 3.200 avaliações. A regressão logística (L2, C=0,1, 3.000 iterações, semente 42) foi mantida pela simplicidade e interpretabilidade, apesar de o SVM RBF liderar numericamente nas duas escalas.
 
-**Regiões externas — 30 reamostragens espaciais, sem retreinamento.** Em cada região, foram previamente reservados **200 pontos fixos**. Após excluir os sem referência CHMv2 elegível, os pontos são agrupados por blocos de **500 m**. Cada reamostragem sorteia **blocos com reposição** e inclui os pontos desses blocos; o **mesmo modelo** e as **mesmas previsões** são mantidos. Calcula-se novamente o F1-macro no conjunto reamostrado.
+Experimento 1 — treinamento regional: 100 divisões por recorte, blocos de 500 m, cerca de 20% dos grupos reservados e embargo geométrico de 25 m. São 800 avaliações com e sem NDVI nos mesmos testes. Nas regiões externas, pseudo-rótulos também no treino.
 
-| Critério | Area1 | Três regiões externas |
-|---|---|---|
-| Fonte de referência | Pontos rotulados originais da Area1 | Pseudo-rótulos automáticos Meta/WRI CHMv2 |
-| O modelo é treinado nesta etapa? | **Sim**, em cada divisão interna | **Não**, permanece congelado |
-| Unidade espacial | 500 m, com embargo de 25 m | Bootstrap de blocos de 500 m |
-| Número de avaliações | 30 divisões | 30 reamostragens **por região** |
-| Interpretação da variação | Sensibilidade às separações espaciais de treino/teste | Sensibilidade à composição espacial da mesma amostra |
-
-**Atenção:** 30 reamostragens **não criam 30 conjuntos externos independentes**. As médias internas e externas descrevem protocolos distintos. Os quantis de apenas 30 reamostragens também **não devem ser apresentados como intervalos de confiança formais**.
-
-**Nova avaliação regional exploratória:** foram efetuadas **30 separações espaciais de treino/teste por configuração e região**, com grupos de 500 m e separação espacial de treino/teste, avaliando sempre os **mesmos conjuntos de teste para as duas configurações de atributos** em cada região. A padronização é ajustada somente sobre o treino. Na Area1 e em Sagrada Família, a escolha de parâmetros se faz em validações internas; em Sagrada Família, o espaço de busca também contempla **interações** entre atributos e balanceamento de classes. Em Lomba Grande e Cristo Rei, `C=0,1` é mantido fixo. Nas três regiões externas, os pseudo-rótulos CHMv2 são usados tanto para treino quanto para teste, em divisões espaciais separadas: essa análise mede **ajuste local aos pseudo-rótulos**, não validade externa do modelo da Area1. A reanálise de Sagrada Família foi desenvolvida **após examinar resultados anteriores**, portanto é especialmente exploratória.
+Experimento 2 — transferência geográfica: a Área 1 usa as mesmas 100 divisões internas. O modelo e o padronizador são ajustados nos 505 segmentos originais e congelados. Nas regiões externas, 100 reamostragens de blocos de 500 m com reposição, previsões fixas, sem retreinamento. As reamostragens não são independentes.
 
 <a id="sec-4-6"></a>
 
-### 4.6. Resultados nas quatro regiões: ablação regional e transferência original
+### 4.6. Resultados nas quatro regiões — treino regional e transferência
 
-#### 4.6.1. Nova comparação exploratória — HSV + Canny versus HSV + Canny + NDVI
+#### 4.6.1. Oito classificadores na Área 1
 
-Os valores foram recalculados a partir de **240 avaliações individuais**: **2 configurações × 4 regiões × 30 divisões**. Cada desvio-padrão abaixo é **amostral**, calculado com denominador **29**, e não representa intervalo de confiança ou 30 testes independentes. [Consultar o CSV de todas as avaliações](docs/proposta1_ablacao_regional_240_avaliacoes_20261120.csv) e o [resumo numérico](docs/proposta1_ablacao_regional_resumo_20261120.csv).
+| Classificador | 250 m — Base | 250 m — + NDVI | 500 m — Base | 500 m — + NDVI |
+| --- | --- | --- | --- | --- |
+| Regressão logística | 0,7739 | 0,8495 | 0,7811 | 0,8503 |
+| SVM RBF | 0,7704 | 0,8563 | 0,7799 | 0,8578 |
+| KNN (25/35) | 0,7702 | 0,8448 | 0,7787 | 0,8348 |
+| Extra Trees | 0,7489 | 0,7722 | 0,7493 | 0,7743 |
+| HistGradientBoosting | 0,7467 | 0,7538 | 0,7529 | 0,7577 |
+| Random Forest | 0,7479 | 0,7769 | 0,7543 | 0,7791 |
+| Gaussian Naive Bayes | 0,7000 | 0,7075 | 0,7031 | 0,7082 |
+| Dummy (maioria) | 0,2984 | 0,2984 | 0,2971 | 0,2971 |
 
-| Configuração | Area1 | Sagrada Família | Lomba Grande | Cristo Rei |
-|---|---:|---:|---:|---:|
-| **HSV + Canny — F1 médio** | 0,7698 | 0,8368 | 0,7993 | 0,7920 |
-| **HSV + Canny — desvio-padrão** | 0,0374 | 0,0550 | 0,0717 | 0,0725 |
-| **HSV + Canny + NDVI — F1 médio** | **0,8438** | **0,8552** | **0,8108** | **0,8358** |
-| **HSV + Canny + NDVI — desvio-padrão** | **0,0406** | **0,0460** | **0,0734** | **0,0595** |
-| **Diferença com NDVI (pontos percentuais)** | **+7,41** | **+1,84** | **+1,15** | **+4,38** |
-| **Divisões espaciais por configuração** | 30 | 30 | 30 | 30 |
+Base = HSV + Canny. SVM liderou nas duas escalas; diferença de 0,75 p.p. frente à regressão logística em 500 m.
 
-![Comparação dos dois conjuntos de atributos com F1-macro médio e desvio-padrão amostral nas quatro regiões](docs/proposta1_ablacao_regional_30_avaliacoes_20261120.svg)
+#### 4.6.2. Experimento 1 — treinamento regional
 
-*Figura 3A — Médias de 30 testes espaciais regionais por configuração, com barras de ± 1 desvio-padrão. O experimento da Area1 é aninhado; Sagrada Família utiliza interações e seleção interna exploratória; Lomba Grande e Cristo Rei utilizam modelos regionais de regularização fixa. São **protocolos diferentes**, não uma comparação direta da mesma Regressão Logística congelada.*
+| Região | Segmentos | Avaliações | F1-macro | DP F1 | AUC-ROC |
+| --- | --- | --- | --- | --- | --- |
+| Área 1 | 505 | 100 | 0,8503 | 0,0441 | 0,9247 |
+| Sagrada Família | 505 | 100 | 0,7752 | 0,0308 | 0,8422 |
+| Lomba Grande | 505 | 100 | 0,8232 | 0,0374 | 0,8917 |
+| Cristo Rei | 505 | 100 | 0,8565 | 0,0304 | 0,9187 |
 
-**Interpretação:** nesta **bateria de avaliações locais** o uso de NDVI coincide com valores médios maiores de F1 nas quatro regiões, mas a contribuição varia. O ganho de Sagrada Família (**+1,84 p.p.**) aparece com um **modelo de maior flexibilidade, incluindo interações**, após exploração de alternativas. Portanto, não constitui comprovação isolada de que acrescentar NDVI melhora um modelo idêntico treinado somente na Area1. Na avaliação externa congelada, os ganhos com NDVI **não foram uniformes**.
+| Região | Sem NDVI | DP | Com NDVI | DP | Ganho (p.p.) |
+| --- | --- | --- | --- | --- | --- |
+| Área 1 | 0,7811 | 0,0503 | 0,8503 | 0,0441 | +6,92 |
+| Sagrada Família | 0,7606 | 0,0393 | 0,7752 | 0,0308 | +1,46 |
+| Lomba Grande | 0,8462 | 0,0344 | 0,8232 | 0,0374 | −2,30 |
+| Cristo Rei | 0,8286 | 0,0353 | 0,8565 | 0,0304 | +2,78 |
+
+![Comparação regional com e sem NDVI](docs/proposta1_505_100/ablacao_regional.svg)
+
+#### 4.6.3. Experimento 2 — transferência geográfica
+
+| Região | Segmentos | Avaliações | F1-macro | DP F1 | AUC-ROC |
+| --- | --- | --- | --- | --- | --- |
+| Área 1 | 505 | 100 | 0,8503 | 0,0441 | 0,9247 |
+| Sagrada Família | 505 | 100 | 0,7392 | 0,0193 | 0,7742 |
+| Lomba Grande | 505 | 100 | 0,8180 | 0,0187 | 0,8692 |
+| Cristo Rei | 505 | 100 | 0,8012 | 0,0162 | 0,8522 |
+
+![Comparação dos dois experimentos](docs/proposta1_505_100/f1_experimentos.svg)
+
+NDVI aumentou o F1 regional em três recortes, mas reduziu em Lomba Grande. Na transferência, Lomba Grande liderou F1 e AUC externos. Nos mesmos testes regionais, a transferência obteve 0,7400, 0,8177 e 0,7975 contra 0,7752, 0,8232 e 0,8565 no treinamento local. Não se confundem médias de reamostragem e F1 agregado.
+
+#### 4.6.4. Oito modelos nos mesmos pontos externos
+
+| Classificador | Sagrada Família | Lomba Grande | Cristo Rei |
+| --- | --- | --- | --- |
+| Regressão logística | 0,7390 | 0,8206 | 0,8013 |
+| SVM RBF | 0,4702 | 0,6648 | 0,4495 |
+| KNN (25/35) | 0,6258 | 0,7729 | 0,6617 |
+| Extra Trees | 0,5193 | 0,8074 | 0,5596 |
+| HistGradientBoosting | 0,5912 | 0,6630 | 0,6320 |
+| Random Forest | 0,4621 | 0,6109 | 0,4105 |
+| Gaussian Naive Bayes | 0,4202 | 0,7289 | 0,3943 |
+| Dummy (maioria) | 0,3373 | 0,3373 | 0,3373 |
+
+F1 agregado nos 505 segmentos externos, com hiperparâmetros fixos da escala de 500 m e treino apenas na Área 1. A regressão logística liderou descritivamente.
 
 <a id="brilho-canny-ndvi-qian"></a>
+##### Brilho, bordas e NDVI na Área 1
 
-##### Brilho, bordas e NDVI na Área 1 e comparação com Qian et al. (2020)
+![Recorte ilustrativo histórico](docs/proposta1_brilho_canny_ndvi_area1.png)
 
-![Recorte contínuo de 64 × 64 m da Área 1 em RGB, brilho HSV, bordas Canny e NDVI. Os contornos acompanham a árvore em azul e a gramínea em laranja. A tabela descreve esses segmentos e o gráfico reúne as 30 divisões espaciais da Área 1.](docs/proposta1_brilho_canny_ndvi_area1.png)
+A figura preserva o gráfico histórico de 30 divisões; resultado atual: 0,7811 sem NDVI e 0,8503 com NDVI. Qian et al. (2020): 0,8392, 0,8797 e 0,9050. Os protocolos diferem.
 
-*Figura 3B — No mesmo recorte de Caxias do Sul, a árvore (referência 244, azul) apresentou brilho médio de 0,0097 e NDVI médio de 0,691. Na gramínea (referência 15, laranja), os valores foram 0,0127 e 0,516. O Canny detectou bordas em 56 dos 357 pixels do segmento de árvore (15,7%) e em 48 dos 882 pixels do segmento de gramínea (5,4%). O par ilustra um contraste local. O gráfico à direita resume a avaliação espacial de toda a Área 1.*
-
-Nas mesmas 30 divisões em blocos de 500 m, acrescentar o NDVI ao brilho HSV e às bordas Canny elevou o F1-macro médio da regressão logística de **0,7698 para 0,8438**. A diferença média, calculada antes do arredondamento, foi de **7,41 pontos percentuais** na escala de 0 a 100. O modelo com NDVI obteve F1 maior em 29 das 30 divisões. [Resultados por divisão](docs/proposta1_ablacao_regional_240_avaliacoes_20261120.csv).
-
-Qian et al. avaliaram a distinção entre árvores e gramíneas numa imagem GeoEye-1 de Pequim. Eles já incluíam o NDVI entre os atributos espectrais da classificação supervisionada e testaram o acréscimo do índice TGDI, que combina brilho e bordas. A tabela abaixo apresenta a acurácia global publicada e o F1-macro que reconstruímos a partir dos acertos por classe da Tabela 2, com 100 amostras de teste de árvore e 100 de gramínea. [Artigo de Qian et al. (2020)](https://doi.org/10.1016/j.ufug.2020.126661).
-
-| Método de Qian et al. | Acurácia global publicada | F1-macro recalculado |
-|---|---:|---:|
-| SVM sem TGDI | 84,0% | 0,8392 |
-| SVM com TGDI | 88,0% | 0,8797 |
-| Classificação por limiar de TGDI | 90,5% | 0,9050 |
-
-O **0,8438** da regressão logística em Caxias do Sul superou numericamente o SVM de referência de Qian (**0,8392**) e ficou abaixo dos dois métodos com TGDI. Em um experimento histórico distinto com 119 recortes da Área 1, o SVM RBF atingiu **0,9341** em cinco divisões de 250 m, acima dos três valores reconstruídos. Para o mesmo SVM e a mesma segmentação em quadrantes, a média caiu para **0,8641** com blocos de 500 m. Qian usou amostragem aleatória em Pequim e esta pesquisa separou os testes por blocos espaciais. A superioridade entre métodos exigiria avaliá-los nas mesmas imagens, com os mesmos rótulos e divisões. [Experimento histórico de segmentação](docs/comparacao_controlada_segmentacao_512_vs_256.md).
-
-#### 4.6.2. Resultados históricos preservados — transferência do modelo original da Area1
-
-Esta tabela, anteriormente exibida como resultado principal do README, **continua válida para outro protocolo**: 30 divisões espaciais na Area1 e 30 *bootstraps* de blocos de 500 m por região externa, mantendo **sem retreinar** o modelo original de três atributos. Os **120 F1 originais** continuam em [CSV histórico](docs/proposta1_f1_30_avaliacoes_4_regioes.csv) e são descritos no [relatório técnico de encerramento](experimentos/validacao_externa_regioes/PROPOSTA1_ENCERRAMENTO_EXPERIMENTAL_30_AVALIACOES_500M.md).
-
-| Região | F1-macro médio histórico | Desvio-padrão histórico | Comparação histórica anterior |
-|---|---:|---:|---|
-| **Area1** | **0,8421** | 0,0389 | 0,8542 — média de apenas cinco divisões |
-| **Sagrada Família** | **0,7584** | 0,0330 | 0,7597 — F1 agregado dos pontos elegíveis |
-| **Lomba Grande** | **0,7794** | 0,0337 | 0,7785 — F1 agregado dos pontos elegíveis |
-| **Cristo Rei** | **0,7961** | 0,0377 | 0,8042 — F1 agregado dos pontos elegíveis |
-
-![Médias históricas de F1-macro de 30 avaliações nas quatro regiões com o modelo original da Area1](docs/proposta1_f1_macro_30_avaliacoes_500m.svg)
-
-*Figura 3B — **Experimento histórico de transferência**: a barra de dispersão representa ± 1 desvio-padrão. Os resultados externos são concordâncias com CHMv2 sob reamostragens espaciais do **mesmo modelo congelado**, não novos treinamentos. O F1 de 0,8421 na Area1 difere do novo 0,8438 porque são baterias de avaliação distintas.*
-
-**Os resultados regionais novos não substituem essa avaliação externa.** Os oito F1 da seção 4.6.1 foram obtidos em um experimento diferente, com treinamento local e, em Sagrada Família, pesquisa exploratória de interações; não devem ser usados para reescrever as matrizes de confusão do modelo original.
-
+[Resultados históricos de 30 avaliações](experimentos/validacao_externa_regioes/PROPOSTA1_ENCERRAMENTO_EXPERIMENTAL_30_AVALIACOES_500M.md).
 
 <a id="sec-4-7"></a>
 ### 4.7. Matrizes de confusão e interpretação do F1-macro
 
-Nas duas classes deste experimento, uma **matriz de confusão** compara a classe de referência (linha) e a classe prevista (coluna). Para uma classe considerada positiva:
+F1-macro: média dos F1 de árvore e gramínea; P = VP/(VP+FP), R = VP/(VP+FN), F1 = 2PR/(P+R). ROC: TPR = VP/(VP+FN) e FPR = FP/(FP+VN) em todos os limiares. AUC não é acurácia.
 
-- **VP:** positivos corretamente previstos; **FP:** previstos como positivos, mas pertencentes à outra classe; **FN:** positivos não detectados.
-- **Precisão:** `VP / (VP + FP)`; **revocação (*recall*):** `VP / (VP + FN)`.
-- **F1 da classe:** média harmônica de precisão e revocação, `2 × precisão × revocação / (precisão + revocação)`.
-- **F1-macro:** média **não ponderada** dos F1 das classes **árvore** e **gramínea**. Penaliza o desempenho ruim em qualquer das duas classes.
+| Região | AA | AG | GA | GG | F1 agregado |
+| --- | --- | --- | --- | --- | --- |
+| Sagrada Família | 207 | 50 | 81 | 167 | 0,7390 |
+| Lomba Grande | 228 | 29 | 61 | 187 | 0,8206 |
+| Cristo Rei | 217 | 40 | 60 | 188 | 0,8013 |
 
-**Matrizes reais do experimento histórico com o modelo original treinado somente na Area1**, nos conjuntos externos completos e antes das 30 reamostragens (linhas: referência CHMv2; colunas: previsão da Regressão Logística **congelada**, com HSV + Canny + NDVI). **Essas matrizes NÃO correspondem aos novos resultados regionais da seção 4.6.1:**
+Matrizes agregadas dos 505 pontos externos, uma previsão por segmento, com o modelo congelado. A = árvore; G = gramínea candidata.
 
-| Região | Árvore → árvore | Árvore → gramínea | Gramínea → árvore | Gramínea → gramínea | F1-macro agregado |
-|---|---:|---:|---:|---:|---:|
-| **Sagrada Família** | 69 | 9 | 34 | 67 | 0,7597 |
-| **Lomba Grande** | 61 | 4 | 36 | 82 | 0,7785 |
-| **Cristo Rei** | 83 | 13 | 22 | 63 | 0,8042 |
+#### Curvas ROC e AUC-ROC — transferência geográfica
 
-| Região | F1 árvore | F1 gramínea | Pontos elegíveis |
-|---|---:|---:|---:|
-| Sagrada Família | 0,7624 | 0,7571 | 179 |
-| Lomba Grande | 0,7531 | 0,8039 | 183 |
-| Cristo Rei | 0,8259 | 0,7826 | 181 |
+| Região | Segmentos | Avaliações | F1-macro | DP F1 | AUC-ROC |
+| --- | --- | --- | --- | --- | --- |
+| Área 1 | 505 | 100 | 0,8503 | 0,0441 | 0,9247 |
+| Sagrada Família | 505 | 100 | 0,7392 | 0,0193 | 0,7742 |
+| Lomba Grande | 505 | 100 | 0,8180 | 0,0187 | 0,8692 |
+| Cristo Rei | 505 | 100 | 0,8012 | 0,0162 | 0,8522 |
 
-As duas tabelas acima representam **cada conjunto externo original de pontos elegíveis avaliado pelo modelo congelado**, e **não** os novos modelos locais nem a matriz média das 30 reamostragens. Somar as matrizes de divisões/reamostragens repetidas seria contar os mesmos objetos várias vezes; não fazemos essa interpretação. **Não é possível atualizar essas contagens usando apenas médias e desvios-padrão de F1**: seriam necessárias as previsões individuais fora do treino dos novos modelos, sem duplicação de objetos.
+![Curvas ROC médias das quatro regiões](docs/proposta1_505_100/roc_comparativa.svg)
 
-#### Curvas ROC e AUC-ROC — experimento de transferência geográfica
-
-O F1 de uma classe é a média harmônica da precisão e da revocação: $P=VP/(VP+FP)$, $R=VP/(VP+FN)$ e $F1=2PR/(P+R)$. O F1-macro é $(F1_{\mathrm{árvore}}+F1_{\mathrm{gramínea}})/2$, dando peso igual às classes. VP, FP, FN e VN são verdadeiros positivos, falsos positivos, falsos negativos e verdadeiros negativos, respectivamente.
-
-A curva ROC utiliza as probabilidades de árvore obtidas com `predict_proba()` da Regressão Logística (HSV + Canny + NDVI, $C=0,1$). A cada limiar, a taxa de verdadeiros positivos é $TPR=VP/(VP+FN)$ (sensibilidade) e a taxa de falsos positivos é $FPR=FP/(FP+VN)$ (1 − especificidade). A ROC representa TPR em função de FPR. A área sob essa curva (AUC-ROC) mede a capacidade de ordenar uma referência positiva acima de uma negativa (empates contam meio); 0,5 indica discriminação equivalente à aleatória e 1 indica ordenação perfeita. A AUC-ROC não é acurácia, que corresponde a $(VP+VN)/(VP+VN+FP+FN)$. O F1-macro usa a decisão no limiar adotado (0,5); a AUC avalia o conjunto de limiares, sendo complementar.
-
-| Região | Segmentos/pontos únicos | F1-macro | AUC-ROC |
-|---|---:|---:|---:|
-| Área 1 — Caxias do Sul | 505 | 0,8421 | 0,9133 |
-| Sagrada Família | 179 | 0,7597 | 0,8345 |
-| Lomba Grande | 183 | 0,7785 | 0,8924 |
-| Cristo Rei | 181 | 0,8042 | 0,8374 |
-
-Na Área 1, os valores são médias de 30 divisões com retreinamento, blocos de 500 m e embargo geométrico de 25 m (505 segmentos únicos na base; média de 107,4 por teste). Nas três regiões externas, os indicadores são agregados nos pontos elegíveis (179, 183 e 181), com o classificador e o padronizador congelados após o treino na Área 1. Não são médias das 30 reamostragens externas nem resultados de treinamento regional. A referência externa é o pseudo-rótulo CHMv2, não uma anotação humana independente.
-
-![Curvas ROC reais da regressão logística nas quatro regiões](docs/roc_proposta1/roc_comparativa.png)
-
-*Faixa azul: média da TPR ± 1 desvio-padrão amostral, truncada a [0,1], nas 30 divisões da Área 1. A AUC indicada é a média das AUCs por divisão, não a área recalculada da curva média interpolada. A diagonal representa um classificador aleatório.*
-
-| AUC-ROC — Área 1, 30 divisões | Resultado |
-|---|---:|
-| Média | 0,9133 |
-| Desvio-padrão amostral | 0,0272 |
-| Mínimo | 0,8575 |
-| Máximo | 0,9653 |
-
-A Área 1 teve a maior AUC-ROC (0,9133); Lomba Grande liderou entre as regiões externas (0,8924), enquanto Cristo Rei teve o maior F1-macro externo (0,8042) da regressão logística. Todas as AUCs superaram 0,80. Esses valores descrevem a discriminação perante os respectivos rótulos; não demonstram superioridade estatística entre áreas nem acurácia de campo. A AUC pode superar numericamente o F1-macro porque mede ordenação em todos os limiares, e não os acertos ou o equilíbrio de precisão e revocação em um limiar fixo.
+Curvas médias interpoladas em 101 valores de FPR das 100 divisões/reamostragens; faixa azul de ±1 DP amostral da TPR da Área 1. A AUC é a média das AUCs individuais. Área 1: AUC 0,9247; DP 0,0353; mínimo 0,8348; máximo 0,9920. Sagrada Família apresenta AUC abaixo de 0,80. Curvas externas: concordância com pseudo-rótulos.
 
 <details>
-<summary>Curvas ROC individuais das quatro regiões</summary>
+<summary>Curvas ROC individuais</summary>
 
-**Área 1**
+![Área 1](docs/proposta1_505_100/roc_area1.svg)
 
-![Curva ROC — Área 1](docs/roc_proposta1/roc_area1.png)
+![Sagrada Família](docs/proposta1_505_100/roc_sagrada.svg)
 
-**Sagrada Família**
+![Lomba Grande](docs/proposta1_505_100/roc_lomba.svg)
 
-![Curva ROC — Sagrada Família](docs/roc_proposta1/roc_sagrada_familia_caxias.png)
-
-**Lomba Grande**
-
-![Curva ROC — Lomba Grande](docs/roc_proposta1/roc_lomba_grande_novo_hamburgo.png)
-
-**Cristo Rei**
-
-![Curva ROC — Cristo Rei](docs/roc_proposta1/roc_cristo_rei_sao_leopoldo.png)
+![Cristo Rei](docs/proposta1_505_100/roc_cristo.svg)
 
 </details>
-
-[PDF vetorial das cinco curvas](docs/roc_proposta1/curvas_ROC_todas.pdf) · [CSV-resumo](docs/roc_proposta1/resumo_metricas.csv) · [30 divisões da Área 1](docs/roc_proposta1/area1_30_divisoes.csv) · [Pacote original com probabilidades e dados das curvas](docs/roc_proposta1/ROC_Proposta1_resultados.zip).
-
 
 <a id="sec-4-8"></a>
 ### 4.8. Discussão da transferência geográfica
 
-Na **transferência histórica do modelo original congelado**, Cristo Rei apresentou a maior média de concordância com CHMv2, seguida por Lomba Grande e Sagrada Família. Isso é um resultado **descritivo deste conjunto de pseudo-rótulos**. Não permite concluir, por si só, que um município tem árvores mais fáceis de reconhecer ou que o modelo é mais preciso em campo naquele município.
+NDVI aumentou o F1 regional em três recortes, mas reduziu em Lomba Grande. Na transferência, Lomba Grande liderou F1 e AUC externos. Nos mesmos testes regionais, a transferência obteve 0,7400, 0,8177 e 0,7975 contra 0,7752, 0,8232 e 0,8565 no treinamento local. Não se confundem médias de reamostragem e F1 agregado.
 
-Na **análise regional exploratória**, as médias com HSV + Canny + NDVI foram **0,8438 (Area1)**, **0,8552 (Sagrada Família)**, **0,8108 (Lomba Grande)** e **0,8358 (Cristo Rei)**. A comparação com HSV + Canny sem NDVI favoreceu os três atributos neste conjunto específico de ajustes. Entretanto, **as três regiões externas passaram a fornecer pseudo-rótulos de treinamento**, tornando o experimento uma avaliação **intrarregional**; Sagrada Família recebeu busca adicional de configurações depois da inspeção dos resultados. Portanto, não se deve tomar os quatro ganhos como evidência confirmatória de transferência geográfica nem comparar diretamente suas médias como se os protocolos fossem uniformes.
+As referências externas são pseudo-rótulos CHMv2, não rótulos humanos ou de campo. A máscara ESA WorldCover ainda não foi aplicada; alturas zero podem incluir superfícies não vegetadas. A amostragem balanceada não estima a prevalência de classes na imagem inteira.
 
-Possíveis explicações a serem **investigadas**, sem tratá-las como demonstradas, incluem diferenças de iluminação, sombras, geometria dos segmentos, composição vegetal, distribuição dos pontos e características radiométricas dos mosaicos.
-
-Em **Sagrada Família**, a proximidade geográfica e a sobreposição de origem com a Area1 exigiram exclusão espacial dos pontos de teste. O [registro de auditoria](experimentos/validacao_externa_regioes/AUDITORIA_SOBREPOSICAO_AREA1_SAGRADA_2026-11-12.md) documenta essa precaução.
-
-A classificação binária da imagem inteira **não separa todas as coberturas urbanas**. O caso histórico de **Centro de Novo Hamburgo**, excluído da comparação final, ilustra a possibilidade de forte mudança de domínio; não deve ser escondido nem convertido em resultado de F1 sem referência adequada.
+Em Sagrada Família, a menor distância geométrica aos segmentos de treino foi 108,79 m. Não se estabelece superioridade estatística entre regiões.
 
 <a id="sec-4-9"></a>
 ### 4.9. Reprodutibilidade, limitações e conclusão
 
-A fase computacional foi auditada: uma execução independente, com **modelo original e bases derivadas congelados**, reproduziu **byte a byte** estes quatro arquivos de referência:
+[Resumo dos resultados 505/100](docs/proposta1_505_100/resumo.csv). Recortes CHMv2 recuperados em [GitHub Actions](https://github.com/BrenoBragaGalvao/mestrado-arvores-urbanas/actions/runs/46679943354). As baterias de 30 e cinco divisões permanecem históricas. As referências externas são pseudo-rótulos CHMv2, não rótulos humanos ou de campo. A máscara ESA WorldCover ainda não foi aplicada; alturas zero podem incluir superfícies não vegetadas. A amostragem balanceada não estima a prevalência de classes na imagem inteira.
 
-1. `area1_30_divisoes_500m.csv` — 30 separações espaciais internas.
-2. `externas_90_reamostragens_blocos_500m.csv` — 90 reamostragens externas.
-3. `externas_f1_original_sem_reamostragem.csv` — F1 e matrizes nos conjuntos completos.
-4. `TABELA_FINAL_MEDIAS_30_AVALIACOES_500M.csv` — médias e desvios-padrão.
-
-A reprodução confirmada dos **resultados históricos** parte dos **atributos, pontos e geometrias derivados**; para reproduzir desde os pixels originais é necessário acessar os ortomosaicos RGB/NIR e executar as etapas anteriores de alinhamento e Quickshift. Os detalhes e a rastreabilidade disponíveis no repositório estão no [registro científico de encerramento](experimentos/validacao_externa_regioes/PROPOSTA1_ENCERRAMENTO_EXPERIMENTAL_30_AVALIACOES_500M.md) e na [documentação técnica externa](experimentos/validacao_externa_regioes/README.md).
-
-A **nova análise regional exploratória** dispõe de [240 F1 individuais](docs/proposta1_ablacao_regional_240_avaliacoes_20261120.csv), [médias/desvios calculados](docs/proposta1_ablacao_regional_resumo_20261120.csv) e [gráfico comparativo](docs/proposta1_ablacao_regional_30_avaliacoes_20261120.svg). Esses documentos preservam os **resultados numéricos**, mas a reprodução integral dos ajustes requer também os CSVs de atributos e rótulos derivados e a configuração das divisões espaciais/seleções internas. A execução de Sagrada Família foi **exploratória e posterior à inspeção de avaliações anteriores**; os números não têm o status de verificação independente pré-especificada.
-
-**Limitação mais relevante:** os rótulos CHMv2 são **automáticos**, não verificados por revisor humano independente. Uma amostra **cega de 180 recortes RGB** (60 por região externa) foi preparada para auditoria, mas **sua anotação humana ainda está pendente**. Portanto, não se afirma validação de campo, acurácia humana confirmada ou ausência de erros sistemáticos no CHMv2.
-
-**Conclusão da Proposta 1:** o **experimento histórico de transferência geográfica** foi concluído e preservado com as suas quatro médias. A **ablação regional complementar** sugere potencial de HSV + Canny + NDVI quando há treinamento local, mas adota protocolos heterogêneos e exige replicação uniforme e rótulos independentes para sustentar conclusões confirmatórias. A validade da transferência para **rótulos humanos independentes** continua em aberto.
+A transferência é o experimento principal; o treinamento regional complementa a interpretação. A Proposta 2 e seus mapas não foram recalculados.
 
 <a id="sec-5"></a>
 ## 5. Proposta 2 — Porte das árvores e proximidade com a rede elétrica
@@ -1013,7 +970,7 @@ Cristo Rei apresentou a maior contagem de segmentos selecionados (5.379). A Area
 <a id="sec-6-1"></a>
 ### 6.1. Principais resultados
 
-- **Proposta 1:** no **experimento histórico de transferência**, a Regressão Logística apresentou F1 médio de **0,8421** na Area1 e concordância média CHMv2 entre **0,7584 e 0,7961** nas regiões externas. Na **ablação local exploratória** com HSV + Canny + NDVI, as médias foram **0,8438 / 0,8552 / 0,8108 / 0,8358** (Area1 / Sagrada Família / Lomba Grande / Cristo Rei, 30 avaliações cada), com **desvios-padrão 0,0406 / 0,0460 / 0,0734 / 0,0595**. Os experimentos **não têm protocolos equivalentes** e o treinamento local com CHMv2 não demonstra validade externa nem precisão humana.
+- **Proposta 1:** 505 segmentos por recorte e 100 avaliações. F1 da transferência: 0,8503 / 0,7392 / 0,8180 / 0,8012. F1 regional: 0,8503 / 0,7752 / 0,8232 / 0,8565. As referências externas são pseudo-rótulos CHMv2, não rótulos humanos ou de campo. A máscara ESA WorldCover ainda não foi aplicada; alturas zero podem incluir superfícies não vegetadas. A amostragem balanceada não estima a prevalência de classes na imagem inteira.
 - **Proposta 2:** na **Candangolândia (DF)**, foram registrados **10 pares CHMv2/ETH 2020 e cálculos manuais informados**. Frente a esses cálculos, o MAE é **1,80 m para CHMv2 original**, **1,60 m para CHMv2 máximo em 5 m** e **2,76 m para ETH 2020**; a interpretação é descritiva e depende da qualificação do método manual e da atribuição do máximo à árvore ([seção 5.2](#sec-5-2)). Na **Area1**, onze famílias alométricas baseadas em área de superpixel não superaram o controle constante ao prever CHMv2 ([seção 5.5](#sec-5-5)). Essas evidências não demonstram risco elétrico. A integração com a Proposta 1 gerou **quatro mapas de porte**, somente nas árvores previstas, com RGB original e classificação lado a lado ([seção 5.3.1](#sec-5-3-1)).
 
 <a id="sec-6-2"></a>
@@ -1026,7 +983,7 @@ Cristo Rei apresentou a maior contagem de segmentos selecionados (5.379). A Area
 <a id="sec-7"></a>
 ## 7. Conclusões e trabalhos futuros
 
-O **experimento principal de transferência geográfica da Proposta 1 está encerrado**, com modelo original preservado e reprodução dos resultados históricos derivados verificada. Um **experimento complementar exploratório** comparou HSV + Canny versus HSV + Canny + NDVI em 30 avaliações por configuração e por região, com treino regional quando aplicável e resultados numéricos disponibilizados. A auditoria visual humana independente dos **180 recortes selecionados** continua pendente; o README **não confunde os pseudo-rótulos CHMv2 nem o treino regional com validação humana ou transferência geográfica confirmada**.
+A Proposta 1 foi recalculada com 505 segmentos por região, 100 divisões regionais e 100 reamostragens externas. As referências externas são pseudo-rótulos CHMv2, não rótulos humanos ou de campo. A máscara ESA WorldCover ainda não foi aplicada; alturas zero podem incluir superfícies não vegetadas. A amostragem balanceada não estima a prevalência de classes na imagem inteira.
 
 A **Proposta 2** reúne a comparação das previsões CHMv2 e ETH 2020 com **dez cálculos manuais informados na Candangolândia**, além dos testes alométricos históricos da Area1. O **CHMv2 máximo em 5 m** apresentou menor MAE, RMSE e magnitude de viés entre os três protocolos comparados; os valores originais foram preservados. O resultado se restringe à amostra dirigida e à referência manual disponível, com incerteza de atribuição do máximo ao indivíduo, sem validação independente da altura real ou extrapolação para outras regiões. As onze famílias baseadas em superpixel não superaram o controle constante na Area1. Índices de porte e distâncias horizontais a postes não constituem diagnóstico de risco elétrico. A etapa cartográfica aplicou o máximo em 5 m às máscaras de árvores das quatro regiões e documentou P1/P2/P3, zeros e arquivos georreferenciados. A triagem selecionou polígonos de porte alto por interseção ou proximidade lateral até 3 m às linhas cadastradas em cada imagem ([seção 5.6.4](#sec-5-6-4)). A validação das classes de porte ainda requer observações independentes, sobretudo até 6 m.
 
