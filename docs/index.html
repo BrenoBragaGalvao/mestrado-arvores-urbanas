@@ -14,10 +14,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./mestrado-site/research-dashboard.css?v=20261130-stat-cards">
-  <script src="./mestrado-site/readme-content.js?v=20261201-amostragem" defer></script>
+  <script src="./mestrado-site/readme-content.js?v=20261201-505-100" defer></script>
   <script src="./mestrado-site/portal.js?v=20261129-altura" defer></script>
   <script src="./mestrado-site/search.js?v=20261103-2" defer></script>
-  <script src="./mestrado-site/app.js?v=20261103-sync1" defer></script>
+  <script src="./mestrado-site/app.js?v=20261201-505-100" defer></script>
   <script type="module" src="./mestrado-site/diagrams.js?v=20261103-3"></script>
 <style>.atlas-results{margin:2rem 0}.atlas-results>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:1rem}.atlas-results a{display:block;color:inherit;text-decoration:none;background:white;border:1px solid #c9d5df;border-radius:.65rem;overflow:hidden}.atlas-results a:hover strong{text-decoration:underline}.atlas-results img{display:block;width:100%;aspect-ratio:1.65;object-fit:contain;background:#f5f8fa}.atlas-results strong,.atlas-results p{display:block;margin:.8rem 1rem}.atlas-results p{line-height:1.5}.readme-article img{max-width:100%;height:auto}</style></head>
 <body>
@@ -97,7 +97,7 @@
             <div class="home-stat"><span>ÁRVORES MEDIDAS</span><strong>10</strong><small>Candangolândia, Distrito Federal</small></div>
           </div>
 
-          <section class="atlas-results"><h2>Resultados da pesquisa</h2><div><a href="#sec-4-6"><img src="./proposta1_brilho_canny_ndvi_area1.png" alt="Recorte da Área 1 com RGB, brilho, bordas e NDVI"><strong>Identificação de árvores</strong><p>Na Área 1, acrescentar NDVI elevou o F1-macro médio de 0,7698 para 0,8438 em 30 divisões espaciais.</p></a><a href="#sec-4-7"><img src="./roc_proposta1/roc_comparativa.png" alt="Curvas ROC das quatro regiões"><strong>F1-macro e AUC-ROC</strong><p>AUC média de 0,9133 na Área 1; avaliação externa com modelo congelado e referência CHMv2.</p></a><a href="#sec-5-2"><img src="./proposta2_candangolandia/mapa_10_can.webp" alt="Mapa das dez árvores medidas"><strong>Altura confrontada com o campo</strong><p>O CHMv2 máximo em 5 m apresentou o menor erro absoluto médio nas dez árvores: 1,60 m.</p></a><a href="#sec-5-6-4"><img src="./proposta2_rede_cadastral_area1/area1_triagem_arvores_rede_3m.webp" alt="Mapa da Area1 com 2.258 segmentos de árvores altas próximos à rede aérea, postes e linhas cadastrados"><strong>Triagem junto à rede aérea</strong><p>Na Area1, 2.258 segmentos acima de 6 m ficam a até 3 m da rede aérea cadastrada. Veja também o mapa das quatro regiões.</p></a></div></section>
+          <section class="atlas-results"><h2>Resultados da pesquisa</h2><div><a href="#sec-4-6"><img src="./proposta1_brilho_canny_ndvi_area1.png" alt="Recorte da Área 1 com RGB, brilho, bordas e NDVI"><strong>Identificação de árvores</strong><p>Na Área 1, o NDVI elevou o F1-macro médio de 0,7811 para 0,8503 em 100 divisões. O recorte ilustrativo é histórico.</p></a><a href="#sec-4-7"><img src="./proposta1_505_100/roc_comparativa.svg" alt="Curvas ROC das quatro regiões"><strong>F1-macro e AUC-ROC</strong><p>AUC média de 0,9247 na Área 1; 505 segmentos por região e 100 avaliações. Transferência com modelo congelado e pseudo-rótulos CHMv2.</p></a><a href="#sec-5-2"><img src="./proposta2_candangolandia/mapa_10_can.webp" alt="Mapa das dez árvores medidas"><strong>Altura confrontada com o campo</strong><p>O CHMv2 máximo em 5 m apresentou o menor erro absoluto médio nas dez árvores: 1,60 m.</p></a><a href="#sec-5-6-4"><img src="./proposta2_rede_cadastral_area1/area1_triagem_arvores_rede_3m.webp" alt="Mapa da Area1 com 2.258 segmentos de árvores altas próximos à rede aérea, postes e linhas cadastrados"><strong>Triagem junto à rede aérea</strong><p>Na Area1, 2.258 segmentos acima de 6 m ficam a até 3 m da rede aérea cadastrada. Veja também o mapa das quatro regiões.</p></a></div></section>
           <div class="home-section-caption"><span>CAPÍTULOS DA PESQUISA</span><span>Selecione uma área para explorar seus subtópicos</span></div>
           <div id="home-chapters" class="home-chapter-grid"></div>
 
@@ -118,7 +118,7 @@
       <div class="widget-controls"><label>Escala espacial<select id="feature-block"><option value="250">Blocos de 250 m</option><option value="500">Blocos de 500 m</option></select></label></div>
       <div class="chart-legend"><span><i class="legend-line first"></i>HSV + Canny</span><span><i class="legend-line second"></i>NDVI + HSV + Canny</span></div>
       <div id="feature-chart" class="feature-chart" aria-live="polite"></div>
-      <p class="widget-note">As duas combinações de atributos foram avaliadas com as mesmas divisões espaciais; a regularização foi selecionada separadamente dentro do treino. O Dummy é a referência.</p>
+      <p class="widget-note">As duas combinações foram avaliadas nas mesmas 100 divisões por escala na Área 1, com hiperparâmetros fixos. O Dummy é a referência.</p>
     </section>
 
     <section class="portal-widget" id="widget-classifiers">
