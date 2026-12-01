@@ -175,6 +175,17 @@ A diferença decorre da **associação espacial dos pontos aos segmentos e da de
 
 Na avaliação externa, foram reservados **200 pontos por região** (600 ao todo). Apenas os casos com pseudo-rótulo conservador CHMv2 de árvore ou gramínea entraram no cálculo do F1: **179** em Sagrada, **183** em Lomba Grande e **181** em Cristo Rei.
 
+**Como os pontos foram selecionados:** amostragem espacial cega sobre o raster de identificadores dos segmentos Quickshift, com um ponto por bloco de **250 m**, sem repetir segmentos e sem seleção direta por valores de HSV, Canny, NDVI ou pela classe prevista. Os atributos caracterizam os segmentos para classificação; não definem os pseudo-rótulos externos. A elegibilidade foi determinada pelo **máximo CHMv2 em raio de 5 m**: até 0,5 m = gramínea candidata; a partir de 5 m = árvore candidata; alturas intermediárias excluídas. Os blocos de **500 m** são usados nas reamostragens de avaliação, não na seleção inicial.
+
+| Região | Reservados | Elegíveis CHMv2 | Excluídos |
+|---|---:|---:|---:|
+| Sagrada Família | 200 | 179 | 21 |
+| Lomba Grande | 200 | 183 | 17 |
+| Cristo Rei | 200 | 181 | 19 |
+| **Total** | **600** | **543** | **57** |
+
+Os 543 pontos não são uma contagem de árvores: são referências automáticas elegíveis das duas classes; não constituem validação humana independente.
+
 <a id="sec-2-4"></a>
 ### 2.4. Dados auxiliares: CHMv2 e postes
 
