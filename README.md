@@ -391,11 +391,11 @@ O slide de alometria apresenta um exemplo individual: **ponto 0 da Área 1**, co
 
 **Decisão do estudo:** não substituir o CHMv2 máximo em 5 m por uma equação alométrica; utilizar diretamente essa consulta de altura para classificar o porte.
 
-#### 5.5.1. Tabela comparativa — primeiras 15 árvores da Area1
+#### 5.5.1. Exemplo alométrico apresentado para a Área 1
 
 Os exemplos individuais históricos não são repetidos neste README, para não incluir resultados ausentes da apresentação. A evidência selecionada para a qualificação é o **ponto 0 da Área 1**, descrito acima. Os detalhes adicionais permanecem no histórico de arquivos do projeto.
 
-#### 5.5.2. Evidências individuais das demais famílias — cinco primeiras árvores da Area1
+#### 5.5.2. Limitações das famílias alométricas
 
 A apresentação conclui que nenhuma das **onze famílias** superou o controle constante na avaliação considerada. Os detalhamentos de outras árvores e ajustes pertencem aos experimentos complementares, sem alterar o estimador adotado.
 
@@ -527,7 +527,7 @@ Os resultados numéricos usados na qualificação estão na seção de classific
 
 Os critérios de validação espacial e a separação entre treino e teste estão resumidos na Proposta 1. Esta versão do README não inclui resultados adicionais de experimentos históricos.
 
-#### A.3. Quinze árvores — tabela histórica detalhada
+#### A.3. Registros alométricos históricos
 
 A evidência alométrica apresentada à banca está descrita na Proposta 2. Outras tabelas individuais não foram repetidas, pois não constam da apresentação.
 
