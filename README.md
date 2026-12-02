@@ -238,7 +238,7 @@ A máscara de árvores produzida na primeira proposta define **quais segmentos r
 
 [![Da imagem à rede elétrica — as duas propostas, os experimentos regional e de transferência e a triagem de porte e proximidade.](docs/fluxograma_svm_505_100.jpg)](docs/fluxograma_svm_505_100.jpg)
 
-*Figura 2 — Da imagem à rede elétrica. A Proposta 1 distingue treinamento regional e transferência geográfica (principal), com 505 segmentos por região e 100 avaliações espaciais por protocolo. Nas regiões externas, as referências são pseudo-rótulos CHMv2. O fluxograma apresenta o SVM RBF (C = 0,2), selecionado pelo F1-macro interno entre oito classificadores. A etapa cartográfica com o SVM ainda requer reprocessamento; o estimador de altura CHMv2 permanece inalterado.* [Abrir a figura atualizada](docs/fluxograma_svm_505_100.jpg) · [Consultar a versão anterior em PDF](docs/fluxograma_arvores_e_rede_fundo_branco_2026.pdf).
+*Figura 2 — Da imagem à rede elétrica. A Proposta 1 distingue treinamento regional e transferência geográfica (principal), com 505 segmentos por região e 100 avaliações espaciais por protocolo. Nas regiões externas, as referências são pseudo-rótulos CHMv2. O fluxograma apresenta a comparação entre oito classificadores e a adoção da Regressão Logística (C = 0,1), que teve o maior F1-macro médio nas três regiões externas. O SVM RBF liderou apenas a comparação interna na Área 1. A etapa cartográfica existente utiliza a máscara da Regressão Logística e o CHMv2 máximo em raio de 5 m para o porte.* [Abrir a figura atualizada](docs/fluxograma_svm_505_100.jpg) · [Consultar a versão anterior em PDF](docs/fluxograma_arvores_e_rede_fundo_branco_2026.pdf).
 
 - **Classificação.** Os 510 pontos originais (257 árvores e 253 gramíneas) correspondem a 505 segmentos únicos. A padronização precede a regressão logística (C = 0,1). O modelo ajustado na Area1 gera as máscaras de Area1, Sagrada Família, Lomba Grande e Cristo Rei. A avaliação externa exclui a Area1 e seu entorno de 25 m em Sagrada Família. São 505 referências candidatas CHMv2 por imagem externa; 2.020 segmentos nas quatro bases. A validação com anotação humana independente segue pendente. [Protocolo de transferência](#sec-4-5) · [Ablação com treino local](#sec-4-6).
 - **Altura.** Na Candangolândia, o CHMv2 máximo em 5 m apresentou MAE de 1,60 m frente às estimativas HeightCzech. Nos mapas do RS, o centro de busca é um ponto interno do segmento previsto como árvore. Gramíneas ficam fora da atribuição de porte. Zeros e ausência de dado são registrados separadamente das três classes. [Comparação de campo](#sec-5-2) · [Classes de porte](#sec-5-3-1).
@@ -327,7 +327,7 @@ Experimento 1 — treinamento regional: 100 divisões por recorte, blocos de 500
 <a id="sec-4-5"></a>
 ### 4.5. Validação espacial — 100 avaliações
 
-Na Área 1, os oito classificadores foram confrontados em 100 divisões por escala (250 e 500 m) com hiperparâmetros fixos, os mesmos testes nas duas configurações e embargo geométrico de 25 m. O padronizador foi ajustado no treino. São 3.200 avaliações. A regressão logística (L2, C=0,1, 3.000 iterações, semente 42) foi mantida pela simplicidade e interpretabilidade, apesar de o SVM RBF liderar numericamente nas duas escalas.
+Na Área 1, os oito classificadores foram confrontados em 100 divisões por escala (250 e 500 m) com hiperparâmetros fixos, os mesmos testes nas duas configurações e embargo geométrico de 25 m. O padronizador foi ajustado no treino. São 3.200 avaliações. A regressão logística (L2, C=0,1, 3.000 iterações, semente 42) foi adotada para a transferência e o mapeamento: embora o SVM RBF tenha liderado internamente nas duas escalas, a regressão logística apresentou maior F1-macro nas três regiões externas e também oferece simplicidade e interpretabilidade. Essa comparação externa usa pseudo-rótulos CHMv2, ainda sem validação humana independente.
 
 Experimento 1 — treinamento regional: 100 divisões por recorte, blocos de 500 m, cerca de 20% dos grupos reservados e embargo geométrico de 25 m. São 800 avaliações com e sem NDVI nos mesmos testes. Nas regiões externas, pseudo-rótulos também no treino.
 
@@ -383,20 +383,20 @@ Base = HSV + Canny. SVM liderou nas duas escalas; diferença de 0,75 p.p. frente
 
 NDVI aumentou o F1 regional em três recortes, mas reduziu em Lomba Grande. Na transferência, Lomba Grande liderou F1 e AUC externos. Nos mesmos testes regionais, a transferência obteve 0,7400, 0,8177 e 0,7975 contra 0,7752, 0,8232 e 0,8565 no treinamento local. Não se confundem médias de reamostragem e F1 agregado.
 
-#### 4.6.4. Oito modelos nos mesmos pontos externos
+#### 4.6.4. Oito modelos nas regiões externas — média de 100 reamostragens
 
 | Classificador | Sagrada Família | Lomba Grande | Cristo Rei |
-| --- | --- | --- | --- |
-| Regressão logística | 0,7390 | 0,8206 | 0,8013 |
-| SVM RBF | 0,4702 | 0,6648 | 0,4495 |
-| KNN (25/35) | 0,6258 | 0,7729 | 0,6617 |
-| Extra Trees | 0,5193 | 0,8074 | 0,5596 |
-| HistGradientBoosting | 0,5912 | 0,6630 | 0,6320 |
-| Random Forest | 0,4621 | 0,6109 | 0,4105 |
-| Gaussian Naive Bayes | 0,4202 | 0,7289 | 0,3943 |
-| Dummy (maioria) | 0,3373 | 0,3373 | 0,3373 |
+| --- | ---: | ---: | ---: |
+| **Regressão logística** | **0,7392** | **0,8180** | **0,8012** |
+| Extra Trees | 0,5197 | 0,8081 | 0,5542 |
+| HistGradientBoosting | 0,5934 | 0,6626 | 0,6299 |
+| KNN (35) | 0,6258 | 0,7734 | 0,6558 |
+| Gaussian Naive Bayes | 0,4202 | 0,7284 | 0,3916 |
+| SVM RBF | 0,4701 | 0,6640 | 0,4476 |
+| Random Forest | 0,4623 | 0,6092 | 0,4093 |
+| Dummy (maioria) | 0,3370 | 0,3358 | 0,3369 |
 
-F1 agregado nos 505 segmentos externos, com hiperparâmetros fixos da escala de 500 m e treino apenas na Área 1. A regressão logística liderou descritivamente.
+**F1-macro médio em 100 reamostragens espaciais de blocos de 500 m por região externa**, com treino exclusivamente na Área 1, classificador congelado e pseudo-rótulos CHMv2 como referência. A regressão logística apresentou o maior F1-macro entre os oito modelos nas três regiões. Esses valores são distintos dos F1 agregados em uma avaliação única, preservados apenas nos registros históricos.
 
 <a id="brilho-canny-ndvi-qian"></a>
 ##### Brilho, bordas e NDVI na Área 1
