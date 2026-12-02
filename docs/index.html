@@ -14,10 +14,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./mestrado-site/research-dashboard.css?v=20261130-stat-cards">
-  <script src="./mestrado-site/readme-content.js?v=20261201-harmonizacao-apresentacao" defer></script>
-  <script src="./mestrado-site/portal.js?v=20261129-altura" defer></script>
+  <script src="./mestrado-site/readme-content.js?v=20261202-auditoria-cinco-materiais" defer></script>
+  <script src="./mestrado-site/portal.js?v=20261202-8-secoes" defer></script>
   <script src="./mestrado-site/search.js?v=20261103-2" defer></script>
-  <script src="./mestrado-site/app.js?v=20261201-505-100" defer></script>
+  
   <script type="module" src="./mestrado-site/diagrams.js?v=20261103-3"></script>
 <style>.research-synthesis{background:#f6f9fc;border:1px solid #c9d5df;border-radius:.8rem;padding:1.4rem;margin:2rem 0;line-height:1.65}.research-synthesis h2{margin:0 0 1rem;color:#12395f}.research-synthesis p{margin:.7rem 0}.research-synthesis .table-scroll{overflow-x:auto;margin:1rem 0}.research-synthesis table{width:100%;border-collapse:collapse;font-size:.9rem}.research-synthesis th,.research-synthesis td{padding:.55rem;border-bottom:1px solid #d7e0e8;text-align:left}.research-synthesis th{background:#e9f0f7}.research-synthesis-note{font-size:.9rem;color:#475569}.atlas-results{margin:2rem 0}.atlas-results>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:1rem}.atlas-results a{display:block;color:inherit;text-decoration:none;background:white;border:1px solid #c9d5df;border-radius:.65rem;overflow:hidden}.atlas-results a:hover strong{text-decoration:underline}.atlas-results img{display:block;width:100%;aspect-ratio:1.65;object-fit:contain;background:#f5f8fa}.atlas-results strong,.atlas-results p{display:block;margin:.8rem 1rem}.atlas-results p{line-height:1.5}.readme-article img{max-width:100%;height:auto}</style></head>
 <body>
@@ -97,9 +97,9 @@
             <div class="home-stat"><span>ÁRVORES MEDIDAS</span><strong>10</strong><small>Candangolândia, Distrito Federal</small></div>
           </div>
 
-          <section class="atlas-results"><h2>Resultados da pesquisa</h2><div><a href="#sec-4-6"><img src="./proposta1_brilho_canny_ndvi_area1.png" alt="Recorte da Área 1 com RGB, brilho, bordas e NDVI"><strong>Identificação de árvores</strong><p>Na Área 1, o NDVI elevou o F1-macro da Regressão Logística de 0,7811 para 0,8503 (+6,92 pontos percentuais). O recorte visual é ilustrativo e o gráfico original, histórico.</p></a><a href="#sec-4-7"><img src="./proposta1_505_100/roc_comparativa.svg" alt="Curvas ROC das quatro regiões"><strong>F1-macro e AUC-ROC</strong><p>AUC média de 0,9247 na Área 1; 505 segmentos por região e 100 avaliações. Transferência com modelo congelado e pseudo-rótulos CHMv2.</p></a><a href="#sec-5-2"><img src="./proposta2_candangolandia/mapa_10_can.webp" alt="Mapa das dez árvores medidas"><strong>Altura confrontada com o campo</strong><p>O CHMv2 máximo em 5 m apresentou o menor erro absoluto médio nas dez árvores: 1,60 m.</p></a><a href="#sec-5-6-4"><img src="./proposta2_rede_cadastral_area1/area1_triagem_arvores_rede_3m.webp" alt="Mapa da Area1 com 2.258 segmentos de árvores altas próximos à rede aérea, postes e linhas cadastrados"><strong>Triagem junto à rede aérea</strong><p>Na Área 1, 2.258 segmentos P3 (16,14%) ficam a até 3 m da rede cadastrada; Cristo Rei teve o maior total (5.379).</p></a>
+          <section class="atlas-results"><h2>Resultados da pesquisa</h2><div><a href="#sec-4-6"><img src="./proposta1_brilho_canny_ndvi_area1.png" alt="Recorte da Área 1 com RGB, brilho, bordas e NDVI"><strong>Identificação de árvores</strong><p>Na Área 1, o NDVI elevou o F1-macro da Regressão Logística de 0,7811 para 0,8503 (+6,92 pontos percentuais). O recorte visual é ilustrativo e o gráfico original, histórico.</p></a><a href="#sec-4-7"><img src="./proposta1_505_100/roc_comparativa.svg" alt="Curvas ROC das quatro regiões"><strong>F1-macro e AUC-ROC</strong><p>AUC média de 0,9247 na Área 1; 505 segmentos por região e 100 avaliações. Transferência com modelo congelado e pseudo-rótulos CHMv2.</p></a><a href="#sec-5-2"><img src="./proposta2_candangolandia/mapa_10_can.webp" alt="Mapa das dez árvores medidas"><strong>Altura confrontada com o campo</strong><p>O CHMv2 máximo em 5 m apresentou o menor erro absoluto médio nas dez árvores: 1,60 m.</p></a><a href="#sec-6-4"><img src="./proposta2_rede_cadastral_area1/area1_triagem_arvores_rede_3m.webp" alt="Mapa da Area1 com 2.258 segmentos de árvores altas próximos à rede aérea, postes e linhas cadastrados"><strong>Triagem junto à rede aérea</strong><p>Na Área 1, 2.258 segmentos P3 (16,14%) ficam a até 3 m da rede cadastrada; Cristo Rei teve o maior total (5.379).</p></a>
 <a href="#sec-5-3"><img src="./fluxograma_area1_corpo_para_slide.jpg" alt="Figura aprovada na qualificação: 54.520 segmentos previstos como árvore, 29.475 com altura positiva, 25.045 com altura zero"><strong>Da árvore prevista à altura</strong><p>Área 1: 54.520 segmentos previstos como árvore pela Regressão Logística; 29.475 com CHMv2 positivo e 25.045 com máximo zero.</p></a>
-<a href="#sec-5-6"><img src="./triagem_rede_eletrica_latex.png" alt="Esquema aprovado de interseção em planta e proximidade lateral até três metros"><strong>Critério de triagem da rede</strong><p>Somente P3 (H &gt; 6 m): interseção d = 0 m ou proximidade lateral 0 &lt; d ≤ 3 m. O raio de 5 m serve à estimativa da altura.</p></a>
+<a href="#sec-6-2"><img src="./triagem_rede_eletrica_latex.png" alt="Esquema aprovado de interseção em planta e proximidade lateral até três metros"><strong>Critério de triagem da rede</strong><p>Somente P3 (H &gt; 6 m): interseção d = 0 m ou proximidade lateral 0 &lt; d ≤ 3 m. O raio de 5 m serve à estimativa da altura.</p></a>
 </div></section>
           <section class="research-synthesis" aria-labelledby="sintese-qualificacao">
             <h2 id="sintese-qualificacao">Síntese dos resultados da qualificação</h2>
@@ -128,49 +128,6 @@
     </div>
   </div>
 
-  <div id="widget-store" hidden>
-    <section class="portal-widget" id="widget-features">
-      <div class="widget-heading"><span>PAINEL DE RESULTADOS · ATRIBUTOS</span><h3>Contribuição do NDVI</h3><p>F1-macro médio dos classificadores: comparação entre HSV + Canny e NDVI + HSV + Canny.</p></div>
-      <div class="widget-controls"><label>Escala espacial<select id="feature-block"><option value="250">Blocos de 250 m</option><option value="500">Blocos de 500 m</option></select></label></div>
-      <div class="chart-legend"><span><i class="legend-line first"></i>HSV + Canny</span><span><i class="legend-line second"></i>NDVI + HSV + Canny</span></div>
-      <div id="feature-chart" class="feature-chart" aria-live="polite"></div>
-      <p class="widget-note">As duas combinações foram avaliadas nas mesmas 100 divisões por escala na Área 1, com hiperparâmetros fixos. O Dummy é a referência.</p>
-    </section>
-
-    <section class="portal-widget" id="widget-classifiers">
-      <div class="widget-heading"><span>PAINEL DE RESULTADOS · SEGMENTAÇÃO</span><h3>Experimento histórico: segmentação</h3><p>Comparação complementar em 119 recortes com configurações alternativas de segmentação. Não se confunde com o experimento principal de 505 segmentos e 100 avaliações da qualificação.</p></div>
-      <div class="widget-controls two">
-        <label>Escala espacial<select id="classification-block"><option value="250">Blocos de 250 m</option><option value="500">Blocos de 500 m</option></select></label>
-        <label>Tamanho da segmentação<select id="classification-size"><option value="256">256 × 256 px</option><option value="512">512 × 512 px</option></select></label>
-      </div>
-      <div id="classification-chart" class="bar-chart" aria-live="polite"></div>
-      <p class="widget-note" id="classification-note">Ensaio histórico de 119 recortes; resultados não substituem os oito classificadores avaliados na transferência geográfica atual.</p>
-      <details class="data-details"><summary>Ver tabela numérica detalhada <span>+</span></summary><div class="table-scroll"><table><thead><tr><th>Classificador</th><th>F1-macro</th></tr></thead><tbody id="classification-table"></tbody></table></div></details>
-    </section>
-
-    <section class="portal-widget" id="widget-mae">
-      <div class="widget-heading"><span>PAINEL DE RESULTADOS · META/WRI</span><h3>MAE das onze famílias de curvas</h3><p>Erro médio absoluto em relação à Meta/WRI. Valores menores indicam maior proximidade da referência modelada, não da altura real.</p></div>
-      <div class="widget-controls two">
-        <label>Referência<select id="mae-target"><option value="altura_meta_pixel_m">Meta pixel</option><option value="altura_meta_max_5m_m">Meta 5 m</option></select></label>
-        <label>Escala espacial<select id="mae-block"><option value="500">Blocos de 500 m</option><option value="250">Blocos de 250 m</option></select></label>
-      </div>
-      <div id="mae-chart" class="mae-chart" aria-live="polite"></div>
-      <p class="widget-note" id="mae-caption">Cinco divisões espaciais e exclusão de 25 m.</p>
-    </section>
-
-    <section class="portal-widget" id="widget-points">
-      <div class="widget-heading"><span>EXPLORADOR DE DADOS · 257 PONTOS</span><h3>Consulte todos os modelos</h3><p>Os valores são carregados diretamente do CSV público com 74 colunas e 257 registros.</p></div>
-      <div class="widget-actions"><a href="./v3_alturas_publicas/v3_todos_modelos_meta_257_completo.csv" download>Baixar CSV completo ↓</a></div>
-      <div class="widget-controls three">
-        <label>Modelo<select id="point-model"><option value="Curva-S">Curva-S</option></select></label>
-        <label>Blocos<select id="point-block"><option value="250">250 metros</option><option value="500">500 metros</option></select></label>
-        <label>Árvore<input id="point-query" type="search" inputmode="numeric" placeholder="Número da árvore"></label>
-      </div>
-      <div class="table-scroll"><table class="points-table"><thead><tr><th>Árvore</th><th>Meta pixel</th><th>Meta 5 m</th><th id="point-col-head">Modelo · pixel</th><th id="point-col-head5">Modelo · 5 m</th></tr></thead><tbody id="point-table"><tr><td colspan="5">Carregando dados...</td></tr></tbody></table></div>
-      <div class="table-footer"><span id="point-count">257 pontos</span><button type="button" id="point-more" class="text-button">Mostrar mais ↓</button></div>
-      <p class="widget-note" id="points-note">As alturas Meta/WRI não são medidas em campo; as versões C1–C6 são índices exploratórios.</p>
-    </section>
-  </div>
   <div id="command-search" class="command-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="command-search-title">
     <div class="command-dialog">
       <div class="command-input-row"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><label id="command-search-title" for="command-input" class="visually-hidden">Buscar páginas da pesquisa</label><input type="search" id="command-input" placeholder="Buscar capítulo ou subtópico..." autocomplete="off" aria-controls="command-results"><button type="button" id="close-command-search" aria-label="Fechar busca">Esc</button></div>
