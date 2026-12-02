@@ -930,9 +930,9 @@ Alturas iguais a zero ou sem dados permanecem sem classe de porte.
 
 As cores da segunda etapa representam proximidade, não porte: um segmento amarelo-alaranjado nesta etapa continua sendo P3. O resultado orienta vistorias e não comprova contato físico ou risco elétrico.
 
-![Esquema ilustrativo das quatro operações da triagem junto à rede aérea](docs/proposta2_rede_cadastral_area1/triagem_espacial_rede_eletrica.webp)
+![Esquema validado da triagem espacial de segmentos P3 próximos à rede elétrica, com interseção e proximidade lateral](docs/triagem_rede_eletrica_latex.png)
 
-*Figura — Esquema didático da triagem, elaborado com auxílio de IA. A figura original foi preservada conforme solicitado; para a classificação efetivamente adotada, vale a tabela acima: H = 3 m pertence a P2 e P1 é amarelo, P2 verde e P3 vermelho. Os desenhos são esquemáticos, não mapas de medição.*
+*Figura — Triagem espacial junto à rede elétrica, conforme a apresentação aprovada: H = 3 m pertence a P2. Os segmentos P3 (H > 6 m) são selecionados por interseção em planta (d = 0 m) ou proximidade lateral (0 < d ≤ 3 m). O raio de 5 m é aplicado ao CHMv2 na estimativa da altura, não na distância até a rede. A triagem orienta vistoria e não comprova folga vertical ou risco elétrico.*
 
 | Classe no mapa | Distância horizontal ao traçado aéreo | Segmentos |
 | --- | --- | ---: |
