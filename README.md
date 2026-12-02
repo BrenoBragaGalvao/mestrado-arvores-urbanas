@@ -27,7 +27,7 @@ Na integração, somente segmentos de **porte alto (P3, H > 6 m)** são selecion
 
 **Contribuição final:** a metodologia integrada permite **identificar áreas prioritárias para vistoria**. A triagem cartográfica não comprova contato físico com cabos nem risco elétrico.
 
-![Fluxograma adotado na apresentação — classificação, altura e rede elétrica](docs/fluxograma_svm_505_100.jpg)
+![Fluxograma adotado na apresentação — classificação, altura e rede elétrica](docs/fluxograma_integrado_qualificacao_sem_eth.svg)
 
 ---
 
@@ -126,7 +126,7 @@ A apresentação separa identificação espectral, consulta de altura e triagem 
 <a id="sec-3-1"></a>
 ### 3.1. Fluxograma completo da pesquisa
 
-![Pipeline das duas propostas e da integração, conforme a apresentação](docs/fluxograma_svm_505_100.jpg)
+![Pipeline das duas propostas e da integração, conforme a apresentação](docs/fluxograma_integrado_qualificacao_sem_eth.svg)
 
 **Sequência aplicada:** imagem Jilin-1 → Quickshift → HSV + Canny + NDVI → Regressão Logística → segmentos previstos como árvore → consulta CHMv2 máximo em raio de **5 m** → classes de porte → distância horizontal do polígono P3 ao traçado elétrico.
 
