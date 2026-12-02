@@ -5,7 +5,7 @@
 **Repositório:** [mestrado-arvores-urbanas](https://github.com/BrenoBragaGalvao/mestrado-arvores-urbanas)  
 **Referência científica para os resultados apresentados:** [Apresentação de qualificação — main.tex](https://github.com/BrenoBragaGalvao/3---Apresenta-o---Qualifica-o-Final-Breno-/blob/main/main.tex)
 
-> **Critério editorial:** este README apresenta somente resultados, métricas e exemplos quantitativos que constam na apresentação de qualificação revisada. Experimentos antigos e tabelas complementares permanecem rastreáveis pelo histórico Git, sem serem confundidos com os resultados da apresentação. O índice abaixo foi preservado.
+> **Critério editorial:** este README utiliza como referência os resultados e as figuras aprovados na apresentação de qualificação. Os valores apresentados correspondem aos protocolos descritos nos slides.
 
 <a id="resumo"></a>
 ## Resumo executivo
@@ -34,55 +34,46 @@ Na integração, somente segmentos de **porte alto (P3, H > 6 m)** são selecion
 ## Índice
 
 - [Resumo executivo](#resumo)
-- [1. Introdução e objetivos da pesquisa](#sec-1)
+- [1. Introdução — Onde a vegetação merece vistoria?](#sec-1)
   - [1.1. Contextualização e problema de pesquisa](#sec-1-1)
   - [1.2. Objetivo geral e objetivos específicos](#sec-1-2)
   - [1.3. As duas propostas e suas contribuições](#sec-1-3)
-- [2. Áreas de estudo e dados utilizados](#sec-2)
-  - [2.1. Localização e função das quatro regiões](#sec-2-1)
-  - [2.2. Imagens multiespectrais de quatro bandas (RGB + NIR)](#sec-2-2)
-  - [2.3. Amostras de árvores e gramíneas](#sec-2-3)
-  - [2.4. Dados auxiliares: CHMv2 e postes](#sec-2-4)
-- [3. Visão geral da metodologia](#sec-3)
-  - [3.1. Fluxograma completo](#sec-3-1)
-- [4. Proposta 1 — Identificação de árvores e gramíneas](#sec-4)
-  - [4.1. Objetivo e justificativa](#sec-4-1)
+- [2. Revisão Bibliográfica — Fundamentação do Método](#sec-2)
+  - [2.1. Identificação de árvores e gramíneas](#sec-2-1)
+  - [2.2. Estimativa de altura e alometria](#sec-2-2)
+  - [2.3. Vegetação próxima à rede elétrica](#sec-2-3)
+- [3. Metodologia Geral — Pipeline da Pesquisa](#sec-3)
+  - [3.1. Fluxograma completo da pesquisa](#sec-3-1)
+  - [3.2. Áreas de estudo e imagens Jilin-1](#sec-3-2)
+  - [3.3. Amostras e dados auxiliares](#sec-3-3)
+- [4. Proposta 1 — Identificação da Vegetação](#sec-4)
+  - [4.1. Objetivo da classificação](#sec-4-1)
   - [4.2. Segmentação Quickshift](#sec-4-2)
-  - [4.3. NDVI, brilho HSV e Canny](#sec-4-3)
-  - [4.4. Regressão Logística e treinamento na Area1](#sec-4-4)
-  - [4.5. Validação espacial: 500 m e 30 avaliações](#sec-4-5)
-  - [4.6. Resultados nas quatro regiões](#sec-4-6)
-  - [4.7. Matrizes de confusão e F1-macro](#sec-4-7)
-  - [4.8. Discussão da transferência geográfica](#sec-4-8)
-  - [4.9. Reprodutibilidade, limitações e conclusão](#sec-4-9)
-- [5. Proposta 2 — Porte das árvores e proximidade com a rede elétrica](#sec-5)
-  - [5.1. Objetivo e fundamentação](#sec-5-1)
-  - [5.2. Candangolândia — 10 árvores, cálculos manuais e comparação exploratória](#sec-5-2)
-  - [5.3. Alturas modeladas pelo CHMv2 na Area1](#sec-5-3)
-    - [5.3.1. Porte nas quatro regiões — RGB original e classificação lado a lado](#sec-5-3-1)
+  - [4.3. Brilho HSV, Canny e NDVI](#sec-4-3)
+  - [4.4. Modelo adotado](#sec-4-4)
+  - [4.5. Validação espacial — 100 avaliações](#sec-4-5)
+  - [4.6. Oito classificadores e transferência geográfica](#sec-4-6)
+  - [4.7. F1-macro e AUC-ROC](#sec-4-7)
+  - [4.8. Impacto do NDVI e comparação com Qian](#sec-4-8)
+  - [4.9. Limitações da transferência](#sec-4-9)
+- [5. Proposta 2 — Estimativa de Altura](#sec-5)
+  - [5.1. CHMv2: fundamentação científica](#sec-5-1)
+  - [5.2. Medições de campo — Candangolândia](#sec-5-2)
+  - [5.3. CHMv2 original e máximo em 5 m](#sec-5-3)
   - [5.4. Equações alométricas](#sec-5-4)
-  - [5.5. Resultados e comparações — desempenho alométrico](#sec-5-5)
-  - [5.6. Proximidade horizontal com postes e linhas aéreas](#sec-5-6)
-    - [5.6.1. Area1 — postes e árvores acima de 6 m](#sec-5-6-1)
-    - [5.6.2. Area1 — rede aérea cadastral ANEEL/RGE](#sec-5-6-2)
-    - [5.6.3. Area1 — árvores altas próximas à rede aérea](#sec-5-6-3)
-    - [5.6.4. Triagem nas quatro regiões](#sec-5-6-4)
-  - [5.7. Limitações e situação atual](#sec-5-7)
-- [6. Discussão geral e contribuições científicas](#sec-6)
-  - [6.1. Principais resultados](#sec-6-1)
-  - [6.2. Contribuições e limites](#sec-6-2)
-- [7. Conclusões e trabalhos futuros](#sec-7)
-- [8. Reprodutibilidade e código-fonte](#sec-8)
-  - [8.1. Organização do repositório](#sec-8-1)
-  - [8.2. Notebooks e scripts](#sec-8-2)
-  - [8.3. Evidências e documentos](#sec-8-3)
-- [9. Referências científicas e fontes dos dados](#sec-9)
-- [Apêndice — Experimentos históricos e análises complementares](#apendice)
+  - [5.5. Resultados da avaliação alométrica](#sec-5-5)
+- [6. Integração Final — Porte e Proximidade com a Rede Elétrica](#sec-6)
+  - [6.1. Classes de porte P1, P2 e P3](#sec-6-1)
+  - [6.2. Rede aérea e postes — ANEEL/RGE](#sec-6-2)
+  - [6.3. Interseção e proximidade: dois casos da Área 1](#sec-6-3)
+  - [6.4. Resultado da triagem nas quatro regiões](#sec-6-4)
+- [7. Conclusões](#sec-7)
+- [8. Referências Bibliográficas](#sec-8)
 
 ---
 
 <a id="sec-1"></a>
-## 1. Introdução e objetivos da pesquisa
+## 1. Introdução — Onde a vegetação merece vistoria?
 
 A imagem de satélite permite observar a vegetação ao longo de uma rede aérea, mas não informa diretamente a distância vertical entre copa e condutor. O estudo organiza a questão em identificação, altura e proximidade cartográfica.
 
@@ -108,56 +99,27 @@ O objetivo operacional é orientar quais trechos merecem uma vistoria. Uma copa 
 **Integração final:** cruzamento dos segmentos P3 com a geometria da rede elétrica, separando interseção em planta de proximidade lateral.
 
 <a id="sec-2"></a>
-## 2. Áreas de estudo e dados utilizados
+## 2. Revisão Bibliográfica — Fundamentação do Método
 
-O treinamento e as avaliações geográficas utilizam imagens de regiões do Rio Grande do Sul. A medição de alturas em campo foi realizada na Candangolândia (DF), para avaliar separadamente o estimador de altura.
+A revisão bibliográfica reúne as abordagens que fundamentam a distinção da vegetação, a estimativa de altura e a triagem próxima à rede elétrica.
 
 <a id="sec-2-1"></a>
-### 2.1. Localização e função das quatro regiões
+### 2.1. Identificação de árvores e gramíneas
 
-| Região | Município | Papel | Segmentos de referência | Área (km²) |
-|---|---|---|---:|---:|
-| Área 1 | Caxias do Sul | Treino/teste | 505 | 12,66 |
-| Sagrada Família | Caxias do Sul | Teste externo | 505 | 27,24 |
-| Lomba Grande | Novo Hamburgo | Teste externo | 505 | 71,47 |
-| Cristo Rei | São Leopoldo | Teste externo | 505 | 27,40 |
-
-Na transferência geográfica, o modelo treinado na Área 1 é aplicado às outras regiões **sem retreinamento**. Área 1 e Sagrada Família possuem sobreposição espacial parcial, que deve ser considerada na interpretação de totais territoriais.
+Qian et al. (2020) utilizaram informações de **brilho e bordas** para diferenciar árvores e gramíneas. Nesta pesquisa, avaliamos se a inclusão do **NDVI** acrescenta informação ao brilho HSV e às bordas Canny. Na comparação apresentada, Qian et al. obtiveram F1-macro de **0,8392 sem TGDI** e **0,8797 com TGDI**, em protocolo diferente do nosso.
 
 <a id="sec-2-2"></a>
-### 2.2. Imagens multiespectrais de quatro bandas (RGB + NIR)
+### 2.2. Estimativa de altura e alometria
 
-As imagens são do satélite **Jilin-1**, com resolução nominal de **0,50 m** e bandas **azul, verde, vermelho e infravermelho próximo (NIR)**. A segmentação Quickshift é realizada na composição RGB; o NIR também participa do cálculo do NDVI e das bordas.
-
-#### Dimensões dos quatro rasters multiespectrais
-
-A apresentação registra os quantitativos de pixels dos recortes utilizados:
-
-| Região | Pixels (milhões) |
-|---|---:|
-| Área 1 | 50,63 |
-| Sagrada Família | 108,97 |
-| Lomba Grande | 285,89 |
-| Cristo Rei | 109,62 |
+O **CHMv2 da Meta/WRI (2026)** é um modelo de altura da vegetação desenvolvido com DINOv3 e dados LiDAR. Brandt et al. (2026) apresentam sua fundamentação e resultados de avaliação. Chatziathanasiou et al. (2024, correção em 2026) estudaram relações entre largura da copa e altura; aqui, investigamos se equações baseadas na geometria de segmentos conseguiriam reproduzir a altura modelada pelo CHMv2.
 
 <a id="sec-2-3"></a>
-### 2.3. Amostras de árvores e gramíneas
+### 2.3. Vegetação próxima à rede elétrica
 
-A base supervisionada da Área 1 reúne **505 segmentos únicos**: **257 árvores** e **248 gramíneas**. As regiões externas também utilizam **505 referências por recorte**, na mesma proporção, mas com **pseudo-rótulos do CHMv2**, não validação humana independente.
-
-As referências externas foram selecionadas considerando alturas **até 0,5 m** como gramíneas candidatas e **a partir de 5 m** como árvores candidatas. As alturas intermediárias não entram nessa avaliação de transferência. Não se deve tratar essa concordância com pseudo-rótulos como acurácia confirmada em campo.
-
-<a id="sec-2-4"></a>
-### 2.4. Dados auxiliares: CHMv2 e postes
-
-**CHMv2 (Meta/WRI):** altura modelada da vegetação, com resolução espacial de aproximadamente **1 m**; utilizado para referências externas e para a estimativa do porte dos segmentos identificados.
-
-**Rede aérea:** traçados de baixa, média e alta tensão da **Base de Dados Geográfica da Distribuidora (BDGD/ANEEL/RGE)**, ano-base **31/12/2025**. Na Área 1, foram preservados **7.722 postes** do cadastro anterior do projeto. Nos demais recortes, os postes provêm da camada **PONNOT** da BDGD.
-
-[Portal oficial da BDGD — ANEEL](https://dadosabertos.aneel.gov.br/dataset/base-de-dados-geografica-da-distribuidora-bdgd).
+Gazzea et al. (2022) estudaram o monitoramento da vegetação em corredores elétricos a partir de imagens de alta resolução. A integração deste trabalho utiliza segmentos de árvores, alturas CHMv2 e os traçados aéreos cadastrados da **BDGD/ANEEL/RGE**, distinguindo interseção em planta e proximidade lateral.
 
 <a id="sec-3"></a>
-## 3. Visão geral da metodologia
+## 3. Metodologia Geral — Pipeline da Pesquisa
 
 A apresentação separa identificação espectral, consulta de altura e triagem espacial. O modelo de classificação não estima a altura; o CHMv2 não identifica por si só os segmentos previstos como árvore na Proposta 1.
 
@@ -170,23 +132,63 @@ A apresentação separa identificação espectral, consulta de altura e triagem 
 
 Oito classificadores foram comparados; a escolha do modelo para os mapas considerou o desempenho na transferência geográfica, e não apenas a melhor avaliação interna da Área 1.
 
+<a id="sec-3-2"></a>
+### 3.2. Áreas de estudo e imagens Jilin-1
+
+O treinamento e as avaliações geográficas utilizam imagens de regiões do Rio Grande do Sul. A medição de alturas em campo foi realizada na Candangolândia (DF), para avaliar separadamente o estimador de altura.
+
+| Região | Município | Papel | Segmentos de referência | Área (km²) |
+|---|---|---|---:|---:|
+| Área 1 | Caxias do Sul | Treino/teste | 505 | 12,66 |
+| Sagrada Família | Caxias do Sul | Teste externo | 505 | 27,24 |
+| Lomba Grande | Novo Hamburgo | Teste externo | 505 | 71,47 |
+| Cristo Rei | São Leopoldo | Teste externo | 505 | 27,40 |
+
+Na transferência geográfica, o modelo treinado na Área 1 é aplicado às outras regiões **sem retreinamento**. Área 1 e Sagrada Família possuem sobreposição espacial parcial, que deve ser considerada na interpretação de totais territoriais.
+
+As imagens são do satélite **Jilin-1**, com resolução nominal de **0,50 m** e bandas **azul, verde, vermelho e infravermelho próximo (NIR)**. A segmentação Quickshift é realizada na composição RGB; o NIR também participa do cálculo do NDVI e das bordas.
+
+**Dimensões dos recortes na apresentação:**
+
+A apresentação registra os quantitativos de pixels dos recortes utilizados:
+
+| Região | Pixels (milhões) |
+|---|---:|
+| Área 1 | 50,63 |
+| Sagrada Família | 108,97 |
+| Lomba Grande | 285,89 |
+| Cristo Rei | 109,62 |
+
+<a id="sec-3-3"></a>
+### 3.3. Amostras e dados auxiliares
+
+A base supervisionada da Área 1 reúne **505 segmentos únicos**: **257 árvores** e **248 gramíneas**. As regiões externas também utilizam **505 referências por recorte**, na mesma proporção, mas com **pseudo-rótulos do CHMv2**, não validação humana independente.
+
+As referências externas foram selecionadas considerando alturas **até 0,5 m** como gramíneas candidatas e **a partir de 5 m** como árvores candidatas. As alturas intermediárias não entram nessa avaliação de transferência. Não se deve tratar essa concordância com pseudo-rótulos como acurácia confirmada em campo.
+
+**CHMv2 (Meta/WRI):** altura modelada da vegetação, com resolução espacial de aproximadamente **1 m**; utilizado para referências externas e para a estimativa do porte dos segmentos identificados.
+
+**Rede aérea:** traçados de baixa, média e alta tensão da **Base de Dados Geográfica da Distribuidora (BDGD/ANEEL/RGE)**, ano-base **31/12/2025**. Na Área 1, foram preservados **7.722 postes** do cadastro anterior do projeto. Nos demais recortes, os postes provêm da camada **PONNOT** da BDGD.
+
+[Portal oficial da BDGD — ANEEL](https://dadosabertos.aneel.gov.br/dataset/base-de-dados-geografica-da-distribuidora-bdgd).
+
 <a id="sec-4"></a>
-## 4. Proposta 1 — Identificação de árvores e gramíneas
+## 4. Proposta 1 — Identificação da Vegetação
 
 A Proposta 1 identifica vegetação arbórea em imagens multiespectrais e avalia a generalização do classificador para recortes não utilizados no treinamento.
 
 <a id="sec-4-1"></a>
-### 4.1. Objetivo e justificativa da metodologia
+### 4.1. Objetivo da classificação
 
 Distinguir árvores de gramíneas com atributos extraídos de segmentos Quickshift e verificar se a aplicação em novas regiões mantém concordância com as respectivas referências disponíveis.
 
 <a id="sec-4-2"></a>
-### 4.2. Segmentação Quickshift — por que 812 janelas?
+### 4.2. Segmentação Quickshift
 
 O Quickshift organiza pixels de aparência semelhante em segmentos. Na Área 1, a segmentação foi executada em **812 janelas de até 256 × 256 pixels**, para processar a imagem extensa. A unidade utilizada pelo classificador é o **segmento**, e não cada pixel isolado.
 
 <a id="sec-4-3"></a>
-### 4.3. Atributos NDVI, brilho HSV e bordas Canny
+### 4.3. Brilho HSV, Canny e NDVI
 
 Cada segmento é descrito por **brilho médio (HSV, componente V)**, **bordas Canny calculadas no NIR** e **NDVI médio**. O NDVI é calculado por:
 
@@ -197,7 +199,7 @@ Cada segmento é descrito por **brilho médio (HSV, componente V)**, **bordas Ca
 A inclusão de NDVI foi avaliada de forma comparativa, mantendo os mesmos testes espaciais para a configuração sem o índice e a configuração com o índice.
 
 <a id="sec-4-4"></a>
-### 4.4. Regressão Logística e treinamento na Area1
+### 4.4. Modelo adotado
 
 O modelo adotado é **StandardScaler + Regressão Logística**, penalização **L2** e **C = 0,1**. Ele foi ajustado na Área 1 e aplicado aos recortes externos **sem retreinamento**. Embora o SVM RBF tenha liderado a avaliação interna, a Regressão Logística teve o maior F1-macro nas três regiões externas, justificando a escolha para a integração com o CHMv2.
 
@@ -209,7 +211,7 @@ A comparação interna dos classificadores considerou **100 avaliações** em ca
 A transferência geográfica é o experimento principal: treino único na Área 1, modelo congelado e **100 reamostragens espaciais** em cada região externa, com blocos de **500 m**, sem retreinamento. O treinamento regional foi mantido como comparação de protocolo.
 
 <a id="sec-4-6"></a>
-### 4.6. Resultados nas quatro regiões — treino regional e transferência
+### 4.6. Oito classificadores e transferência geográfica
 
 A distinção entre **treinamento regional** e **transferência geográfica** é essencial: no primeiro, cada região possui treino/teste próprios; no segundo, o classificador é treinado na Área 1 e avaliado fora dela.
 
@@ -269,7 +271,7 @@ O treinamento foi realizado **somente na Área 1**. Os resultados externos são 
 A inclusão do NDVI elevou o F1-macro da Regressão Logística de **0,7811** para **0,8503** na Área 1, um ganho de **6,92 pontos percentuais**. Nas três regiões externas, o impacto foi variável.
 
 <a id="sec-4-7"></a>
-### 4.7. Matrizes de confusão e interpretação do F1-macro
+### 4.7. F1-macro e AUC-ROC
 
 O **F1-macro** representa a média do F1 das classes árvore e gramínea, levando em consideração precisão e sensibilidade de ambas. A **curva ROC** representa a relação entre taxa de verdadeiros positivos e taxa de falsos positivos em diferentes limiares. A **AUC-ROC** resume a capacidade de discriminação do classificador.
 
@@ -280,7 +282,7 @@ Matrizes de confusão refletem decisões em um limiar específico. Por isso, F1-
 As curvas ROC da Regressão Logística foram calculadas nas avaliações apresentadas. A AUC média foi **0,9247** na Área 1, **0,7742** em Sagrada Família, **0,8692** em Lomba Grande e **0,8522** em Cristo Rei. O conjunto externo avalia concordância com pseudo-rótulos, e não acurácia verificada em campo.
 
 <a id="sec-4-8"></a>
-### 4.8. Discussão da transferência geográfica
+### 4.8. Impacto do NDVI e comparação com Qian
 
 O efeito do NDVI na Regressão Logística não foi uniforme:
 
@@ -294,19 +296,19 @@ O efeito do NDVI na Regressão Logística não foi uniforme:
 A inclusão do índice melhorou o F1-macro na Área 1 e em Lomba Grande e diminuiu em Sagrada Família e Cristo Rei. Como referência bibliográfica, **Qian et al. (2020)** reportaram **0,8392 sem TGDI** e **0,8797 com TGDI** em seu experimento. Os protocolos são diferentes, e seus números não devem ser tratados como avaliação direta deste modelo.
 
 <a id="sec-4-9"></a>
-### 4.9. Reprodutibilidade, limitações e conclusão
+### 4.9. Limitações da transferência
 
 O procedimento separa treino e teste espacialmente, congela o modelo antes da transferência e documenta a origem das referências externas. A ausência de validação humana independente nessas regiões permanece uma limitação importante.
 
 **Síntese:** o NDVI melhorou o F1 interno na Área 1; a transferência externa mostrou desempenho variável; a Regressão Logística foi adotada por seu desempenho entre os classificadores testados nas regiões externas.
 
 <a id="sec-5"></a>
-## 5. Proposta 2 — Porte das árvores e proximidade com a rede elétrica
+## 5. Proposta 2 — Estimativa de Altura
 
-A Proposta 2 avalia as alturas estimadas pelo CHMv2 usando medições de campo e aplica a consulta escolhida para classificar o porte dos segmentos identificados na Proposta 1. A proximidade com a rede elétrica compõe a integração final.
+Esta proposta avalia **as duas consultas CHMv2** presentes na apresentação nas dez árvores medidas em campo, escolhendo o estimador utilizado para classificar o porte. A análise espacial da rede aparece na **Integração Final**.
 
 <a id="sec-5-1"></a>
-### 5.1. Objetivo e fundamentação
+### 5.1. CHMv2: fundamentação científica
 
 O **CHMv2**, desenvolvido por **Meta/WRI**, estima a altura da vegetação acima do solo e utiliza DINOv3 e LiDAR no desenvolvimento do modelo. A literatura apresentada na qualificação inclui a comparação entre CHMv1 e CHMv2 e avaliações por referências aéreas e orbitais.
 
@@ -319,7 +321,7 @@ O **CHMv2**, desenvolvido por **Meta/WRI**, estima a altura da vegetação acima
 Fonte: **Brandt et al. (2026)**, conforme apresentado nos slides. Esses números se referem à avaliação publicada do produto, não ao erro observado nas dez árvores da Candangolândia.
 
 <a id="sec-5-2"></a>
-### 5.2. Candangolândia (DF) — 10 árvores, cálculos manuais e comparação exploratória
+### 5.2. Medições de campo — Candangolândia
 
 As **dez árvores** foram medidas na Candangolândia (DF) com o aplicativo **HeightCzech**. As alturas de campo variaram de **6,5 m a 22,6 m**. A amostra foi utilizada para comparar a consulta original ao CHMv2 e o máximo do CHMv2 em raio de 5 m.
 
@@ -360,7 +362,7 @@ O **MAE** é a média do erro absoluto; o **RMSE** dá maior peso aos erros gran
 As avaliações publicadas pela Meta/WRI e as medições de campo no Distrito Federal possuem referências e escalas diferentes.
 
 <a id="sec-5-3"></a>
-### 5.3. Estimativas de altura pelo Meta/WRI CHMv2
+### 5.3. CHMv2 original e máximo em 5 m
 
 A Regressão Logística identifica os segmentos previstos como árvore. Para cada um, é consultada a **maior altura CHMv2 em raio de 5 m** a partir de um ponto interno do polígono.
 
@@ -368,8 +370,25 @@ Na **Área 1**, dos **54.520 segmentos previstos como árvore**, **29.475** rece
 
 ![Área 1 — da classificação de árvores à altura modelada](docs/fluxograma_area1_corpo_para_slide.jpg)
 
-<a id="sec-5-3-1"></a>
-#### 5.3.1. Porte nas quatro regiões — integração com a Proposta 1
+<a id="sec-5-4"></a>
+### 5.4. Equações alométricas
+
+Foram avaliadas **onze famílias de equações alométricas** na Área 1, com a intenção de reproduzir a altura modelada pelo CHMv2 máximo em 5 m a partir da geometria dos segmentos. As equações não demonstraram desempenho superior ao controle constante no conjunto apresentado.
+
+<a id="sec-5-5"></a>
+### 5.5. Resultados da avaliação alométrica
+
+O slide de alometria apresenta um exemplo individual: **ponto 0 da Área 1**, com **CHMv2 original = 16,00 m** e **CHMv2 máximo em 5 m = 17,00 m**. As equações testadas estimaram aproximadamente **6,4 m** nesse ponto, sem se aproximarem do máximo CHMv2. O **controle constante = 6,00 m**.
+
+**Decisão do estudo:** não substituir o CHMv2 máximo em 5 m por uma equação alométrica; utilizar diretamente essa consulta de altura para classificar o porte.
+
+<a id="sec-6"></a>
+## 6. Integração Final — Porte e Proximidade com a Rede Elétrica
+
+A máscara de árvores fornecida pela **Regressão Logística** recebe classes de porte por consulta ao **CHMv2 máximo em 5 m**. Somente os segmentos **P3 (H > 6 m)** são considerados na triagem da rede cadastrada. O raio de 5 m é utilizado na estimativa da altura, e não na distância até a rede.
+
+<a id="sec-6-1"></a>
+### 6.1. Classes de porte P1, P2 e P3
 
 | Classe | Porte | Altura modelada | Cor no mapa |
 |---|---|---|---|
@@ -379,28 +398,10 @@ Na **Área 1**, dos **54.520 segmentos previstos como árvore**, **29.475** rece
 
 Na Área 1, os segmentos com altura positiva dividiram-se em **6.196 P1**, **9.292 P2** e **13.987 P3**. Os limites das classes correspondem aos utilizados na apresentação. Os segmentos com altura zero são mantidos fora da classificação de porte.
 
-<a id="sec-5-4"></a>
-### 5.4. Equações alométricas e modelos avaliados
+O CHMv2 é uma **altura modelada**, sujeita a deslocamentos e discordâncias entre imagens; o máximo em 5 m também pode captar uma copa vizinha. A amostra de Candangolândia não contempla árvores baixas ou intermediárias medidas em campo, que exigem validação adicional. A seleção da rede é planimétrica e não representa medição de contato com condutores.
 
-Foram avaliadas **onze famílias de equações alométricas** na Área 1, com a intenção de reproduzir a altura modelada pelo CHMv2 máximo em 5 m a partir da geometria dos segmentos. As equações não demonstraram desempenho superior ao controle constante no conjunto apresentado.
-
-<a id="sec-5-5"></a>
-### 5.5. Resultados e comparações — limitações da estimativa alométrica
-
-O slide de alometria apresenta um exemplo individual: **ponto 0 da Área 1**, com **CHMv2 original = 16,00 m** e **CHMv2 máximo em 5 m = 17,00 m**. As equações testadas estimaram aproximadamente **6,4 m** nesse ponto, sem se aproximarem do máximo CHMv2. O **controle constante = 6,00 m**.
-
-**Decisão do estudo:** não substituir o CHMv2 máximo em 5 m por uma equação alométrica; utilizar diretamente essa consulta de altura para classificar o porte.
-
-#### 5.5.1. Exemplo alométrico apresentado para a Área 1
-
-Os exemplos individuais históricos não são repetidos neste README, para não incluir resultados ausentes da apresentação. A evidência selecionada para a qualificação é o **ponto 0 da Área 1**, descrito acima. Os detalhes adicionais permanecem no histórico de arquivos do projeto.
-
-#### 5.5.2. Limitações das famílias alométricas
-
-A apresentação conclui que nenhuma das **onze famílias** superou o controle constante na avaliação considerada. Os detalhamentos de outras árvores e ajustes pertencem aos experimentos complementares, sem alterar o estimador adotado.
-
-<a id="sec-5-6"></a>
-### 5.6. Proximidade horizontal com postes e linhas aéreas
+<a id="sec-6-2"></a>
+### 6.2. Rede aérea e postes — ANEEL/RGE
 
 A proximidade é calculada entre a geometria do **polígono P3 (H > 6 m)** e o **traçado aéreo da rede elétrica**, em planta. Os segmentos são separados em **interseção (d = 0 m)** e **proximidade lateral (0 < d ≤ 3 m)**. Segmentos com **d > 3 m** ficam fora da seleção.
 
@@ -408,20 +409,14 @@ A proximidade é calculada entre a geometria do **polígono P3 (H > 6 m)** e o *
 
 ![Diagrama de triagem usado na apresentação](docs/triagem_rede_eletrica_latex.png)
 
-<a id="sec-5-6-1"></a>
-#### 5.6.1. Area1 — postes e árvores com altura modelada acima de 6 m
-
 Na Área 1 foram preservados **7.722 postes** de um cadastro anterior. O mapa de porte utiliza a máscara da Regressão Logística e a altura CHMv2 máximo em 5 m; a triagem elétrica considera somente segmentos da classe **P3**.
-
-<a id="sec-5-6-2"></a>
-#### 5.6.2. Area1 — rede aérea cadastral ANEEL/RGE, postes e árvores acima de 6 m
 
 Os traçados elétricos provêm da **BDGD/ANEEL/RGE**, ano-base **31/12/2025**, abrangendo linhas aéreas de baixa, média e alta tensão. Nos demais recortes, a posição dos postes foi obtida da camada **PONNOT** dessa base.
 
 O cadastro não fornece, nesta análise, a distância vertical real entre a copa e o condutor.
 
-<a id="sec-5-6-3"></a>
-#### 5.6.3. Area1 — árvores altas próximas à rede aérea
+<a id="sec-6-3"></a>
+### 6.3. Interseção e proximidade: dois casos da Área 1
 
 A apresentação ilustra **duas situações** em um recorte de **58 m × 58 m** da Área 1:
 
@@ -432,8 +427,8 @@ A apresentação ilustra **duas situações** em um recorte de **58 m × 58 m** 
 
 As distâncias referem-se à **projeção horizontal**, não à folga vertical.
 
-<a id="sec-5-6-4"></a>
-#### 5.6.4. Triagem de árvores altas próximas à rede aérea nas quatro regiões
+<a id="sec-6-4"></a>
+### 6.4. Resultado da triagem nas quatro regiões
 
 | Região | Interseção | Proximidade lateral | Total | % dos P3 |
 |---|---:|---:|---:|---:|
@@ -446,28 +441,8 @@ As distâncias referem-se à **projeção horizontal**, não à folga vertical.
 
 **Critério:** foram considerados segmentos com interseção (**d = 0 m**) ou proximidade lateral (**0 < d ≤ 3 m**). O percentual é calculado sobre o **total de segmentos P3 da própria região**. Os dois recortes de Caxias do Sul se sobrepõem parcialmente; seus resultados não devem ser somados diretamente como uma contagem territorial única.
 
-<a id="sec-5-7"></a>
-### 5.7. Limitações e situação atual da Proposta 2
-
-O CHMv2 é uma **altura modelada**, sujeita a deslocamentos e discordâncias entre imagens; o máximo em 5 m também pode captar uma copa vizinha. A amostra de Candangolândia não contempla árvores baixas ou intermediárias medidas em campo, que exigem validação adicional. A seleção da rede é planimétrica e não representa medição de contato com condutores.
-
-<a id="sec-6"></a>
-## 6. Discussão geral e contribuições científicas
-
-A contribuição integra classificações espectrais, estimativas de altura e dados espaciais da rede, mantendo distintas as evidências que respondem a cada pergunta. As referências de classificação externa, as alturas de campo e a geometria da BDGD não constituem uma única fonte de validação.
-
-<a id="sec-6-1"></a>
-### 6.1. Principais resultados
-
-A inclusão do NDVI melhorou o F1-macro na Área 1, mas teve efeito variável na transferência. O **CHMv2 máximo em 5 m** apresentou o menor MAE na amostra de campo e foi adotado. A integração localizou segmentos altos com interseção em planta e proximidade lateral à rede cadastrada.
-
-<a id="sec-6-2"></a>
-### 6.2. Contribuições e limites
-
-O produto final aponta **áreas prioritárias para vistoria**. As previsões externas de classificação ainda requerem rótulos humanos independentes, e a estimativa de altura requer amostras de árvores baixas e intermediárias. A triagem da rede não confirma risco elétrico nem a folga vertical.
-
 <a id="sec-7"></a>
-## 7. Conclusões e trabalhos futuros
+## 7. Conclusões
 
 **Proposta 1 — Identificação da vegetação.** A inclusão do NDVI melhorou o F1-macro na Área 1. Na transferência geográfica para três regiões, o desempenho variou, indicando a importância de validações adicionais.
 
@@ -478,29 +453,7 @@ O produto final aponta **áreas prioritárias para vistoria**. As previsões ext
 **Contribuição final:** a metodologia integrada permite identificar **áreas prioritárias para vistoria**.
 
 <a id="sec-8"></a>
-## 8. Reprodutibilidade e código-fonte
-
-O repositório mantém os arquivos e as rotinas utilizadas na pesquisa. O README apresenta a síntese correspondente aos slides, enquanto resultados complementares e versões anteriores podem ser consultados diretamente no histórico Git.
-
-<a id="sec-8-1"></a>
-### 8.1. Organização do repositório
-
-As pastas de código, dados e documentação estão preservadas no [repositório do mestrado](https://github.com/BrenoBragaGalvao/mestrado-arvores-urbanas). As imagens deste README são as figuras compatíveis com a apresentação revisada.
-
-<a id="sec-8-2"></a>
-### 8.2. Notebooks, scripts e execução
-
-A reprodução deve manter separadas a avaliação espacial interna, o treinamento regional e a transferência geográfica sem retreinamento. Na integração, a máscara de árvores é obtida da Regressão Logística e as alturas são consultadas no CHMv2 máximo em raio de 5 m.
-
-<a id="sec-8-3"></a>
-### 8.3. Arquivos de resultados e documentação
-
-Os dados e documentos de apoio permanecem versionados no GitHub. Para interpretar métricas, priorize as tabelas e as condições de avaliação reproduzidas neste README e nos slides de qualificação.
-
-[Consultar a apresentação que define os resultados](https://github.com/BrenoBragaGalvao/3---Apresenta-o---Qualifica-o-Final-Breno-/blob/main/main.tex).
-
-<a id="sec-9"></a>
-## 9. Referências científicas e fontes dos dados
+## 8. Referências Bibliográficas
 
 As referências abaixo acompanham as apresentadas na qualificação:
 
@@ -513,21 +466,4 @@ As referências abaixo acompanham as apresentadas na qualificação:
 - **Meta / World Resources Institute.** *Version 2 High Resolution Canopy Height Maps (CHMv2)*. [Dados](https://registry.opendata.aws/dataforgood-fb-forestsv2/).
 - **ANEEL / RGE.** *Base de Dados Geográfica da Distribuidora (BDGD)*. [Portal oficial](https://dadosabertos.aneel.gov.br/dataset/base-de-dados-geografica-da-distribuidora-bdgd).
 - **HeightCzech.** Aplicativo de medição de altura. [Site oficial](https://iscanforest.fld.czu.cz/heightczech/).
-
-<a id="apendice"></a>
-## Apêndice — Experimentos anteriores e análises complementares
-
-Este apêndice preserva a **rastreabilidade**, sem misturar resultados históricos com o conjunto de resultados quantitativos da apresentação revisada. Versões anteriores permanecem acessíveis pelo [histórico do README no GitHub](https://github.com/BrenoBragaGalvao/mestrado-arvores-urbanas/commits/main/README.md).
-
-#### A.1. Comparação histórica dos oito classificadores
-
-Os resultados numéricos usados na qualificação estão na seção de classificação acima. Versões históricas foram retiradas desta síntese para evitar a apresentação de métricas de protocolos diferentes.
-
-#### A.2. Análise histórica de sobreajuste
-
-Os critérios de validação espacial e a separação entre treino e teste estão resumidos na Proposta 1. Esta versão do README não inclui resultados adicionais de experimentos históricos.
-
-#### A.3. Registros alométricos históricos
-
-A evidência alométrica apresentada à banca está descrita na Proposta 2. Outras tabelas individuais não foram repetidas, pois não constam da apresentação.
 
