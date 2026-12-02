@@ -42,6 +42,8 @@ As referências externas são pseudo-rótulos CHMv2, não rótulos humanos ou de
 
 ### Síntese integrada conforme a apresentação revisada
 
+![Da classificação de 54.520 segmentos como árvore à estimativa de altura CHMv2 na Área 1](docs/fluxograma_area1_corpo_para_slide.jpg)
+
 **Proposta 1 — Identificação da vegetação.** A comparação incluiu oito classificadores. Na Área 1, o SVM RBF obteve o maior F1-macro interno em blocos de 500 m (0,8578), mas a regressão logística (0,8503) apresentou o melhor F1-macro nas três regiões externas e foi adotada para o produto de transferência. O acréscimo de NDVI elevou o F1-macro interno da regressão logística na Área 1 de 0,7811 para 0,8503 (+6,92 pontos percentuais). A concordância externa permanece baseada em pseudo-rótulos CHMv2, sem validação humana independente.
 
 **Proposta 2 — Estimativa de altura.** Em dez árvores medidas com HeightCzech, o CHMv2 original obteve MAE de 1,80 m, RMSE de 2,50 m e viés de -1,56 m; o **CHMv2 máximo em raio de 5 m**, adotado nos mapas, obteve **MAE de 1,60 m, RMSE de 1,99 m e viés de +0,14 m**. Onze famílias de equações alométricas não superaram a referência constante na avaliação registrada da Área 1. O raio de 5 m é empregado exclusivamente para consultar a **altura**, não como distância de proximidade elétrica.
@@ -58,6 +60,8 @@ As referências externas são pseudo-rótulos CHMv2, não rótulos humanos ou de
 O denominador da última coluna é o total de segmentos P3 de cada imagem. **Cristo Rei** possui o maior número absoluto selecionado e **Área 1** a maior proporção. Área 1 e Sagrada Família se sobrepõem parcialmente; não somar diretamente os totais como uma contagem territorial única.
 
 **Contribuição final:** a metodologia integrada permite identificar **áreas prioritárias para vistoria**. Ela não substitui a observação da folga real entre copa e condutor.
+
+![Esquema de interseção e proximidade lateral junto à rede elétrica, idêntico ao usado na qualificação](docs/triagem_rede_eletrica_latex.png)
 
 [Resumo numérico da Proposta 1](docs/proposta1_505_100/resumo.csv).
 
