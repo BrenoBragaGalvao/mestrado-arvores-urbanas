@@ -4,7 +4,7 @@
 **Área de treinamento:** Area1, Caxias do Sul (RS)  
 **Repositório:** `BrenoBragaGalvao/mestrado-arvores-urbanas`  
 **Documento:** apresentação científica do projeto — branch principal `main`  
-**Atualização documental:** 30 de novembro de 2026
+**Atualização documental:** 1º de dezembro de 2026 — harmonização com a apresentação de qualificação
 
 <a id="resumo"></a>
 ## Resumo executivo
@@ -40,7 +40,26 @@ Na **Proposta 1**, utilizamos Quickshift, brilho HSV, Canny e NDVI. Experimento 
 
 As referências externas são pseudo-rótulos CHMv2, não rótulos humanos ou de campo. A máscara ESA WorldCover ainda não foi aplicada; alturas zero podem incluir superfícies não vegetadas. A amostragem balanceada não estima a prevalência de classes na imagem inteira.
 
-[Resumo numérico](docs/proposta1_505_100/resumo.csv).
+### Síntese integrada conforme a apresentação revisada
+
+**Proposta 1 — Identificação da vegetação.** A comparação incluiu oito classificadores. Na Área 1, o SVM RBF obteve o maior F1-macro interno em blocos de 500 m (0,8578), mas a regressão logística (0,8503) apresentou o melhor F1-macro nas três regiões externas e foi adotada para o produto de transferência. O acréscimo de NDVI elevou o F1-macro interno da regressão logística na Área 1 de 0,7811 para 0,8503 (+6,92 pontos percentuais). A concordância externa permanece baseada em pseudo-rótulos CHMv2, sem validação humana independente.
+
+**Proposta 2 — Estimativa de altura.** Em dez árvores medidas com HeightCzech, o CHMv2 original obteve MAE de 1,80 m, RMSE de 2,50 m e viés de -1,56 m; o **CHMv2 máximo em raio de 5 m**, adotado nos mapas, obteve **MAE de 1,60 m, RMSE de 1,99 m e viés de +0,14 m**. Onze famílias de equações alométricas não superaram a referência constante na avaliação registrada da Área 1. O raio de 5 m é empregado exclusivamente para consultar a **altura**, não como distância de proximidade elétrica.
+
+**Integração — Porte e proximidade com a rede elétrica.** Os segmentos previstos como árvore recebem P1 ($0 < H < 3$ m), P2 ($3 \leq H \leq 6$ m) ou P3 ($H > 6$ m). Valores máximos CHMv2 iguais a zero não recebem porte. Na Área 1, dos **54.520 segmentos previstos como árvore**, **29.475** receberam altura positiva e **25.045** apresentaram máximo zero. A triagem da rede considera **somente P3**: interseção cartográfica ($d = 0$ m) ou proximidade lateral ($0 < d \leq 3$ m). O limiar é horizontal e não comprova interferência elétrica.
+
+| Região | P3 (>6 m) | Interseção (d = 0 m) | Lateral (0 < d ≤ 3 m) | Selecionados | % dos P3 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Área 1 — Caxias do Sul | 13.987 | 1.533 | 725 | **2.258** | **16,14%** |
+| Sagrada Família — Caxias do Sul | 79.444 | 3.063 | 1.595 | **4.658** | 5,86% |
+| Lomba Grande — Novo Hamburgo | 168.665 | 1.678 | 1.002 | **2.680** | 1,59% |
+| Cristo Rei — São Leopoldo | 145.019 | 3.425 | 1.954 | **5.379** | 3,71% |
+
+O denominador da última coluna é o total de segmentos P3 de cada imagem. **Cristo Rei** possui o maior número absoluto selecionado e **Área 1** a maior proporção. Área 1 e Sagrada Família se sobrepõem parcialmente; não somar diretamente os totais como uma contagem territorial única.
+
+**Contribuição final:** a metodologia integrada permite identificar **áreas prioritárias para vistoria**. Ela não substitui a observação da folga real entre copa e condutor.
+
+[Resumo numérico da Proposta 1](docs/proposta1_505_100/resumo.csv).
 
 ---
 
@@ -1023,7 +1042,8 @@ Os **ortomosaicos de grande volume e os arquivos privados** da Area1 não estão
 
 | Artefato | Finalidade | Situação |
 |---|---|---|
-| [Encerramento experimental da Proposta 1](experimentos/validacao_externa_regioes/PROPOSTA1_ENCERRAMENTO_EXPERIMENTAL_30_AVALIACOES_500M.md) | Protocolo final, 30 + 90 avaliações, rastreabilidade e limites | **Referência principal** |
+| [Encerramento histórico da Proposta 1](experimentos/validacao_externa_regioes/PROPOSTA1_ENCERRAMENTO_EXPERIMENTAL_30_AVALIACOES_500M.md) | Registro anterior de 30 + 90 avaliações; não representa a bateria principal de 100 avaliações | **Histórico** |
+| [Resumo consolidado 505 segmentos / 100 avaliações](docs/proposta1_505_100/resumo.csv) | F1-macro, DP e AUC-ROC por região, alinhados à apresentação | **Referência atual** |
 | [README técnico da validação externa](experimentos/validacao_externa_regioes/README.md) | Histórico das rotinas e da transferência entre regiões | Complementar |
 | [Execução integrada das cinco imagens](experimentos/validacao_externa_regioes/proposta1_cinco_areas_colab.ipynb) | Preparação, treinamento e aplicação de múltiplos modelos | **Histórico**, não alterar resultados finais |
 | [Auditoria das bandas](experimentos/validacao_externa_regioes/AUDITORIA_BANDAS_JILIN.md) | Proveniência da ordem B, G, R e NIR | Evidência |
@@ -1032,7 +1052,7 @@ Os **ortomosaicos de grande volume e os arquivos privados** da Area1 não estão
 | [Notebook de alometria V3](Alometria_caxias_v3.ipynb) | Índices de superpixel e consulta a alturas modeladas | Proposta 2 |
 | [Onze famílias e comparação com controle](experimentos/v3_testar_11_modelos_artigo_meta.py) | Validação espacial das formas alométricas | Proposta 2 |
 
-**Condição de reprodução:** os F1 finais de 30 avaliações são derivados de **atributos e referências já extraídos**. A reprodução portátil foi confirmada com um pacote específico de código, geometria, modelo e CSVs congelados, **distribuído separadamente**; o presente repositório não deve ser apresentado como se incluísse automaticamente todo esse pacote ou os ortomosaicos originais. O [relatório de encerramento](experimentos/validacao_externa_regioes/PROPOSTA1_ENCERRAMENTO_EXPERIMENTAL_30_AVALIACOES_500M.md) distingue as etapas efetivamente reproduzidas das que dependem de imagens brutas.
+**Condição de reprodução:** os F1 da bateria histórica de 30 avaliações são derivados de **atributos e referências já extraídos**; o fechamento atual de 100 avaliações está identificado separadamente. A reprodução portátil foi confirmada com um pacote específico de código, geometria, modelo e CSVs congelados, **distribuído separadamente**; o presente repositório não deve ser apresentado como se incluísse automaticamente todo esse pacote ou os ortomosaicos originais. O [relatório de encerramento](experimentos/validacao_externa_regioes/PROPOSTA1_ENCERRAMENTO_EXPERIMENTAL_30_AVALIACOES_500M.md) distingue as etapas efetivamente reproduzidas das que dependem de imagens brutas.
 
 **Segurança e privacidade:** não compartilhar no repositório credenciais do Google Drive/Colab, senhas, tokens, chaves ou dados privados de localização que não foram autorizados à publicação.
 
