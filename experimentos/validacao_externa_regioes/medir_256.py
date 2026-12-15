@@ -28,11 +28,11 @@ def fonte_chm(reg):
     return "2103121330" if reg in [TREINO, "sagrada_familia_caxias"] else "2103123110"
 
 
-def rede_regional(dados, fonte, destino):
+def rede_regional(dados, fonte, destino, regioes=None):
     """BDGD RGE 396, 31/12/2025. Usa apenas as linhas aéreas do protocolo."""
     destino.mkdir(parents=True,exist_ok=True)
     valores = {}
-    for reg in NOMES:
+    for reg in (NOMES if regioes is None else regioes):
         with rio.open(ler_regiao(dados,reg)[0]) as ds:
             l,b,r,t = ds.bounds
         bbox = transform_bounds(EPSG,4674,l-100,b-100,r+100,t+100)

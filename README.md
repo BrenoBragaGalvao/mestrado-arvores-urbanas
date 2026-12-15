@@ -10,21 +10,24 @@
 <a id="resumo"></a>
 ## Resumo executivo
 
-As quatro imagens Jilin-1 do Rio Grande do Sul deram origem a **5.698 recortes georreferenciados exclusivos** de **256 × 256 pixels**, equivalentes a **128 × 128 m**. O treino usou 500 segmentos rotulados em 221 recortes da Área 1. Os testes reuniram 10.737 segmentos em 4.863 recortes externos. Outros 614 recortes foram usados apenas para gerar mapas.
+> **Protocolo TVT — 15/12/2026.** A Área 1 é exclusivamente treinamento. As três regiões externas foram separadas em validação e teste, sem retreinamento. [Resultados consolidados](docs/tvt_256/resultados_consolidados.json) · [Execução regional](https://github.com/BrenoBragaGalvao/mestrado-arvores-urbanas/actions/runs/49640422462).
+
+
+As quatro imagens Jilin-1 do Rio Grande do Sul deram origem a **5.698 recortes georreferenciados exclusivos** de **256 × 256 pixels**, equivalentes a **128 × 128 m**. O treino usou 500 segmentos rotulados em 221 recortes da Área 1. A validação reuniu 5.235 segmentos em 2.377 recortes e o teste, 5.178 em 2.361 recortes. A separação mínima entre validação e teste é 128 m.
 
 A Área 1 e Sagrada Família compartilham parte do terreno. Reservamos a Área 1 inteira e excluímos de Sagrada Família 813 quadrados que cruzavam essa reserva e outros 27 que estavam a até 25 m. A auditoria encontrou **zero sobreposições entre os recortes aceitos**.
 
-A regressão logística foi ajustada na Área 1 e aplicada sem retreinamento. As médias e os desvios-padrão (DP) de 100 reamostragens por região medem concordância com pseudo-rótulos do CHMv2.
+A regressão logística foi selecionada entre oito classificadores pela média regional de F1-macro de validação (0,7939), ajustada exclusivamente na Área 1. No teste completo, as médias regionais foram 0,8076 (F1-macro), 0,8706 (AUC) e 80,81% (acurácia). Os desvios-padrão provêm de 100 reamostragens por recorte. As métricas medem concordância com pseudo-rótulos CHMv2.
 
-| Teste externo | Recortes avaliados | Segmentos | F1-macro | DP do F1 | AUC-ROC | DP da AUC |
+| Teste externo | Recortes | Segmentos | F1-macro | DP F1 | AUC-ROC | DP AUC |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Sagrada Família | 816 | 3.569 | 0,7875 | 0,0094 | 0,8233 | 0,0116 |
-| Lomba Grande | 2.542 | 3.623 | 0,8165 | 0,0069 | 0,8857 | 0,0058 |
-| Cristo Rei | 1.505 | 3.545 | 0,8018 | 0,0069 | 0,8606 | 0,0073 |
+| Sagrada Família | 399 | 1.726 | 0,8245 | 0,0097 | 0,8897 | 0,0075 |
+| Lomba Grande | 1.231 | 1.746 | 0,8167 | 0,0090 | 0,8717 | 0,0082 |
+| Cristo Rei | 731 | 1.706 | 0,7817 | 0,0117 | 0,8505 | 0,0107 |
 
 Nas dez árvores medidas na Candangolândia, o CHMv2 máximo em 5 m teve erro absoluto médio de 1,60 m. A proporção dos segmentos de porte alto a até 3 m da rede variou de 1,65% a 16,44%. A triagem orienta a vistoria e precisa de confirmação em campo.
 
-![Fluxograma adotado na apresentação — classificação, altura e rede elétrica](docs/fluxograma_transferencia_geografica.svg)
+![Fluxograma adotado na apresentação — classificação, altura e rede elétrica](docs/tvt_256/fluxo.svg)
 
 ---
 
@@ -123,7 +126,7 @@ A pesquisa combina a identificação de árvores e gramíneas com a estimativa d
 <a id="sec-3-1"></a>
 ### 3.1. Fluxograma completo da pesquisa
 
-![Metodologia da transferência geográfica e da triagem junto à rede](docs/fluxograma_transferencia_geografica.svg)
+![Metodologia da transferência geográfica e da triagem junto à rede](docs/tvt_256/fluxo.svg)
 
 O modelo recebe os atributos dos segmentos da Área 1. Os testes em Sagrada Família, Lomba Grande e Cristo Rei usam os parâmetros já ajustados. O CHMv2 fornece os pseudo-rótulos externos e a altura para definir o porte. As duas funções exigem cuidado ao interpretar a concordância.
 
@@ -139,14 +142,26 @@ O modelo recebe os atributos dos segmentos da Área 1. Os testes em Sagrada Fam�
 | Lomba Grande | 16.409 | 17.423 | 4400,74 |
 | Cristo Rei | 10.530 | 10.410 | 2492,01 |
 
-| Região | Candidatos | Aceitos | Treino | Teste | Só inferência |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Área 1 | 812 | 675 | 221 | 0 | 454 |
-| Sagrada Família | 1.764 | 816 | 0 | 816 | 0 |
-| Lomba Grande | 4.485 | 2.686 | 0 | 2.542 | 144 |
-| Cristo Rei | 1.806 | 1.521 | 0 | 1.505 | 16 |
+| Região | Recortes aceitos | Dimensão |
+| --- | ---: | --- |
+| Área 1 | 675 | 256 × 256 |
+| Sagrada Família | 816 | 256 × 256 |
+| Lomba Grande | 2.686 | 256 × 256 |
+| Cristo Rei | 1.521 | 256 × 256 |
+| **Total** | **5.698** | |
 
-![Treino, teste, uso exclusivo para inferência e exclusões nas quatro imagens](docs/grade_256/grade.webp)
+As contagens das quatro regiões foram reconfirmadas.
+
+| Região | Treinamento | Validação | Teste |
+| --- | ---: | ---: | ---: |
+| Área 1 | 221 | — | — |
+| Sagrada Família | — | 377 | 399 |
+| Lomba Grande | — | 1.264 | 1.231 |
+| Cristo Rei | — | 736 | 731 |
+| Total | 221 | 2.377 | 2.361 |
+
+
+![Distribuição espacial dos recortes aceitos](docs/tvt_256/grade_tvt.svg)
 
 **Como evitamos contar o mesmo terreno duas vezes**
 
@@ -161,7 +176,7 @@ Os 8.867 candidatos incluem bordas e áreas repetidas entre origens. Cada candid
 | Lomba Grande | 264 | 63 | 1.472 | 0 | 0 |
 | Cristo Rei | 166 | 0 | 119 | 0 | 0 |
 
-As 5.698 células aceitas cobrem 93.356.032 m². A soma das áreas coincide com a união dos polígonos. O vermelho indica a sobreposição excluída. As regiões estão em escalas próprias com o norte para cima.
+As 5.698 células aceitas cobrem 93.356.032 m². A soma das áreas coincide com a união dos polígonos. A figura mostra apenas recortes aceitos; os recortes sem referência ou afastados para separação espacial aparecem em cinza.
 
 [Conferir as dimensões e assinaturas](docs/grade_256/origens.json) · [Consultar as exclusões](docs/grade_256/cobertura.csv) · [Ver a auditoria dos 17.094 GeoTIFFs](docs/grade_256/verificacao.json)
 
@@ -170,14 +185,17 @@ As 5.698 células aceitas cobrem 93.356.032 m². A soma das áreas coincide com 
 
 Dos 510 pontos da Área 1, um ficou na borda incompleta e quatro fora da cobertura integral. Outros cinco repetiram segmentos da mesma classe. Restaram **500 segmentos distintos em 221 recortes**. Os 454 recortes aceitos da Área 1 sem rótulos podem orientar novas anotações.
 
-Em cada região de teste, sorteamos 4.000 candidatos sem reposição. Cada recorte contribuiu com um candidato antes da próxima passagem. O máximo do CHMv2 em raio de 5 m definiu os pseudo-rótulos. Altura zero indica gramínea e altura a partir de 5 m indica árvore. Excluímos 431 alturas intermediárias em Sagrada Família, 377 em Lomba Grande e 455 em Cristo Rei.
+Em cada região externa, sorteamos 4.000 candidatos sem reposição. Cada recorte contribuiu com um candidato antes da próxima passagem. O máximo do CHMv2 em raio de 5 m definiu os pseudo-rótulos. Altura zero indica gramínea e altura a partir de 5 m indica árvore. Excluímos 431 alturas intermediárias em Sagrada Família, 377 em Lomba Grande e 455 em Cristo Rei.
 
-| Região | Recortes com referência | Árvore | Gramínea | Segmentos |
+| Região/conjunto | Recortes | Árvore | Gramínea | Segmentos |
 | --- | ---: | ---: | ---: | ---: |
-| Área 1 | 221 | 257 | 243 | 500 |
-| Sagrada Família | 816 | 1.586 | 1.983 | 3.569 |
-| Lomba Grande | 2.542 | 1.503 | 2.120 | 3.623 |
-| Cristo Rei | 1.505 | 1.954 | 1.591 | 3.545 |
+| Área 1 — treino | 221 | 257 | 243 | 500 |
+| SF — validação | 377 | 773 | 892 | 1.665 |
+| LG — validação | 1.264 | 638 | 1.181 | 1.819 |
+| CR — validação | 736 | 1.090 | 661 | 1.751 |
+| SF — teste | 399 | 734 | 992 | 1.726 |
+| LG — teste | 1.231 | 829 | 917 | 1.746 |
+| CR — teste | 731 | 817 | 889 | 1.706 |
 
 [Pontos de origem](docs/grade_256/retencao.csv) · [Seleção externa](docs/grade_256/selecao.csv)
 
@@ -223,69 +241,72 @@ Ajustamos o StandardScaler e a regressão logística L2 somente nos 500 segmento
 
 O identificador global combina projeção, origem, linha e coluna. Um quadrado tem a mesma chave em qualquer imagem. A prioridade na seleção segue a ordem Área 1, Sagrada Família, Lomba Grande e Cristo Rei. A conferência verifica as assinaturas das imagens e a geometria dos recortes aceitos antes do ajuste.
 
-Em cada teste, realizamos 100 sorteios com reposição dos IDs de recorte. Todos os segmentos avaliados de cada recorte seguem juntos. O sorteio pode repetir o peso de uma observação e preserva a base original. Os oito classificadores e as duas configurações de atributos usam os mesmos sorteios. Uma rodada sem ambas as classes ficaria fora das médias. As 300 rodadas foram válidas.
+Em cada conjunto externo, realizamos 100 sorteios com reposição dos IDs de recorte. Todos os segmentos avaliados de cada recorte seguem juntos. O sorteio pode repetir o peso de uma observação e preserva a base original. Os oito classificadores são comparados na validação; no teste, avalia-se apenas o modelo selecionado e sua ablação sem NDVI. A separação foi definida por faixas antes da consulta às métricas.
 
 [Como reproduzir os cálculos](experimentos/validacao_externa_regioes/README.md) · [Ambiente e sementes](docs/grade_256/ambiente.json)
 
 <a id="sec-4-6"></a>
 ### 4.6. Resultados da transferência geográfica
 
-A regressão logística com os três atributos apresentou o maior F1-macro médio no conjunto de oito classificadores em cada região. As métricas medem concordância com referências automáticas do CHMv2.
+A regressão logística com os três atributos apresentou o maior F1-macro médio regional na validação (0,7939). As métricas medem concordância com referências automáticas do CHMv2.
 
-| Teste externo | Recortes avaliados | Segmentos | F1-macro | DP do F1 | AUC-ROC | DP da AUC |
+| Teste externo | Recortes | Segmentos | F1-macro | DP F1 | AUC-ROC | DP AUC |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Sagrada Família | 816 | 3.569 | 0,7875 | 0,0094 | 0,8233 | 0,0116 |
-| Lomba Grande | 2.542 | 3.623 | 0,8165 | 0,0069 | 0,8857 | 0,0058 |
-| Cristo Rei | 1.505 | 3.545 | 0,8018 | 0,0069 | 0,8606 | 0,0073 |
+| Sagrada Família | 399 | 1.726 | 0,8245 | 0,0097 | 0,8897 | 0,0075 |
+| Lomba Grande | 1.231 | 1.746 | 0,8167 | 0,0090 | 0,8717 | 0,0082 |
+| Cristo Rei | 731 | 1.706 | 0,7817 | 0,0117 | 0,8505 | 0,0107 |
 
 #### Comparação dos oito classificadores
 
-F1-macro médio nas mesmas 100 reamostragens de cada teste.
+F1-macro dos conjuntos completos de validação, com NDVI.
 
-| Classificador | Sagrada Família | Lomba Grande | Cristo Rei |
-| --- | ---: | ---: | ---: |
-| Random Forest | 0,4389 | 0,6123 | 0,4461 |
-| Extra Trees | 0,5409 | 0,8121 | 0,5481 |
-| HistGradientBoosting | 0,6232 | 0,6727 | 0,6423 |
-| SVM RBF | 0,4532 | 0,6761 | 0,4647 |
-| Regressão logística | 0,7875 | 0,8165 | 0,8018 |
-| KNN (35) | 0,6680 | 0,7702 | 0,6776 |
-| Gaussian Naive Bayes | 0,3935 | 0,7518 | 0,3730 |
-| Dummy | 0,3083 | 0,2935 | 0,3554 |
+| Classificador | Sagrada Família | Lomba Grande | Cristo Rei | Média |
+| --- | ---: | ---: | ---: | ---: |
+| Regressão logística | 0,7537 | 0,8099 | 0,8180 | 0,7939 |
+| KNN (35) | 0,6493 | 0,7416 | 0,7039 | 0,6982 |
+| Extra Trees | 0,5360 | 0,8103 | 0,6074 | 0,6512 |
+| HistGradientBoosting | 0,6093 | 0,5844 | 0,6972 | 0,6303 |
+| SVM RBF | 0,4625 | 0,6155 | 0,5030 | 0,5270 |
+| Gaussian Naive Bayes | 0,3940 | 0,7812 | 0,3889 | 0,5214 |
+| Random Forest | 0,4391 | 0,5258 | 0,4863 | 0,4837 |
+| Dummy | 0,3171 | 0,2597 | 0,3837 | 0,3201 |
 
-![Matrizes de confusão da regressão logística. Linhas de referência e colunas de previsão.](docs/grade_256/matrizes.webp)
+| Região | VP | FN | FP | VN |
+| --- | ---: | ---: | ---: | ---: |
+| Sagrada Família | 643 | 91 | 210 | 782 |
+| Lomba Grande | 726 | 103 | 217 | 700 |
+| Cristo Rei | 698 | 119 | 253 | 636 |
 
 Cada segmento aparece uma vez nas matrizes do teste completo. A divergência mais frequente foi prever árvore quando a referência indicava gramínea.
 
-[Consultar métricas completas](docs/grade_256/metricas.csv)
+[Consultar resultados consolidados](docs/tvt_256/resultados_consolidados.json)
 
 <a id="sec-4-7"></a>
 ### 4.7. F1-macro e AUC-ROC
 
-O F1-macro atribui o mesmo peso às classes árvore e gramínea. A AUC-ROC avalia a ordenação dos escores de árvore em diferentes limiares. No gráfico, as curvas e suas áreas correspondem ao teste completo. O painel da direita apresenta as médias do F1-macro e um desvio-padrão nas reamostragens.
+O F1-macro atribui o mesmo peso às classes árvore e gramínea. A AUC-ROC avalia a ordenação dos escores de árvore em diferentes limiares. As curvas são representadas por pontos amostrados das ROCs reais; as áreas são calculadas com todos os escores do teste.
 
-![Curvas ROC dos testes completos e F1-macro com e sem NDVI](docs/grade_256/desempenho.webp)
+![Curvas ROC do teste externo](docs/tvt_256/roc_teste.svg)
 
 Indicadores do teste completo com árvore como classe positiva.
 
-| Teste | Acurácia | Sensibilidade | Especificidade | Precisão |
+| Região | Acurácia | Sensibilidade | Especificidade | Precisão |
 | --- | ---: | ---: | ---: | ---: |
-| Sagrada Família | 0,7879 | 0,8808 | 0,7136 | 0,7109 |
-| Lomba Grande | 0,8173 | 0,8955 | 0,7618 | 0,7272 |
-| Cristo Rei | 0,8062 | 0,8695 | 0,7285 | 0,7973 |
+| Sagrada Família | 0,8256 | 0,8760 | 0,7883 | 0,7538 |
+| Lomba Grande | 0,8167 | 0,8758 | 0,7634 | 0,7699 |
+| Cristo Rei | 0,7819 | 0,8543 | 0,7154 | 0,7340 |
 
 <a id="sec-4-8"></a>
 ### 4.8. Impacto do NDVI e comparação com Qian
 
 A regressão logística com brilho HSV e bordas Canny foi comparada com a configuração que acrescenta o NDVI nos mesmos recortes.
 
-| Teste | Sem NDVI | Com NDVI | Variação (p.p.) |
+| Região | Sem NDVI | Com NDVI | Variação (p.p.) |
 | --- | ---: | ---: | ---: |
-| Sagrada Família | 0,8397 | 0,7875 | -5,22 |
-| Lomba Grande | 0,7475 | 0,8165 | 6,90 |
-| Cristo Rei | 0,8736 | 0,8018 | -7,18 |
+| Sagrada Família | 0,8721 | 0,8245 | -4,76 |
+| Lomba Grande | 0,8153 | 0,8167 | 0,14 |
+| Cristo Rei | 0,8522 | 0,7817 | -7,05 |
 
-![Efeito do NDVI na regressão logística](docs/grade_256/desempenho.webp)
 
 A variação foi calculada antes do arredondamento. O ganho apareceu em Lomba Grande. Em Sagrada Família e Cristo Rei, o F1-macro caiu. Qian et al. avaliaram a adição de brilho e bordas a um conjunto que já incluía NDVI. As imagens e as referências também diferem entre os estudos.
 
@@ -423,12 +444,21 @@ No recorte da linha 22 e coluna 5 da Área 1, a distância entre o polígono int
 
 Cristo Rei concentrou o maior número de segmentos P3 próximos ao traçado. A Área 1 apresentou a maior proporção em relação aos próprios segmentos P3. A extensão dos recortes e a densidade da rede influenciam essas contagens.
 
-[Consultar os totais e percentuais](docs/grade_256/porte_rede.csv)
+Os totais de porte e rede foram recalculados nas quatro regiões, inclusive os 675 recortes e 123.603 segmentos da Área 1. Os valores coincidiram com os anteriores. Os postes são contados por coordenadas distintas dentro da cobertura aceita.
+
+| Região | Postes (coordenadas distintas) | Extensão (km) |
+| --- | ---: | ---: |
+| Área 1 | 6.972 | 289,96 |
+| Sagrada Família | 4.075 | 191,76 |
+| Lomba Grande | 2.277 | 109,87 |
+| Cristo Rei | 8.365 | 367,82 |
+
+[Consultar os totais recalculados](docs/tvt_256/porte_rede.csv)
 
 <a id="sec-7"></a>
 ## 7. Conclusões
 
-A regressão logística treinada na Área 1 obteve F1-macro médio de **0,7875 em Sagrada Família**, **0,8165 em Lomba Grande** e **0,8018 em Cristo Rei**. Em 5.698 recortes exclusivos, a auditoria encontrou zero sobreposições. As métricas externas dependem dos pseudo-rótulos do CHMv2.
+A regressão logística treinada na Área 1 e selecionada pela validação obteve F1-macro no teste de **0,8245 em Sagrada Família**, **0,8167 em Lomba Grande** e **0,7817 em Cristo Rei**. Em 5.698 recortes exclusivos, a auditoria encontrou zero sobreposições. As métricas externas dependem dos pseudo-rótulos do CHMv2.
 
 Na Candangolândia, o máximo em 5 m apresentou erro absoluto médio de 1,60 m nas dez árvores. A fração de segmentos P3 a até 3 m da rede variou de 1,65% a 16,44%. A vistoria deve verificar a distância vertical entre a copa e os condutores.
 

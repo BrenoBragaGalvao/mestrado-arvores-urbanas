@@ -89,15 +89,18 @@ def pseudo(h):
 def amostrar(pasta, aceitos, pts):
     selecao = pts[pts.motivo=="aceito"][["regiao","id_recorte","sid","classe"]].copy()
     selecao["ordem"] = 0
-    partes = [selecao]
+    partes = [selecao] if not selecao.empty else []
     for k,reg in enumerate(EXTERNAS):
         df = aceitos[aceitos.regiao==reg]
         if not df.empty:
             partes.append(pd.DataFrame(candidatos(df,SEMENTE+k)).assign(regiao=reg))
+    if not partes:
+        raise ValueError('Nenhum segmento candidato disponível')
     am = pd.concat(partes,ignore_index=True)
+    am['sid'] = pd.to_numeric(am.sid, errors='raise').astype('int64')
     saida = []
     for chave, grupo in am.groupby("id_recorte",sort=False):
-        idx = grupo.sid.to_numpy()
+        idx = grupo.sid.to_numpy(dtype=np.int64)
         with (np.load(pasta/"atributos"/(chave+".npz")) as a,
               np.load(pasta/"medidas"/(chave+".npz")) as m):
             grupo = grupo.copy()
