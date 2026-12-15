@@ -12,7 +12,9 @@
       "teste": 0,
       "seg_treino": 500,
       "seg_validacao": 0,
-      "seg_teste": 0
+      "seg_teste": 0,
+      "postes": 6972,
+      "extensao_km": 289.9561393977389
     },
     {
       "nome": "Sagrada Família",
@@ -151,5 +153,77 @@
       "0,3201"
     ]
   ],
-  "limitacao": "Pseudo-rótulos CHMv2; as regiões externas foram expostas em estudos anteriores. Porte/rede Área 1 reaproveitado por equivalência numérica do modelo, não reprocessado integralmente nesta rodada."
+  "limitacao": "Pseudo-rótulos CHMv2; regiões externas já utilizadas em estudos anteriores; proximidade horizontal não implica risco elétrico. Porte/rede recalculado nas quatro regiões. Postes contados por coordenadas distintas na cobertura aceita.",
+  "porte_rede": [
+    {
+      "nome": "Área 1",
+      "segmentos": 123603,
+      "arvores": 51906,
+      "gramineas": 71697,
+      "p1": 5901,
+      "p2": 8824,
+      "p3": 13416,
+      "sem_porte": 23765,
+      "intersecao": 1501,
+      "lateral": 705,
+      "proximos": 2206,
+      "postes": 6972,
+      "extensao_km": 289.9561393977389
+    },
+    {
+      "nome": "Sagrada Família",
+      "segmentos": 166315,
+      "arvores": 96740,
+      "gramineas": 69575,
+      "p1": 4658,
+      "p2": 10130,
+      "p3": 60017,
+      "sem_porte": 21935,
+      "intersecao": 1322,
+      "lateral": 779,
+      "proximos": 2101,
+      "postes": 4075,
+      "extensao_km": 191.758352
+    },
+    {
+      "nome": "Lomba Grande",
+      "segmentos": 580982,
+      "arvores": 306652,
+      "gramineas": 274330,
+      "p1": 14743,
+      "p2": 57993,
+      "p3": 161449,
+      "sem_porte": 72467,
+      "intersecao": 1631,
+      "lateral": 1027,
+      "proximos": 2658,
+      "postes": 2277,
+      "extensao_km": 109.874436
+    },
+    {
+      "nome": "Cristo Rei",
+      "segmentos": 308457,
+      "arvores": 187192,
+      "gramineas": 121265,
+      "p1": 7536,
+      "p2": 17240,
+      "p3": 133855,
+      "sem_porte": 28561,
+      "intersecao": 3196,
+      "lateral": 1794,
+      "proximos": 4990,
+      "postes": 8365,
+      "extensao_km": 367.821966
+    }
+  ],
+  "auditoria": {
+    "recortes": 5698,
+    "area_m2": 93356032,
+    "duplicacoes": 0,
+    "sobreposicoes_positivas": 0,
+    "area1_recortes_reprocessados": 675,
+    "area1_segmentos_reprocessados": 123603,
+    "area1_fontes_publicas_run": 49645004019,
+    "figura_grade_celulas_conferidas": 5698
+  }
 }
