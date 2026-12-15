@@ -29,6 +29,8 @@ jobs:
           python -m pip install -q -r experimentos/validacao_externa_regioes/requirements.txt requests
           python -m pip freeze > ambiente_runner.txt
           df -h
+      - name: Testar regressao da amostragem regional
+        run: python -m pytest -q experimentos/validacao_externa_regioes/testes/test_amostragem_regional.py
       - name: Recortar, segmentar, medir e gerar referencias
         env:
           REGIAO: ${{ matrix.regiao }}
@@ -47,7 +49,7 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
       - uses: actions/upload-artifact@v4
-        if: success()
+        if: always()
         with:
           name: atributos-medidas-${{ matrix.regiao }}
           path: |
@@ -56,12 +58,14 @@ jobs:
             ${{ runner.temp }}/tvt/grade/grade.gpkg
             ${{ runner.temp }}/tvt/grade/rede/
             ${{ runner.temp }}/tvt/grade/zona_treino.gpkg
+          if-no-files-found: warn
           retention-days: 30
       - uses: actions/upload-artifact@v4
-        if: success()
+        if: always()
         with:
           name: rotulos-mapas-${{ matrix.regiao }}
           path: |
             ${{ runner.temp }}/tvt/grade/rotulos_qs/
             ${{ runner.temp }}/tvt/exemplo/
+          if-no-files-found: warn
           retention-days: 30
