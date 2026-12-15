@@ -14,8 +14,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./mestrado-site/research-dashboard.css?v=20261130-stat-cards">
-  <script src="./mestrado-site/readme-content.js?v=20261215-grade256" defer></script>
-  <script src="./mestrado-site/portal.js?v=20261215-grade256" defer></script>
+  <script src="./mestrado-site/readme-content.js?v=20261215-tvt256" defer></script>
+  <script src="./mestrado-site/portal.js?v=20261215-tvt256" defer></script>
   <script src="./mestrado-site/search.js?v=20261103-2" defer></script>
   
   <script type="module" src="./mestrado-site/diagrams.js?v=20261103-3"></script>
@@ -93,15 +93,15 @@
           <div class="home-stats">
             <div class="home-stat"><span>RECORTES ÚNICOS</span><strong>5.698</strong><small>256 × 256 pixels · 128 × 128 m</small></div>
             <div class="home-stat"><span>SEGMENTOS DE TREINO</span><strong>500</strong><small>221 recortes da Área 1</small></div>
-            <div class="home-stat"><span>RECORTES DE TESTE</span><strong>4.863</strong><small>10.737 segmentos em três regiões</small></div>
+            <div class="home-stat"><span>RECORTES DE TESTE</span><strong>2.361</strong><small>5.178 segmentos em três regiões; validação: 2.377 recortes</small></div>
             <div class="home-stat"><span>ÁRVORES MEDIDAS</span><strong>10</strong><small>Candangolândia, Distrito Federal</small></div>
           </div>
 
-          <section class="atlas-results"><h2>Resultados da pesquisa</h2><div><a href="#sec-3-1"><img src="./fluxograma_transferencia_geografica.svg" alt="Metodologia da pesquisa"><strong>Metodologia da pesquisa</strong></a>
-<a href="#sec-3-2"><img src="./grade_256/grade.webp" alt="Grade e áreas excluídas"><strong>Grade e áreas excluídas</strong></a>
+          <section class="atlas-results"><h2>Resultados da pesquisa</h2><div><a href="#sec-3-1"><img src="./tvt_256/fluxo.svg" alt="Metodologia da pesquisa"><strong>Metodologia da pesquisa</strong></a>
+<a href="#sec-3-2"><img src="./tvt_256/grade_tvt.svg" alt="Recortes aceitos por conjunto"><strong>Recortes aceitos por conjunto</strong></a>
 <a href="#sec-4-2"><img src="./grade_256/exemplo.webp" alt="Do RGB à classificação"><strong>Do RGB à classificação</strong></a>
-<a href="#sec-4-6"><img src="./grade_256/matrizes.webp" alt="Concordância com o CHMv2"><strong>Concordância com o CHMv2</strong></a>
-<a href="#sec-4-7"><img src="./grade_256/desempenho.webp" alt="Curvas ROC e efeito do NDVI"><strong>Curvas ROC e efeito do NDVI</strong></a>
+<a href="#sec-4-6"><img src="./tvt_256/roc_teste.svg" alt="Concordância com o CHMv2"><strong>Concordância com o CHMv2</strong></a>
+<a href="#sec-4-7"><img src="./tvt_256/roc_teste.svg" alt="Curvas ROC e efeito do NDVI"><strong>Curvas ROC e efeito do NDVI</strong></a>
 <a href="#sec-5-2"><img src="./proposta2_candangolandia/mapa_10_can.webp" alt="Dez árvores da Candangolândia"><strong>Dez árvores da Candangolândia</strong></a>
 <a href="#sec-5-3"><img src="./grade_256/porte.webp" alt="Porte nas quatro regiões"><strong>Porte nas quatro regiões</strong></a>
 <a href="#sec-6-3"><img src="./grade_256/rede.webp" alt="Proximidade na Área 1"><strong>Proximidade na Área 1</strong></a>
@@ -110,7 +110,7 @@
           <section class="research-synthesis" aria-labelledby="sintese-qualificacao">
             <h2 id="sintese-qualificacao">Transferência geográfica e triagem junto à rede</h2>
 <p>A Área 1 foi reservada integralmente ao treino e à inferência. Em Sagrada Família, 813 quadrados cruzavam a reserva e outros 27 estavam na faixa de 25 m. Os 5.698 recortes aceitos não se sobrepõem.</p>
-<p>O F1-macro médio da regressão logística foi <strong>0,7875 em Sagrada Família, 0,8165 em Lomba Grande e 0,8018 em Cristo Rei</strong>. Cada teste usa 100 reamostragens por recorte e mede concordância com o CHMv2.</p>
+<p>A regressão logística foi selecionada na validação. No teste independente, F1-macro: <strong>0,8245 em Sagrada Família, 0,8167 em Lomba Grande e 0,7817 em Cristo Rei</strong>. Média regional 0,8076; AUC 0,8706. Concordância com pseudo-rótulos CHMv2.</p>
 <p>O máximo do CHMv2 em raio de 5 m teve erro absoluto médio de 1,60 m nas dez árvores de campo. Para os segmentos altos (P3), calculamos a distância horizontal ao traçado aéreo.</p>
             <div class="table-scroll"><table><thead><tr><th>Região</th><th>Interseção</th><th>Lateral</th><th>Total P3 próximos</th><th>% dos P3</th></tr></thead><tbody>
 <tr><td>Área 1</td><td>1.501</td><td>705</td><td>2.206</td><td>16,44%</td></tr>
