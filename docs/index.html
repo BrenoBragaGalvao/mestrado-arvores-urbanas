@@ -14,8 +14,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./mestrado-site/research-dashboard.css?v=20261130-stat-cards">
-  <script src="./mestrado-site/readme-content.js?v=20261214-transferencia" defer></script>
-  <script src="./mestrado-site/portal.js?v=20261214-transferencia" defer></script>
+  <script src="./mestrado-site/readme-content.js?v=20261215-grade256" defer></script>
+  <script src="./mestrado-site/portal.js?v=20261215-grade256" defer></script>
   <script src="./mestrado-site/search.js?v=20261103-2" defer></script>
   
   <script type="module" src="./mestrado-site/diagrams.js?v=20261103-3"></script>
@@ -91,29 +91,34 @@
 
           <div class="home-section-caption"><span>O PROJETO EM NÚMEROS</span><span>Dados extraídos da documentação da pesquisa</span></div>
           <div class="home-stats">
-            <div class="home-stat"><span>SEGMENTOS DE TREINO</span><strong>505</strong><small>Área 1 • 257 árvores e 248 gramíneas</small></div>
-            <div class="home-stat"><span>ÁREAS MAPEADAS</span><strong>4</strong><small>Uma área de treino e três de teste</small></div>
-            <div class="home-stat"><span>CLASSIFICADORES</span><strong>8</strong><small>Treinados na Área 1</small></div>
+            <div class="home-stat"><span>RECORTES ÚNICOS</span><strong>5.698</strong><small>256 × 256 pixels · 128 × 128 m</small></div>
+            <div class="home-stat"><span>SEGMENTOS DE TREINO</span><strong>500</strong><small>221 recortes da Área 1</small></div>
+            <div class="home-stat"><span>RECORTES DE TESTE</span><strong>4.863</strong><small>10.737 segmentos em três regiões</small></div>
             <div class="home-stat"><span>ÁRVORES MEDIDAS</span><strong>10</strong><small>Candangolândia, Distrito Federal</small></div>
           </div>
 
-          <section class="atlas-results"><h2>Resultados da pesquisa</h2><div><a href="#sec-4-6"><img src="./proposta1_505_100/f1_experimentos.svg?v=20261214" alt="F1-macro da transferência para as três regiões de teste"><strong>Transferência geográfica</strong><p>Com treino apenas na Área 1, a regressão logística obteve F1-macro médio de 0,7392 a 0,8180 nas três regiões de teste.</p></a>
-<a href="#sec-4-7"><img src="./proposta1_505_100/roc_comparativa.svg?v=20261214" alt="Curvas ROC das três regiões de teste"><strong>F1-macro e AUC-ROC</strong><p>Lomba Grande apresentou as maiores médias de F1-macro (0,8180) e AUC-ROC (0,8692) em 100 reamostragens de blocos de 500 m.</p></a>
-<a href="#sec-5-2"><img src="./proposta2_candangolandia/mapa_10_can.webp" alt="Mapa das dez árvores medidas"><strong>Altura confrontada com o campo</strong><p>O CHMv2 máximo em 5 m apresentou o menor erro absoluto médio nas dez árvores: 1,60 m.</p></a><a href="#sec-6-4"><img src="./proposta2_rede_cadastral_area1/area1_triagem_arvores_rede_3m.webp" alt="Mapa da Area1 com 2.258 segmentos de árvores altas próximos à rede aérea, postes e linhas cadastrados"><strong>Triagem junto à rede aérea</strong><p>Na Área 1, 2.258 segmentos P3 (16,14%) ficam a até 3 m da rede cadastrada; Cristo Rei teve o maior total (5.379).</p></a>
-<a href="#sec-5-3"><img src="./fluxograma_area1_corpo_para_slide.jpg" alt="Figura aprovada na qualificação: 54.520 segmentos previstos como árvore, 29.475 com altura positiva, 25.045 com altura zero"><strong>Da árvore prevista à altura</strong><p>Área 1: 54.520 segmentos previstos como árvore pela Regressão Logística; 29.475 com CHMv2 positivo e 25.045 com máximo zero.</p></a>
-<a href="#sec-6-2"><img src="./triagem_rede_eletrica_latex.png" alt="Esquema aprovado de interseção em planta e proximidade lateral até três metros"><strong>Critério de triagem da rede</strong><p>Somente P3 (H &gt; 6 m): interseção d = 0 m ou proximidade lateral 0 &lt; d ≤ 3 m. O raio de 5 m serve à estimativa da altura.</p></a>
+          <section class="atlas-results"><h2>Resultados da pesquisa</h2><div><a href="#sec-3-1"><img src="./fluxograma_transferencia_geografica.svg" alt="Metodologia da pesquisa"><strong>Metodologia da pesquisa</strong></a>
+<a href="#sec-3-2"><img src="./grade_256/grade.webp" alt="Grade e áreas excluídas"><strong>Grade e áreas excluídas</strong></a>
+<a href="#sec-4-2"><img src="./grade_256/exemplo.webp" alt="Do RGB à classificação"><strong>Do RGB à classificação</strong></a>
+<a href="#sec-4-6"><img src="./grade_256/matrizes.webp" alt="Concordância com o CHMv2"><strong>Concordância com o CHMv2</strong></a>
+<a href="#sec-4-7"><img src="./grade_256/desempenho.webp" alt="Curvas ROC e efeito do NDVI"><strong>Curvas ROC e efeito do NDVI</strong></a>
+<a href="#sec-5-2"><img src="./proposta2_candangolandia/mapa_10_can.webp" alt="Dez árvores da Candangolândia"><strong>Dez árvores da Candangolândia</strong></a>
+<a href="#sec-5-3"><img src="./grade_256/porte.webp" alt="Porte nas quatro regiões"><strong>Porte nas quatro regiões</strong></a>
+<a href="#sec-6-3"><img src="./grade_256/rede.webp" alt="Proximidade na Área 1"><strong>Proximidade na Área 1</strong></a>
+<a href="#sec-6-4"><img src="./grade_256/triagem.webp" alt="Segmentos próximos à rede"><strong>Segmentos próximos à rede</strong></a>
 </div></section>
           <section class="research-synthesis" aria-labelledby="sintese-qualificacao">
-            <h2 id="sintese-qualificacao">Síntese dos resultados da qualificação</h2>
-            <p><strong>Proposta 1.</strong> Ajustamos os oito classificadores exclusivamente na Área 1. Aplicada sem retreinamento, a regressão logística apresentou o maior F1-macro médio nas três regiões de teste. Os valores foram 0,7392 em Sagrada Família, 0,8180 em Lomba Grande e 0,8012 em Cristo Rei. Cada teste usou 505 pseudo-rótulos do CHMv2.</p>
-            <p><strong>Proposta 2:</strong> o CHMv2 máximo em raio de 5 m foi escolhido com base em dez árvores medidas com HeightCzech (MAE = 1,60 m; RMSE = 1,99 m; viés = +0,14 m). O raio de 5 m mede a vizinhança da <strong>altura</strong>, não a distância lateral até a rede.</p>
-            <p><strong>Integração:</strong> os segmentos com altura modelada acima de 6 m foram classificados como P3. Os mapas indicam candidatos a vistoria por interseção ou distância horizontal positiva de até 3 m à rede aérea, sem comprovar interferência elétrica.</p>
+            <h2 id="sintese-qualificacao">Transferência geográfica e triagem junto à rede</h2>
+<p>A Área 1 foi reservada integralmente ao treino e à inferência. Em Sagrada Família, 813 quadrados cruzavam a reserva e outros 27 estavam na faixa de 25 m. Os 5.698 recortes aceitos não se sobrepõem.</p>
+<p>O F1-macro médio da regressão logística foi <strong>0,7875 em Sagrada Família, 0,8165 em Lomba Grande e 0,8018 em Cristo Rei</strong>. Cada teste usa 100 reamostragens por recorte e mede concordância com o CHMv2.</p>
+<p>O máximo do CHMv2 em raio de 5 m teve erro absoluto médio de 1,60 m nas dez árvores de campo. Para os segmentos altos (P3), calculamos a distância horizontal ao traçado aéreo.</p>
             <div class="table-scroll"><table><thead><tr><th>Região</th><th>Interseção</th><th>Lateral</th><th>Total P3 próximos</th><th>% dos P3</th></tr></thead><tbody>
-            <tr><td>Área 1</td><td>1.533</td><td>725</td><td><strong>2.258</strong></td><td><strong>16,14%</strong></td></tr>
-            <tr><td>Sagrada Família</td><td>3.063</td><td>1.595</td><td>4.658</td><td>5,86%</td></tr>
-            <tr><td>Lomba Grande</td><td>1.678</td><td>1.002</td><td>2.680</td><td>1,59%</td></tr>
-            <tr><td>Cristo Rei</td><td>3.425</td><td>1.954</td><td><strong>5.379</strong></td><td>3,71%</td></tr></tbody></table></div>
-            <p class="research-synthesis-note">Cristo Rei teve o maior número absoluto; a Área 1, a maior proporção. O percentual usa como denominador os segmentos P3 de cada imagem. Área 1 e Sagrada Família se sobrepõem parcialmente e não devem ser somadas como contagem territorial única.</p>
+<tr><td>Área 1</td><td>1.501</td><td>705</td><td>2.206</td><td>16,44%</td></tr>
+<tr><td>Sagrada Família</td><td>1.322</td><td>779</td><td>2.101</td><td>3,50%</td></tr>
+<tr><td>Lomba Grande</td><td>1.631</td><td>1.027</td><td>2.658</td><td>1,65%</td></tr>
+<tr><td>Cristo Rei</td><td>3.196</td><td>1.794</td><td>4.990</td><td>3,73%</td></tr>
+</tbody></table></div>
+            <p class="research-synthesis-note">Cristo Rei teve o maior número absoluto e a Área 1 teve a maior proporção. O percentual usa como denominador os segmentos P3 de cada imagem. Área 1 e Sagrada Família se sobrepõem parcialmente e não devem ser somadas como contagem territorial única.</p>
             <p><strong>Contribuição final:</strong> a metodologia integrada identifica áreas prioritárias para vistoria.</p>
           </section>
           <div class="home-section-caption"><span>CAPÍTULOS DA PESQUISA</span><span>Selecione uma área para explorar seus subtópicos</span></div>

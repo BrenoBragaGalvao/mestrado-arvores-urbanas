@@ -3,30 +3,26 @@
 **Pesquisador:** Breno Braga Galvão  
 **Área de treinamento:** Área 1 — Caxias do Sul (RS)  
 **Repositório:** [mestrado-arvores-urbanas](https://github.com/BrenoBragaGalvao/mestrado-arvores-urbanas)  
-**Referência científica para os resultados apresentados:** [Apresentação de qualificação — main.tex](https://github.com/BrenoBragaGalvao/3---Apresenta-o---Qualifica-o-Final-Breno-/blob/main/main.tex)
+**Apresentação:** [Apresentação de qualificação — main.tex](https://github.com/BrenoBragaGalvao/3---Apresenta-o---Qualifica-o-Final-Breno-/blob/main/main.tex)
 
-O [código da transferência geográfica](experimentos/validacao_externa_regioes/calcular_transferencia.py) usa a Área 1 como única fonte de treino. As [instruções de execução](experimentos/validacao_externa_regioes/README.md) descrevem as quatro bases e as verificações espaciais.
+[Como reproduzir a pesquisa](experimentos/validacao_externa_regioes/README.md) · [Inventário por região](docs/grade_256/cobertura.csv) · [Conferência espacial](docs/grade_256/verificacao.json) · [Atlas dos recortes e resultados](docs/grade_256/atlas_grade.pdf)
 
 <a id="resumo"></a>
 ## Resumo executivo
 
-A pesquisa combina **Proposta 1 — Identificação da Vegetação**, **Proposta 2 — Estimativa de Altura** e **Integração Final — Porte e Proximidade com a Rede Elétrica**. A pergunta prática é: **onde a vegetação merece vistoria junto à rede aérea?** A projeção da copa na imagem não determina a folga real até o condutor.
+As quatro imagens Jilin-1 do Rio Grande do Sul deram origem a **5.698 recortes georreferenciados exclusivos** de **256 × 256 pixels**, equivalentes a **128 × 128 m**. O treino usou 500 segmentos rotulados em 221 recortes da Área 1. Os testes reuniram 10.737 segmentos em 4.863 recortes externos. Outros 614 recortes foram usados apenas para gerar mapas.
 
-Na Proposta 1, o classificador foi treinado **uma única vez nos 505 segmentos da Área 1**, em Caxias do Sul. O modelo combina padronização e Regressão Logística com brilho HSV, bordas Canny e NDVI. Mantivemos o modelo fixo para testar a transferência em **Sagrada Família, Lomba Grande e Cristo Rei**.
+A Área 1 e Sagrada Família compartilham parte do terreno. Reservamos a Área 1 inteira e excluímos de Sagrada Família 813 quadrados que cruzavam essa reserva e outros 27 que estavam a até 25 m. A auditoria encontrou **zero sobreposições entre os recortes aceitos**.
 
-| Região de teste | F1-macro médio | AUC-ROC média |
-|---|---:|---:|
-| Sagrada Família | 0,7392 | 0,7742 |
-| Lomba Grande | **0,8180** | **0,8692** |
-| Cristo Rei | 0,8012 | 0,8522 |
+A regressão logística foi ajustada na Área 1 e aplicada sem retreinamento. As médias e os desvios-padrão (DP) de 100 reamostragens por região medem concordância com pseudo-rótulos do CHMv2.
 
-Cada resultado resume 100 reamostragens de blocos de 500 m. Os testes medem a concordância com 505 pseudo-rótulos do CHMv2 por região. Ainda falta validação humana independente.
+| Teste externo | Recortes avaliados | Segmentos | F1-macro | DP do F1 | AUC-ROC | DP da AUC |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Sagrada Família | 816 | 3.569 | 0,7875 | 0,0094 | 0,8233 | 0,0116 |
+| Lomba Grande | 2.542 | 3.623 | 0,8165 | 0,0069 | 0,8857 | 0,0058 |
+| Cristo Rei | 1.505 | 3.545 | 0,8018 | 0,0069 | 0,8606 | 0,0073 |
 
-Na Proposta 2, o **CHMv2 máximo em raio de 5 m** apresentou o menor erro na avaliação das **dez árvores** medidas com HeightCzech na Candangolândia: **MAE = 1,60 m**, **RMSE = 1,99 m** e **viés = +0,14 m**. Esse foi o estimador adotado para classificar o porte. O raio de **5 m é usado para estimar altura**, e não para medir a distância até a rede.
-
-Na integração, somente segmentos de **porte alto (P3, H > 6 m)** são selecionados por **interseção em planta (d = 0 m)** ou por **proximidade lateral (0 < d ≤ 3 m)**. **Cristo Rei** apresentou o maior número absoluto de segmentos selecionados (**5.379**); a **Área 1**, a maior proporção de seus P3 (**16,14%**).
-
-**Contribuição final:** a metodologia integrada permite **identificar áreas prioritárias para vistoria**. A triagem cartográfica não comprova contato físico com cabos nem risco elétrico.
+Nas dez árvores medidas na Candangolândia, o CHMv2 máximo em 5 m teve erro absoluto médio de 1,60 m. A proporção dos segmentos de porte alto a até 3 m da rede variou de 1,65% a 16,44%. A triagem orienta a vistoria e precisa de confirmação em campo.
 
 ![Fluxograma adotado na apresentação — classificação, altura e rede elétrica](docs/fluxograma_transferencia_geografica.svg)
 
@@ -66,7 +62,7 @@ Na integração, somente segmentos de **porte alto (P3, H > 6 m)** são selecion
 - [6. Integração Final — Porte e Proximidade com a Rede Elétrica](#sec-6)
   - [6.1. Classes de porte P1, P2 e P3](#sec-6-1)
   - [6.2. Rede aérea e postes — ANEEL/RGE](#sec-6-2)
-  - [6.3. Interseção e proximidade: dois casos da Área 1](#sec-6-3)
+  - [6.3. Interseção e proximidade na Área 1](#sec-6-3)
   - [6.4. Resultado da triagem nas quatro regiões](#sec-6-4)
 - [7. Conclusões](#sec-7)
 - [8. Referências Bibliográficas](#sec-8)
@@ -122,71 +118,87 @@ Gazzea et al. (2022) estudaram o monitoramento da vegetação em corredores elé
 <a id="sec-3"></a>
 ## 3. Metodologia Geral — Pipeline da Pesquisa
 
-A apresentação separa identificação espectral, consulta de altura e triagem espacial. O modelo de classificação não estima a altura; o CHMv2 não identifica por si só os segmentos previstos como árvore na Proposta 1.
+A pesquisa combina a identificação de árvores e gramíneas com a estimativa de altura e a localização de segmentos altos próximos à rede aérea. A grade de 256 × 256 pixels é a mesma para segmentação, amostragem e reamostragem estatística.
 
 <a id="sec-3-1"></a>
 ### 3.1. Fluxograma completo da pesquisa
 
-![Pipeline das duas propostas e da integração, conforme a apresentação](docs/fluxograma_transferencia_geografica.svg)
+![Metodologia da transferência geográfica e da triagem junto à rede](docs/fluxograma_transferencia_geografica.svg)
 
-**Sequência aplicada:** imagem Jilin-1 → Quickshift → HSV + Canny + NDVI → Regressão Logística → segmentos previstos como árvore → consulta CHMv2 máximo em raio de **5 m** → classes de porte → distância horizontal do polígono P3 ao traçado elétrico.
-
-Oito classificadores foram treinados exclusivamente na Área 1. A Regressão Logística obteve o maior F1-macro médio entre os oito modelos nas três regiões de teste e foi adotada para os mapas.
+O modelo recebe os atributos dos segmentos da Área 1. Os testes em Sagrada Família, Lomba Grande e Cristo Rei usam os parâmetros já ajustados. O CHMv2 fornece os pseudo-rótulos externos e a altura para definir o porte. As duas funções exigem cuidado ao interpretar a concordância.
 
 <a id="sec-3-2"></a>
 ### 3.2. Áreas de estudo e imagens Jilin-1
 
-O treinamento e as avaliações geográficas utilizam imagens de regiões do Rio Grande do Sul. A medição de alturas em campo foi realizada na Candangolândia (DF), para avaliar separadamente o estimador de altura.
+Área 1 e Sagrada Família ficam em Caxias do Sul. Lomba Grande pertence a Novo Hamburgo e Cristo Rei a São Leopoldo. Cada posição da grade corresponde a um recorte de **1,6384 ha**, em SIRGAS 2000 / UTM 22S. O RGB e o multiespectral alinhado contam uma vez.
 
-| Região | Município | Papel | Segmentos de referência | Área (km²) |
-|---|---|---|---:|---:|
-| Área 1 | Caxias do Sul | Treino | 505 | 12,66 |
-| Sagrada Família | Caxias do Sul | Teste externo | 505 | 27,24 |
-| Lomba Grande | Novo Hamburgo | Teste externo | 505 | 71,47 |
-| Cristo Rei | São Leopoldo | Teste externo | 505 | 27,40 |
+| Origem | Linhas RGB | Colunas RGB | Área aceita (ha) |
+| --- | ---: | ---: | ---: |
+| Área 1 | 7.294 | 6.942 | 1105,92 |
+| Sagrada Família | 10.456 | 10.422 | 1336,93 |
+| Lomba Grande | 16.409 | 17.423 | 4400,74 |
+| Cristo Rei | 10.530 | 10.410 | 2492,01 |
 
-A Área 1 e Sagrada Família se sobrepõem parcialmente. Para o teste em Sagrada Família, excluímos a área comum e uma faixa de 25 m ao seu redor. As distâncias mínimas entre as geometrias de treino e as de cada teste constam na [auditoria geográfica](docs/proposta1_505_100/auditoria_geografica.csv).
+| Região | Candidatos | Aceitos | Treino | Teste | Só inferência |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Área 1 | 812 | 675 | 221 | 0 | 454 |
+| Sagrada Família | 1.764 | 816 | 0 | 816 | 0 |
+| Lomba Grande | 4.485 | 2.686 | 0 | 2.542 | 144 |
+| Cristo Rei | 1.806 | 1.521 | 0 | 1.505 | 16 |
 
-As imagens são do satélite **Jilin-1**, com resolução nominal de **0,50 m** e bandas **azul, verde, vermelho e infravermelho próximo (NIR)**. A segmentação Quickshift é realizada na composição RGB; o NIR também participa do cálculo do NDVI e das bordas.
+![Treino, teste, uso exclusivo para inferência e exclusões nas quatro imagens](docs/grade_256/grade.webp)
 
-**Dimensões dos recortes na apresentação:**
+**Como evitamos contar o mesmo terreno duas vezes**
 
-A apresentação registra os quantitativos de pixels dos recortes utilizados:
+A origem comum é o canto superior esquerdo do RGB da Área 1. O passo é de 256 pixels nos dois eixos. A proteção inclui a união do retângulo original da Área 1 com o polígono do estudo, mesmo onde faltam rótulos. Um quadrado externo só é elegível se estiver inteiro a mais de 25 m dessa reserva. A regra excluiu de Sagrada Família 813 quadrados por sobreposição e outros 27 pela faixa de proteção. A menor distância observada foi de **112,64 m**.
 
-| Região | Pixels (milhões) |
-|---|---:|
-| Área 1 | 50,63 |
-| Sagrada Família | 108,97 |
-| Lomba Grande | 285,89 |
-| Cristo Rei | 109,62 |
+Os 8.867 candidatos incluem bordas e áreas repetidas entre origens. Cada candidato excluído recebe um único motivo.
+
+| Origem | Borda | Fora da cobertura | Máscara inválida | Sobreposição | Faixa de 25 m |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Área 1 | 56 | 80 | 1 | 0 | 0 |
+| Sagrada Família | 107 | 0 | 1 | 813 | 27 |
+| Lomba Grande | 264 | 63 | 1.472 | 0 | 0 |
+| Cristo Rei | 166 | 0 | 119 | 0 | 0 |
+
+As 5.698 células aceitas cobrem 93.356.032 m². A soma das áreas coincide com a união dos polígonos. O vermelho indica a sobreposição excluída. As regiões estão em escalas próprias com o norte para cima.
+
+[Conferir as dimensões e assinaturas](docs/grade_256/origens.json) · [Consultar as exclusões](docs/grade_256/cobertura.csv) · [Ver a auditoria dos 17.094 GeoTIFFs](docs/grade_256/verificacao.json)
 
 <a id="sec-3-3"></a>
 ### 3.3. Amostras e dados auxiliares
 
-A base supervisionada da Área 1 reúne **505 segmentos únicos**: **257 árvores** e **248 gramíneas**. As regiões externas também utilizam **505 referências por recorte**, na mesma proporção, mas com **pseudo-rótulos do CHMv2**, não validação humana independente.
+Dos 510 pontos da Área 1, um ficou na borda incompleta e quatro fora da cobertura integral. Outros cinco repetiram segmentos da mesma classe. Restaram **500 segmentos distintos em 221 recortes**. Os 454 recortes aceitos da Área 1 sem rótulos podem orientar novas anotações.
 
-Para cada teste, foram sorteados 4.000 segmentos candidatos em blocos de 250 m. O máximo do CHMv2 em um raio de 5 m definiu as referências. **Altura igual a 0 m** identifica uma gramínea candidata e **altura a partir de 5 m** identifica uma árvore candidata. As demais alturas foram excluídas. A altura zero também pode representar uma superfície sem vegetação.
+Em cada região de teste, sorteamos 4.000 candidatos sem reposição. Cada recorte contribuiu com um candidato antes da próxima passagem. O máximo do CHMv2 em raio de 5 m definiu os pseudo-rótulos. Altura zero indica gramínea e altura a partir de 5 m indica árvore. Excluímos 431 alturas intermediárias em Sagrada Família, 377 em Lomba Grande e 455 em Cristo Rei.
 
-**CHMv2 (Meta/WRI):** altura modelada da vegetação, com resolução espacial de aproximadamente **1 m**; utilizado para referências externas e para a estimativa do porte dos segmentos identificados.
+| Região | Recortes com referência | Árvore | Gramínea | Segmentos |
+| --- | ---: | ---: | ---: | ---: |
+| Área 1 | 221 | 257 | 243 | 500 |
+| Sagrada Família | 816 | 1.586 | 1.983 | 3.569 |
+| Lomba Grande | 2.542 | 1.503 | 2.120 | 3.623 |
+| Cristo Rei | 1.505 | 1.954 | 1.591 | 3.545 |
 
-**Rede aérea:** traçados de baixa, média e alta tensão da **Base de Dados Geográfica da Distribuidora (BDGD/ANEEL/RGE)**, ano-base **31/12/2025**. Na Área 1, foram preservados **7.722 postes** do cadastro anterior do projeto. Nos demais recortes, os postes provêm da camada **PONNOT** da BDGD.
-
-[Portal oficial da BDGD — ANEEL](https://dadosabertos.aneel.gov.br/dataset/base-de-dados-geografica-da-distribuidora-bdgd).
+[Pontos de origem](docs/grade_256/retencao.csv) · [Seleção externa](docs/grade_256/selecao.csv)
 
 <a id="sec-4"></a>
 ## 4. Proposta 1 — Identificação da Vegetação
 
-A Proposta 1 identifica vegetação arbórea em imagens multiespectrais e avalia a generalização do classificador para recortes não utilizados no treinamento.
+A transferência geográfica é o experimento principal. O treino ocorre exclusivamente na Área 1. A avaliação compara as previsões fixas com referências automáticas das três regiões externas.
 
 <a id="sec-4-1"></a>
 ### 4.1. Objetivo da classificação
 
-Distinguir árvores de gramíneas com atributos extraídos de segmentos Quickshift e verificar se a aplicação em novas regiões mantém concordância com as respectivas referências disponíveis.
+A classificação distingue segmentos de árvore e de gramínea pelos atributos da imagem. A seleção para vistoria usa a altura e a distância à rede em etapas posteriores.
 
 <a id="sec-4-2"></a>
 ### 4.2. Segmentação Quickshift
 
-O Quickshift organiza pixels de aparência semelhante em segmentos. Na Área 1, a segmentação foi executada em **812 janelas de até 256 × 256 pixels**, para processar a imagem extensa. A unidade utilizada pelo classificador é o **segmento**, e não cada pixel isolado.
+Aplicamos o Quickshift uma vez em cada RGB completo de 256 × 256 pixels. Usamos núcleo 3, distância máxima 5, razão 0,04 e semente 42. Os segmentos são polígonos irregulares. Cada um recebe o ID do recorte e um índice local.
+
+![Área 1, linha 22 e coluna 5. RGB, contornos do Quickshift e classificação](docs/grade_256/exemplo.webp)
+
+O exemplo contém 211 segmentos, dos quais 167 foram classificados como árvore. Uma copa pode ocupar vários segmentos. No conjunto das quatro regiões, o processamento gerou **1.179.357 segmentos**.
 
 <a id="sec-4-3"></a>
 ### 4.3. Brilho HSV, Canny e NDVI
@@ -202,99 +214,85 @@ A inclusão de NDVI foi avaliada de forma comparativa, mantendo os mesmos testes
 <a id="sec-4-4"></a>
 ### 4.4. Modelo adotado
 
-O modelo adotado combina **StandardScaler e Regressão Logística** com penalização L2, C = 0,1, limite de 3.000 iterações e semente 42. Ajustamos o padronizador e o classificador com os 505 segmentos da Área 1. Em seguida, aplicamos os mesmos parâmetros aos três recortes externos. As referências CHMv2 entram apenas na avaliação.
+Ajustamos o StandardScaler e a regressão logística L2 somente nos 500 segmentos da Área 1. O parâmetro C vale 0,1, o limite é de 3.000 iterações e a semente é 42. Mantivemos os parâmetros fixos nos três testes.
+
+[Parâmetros e coeficientes](docs/grade_256/modelo.json)
 
 <a id="sec-4-5"></a>
 ### 4.5. Transferência geográfica e reamostragem espacial
 
-Para cada região externa, calculamos as previsões uma vez. Agrupamos os segmentos em blocos de **500 m** pelo ponto representativo de cada polígono. Em cada uma das **100 reamostragens**, sorteamos blocos com reposição e calculamos o F1-macro e a AUC-ROC das previsões fixas. A quantidade de segmentos varia conforme os blocos sorteados.
+O identificador global combina projeção, origem, linha e coluna. Um quadrado tem a mesma chave em qualquer imagem. A prioridade na seleção segue a ordem Área 1, Sagrada Família, Lomba Grande e Cristo Rei. A conferência verifica as assinaturas das imagens e a geometria dos recortes aceitos antes do ajuste.
 
-As 100 reamostragens mostram a variação das métricas na mesma base. O treinamento ocorre **uma vez por configuração** e a Área 1 fica fora das médias externas.
+Em cada teste, realizamos 100 sorteios com reposição dos IDs de recorte. Todos os segmentos avaliados de cada recorte seguem juntos. O sorteio pode repetir o peso de uma observação e preserva a base original. Os oito classificadores e as duas configurações de atributos usam os mesmos sorteios. Uma rodada sem ambas as classes ficaria fora das médias. As 300 rodadas foram válidas.
 
-[Consultar o código e as instruções de reprodução](experimentos/validacao_externa_regioes/README.md)
+[Como reproduzir os cálculos](experimentos/validacao_externa_regioes/README.md) · [Ambiente e sementes](docs/grade_256/ambiente.json)
 
 <a id="sec-4-6"></a>
 ### 4.6. Resultados da transferência geográfica
 
-#### 4.6.1. Regressão Logística treinada na Área 1
+A regressão logística com os três atributos apresentou o maior F1-macro médio no conjunto de oito classificadores em cada região. As métricas medem concordância com referências automáticas do CHMv2.
 
-| Região | Segmentos | F1-macro médio | DP F1 | AUC-ROC | DP AUC |
-|---|---:|---:|---:|---:|---:|
-| Sagrada Família | 505 | 0,7392 | 0,0193 | 0,7742 | 0,0178 |
-| Lomba Grande | 505 | 0,8180 | 0,0187 | 0,8692 | 0,0190 |
-| Cristo Rei | 505 | 0,8012 | 0,0162 | 0,8522 | 0,0156 |
+| Teste externo | Recortes avaliados | Segmentos | F1-macro | DP do F1 | AUC-ROC | DP da AUC |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Sagrada Família | 816 | 3.569 | 0,7875 | 0,0094 | 0,8233 | 0,0116 |
+| Lomba Grande | 2.542 | 3.623 | 0,8165 | 0,0069 | 0,8857 | 0,0058 |
+| Cristo Rei | 1.505 | 3.545 | 0,8018 | 0,0069 | 0,8606 | 0,0073 |
 
-Lomba Grande apresentou os maiores valores de F1-macro e AUC-ROC. O desvio-padrão (DP) descreve a variação entre as reamostragens. As [métricas externas](docs/proposta1_505_100/resumo.csv) usam somente as três regiões de teste.
+#### Comparação dos oito classificadores
 
-#### 4.6.2. Comparação dos oito classificadores nas regiões de teste
-
-Os modelos com os três atributos foram avaliados sobre os mesmos blocos. A tabela mostra o F1-macro médio de 100 reamostragens por região.
+F1-macro médio nas mesmas 100 reamostragens de cada teste.
 
 | Classificador | Sagrada Família | Lomba Grande | Cristo Rei |
-|---|---:|---:|---:|
-| **Regressão Logística** | **0,7392** | **0,8180** | **0,8012** |
-| Extra Trees | 0,5197 | 0,8081 | 0,5542 |
-| HistGradientBoosting | 0,5934 | 0,6626 | 0,6299 |
-| KNN (35) | 0,6258 | 0,7734 | 0,6558 |
-| Gaussian Naive Bayes | 0,4202 | 0,7284 | 0,3916 |
-| SVM RBF | 0,4701 | 0,6640 | 0,4476 |
-| Random Forest | 0,4623 | 0,6092 | 0,4093 |
-| Dummy (maioria) | 0,3370 | 0,3358 | 0,3369 |
+| --- | ---: | ---: | ---: |
+| Random Forest | 0,4389 | 0,6123 | 0,4461 |
+| Extra Trees | 0,5409 | 0,8121 | 0,5481 |
+| HistGradientBoosting | 0,6232 | 0,6727 | 0,6423 |
+| SVM RBF | 0,4532 | 0,6761 | 0,4647 |
+| Regressão logística | 0,7875 | 0,8165 | 0,8018 |
+| KNN (35) | 0,6680 | 0,7702 | 0,6776 |
+| Gaussian Naive Bayes | 0,3935 | 0,7518 | 0,3730 |
+| Dummy | 0,3083 | 0,2935 | 0,3554 |
 
-A Regressão Logística apresentou o maior F1-macro médio nos três recortes. A comparação orientou a escolha do classificador para os mapas e tem caráter descritivo.
+![Matrizes de confusão da regressão logística. Linhas de referência e colunas de previsão.](docs/grade_256/matrizes.webp)
 
-#### 4.6.3. Referência interna da Área 1
+Cada segmento aparece uma vez nas matrizes do teste completo. A divergência mais frequente foi prever árvore quando a referência indicava gramínea.
 
-Durante o desenvolvimento, comparamos os modelos em 100 divisões internas por escala, com embargo geométrico de 25 m. Os valores abaixo descrevem a Área 1 separadamente. Nenhum deles integra a média das regiões de teste.
-
-| Classificador | 250 m — Base | 250 m — + NDVI | 500 m — Base | 500 m — + NDVI |
-|---|---:|---:|---:|---:|
-| Regressão Logística | 0,7739 | 0,8495 | 0,7811 | 0,8503 |
-| SVM RBF | 0,7704 | **0,8563** | 0,7799 | **0,8578** |
-| KNN (25/35) | 0,7702 | 0,8448 | 0,7787 | 0,8348 |
-| Extra Trees | 0,7489 | 0,7722 | 0,7493 | 0,7743 |
-| HistGradientBoosting | 0,7467 | 0,7538 | 0,7529 | 0,7577 |
-| Random Forest | 0,7479 | 0,7769 | 0,7543 | 0,7791 |
-| Gaussian Naive Bayes | 0,7000 | 0,7075 | 0,7031 | 0,7082 |
-| Dummy (maioria) | 0,2984 | 0,2984 | 0,2971 | 0,2971 |
-
-A base reúne brilho HSV e bordas Canny. O SVM RBF liderou a avaliação interna. O F1-macro de **0,8503** da Regressão Logística com NDVI em blocos de 500 m é uma referência interna.
+[Consultar métricas completas](docs/grade_256/metricas.csv)
 
 <a id="sec-4-7"></a>
 ### 4.7. F1-macro e AUC-ROC
 
-O **F1-macro** representa a média do F1 das classes árvore e gramínea, levando em consideração precisão e sensibilidade de ambas. A **curva ROC** representa a relação entre taxa de verdadeiros positivos e taxa de falsos positivos em diferentes limiares. A **AUC-ROC** resume a capacidade de discriminação do classificador.
+O F1-macro atribui o mesmo peso às classes árvore e gramínea. A AUC-ROC avalia a ordenação dos escores de árvore em diferentes limiares. No gráfico, as curvas e suas áreas correspondem ao teste completo. O painel da direita apresenta as médias do F1-macro e um desvio-padrão nas reamostragens.
 
-Matrizes de confusão refletem decisões em um limiar específico. Por isso, F1-macro e AUC-ROC são complementares, mas não equivalentes.
+![Curvas ROC dos testes completos e F1-macro com e sem NDVI](docs/grade_256/desempenho.webp)
 
-#### Curvas ROC e AUC-ROC — transferência geográfica
+Indicadores do teste completo com árvore como classe positiva.
 
-A AUC-ROC média da Regressão Logística foi **0,7742** em Sagrada Família, **0,8692** em Lomba Grande e **0,8522** em Cristo Rei. As três curvas representam os testes externos com o modelo fixo.
-
-![Curvas ROC médias da Regressão Logística nas três regiões de teste](docs/proposta1_505_100/roc_comparativa.svg)
+| Teste | Acurácia | Sensibilidade | Especificidade | Precisão |
+| --- | ---: | ---: | ---: | ---: |
+| Sagrada Família | 0,7879 | 0,8808 | 0,7136 | 0,7109 |
+| Lomba Grande | 0,8173 | 0,8955 | 0,7618 | 0,7272 |
+| Cristo Rei | 0,8062 | 0,8695 | 0,7285 | 0,7973 |
 
 <a id="sec-4-8"></a>
 ### 4.8. Impacto do NDVI e comparação com Qian
 
-Comparamos duas configurações da Regressão Logística. Cada uma foi ajustada uma única vez na Área 1. As duas usaram os mesmos sorteios de blocos nas regiões de teste.
+A regressão logística com brilho HSV e bordas Canny foi comparada com a configuração que acrescenta o NDVI nos mesmos recortes.
 
-| Região de teste | HSV + Canny | HSV + Canny + NDVI | Variação (p.p.) |
-|---|---:|---:|---:|
-| Sagrada Família | 0,7810 | 0,7392 | −4,18 |
-| Lomba Grande | 0,7551 | 0,8180 | +6,28 |
-| Cristo Rei | 0,8472 | 0,8012 | −4,60 |
-| **Média externa** | **0,7944** | **0,7861** | **−0,83** |
+| Teste | Sem NDVI | Com NDVI | Variação (p.p.) |
+| --- | ---: | ---: | ---: |
+| Sagrada Família | 0,8397 | 0,7875 | -5,22 |
+| Lomba Grande | 0,7475 | 0,8165 | 6,90 |
+| Cristo Rei | 0,8736 | 0,8018 | -7,18 |
 
-![Efeito do NDVI nas três regiões de teste](docs/proposta1_505_100/ablacao_regional.svg)
+![Efeito do NDVI na regressão logística](docs/grade_256/desempenho.webp)
 
-O NDVI elevou o F1-macro em Lomba Grande e reduziu o indicador em Sagrada Família e Cristo Rei. Calculamos a variação em pontos percentuais com os [valores sem arredondamento](docs/proposta1_505_100/resumo_transferencia_externa.csv). A média dá o mesmo peso a cada região de teste.
-
-No estudo de Qian et al. (2020), os F1-macro recalculados a partir dos acertos publicados foram 0,8392 sem TGDI e 0,8797 com TGDI. As imagens, os atributos e os critérios de avaliação diferem entre os estudos.
+A variação foi calculada antes do arredondamento. O ganho apareceu em Lomba Grande. Em Sagrada Família e Cristo Rei, o F1-macro caiu. Qian et al. avaliaram a adição de brilho e bordas a um conjunto que já incluía NDVI. As imagens e as referências também diferem entre os estudos.
 
 <a id="sec-4-9"></a>
 ### 4.9. Limitações da transferência
 
-Os dados externos ficaram fora do ajuste dos parâmetros. Como a comparação externa orientou a escolha do classificador para os mapas, seria necessária outra amostra independente para confirmar essa escolha. As referências automáticas excluem alturas intermediárias. A confirmação da classe de cada segmento exige validação humana independente.
+Mesmo sem sobreposição, recortes vizinhos podem compartilhar sombras, espécies e condições de aquisição. Uma copa pode atravessar bordas. As quatro regiões de origem continuam sendo quatro contextos geográficos. Os testes externos medem concordância com os extremos de altura do CHMv2. A validação com rótulos humanos externos permanece necessária.
 
 <a id="sec-5"></a>
 ## 5. Proposta 2 — Estimativa de Altura
@@ -358,23 +356,19 @@ As avaliações publicadas pela Meta/WRI e as medições de campo no Distrito Fe
 <a id="sec-5-3"></a>
 ### 5.3. CHMv2 original e máximo em 5 m
 
-A Regressão Logística identifica os segmentos previstos como árvore. Para cada um, é consultada a **maior altura CHMv2 em raio de 5 m** a partir de um ponto interno do polígono.
+Consultamos a maior altura válida do CHMv2 em um raio de 5 m de um ponto interno a cada segmento de árvore. Na Área 1, 28.141 dos 51.906 segmentos de árvore receberam porte e 23.765 ficaram sem classe de porte.
 
-Na **Área 1**, dos **54.520 segmentos previstos como árvore**, **29.475** receberam altura positiva e **25.045** apresentaram máximo igual a zero. O máximo zero **não comprova ausência de árvore**: trata-se de discordância entre a máscara espectral e a camada de altura. Esses segmentos não recebem uma das três classes de porte.
-
-![Área 1 — da classificação de árvores à altura modelada](docs/fluxograma_area1_corpo_para_slide.jpg)
+![Porte estimado nas quatro regiões. O branco representa áreas excluídas.](docs/grade_256/porte.webp)
 
 <a id="sec-5-4"></a>
 ### 5.4. Equações alométricas
 
-Foram avaliadas **onze famílias de equações alométricas** na Área 1, com a intenção de reproduzir a altura modelada pelo CHMv2 máximo em 5 m a partir da geometria dos segmentos. As equações não demonstraram desempenho superior ao controle constante no conjunto apresentado.
+Em uma análise exploratória anterior, comparamos onze famílias de equações alométricas em 257 pontos de árvore da Área 1. O objetivo era estimar a altura do CHMv2 a partir do diâmetro equivalente do segmento. Um segmento pode representar apenas parte da copa.
 
 <a id="sec-5-5"></a>
 ### 5.5. Resultados da avaliação alométrica
 
-O slide de alometria apresenta um exemplo individual: **ponto 0 da Área 1**, com **CHMv2 original = 16,00 m** e **CHMv2 máximo em 5 m = 17,00 m**. As equações testadas estimaram aproximadamente **6,4 m** nesse ponto, sem se aproximarem do máximo CHMv2. O **controle constante = 6,00 m**.
-
-**Decisão do estudo:** não substituir o CHMv2 máximo em 5 m por uma equação alométrica; utilizar diretamente essa consulta de altura para classificar o porte.
+As onze famílias não produziram ganho consistente sobre o controle constante. Por isso, o mapa de porte utiliza diretamente o máximo do CHMv2 em raio de 5 m. A comparação alométrica é um antecedente da escolha do estimador e fica fora das reamostragens da transferência.
 
 <a id="sec-6"></a>
 ## 6. Integração Final — Porte e Proximidade com a Rede Elétrica
@@ -390,61 +384,53 @@ A máscara de árvores fornecida pela **Regressão Logística** recebe classes d
 | P2 | Intermediário | 3 ≤ H ≤ 6 m | Verde |
 | P3 | Alto | H > 6 m | Vermelho |
 
-Na Área 1, os segmentos com altura positiva dividiram-se em **6.196 P1**, **9.292 P2** e **13.987 P3**. Os limites das classes correspondem aos utilizados na apresentação. Os segmentos com altura zero são mantidos fora da classificação de porte.
+| Região | Árvore | Sem porte | P1 | P2 | P3 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Área 1 | 51.906 | 23.765 | 5.901 | 8.824 | 13.416 |
+| Sagrada Família | 96.740 | 21.935 | 4.658 | 10.130 | 60.017 |
+| Lomba Grande | 306.652 | 72.467 | 14.743 | 57.993 | 161.449 |
+| Cristo Rei | 187.192 | 28.561 | 7.536 | 17.240 | 133.855 |
 
-O CHMv2 é uma **altura modelada**, sujeita a deslocamentos e discordâncias entre imagens; o máximo em 5 m também pode captar uma copa vizinha. A amostra de Candangolândia não contempla árvores baixas ou intermediárias medidas em campo, que exigem validação adicional. A seleção da rede é planimétrica e não representa medição de contato com condutores.
+Apenas alturas positivas recebem classe de porte. O máximo em 5 m pode captar uma copa vizinha. A altura é uma estimativa do produto de dossel.
 
 <a id="sec-6-2"></a>
 ### 6.2. Rede aérea e postes — ANEEL/RGE
 
-A proximidade é calculada entre a geometria do **polígono P3 (H > 6 m)** e o **traçado aéreo da rede elétrica**, em planta. Os segmentos são separados em **interseção (d = 0 m)** e **proximidade lateral (0 < d ≤ 3 m)**. Segmentos com **d > 3 m** ficam fora da seleção.
+As linhas aéreas de baixa, média e alta tensão vêm da BDGD/ANEEL, distribuidora RGE 396, em 31/12/2025. No retângulo de origem da Área 1, o cadastro anterior contém 7.722 postes. Nas demais regiões, a base de postes é a camada PONNOT. A distância utiliza o traçado da linha.
 
-**O raio de 5 m pertence ao cálculo de altura CHMv2, não ao cálculo da distância à rede.**
+![Critérios de interseção e proximidade lateral](docs/triagem_rede_eletrica_latex.png)
 
-![Diagrama de triagem usado na apresentação](docs/triagem_rede_eletrica_latex.png)
-
-Na Área 1 foram preservados **7.722 postes** de um cadastro anterior. O mapa de porte utiliza a máscara da Regressão Logística e a altura CHMv2 máximo em 5 m; a triagem elétrica considera somente segmentos da classe **P3**.
-
-Os traçados elétricos provêm da **BDGD/ANEEL/RGE**, ano-base **31/12/2025**, abrangendo linhas aéreas de baixa, média e alta tensão. Nos demais recortes, a posição dos postes foi obtida da camada **PONNOT** dessa base.
-
-O cadastro não fornece, nesta análise, a distância vertical real entre a copa e o condutor.
+A triagem considera apenas P3. Uma interseção em planta tem distância zero. A segunda categoria vai de uma distância positiva até 3 m. A consulta de altura usa um raio de 5 m.
 
 <a id="sec-6-3"></a>
-### 6.3. Interseção e proximidade: dois casos da Área 1
+### 6.3. Interseção e proximidade na Área 1
 
-A apresentação ilustra **duas situações** em um recorte de **58 m × 58 m** da Área 1:
+No recorte da linha 22 e coluna 5 da Área 1, a distância entre o polígono inteiro e o traçado identificou 32 segmentos P3 com interseção e sete com proximidade lateral.
 
-| Caso | Segmento | Altura estimada | Distância à rede | Categoria |
-|---|---:|---:|---:|---|
-| A | 28377221 | 13 m | 0 m | Interseção em planta |
-| B | 28377235 | 11 m | 1,87 m | Proximidade lateral |
-
-As distâncias referem-se à **projeção horizontal**, não à folga vertical.
+![Mesma área em RGB e no mapa de proximidade junto à rede](docs/grade_256/rede.webp)
 
 <a id="sec-6-4"></a>
 ### 6.4. Resultado da triagem nas quatro regiões
 
-| Região | Interseção | Proximidade lateral | Total | % dos P3 |
-|---|---:|---:|---:|---:|
-| Área 1 | 1.533 | 725 | **2.258** | **16,14%** |
-| Sagrada Família | 3.063 | 1.595 | **4.658** | 5,86% |
-| Lomba Grande | 1.678 | 1.002 | **2.680** | 1,59% |
-| Cristo Rei | 3.425 | 1.954 | **5.379** | 3,71% |
+| Região | P3 | Interseção | Lateral | Próximos | % dos P3 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Área 1 | 13.416 | 1.501 | 705 | 2.206 | 16,44% |
+| Sagrada Família | 60.017 | 1.322 | 779 | 2.101 | 3,50% |
+| Lomba Grande | 161.449 | 1.631 | 1.027 | 2.658 | 1,65% |
+| Cristo Rei | 133.855 | 3.196 | 1.794 | 4.990 | 3,73% |
 
-**Resultado:** Cristo Rei apresentou o maior número de segmentos altos próximos à rede (**5.379**), enquanto a Área 1 teve a maior proporção (**16,14%**).
+![Localização dos segmentos altos selecionados sobre a área analisada](docs/grade_256/triagem.webp)
 
-**Critério:** foram considerados segmentos com interseção (**d = 0 m**) ou proximidade lateral (**0 < d ≤ 3 m**). O percentual é calculado sobre o **total de segmentos P3 da própria região**. Os dois recortes de Caxias do Sul se sobrepõem parcialmente; seus resultados não devem ser somados diretamente como uma contagem territorial única.
+Cristo Rei concentrou o maior número de segmentos P3 próximos ao traçado. A Área 1 apresentou a maior proporção em relação aos próprios segmentos P3. A extensão dos recortes e a densidade da rede influenciam essas contagens.
+
+[Consultar os totais e percentuais](docs/grade_256/porte_rede.csv)
 
 <a id="sec-7"></a>
 ## 7. Conclusões
 
-**Proposta 1 — Identificação da vegetação.** A Regressão Logística treinada apenas na Área 1 obteve F1-macro médio de 0,7392 em Sagrada Família, 0,8180 em Lomba Grande e 0,8012 em Cristo Rei. O efeito do NDVI variou entre regiões. As métricas externas medem concordância com pseudo-rótulos do CHMv2.
+A regressão logística treinada na Área 1 obteve F1-macro médio de **0,7875 em Sagrada Família**, **0,8165 em Lomba Grande** e **0,8018 em Cristo Rei**. Em 5.698 recortes exclusivos, a auditoria encontrou zero sobreposições. As métricas externas dependem dos pseudo-rótulos do CHMv2.
 
-**Proposta 2 — Estimativa de altura.** O CHMv2 máximo em raio de 5 m apresentou o menor erro médio (**MAE = 1,60 m**) na avaliação com dez árvores medidas em campo, sendo adotado para a classificação de porte.
-
-**Integração — Proximidade com a rede elétrica.** A combinação da identificação das árvores, estimativa de porte e localização da rede permitiu identificar segmentos altos (**H > 6 m**) com interseção ou proximidade lateral de até **3 m**.
-
-**Contribuição final:** a metodologia integrada permite identificar **áreas prioritárias para vistoria**.
+Na Candangolândia, o máximo em 5 m apresentou erro absoluto médio de 1,60 m nas dez árvores. A fração de segmentos P3 a até 3 m da rede variou de 1,65% a 16,44%. A vistoria deve verificar a distância vertical entre a copa e os condutores.
 
 <a id="sec-8"></a>
 ## 8. Referências Bibliográficas
