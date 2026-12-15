@@ -42,3 +42,25 @@ A saída `resultados/tvt_256/` inclui `amostras_tvt.csv`, `resumo_tvt.csv`, `pro
 6. Auditar a correspondência dos cinco materiais com os arquivos efetivamente gerados; compilar os projetos Overleaf antes de afirmar que estão atualizados.
 
 **Não usar os resultados históricos como se fossem resultados da nova partição.**
+
+## Execução verificada na Área 1 (15/12/2026)
+
+O processamento original reproduziu **500 segmentos distintos em 221 recortes**. A divisão espacial em faixas (linhas até 18 = treino; 20–23 = validação; 25 em diante = teste; 19 e 24 excluídas) produziu:
+
+| Conjunto | Recortes | Segmentos |
+|---|---:|---:|
+| Treino | 138 | 316 |
+| Validação | 32 | 70 |
+| Teste | 33 | 72 |
+| Excluídos por separação espacial | 18 | 42 |
+
+O HistGradientBoosting foi selecionado pela validação (F1-macro 0,8879) e obteve F1-macro 0,8050 e AUC-ROC 0,9122 no teste interno. A transferência geográfica com esse modelo **não foi reexecutada**.
+
+Reproduzir a divisão usada nessa avaliação:
+
+```bash
+python experimentos/validacao_externa_regioes/dividir_tvt_faixas_256.py resultados
+python experimentos/validacao_externa_regioes/avaliar_tvt_256.py resultados
+```
+
+O arquivo dividir_tvt_256.py oferece outra estratégia, com grupos aleatórios. Não misturar os resultados das duas estratégias. Ver [resultados e proveniência](tvt_256/RESULTADOS_AREA1_2026-12-15.md).
