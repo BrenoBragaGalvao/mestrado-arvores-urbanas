@@ -10,6 +10,9 @@
 <a id="resumo"></a>
 ## Resumo executivo
 
+> **Revisão metodológica de 15/12/2026 — resultados definitivos ainda não publicados.** A Área 1 é exclusivamente treinamento; Sagrada Família, Lomba Grande e Cristo Rei serão divididas espacialmente em validação e teste. O inventário da Área 1 foi reconfirmado (675 recortes aceitos, 221 com referências, 500 segmentos únicos). Os oito classificadores foram ajustados em duas configurações de atributos usando todas as referências elegíveis. As métricas externas e mapas abaixo pertencem ao experimento anterior; não são resultados da nova partição. Consulte o [protocolo definitivo](docs/PROTOCOLO_TVT_256.md).
+
+
 As quatro imagens Jilin-1 do Rio Grande do Sul deram origem a **5.698 recortes georreferenciados exclusivos** de **256 × 256 pixels**, equivalentes a **128 × 128 m**. O treino usou 500 segmentos rotulados em 221 recortes da Área 1. Os testes reuniram 10.737 segmentos em 4.863 recortes externos. Outros 614 recortes foram usados apenas para gerar mapas.
 
 A Área 1 e Sagrada Família compartilham parte do terreno. Reservamos a Área 1 inteira e excluímos de Sagrada Família 813 quadrados que cruzavam essa reserva e outros 27 que estavam a até 25 m. A auditoria encontrou **zero sobreposições entre os recortes aceitos**.
@@ -139,18 +142,25 @@ O modelo recebe os atributos dos segmentos da Área 1. Os testes em Sagrada Fam�
 | Lomba Grande | 16.409 | 17.423 | 4400,74 |
 | Cristo Rei | 10.530 | 10.410 | 2492,01 |
 
-| Região | Candidatos | Aceitos | Recortes com referência | Aceitos sem referência |
-| --- | ---: | ---: | ---: | ---: |
-| Área 1 | 812 | 675 | 221 | 454 |
-| Sagrada Família | 1.764 | 816 | 816 | 0 |
-| Lomba Grande | 4.485 | 2.686 | 2.542 | 144 |
-| Cristo Rei | 1.806 | 1.521 | 1.505 | 16 |
+| Região | Recortes aceitos | Dimensão |
+| --- | ---: | --- |
+| Área 1 | 675 | 256 × 256 |
+| Sagrada Família | 816 | 256 × 256 |
+| Lomba Grande | 2.686 | 256 × 256 |
+| Cristo Rei | 1.521 | 256 × 256 |
+| **Total** | **5.698** | |
 
-**Atenção:** esta é a tabela de **cobertura e disponibilidade de referências do experimento anterior**, não uma partição de treino/validação/teste. Na Área 1, as referências vêm dos pontos rotulados; nas regiões externas, são pseudo-rótulos automáticos derivados do CHMv2. Recortes sem referência podem receber previsões para mapeamento, mas não entram em métricas supervisionadas.
+Contagem da Área 1 reconfirmada nesta revisão. Demais regiões: inventário anterior, ainda não reexecutado.
 
-**Nova execução TVT 256 da Área 1 (15/12/2026):** foram reproduzidos 500 segmentos rotulados em 221 recortes. Em faixas espaciais independentes: **316 segmentos de treino (138 recortes), 70 de validação (32 recortes), 72 de teste (33 recortes)** e 42 segmentos excluídos pelo embargo (18 recortes). O classificador selecionado exclusivamente pela validação foi o HistGradientBoosting (F1-macro **0,8879**); no teste interno obteve F1-macro **0,8050** e AUC-ROC **0,9122**. Isso não substitui nem confirma os antigos resultados da transferência geográfica, que precisam ser reexecutados para o novo classificador. [Resultados internos e auditoria](docs/tvt_256/RESULTADOS_AREA1_2026-12-15.md) · [Protocolo e comandos de reprodução](docs/PROTOCOLO_TVT_256.md).
+| Região | Treinamento (recortes com referência) | Validação | Teste |
+| --- | ---: | --- | --- |
+| Área 1 | 221 (500 segmentos) | — | — |
+| Sagrada Família | — | Pendente | Pendente |
+| Lomba Grande | — | Pendente | Pendente |
+| Cristo Rei | — | Pendente | Pendente |
 
-![Treino, teste, uso exclusivo para inferência e exclusões nas quatro imagens](docs/grade_256/grade.webp)
+
+![Mapa histórico da grade e das funções anteriores; não representa a nova partição](docs/grade_256/grade.webp)
 
 **Como evitamos contar o mesmo terreno duas vezes**
 
