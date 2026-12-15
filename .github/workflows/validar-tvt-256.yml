@@ -25,6 +25,5 @@ jobs:
           python -m pip install -r experimentos/validacao_externa_regioes/requirements.txt
       - name: Testar particionamento espacial e pipeline 256
         run: |
-          python -m pytest -q experimentos/validacao_externa_regioes/testes/test_tvt_256.py
-          python -m pytest -q experimentos/validacao_externa_regioes/testes/test_faixas_256.py
+          python -m pytest -q experimentos/validacao_externa_regioes/testes/test_validar_testar_externas_256.py
           python -m pytest -q experimentos/validacao_externa_regioes/testes/test_grade_256.py
