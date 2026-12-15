@@ -444,15 +444,16 @@ No recorte da linha 22 e coluna 5 da Área 1, a distância entre o polígono int
 
 Cristo Rei concentrou o maior número de segmentos P3 próximos ao traçado. A Área 1 apresentou a maior proporção em relação aos próprios segmentos P3. A extensão dos recortes e a densidade da rede influenciam essas contagens.
 
-Os totais externos foram recalculados e coincidiram com os anteriores. Na Área 1, os resultados de porte e rede foram preservados por equivalência numérica do classificador; não constituem novo processamento integral.
+Os totais de porte e rede foram recalculados nas quatro regiões, inclusive os 675 recortes e 123.603 segmentos da Área 1. Os valores coincidiram com os anteriores. Os postes são contados por coordenadas distintas dentro da cobertura aceita.
 
-| Região externa | Postes (coordenadas distintas) | Extensão (km) |
+| Região | Postes (coordenadas distintas) | Extensão (km) |
 | --- | ---: | ---: |
+| Área 1 | 6.972 | 289,96 |
 | Sagrada Família | 4.075 | 191,76 |
 | Lomba Grande | 2.277 | 109,87 |
 | Cristo Rei | 8.365 | 367,82 |
 
-[Consultar os totais históricos](docs/grade_256/porte_rede.csv)
+[Consultar os totais recalculados](docs/tvt_256/porte_rede.csv)
 
 <a id="sec-7"></a>
 ## 7. Conclusões
