@@ -1,0 +1,29 @@
+name: Validar divisão espacial TVT 256
+on:
+  pull_request:
+    paths:
+      - 'experimentos/validacao_externa_regioes/**'
+      - '.github/workflows/validar-tvt-256.yml'
+  push:
+    branches:
+      - 'feat/mestrado-tvt-256-auditoria'
+  workflow_dispatch:
+
+jobs:
+  testes-tvt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+      - name: Instalar bibliotecas
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r experimentos/validacao_externa_regioes/requirements.txt
+      - name: Testar particionamento espacial e pipeline 256
+        run: |
+          python -m pytest -q experimentos/validacao_externa_regioes/testes/test_tvt_256.py
+          python -m pytest -q experimentos/validacao_externa_regioes/testes/test_grade_256.py
