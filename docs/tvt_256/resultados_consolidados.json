@@ -1,0 +1,155 @@
+{
+  "origem": "GitHub Actions 49640422462; treinamento preservado Área 1; partição externa independente",
+  "modelo": "Regressão logística L2, C=0,1, com NDVI",
+  "distancia_minima_validacao_teste_m": 128,
+  "distancia_minima_reserva_area1_m": 112.63765959162264,
+  "regioes": [
+    {
+      "nome": "Área 1",
+      "aceitos": 675,
+      "treino": 221,
+      "validacao": 0,
+      "teste": 0,
+      "seg_treino": 500,
+      "seg_validacao": 0,
+      "seg_teste": 0
+    },
+    {
+      "nome": "Sagrada Família",
+      "aceitos": 816,
+      "treino": 0,
+      "validacao": 377,
+      "teste": 399,
+      "seg_treino": 0,
+      "seg_validacao": 1665,
+      "seg_teste": 1726,
+      "f1": 0.82447,
+      "auc": 0.889679,
+      "acuracia": 0.825608,
+      "f1_dp": 0.009656,
+      "auc_dp": 0.007521,
+      "sem_ndvi": 0.872063,
+      "delta_pp": -4.759293,
+      "vp": 643,
+      "fn": 91,
+      "fp": 210,
+      "vn": 782,
+      "sens": 0.876022,
+      "esp": 0.788306,
+      "prec": 0.75381,
+      "postes": 4075,
+      "extensao_km": 191.758352
+    },
+    {
+      "nome": "Lomba Grande",
+      "aceitos": 2686,
+      "treino": 0,
+      "validacao": 1264,
+      "teste": 1231,
+      "seg_treino": 0,
+      "seg_validacao": 1819,
+      "seg_teste": 1746,
+      "f1": 0.816683,
+      "auc": 0.871708,
+      "acuracia": 0.816724,
+      "f1_dp": 0.009007,
+      "auc_dp": 0.008205,
+      "sem_ndvi": 0.815282,
+      "delta_pp": 0.140173,
+      "vp": 726,
+      "fn": 103,
+      "fp": 217,
+      "vn": 700,
+      "sens": 0.875754,
+      "esp": 0.763359,
+      "prec": 0.769883,
+      "postes": 2277,
+      "extensao_km": 109.874436
+    },
+    {
+      "nome": "Cristo Rei",
+      "aceitos": 1521,
+      "treino": 0,
+      "validacao": 736,
+      "teste": 731,
+      "seg_treino": 0,
+      "seg_validacao": 1751,
+      "seg_teste": 1706,
+      "f1": 0.781658,
+      "auc": 0.85048,
+      "acuracia": 0.781946,
+      "f1_dp": 0.011744,
+      "auc_dp": 0.01068,
+      "sem_ndvi": 0.852153,
+      "delta_pp": -7.049516,
+      "vp": 698,
+      "fn": 119,
+      "fp": 253,
+      "vn": 636,
+      "sens": 0.854345,
+      "esp": 0.715411,
+      "prec": 0.733964,
+      "postes": 8365,
+      "extensao_km": 367.821966
+    }
+  ],
+  "ranking": [
+    [
+      "Regressão logística",
+      "0,7537",
+      "0,8099",
+      "0,8180",
+      "0,7939"
+    ],
+    [
+      "KNN (35)",
+      "0,6493",
+      "0,7416",
+      "0,7039",
+      "0,6982"
+    ],
+    [
+      "Extra Trees",
+      "0,5360",
+      "0,8103",
+      "0,6074",
+      "0,6512"
+    ],
+    [
+      "HistGradientBoosting",
+      "0,6093",
+      "0,5844",
+      "0,6972",
+      "0,6303"
+    ],
+    [
+      "SVM RBF",
+      "0,4625",
+      "0,6155",
+      "0,5030",
+      "0,5270"
+    ],
+    [
+      "Gaussian Naive Bayes",
+      "0,3940",
+      "0,7812",
+      "0,3889",
+      "0,5214"
+    ],
+    [
+      "Random Forest",
+      "0,4391",
+      "0,5258",
+      "0,4863",
+      "0,4837"
+    ],
+    [
+      "Dummy",
+      "0,3171",
+      "0,2597",
+      "0,3837",
+      "0,3201"
+    ]
+  ],
+  "limitacao": "Pseudo-rótulos CHMv2; as regiões externas foram expostas em estudos anteriores. Porte/rede Área 1 reaproveitado por equivalência numérica do modelo, não reprocessado integralmente nesta rodada."
+}
