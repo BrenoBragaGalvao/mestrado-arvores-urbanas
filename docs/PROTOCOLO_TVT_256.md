@@ -1,6 +1,6 @@
 # Protocolo definitivo — treinamento na Área 1, validação e teste externos
 
-**Revisão de 15/12/2026. Estado: treinamento confirmado; avaliação externa pendente.** Esta revisão substitui a proposta de partição interna da Área 1. Os resultados dessa proposta não constituem os resultados definitivos.
+**Revisão de 15/12/2026. Estado: processamento, validação, teste e porte/rede das quatro regiões concluídos.** Esta revisão substitui a proposta de partição interna da Área 1. Os resultados dessa proposta não constituem os resultados definitivos.
 
 ## Unidade espacial
 
@@ -13,9 +13,9 @@ A conferência integral dos TIFFs da Área 1, com SHA-256 idêntico ao inventár
 | Região | Recortes aceitos | Função |
 |---|---:|---|
 | Área 1 | 675 (reconfirmado) | Treinamento |
-| Sagrada Família | 816 (inventário anterior) | Validação/teste |
-| Lomba Grande | 2.686 (inventário anterior) | Validação/teste |
-| Cristo Rei | 1.521 (inventário anterior) | Validação/teste |
+| Sagrada Família | 816 (reconfirmado) | Validação/teste |
+| Lomba Grande | 2.686 (reconfirmado) | Validação/teste |
+| Cristo Rei | 1.521 (reconfirmado) | Validação/teste |
 
 Os recortes aceitos sem referências podem ser mapeados; não aumentam artificialmente os conjuntos supervisionados.
 
@@ -31,10 +31,14 @@ python experimentos/validacao_externa_regioes/medir_256.py dados resultados_grad
 python experimentos/validacao_externa_regioes/validar_testar_externas_256.py dados resultados_grade resultados_definitivos
 ```
 
-Não executar a avaliação histórica antes de congelar a seleção. Os arquivos da nova pasta incluem partição, amostras, ranking, métricas, curvas ROC, previsões, ablação e porte/rede recalculado pelo modelo selecionado. Ainda é necessário adaptar/exportar as figuras definitivas e verificar todos os resultados.
+Não executar a avaliação histórica antes de congelar a seleção. Os arquivos da nova pasta incluem partição, amostras, ranking, métricas, curvas ROC, previsões, ablação e porte/rede recalculado pelo modelo selecionado. A partição real foi conferida por geometria e a figura de 5.698 recortes conferida célula a célula. A validação contém 2.377 recortes e 5.235 segmentos; o teste, 2.361 recortes e 5.178 segmentos. A regressão logística venceu pela média regional de F1-macro 0,7939 na validação com NDVI. O teste completo obteve média de F1-macro 0,8076 e AUC 0,8706.
 
-## Bloqueio observado
+## Execução e auditoria
 
-Os arquivos originais externos estão localizados no Drive, mas os pacotes ZIP/RAR têm entre 1,56 GB e 3,12 GB. O conector recusou a transferência de Cristo Rei com HTTP 413 (limite 268.435.456 bytes). Não foram localizados os produtos intermediários completos `amostras.csv`, `grade.gpkg`, `atributos/` e `medidas/` da execução anterior. Assim, não foi possível produzir novas métricas externas nesta sessão.
+- [Processamento regional das três origens externas](https://github.com/BrenoBragaGalvao/mestrado-arvores-urbanas/actions/runs/49640422462), concluído.
+- [Recuperação das fontes públicas de altura e BDGD da Área 1](https://github.com/BrenoBragaGalvao/mestrado-arvores-urbanas/actions/runs/49645004019), concluída. Os hashes das fontes e os recortes públicos foram conferidos localmente; as imagens privadas foram processadas sem divulgação.
+- Área 1: 675 recortes, 123.603 segmentos, 51.906 árvores, 13.416 P3, 2.206 próximos, 6.972 postes distintos na cobertura aceita e 289,96 km de linhas. O retângulo original contém 7.722 postes; não confundir os dois domínios.
+- Auditoria conjunta: 5.698 células, área da união 93.356.032 m², zero chaves repetidas e zero interseções de área positiva, separação mínima de 128 m entre validação e teste.
+- As métricas do teste foram recalculadas independentemente a partir das previsões. A figura da grade reproduz todas as 5.698 células e os respectivos conjuntos.
 
-Não publicar métricas históricas como resultados da nova divisão. Não fazer merge antes da execução real, atualização das figuras/documentos e homologação.
+[Resultados consolidados](tvt_256/resultados_consolidados.json) · [Porte e rede](tvt_256/porte_rede.csv) · [Pacote científico de reprodução (Drive)](https://drive.google.com/file/d/1gFsQ0If-KdiB2O_0F5rj5phPIJWqYo83/view).
