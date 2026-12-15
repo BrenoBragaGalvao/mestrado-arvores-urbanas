@@ -6,7 +6,7 @@
  const $=id=>document.getElementById(id);
  const repo="https://github.com/BrenoBragaGalvao/mestrado-arvores-urbanas";
  const labels={"1":"Introdução — Onde a vegetação merece vistoria?", "2":"Revisão Bibliográfica — Fundamentação do Método", "3":"Metodologia Geral — Pipeline da Pesquisa", "4":"Proposta 1 — Identificação da Vegetação", "5":"Proposta 2 — Estimativa de Altura", "6":"Integração Final — Porte e Proximidade com a Rede Elétrica", "7":"Conclusões", "8":"Referências Bibliográficas"};
- const summaries={"1":"Problema de pesquisa, objetivos e motivação da vistoria.", "2":"Estudos que fundamentam atributos, altura e rede elétrica.", "3":"Regiões, dados e encadeamento das duas propostas.", "4":"Quickshift, HSV, Canny, NDVI e avaliação geográfica.", "5":"CHMv2 e medições HeightCzech na Candangolândia.", "6":"Porte P3, rede ANEEL/RGE e triagem por distância.", "7":"Resultados e contribuição final da pesquisa.", "8":"Fontes científicas e bases de dados utilizadas."};
+ const summaries={"1":"Problema de pesquisa, objetivos e motivação da vistoria.", "2":"Estudos que fundamentam atributos, altura e rede elétrica.", "3":"Regiões, dados e encadeamento das duas propostas.", "4":"Treino na Área 1 e teste em Sagrada Família, Lomba Grande e Cristo Rei.", "5":"CHMv2 e medições HeightCzech na Candangolândia.", "6":"Porte P3, rede ANEEL/RGE e triagem por distância.", "7":"Resultados e contribuição final da pesquisa.", "8":"Fontes científicas e bases de dados utilizadas."};
  const children={};
  const widgets={}; // Gráficos históricos retirados da navegação científica atual.
  const symbols=["◈","◇","▤","∿","✓","▣"];

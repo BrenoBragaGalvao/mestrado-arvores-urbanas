@@ -2,33 +2,20 @@
 
 Site público: https://brenobragagalvao.github.io/mestrado-arvores-urbanas/
 
-O site funciona como um **portal com menu lateral**, contendo uma página de **Início**, os **seis capítulos do README** e **20 subtópicos navegáveis**. Cada seleção abre seu conteúdo na área principal, sem exigir percorrer uma única página extensa.
+O portal apresenta a página inicial, os oito capítulos do [README principal](../../README.md) e 27 subtópicos navegáveis. A Proposta 1 trata da transferência do modelo ajustado na Área 1 para Sagrada Família, Lomba Grande e Cristo Rei.
 
-## Estrutura atual
+## Conteúdo da Proposta 1
 
-- `docs/index.html`: estrutura do portal, tela inicial, componentes de gráficos e explorador;
-- `docs/mestrado-site/portal.css`: estrutura responsiva do portal e navegação por capítulos;
-- `docs/mestrado-site/research-dashboard.css`: tema atual de painéis azul e branco, tipografia Inter, cartões compactos e menu lateral, inspirado na referência visual apresentada pelo autor;
-- `docs/mestrado-site/search.js`: busca funcional por páginas e subtópicos (botão lateral e atalho Ctrl K);
-- `docs/mestrado-site/unb-mark-horizontal.svg`: símbolo azul e verde da UnB armazenado localmente, apresentado com a inscrição “UnB” em branco no menu lateral;
-- `docs/mestrado-site/portal.js`: navegação por capítulos/subtópicos e renderização de tabelas, textos e figuras do README;
-- `docs/mestrado-site/readme-content.js`: cópia estruturada das seis seções científicas do `README.md`, com os 20 subtópicos;
-- `docs/mestrado-site/styles.css`: estilos de visualização para gráficos e tabelas;
-- `docs/mestrado-site/app.js`: gráficos interativos e exploração dos 257 registros.
+- O [fluxograma](../fluxograma_transferencia_geografica.svg) representa o treino na Área 1 e os três testes externos.
+- O [resumo](../proposta1_505_100/resumo.csv) contém apenas as três regiões externas. Os indicadores da Área 1 estão identificados separadamente como referência interna na seção 4.6.
+- A [comparação com e sem NDVI](../proposta1_505_100/resumo_transferencia_externa.csv) usa os mesmos sorteios de blocos com as duas configurações ajustadas na Área 1. As variações são calculadas antes de arredondar.
+- O [guia de execução](../../experimentos/validacao_externa_regioes/README.md) descreve as bases, a verificação das geometrias e a reprodução dos resultados.
 
-**Atualização dos textos:** quando o README científico for modificado, a cópia `readme-content.js` deve ser regenerada para refletir o novo conteúdo, incluindo todas as seções e subtópicos. Os gráficos em `app.js` também precisam manter os valores publicados nas tabelas de F1-macro e de atributos. O GitHub Pages não atualiza automaticamente esses dois arquivos a partir do README.
+## Atualização do portal
 
-## Navegação e gráficos
+A página inicial e seus destaques ficam em [index.html](../index.html). O arquivo [readme-content.js](readme-content.js) contém os capítulos e subtópicos exibidos por [portal.js](portal.js) e pesquisados por [search.js](search.js). O GitHub Pages publica os arquivos sem regenerá-los a partir do README. Ao atualizar resultados, sincronize o texto, os gráficos e as tabelas e verifique os links das figuras em tela grande e celular.
 
-- **Início:** objetivo da pesquisa, números e acesso a cada capítulo.
-- **1 — Área de estudo:** dimensões, georreferenciamento e dados de referência.
-- **2 — Método original:** classificação, proximidade a postes e pipeline.
-- **3 — Evolução metodológica:** quatro fluxos ilustrados, validação espacial, recortes, atributos, oito classificadores, F1-macro, memória e controle de sobreajuste.
-- **4 — Alometria:** Meta/WRI, espécies locais, fórmulas, MAE e explorador de 257 pontos.
-- **5 — Conclusões:** resultados e restrições de interpretação.
-- **6 — Código e documentação:** notebooks e materiais reprodutíveis.
-
-Os gráficos de MAE e a tabela de 257 pontos leem os CSVs versionados neste mesmo repositório. Os dados dos gráficos de F1-macro foram transcritos das tabelas científicas do README, preservando os protocolos correspondentes.
+Os estilos ficam em `portal.css`, `research-dashboard.css` e `styles.css`. Os gráficos históricos de `app.js` estão fora da navegação científica atual.
 
 ## Publicação
 

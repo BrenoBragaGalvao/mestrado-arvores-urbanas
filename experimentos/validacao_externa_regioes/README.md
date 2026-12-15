@@ -1,12 +1,45 @@
-# Proposta 1 — validação geográfica externa (experimentos e encerramento computacional)
+# Proposta 1 — Transferência geográfica
 
-**Estado atual (17/11/2026):** a **fase experimental computacional da Proposta 1 foi concluída e reexecutada**, com o modelo principal de **Regressão Logística original** treinado exclusivamente na Area1. As comparações históricas de oito classificadores e cinco imagens **continuam documentadas abaixo como histórico de implementação**, mas **não representam a versão final**. A **auditoria visual humana independente permanece pendente**.
+A rotina atual é [calcular_transferencia.py](calcular_transferencia.py). Ela ajusta o padronizador e a regressão logística uma vez na Área 1, aplica o modelo fixo às três regiões de teste e calcula as métricas de transferência. Cada região contribui com 505 segmentos. Sagrada Família, Lomba Grande e Cristo Rei ficam fora do treino.
+
+## Como reproduzir os resultados
+
+Na raiz do repositório, instale as dependências e informe a pasta ou o ZIP com as quatro bases.
+
+```bash
+python -m pip install -r experimentos/validacao_externa_regioes/requirements.txt
+python experimentos/validacao_externa_regioes/calcular_transferencia.py Bases_Transferencia_505.zip saida_transferencia
+```
+
+A rotina lê somente os arquivos a seguir, na raiz da entrada ou na subpasta `resultados/`. Também aceita o pacote original `Proposta1_505_100_resultados_reais.zip`, sem ler suas predições ou tabelas antigas.
+
+| Arquivo | Uso | Referência |
+|---|---|---|
+| `Area1_505.gpkg` | Treino | Rótulos originais |
+| `sagrada_familia_caxias_505.gpkg` | Teste | CHMv2 |
+| `lomba_grande_novo_hamburgo_505.gpkg` | Teste | CHMv2 |
+| `cristo_rei_sao_leopoldo_505.gpkg` | Teste | CHMv2 |
+
+As bases geográficas são entradas de pesquisa e ficam fora do repositório público. Cada GeoPackage contém polígonos com identificador único `id`, os atributos `mean_intensity`, `mean_edges` e `mean_ndvi`, e a coluna `classe` (257 `arvore` e 248 `grama`). Nos testes, a rotina confere também `segmento_id`, `regiao`, `bloco500` e `chm_max5`. A referência automática usa máximo CHMv2 em raio de 5 m igual a 0 m para gramínea candidata e a partir de 5 m para árvore candidata. Altura zero pode incluir coberturas sem vegetação. Os resultados medem concordância com pseudo-rótulos.
+
+A execução principal usa brilho HSV, bordas Canny e NDVI. Para avaliar a contribuição do NDVI, acrescente `--comparar-ndvi` e use outra pasta de saída. O programa ajusta a configuração adicional sem NDVI uma única vez na mesma Área 1. Os dois modelos usam os mesmos sorteios externos.
+
+- A rotina confere a distância mínima entre as geometrias de treino e teste em EPSG:31982 e rejeita aproximações de até 25 m. A seleção de Sagrada Família excluiu previamente a sobreposição com a Área 1 e seu entorno de 25 m.
+- O ponto representativo de cada segmento define seu bloco de 500 m. Com sementes 20261201, 20261202 e 20261203 na ordem da tabela, sorteiam-se blocos com reposição 100 vezes em cada região. As previsões permanecem fixas. O número de segmentos pode variar por sorteio.
+- [resumo.csv](../../docs/proposta1_505_100/resumo.csv) reúne os resultados externos do modelo com NDVI. [resumo_transferencia_externa.csv](../../docs/proposta1_505_100/resumo_transferencia_externa.csv) inclui a comparação opcional. [auditoria_geografica.csv](../../docs/proposta1_505_100/auditoria_geografica.csv) registra os blocos e a distância efetiva ao treino.
+- A pasta de saída contém também os modelos, as previsões, as curvas ROC do conjunto completo, os blocos sorteados, as métricas de cada reamostragem e um manifesto com as impressões digitais dos quatro arquivos. `teste_externo_completo.csv` avalia uma vez cada conjunto de 505 segmentos e pode diferir da média das 100 reamostragens.
+
+## Histórico de desenvolvimento
+
+As seções seguintes documentam etapas anteriores, com amostras e números de repetições diferentes. A execução atual utiliza apenas o comando e as quatro bases acima.
+
+**Registro de 17/11/2026.** a **fase experimental computacional da Proposta 1 foi concluída e reexecutada**, com o modelo principal de **Regressão Logística original** treinado exclusivamente na Area1. As comparações históricas de oito classificadores e cinco imagens **continuam documentadas abaixo como histórico de implementação**, mas **não representam a versão final**. A **auditoria visual humana independente permanece pendente**.
 
 **Diretriz para novas execuções (20/11/2026):** utilizar como **fonte única a ortoimagem multiespectral de 4 bandas** em cada área. Extrair o RGB para Quickshift e HSV da própria imagem (na ordem documentada: bandas 3, 2 e 1); utilizar o NIR (banda 4) para NDVI e para os atributos que o exigirem. O código histórico abaixo **ainda utiliza raster RGB separado para segmentação e multiespectral para atributos**; portanto, essa mudança **não foi executada nem validada**, e os F1 já publicados **não devem ser atribuídos ao novo fluxo**. Para implementar o padrão, alterar as leituras de raster, recalcular segmentos/atributos e repetir treinamento e validação antes de publicar novos resultados. Consulte a [seção de dados do README principal](../../README.md#sec-2-2).
 
 **Relatórios principais:** [síntese no README da feature](../../README.md#sec-3-8) · [encerramento experimental com resultados, metodologia e limites](PROPOSTA1_ENCERRAMENTO_EXPERIMENTAL_30_AVALIACOES_500M.md).
 
-### Resultados finais de 30 avaliações em 500 m
+### Resultados históricos de 30 avaliações em 500 m
 
 | Região | Média F1-macro (n=30) | Desvio-padrão | Modalidade |
 |---|---:|---:|---|

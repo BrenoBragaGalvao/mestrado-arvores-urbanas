@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="960" viewBox="0 0 1440 960" role="img" aria-labelledby="titulo descricao">
+  <title id="titulo">Transferência geográfica, estimativa de altura e proximidade da rede elétrica</title>
+  <desc id="descricao">A regressão logística é ajustada na Área 1 e aplicada sem retreinamento a Sagrada Família, Lomba Grande e Cristo Rei. A altura estimada dos segmentos classificados como árvore orienta a triagem dos polígonos altos junto à rede aérea.</desc>
+  <style>
+    text{font-family:Arial,'Liberation Sans',sans-serif;fill:#152f3a;font-size:27px}
+    .titulo{font-size:36px;font-weight:bold}
+    .passo{font-size:29px;font-weight:bold}
+    .rotulo{font-size:23px;font-weight:bold;letter-spacing:1.3px}
+    .nota{font-size:24px}
+    .verde{fill:#006745}
+    .azul{fill:#244493}
+    .laranja{fill:#a44110}
+    .branco{fill:white}
+    .forte{font-weight:bold}
+    .centro{text-anchor:middle}
+    .fim{text-anchor:end}
+  </style>
+  <rect width="1440" height="960" fill="#fff"/>
+  <rect x="18" y="15" width="1404" height="406" rx="18" fill="#f0f8f4" stroke="#a0c9b6" stroke-width="2"/>
+  <rect x="43" y="39" width="201" height="47" rx="8" fill="#006745"/>
+  <text class="rotulo branco centro" x="143" y="71">PROPOSTA 1</text>
+  <text x="266" y="74" class="titulo verde">Transferência geográfica</text>
+  <text x="1391" y="72" class="fim verde forte">Árvores e gramíneas</text>
+  <g>
+    <rect x="43" y="108" width="350" height="225" rx="12" fill="#fff" stroke="#a0c9b6" stroke-width="2"/>
+    <text x="64" y="149" class="passo verde">Treino na Área 1</text>
+    <text x="64" y="187">Caxias do Sul (RS)</text>
+    <path d="M64 204H369" stroke="#b7d5c8" stroke-width="2"/>
+    <text x="64" y="241" class="forte">505 segmentos</text>
+    <text x="64" y="276">257 árvores</text>
+    <text x="64" y="310">248 gramíneas</text>
+    <path d="M402 220H439m-14-13 14 13-14 13" stroke="#006745" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <rect x="449" y="108" width="333" height="225" rx="12" fill="#006745"/>
+    <text class="passo branco centro" x="615" y="149">Modelo fixo</text>
+    <text class="branco centro" x="615" y="187">Regressão logística</text>
+    <path d="M474 204H756" stroke="#62a38a" stroke-width="2"/>
+    <text class="branco centro" x="615" y="241">Quickshift no RGB</text>
+    <text class="branco centro" x="615" y="276">Brilho HSV, Canny</text>
+    <text class="branco centro" x="615" y="310">e NDVI</text>
+    <path d="M791 220H828m-14-13 14 13-14 13" stroke="#006745" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <rect x="838" y="108" width="559" height="225" rx="12" fill="white" stroke="#a0c9b6" stroke-width="2"/>
+    <text x="858" y="149" class="passo verde">Teste sem retreinamento</text>
+    <text x="858" y="188" class="nota forte">Região</text>
+    <text x="1225" y="188" class="nota forte fim">F1-macro</text>
+    <text x="1374" y="188" class="nota forte fim">AUC-ROC</text>
+    <path d="M858 204H1374" stroke="#b7d5c8" stroke-width="2"/>
+    <text x="858" y="241">Sagrada Família</text><text x="1225" y="241" class="fim verde forte">0,7392</text><text x="1374" y="241" class="fim">0,7742</text>
+    <text x="858" y="276">Lomba Grande</text><text x="1225" y="276" class="fim verde forte">0,8180</text><text x="1374" y="276" class="fim">0,8692</text>
+    <text x="858" y="311">Cristo Rei</text><text x="1225" y="311" class="fim verde forte">0,8012</text><text x="1374" y="311" class="fim">0,8522</text>
+  </g>
+  <text x="720" y="371" class="centro forte">100 reamostragens de blocos de 500 m em cada região de teste</text>
+  <text x="720" y="403" class="centro nota">As métricas medem a concordância com 505 pseudo-rótulos CHMv2 por região externa.</text>
+  <rect x="18" y="438" width="1404" height="239" rx="18" fill="#fff7ef" stroke="#ebbd97" stroke-width="2"/>
+  <rect x="43" y="460" width="201" height="47" rx="8" fill="#a44110"/>
+  <text class="rotulo branco centro" x="143" y="492">PROPOSTA 2</text>
+  <text x="266" y="495" class="titulo laranja">Estimativa de altura</text>
+  <path d="M463 526V624 M952 526V624" stroke="#e0b699" stroke-width="2"/>
+  <text x="45" y="545" class="passo laranja">Referência de campo</text>
+  <text x="45" y="585">10 árvores com HeightCzech</text>
+  <text x="45" y="620">na Candangolândia (DF)</text>
+  <text x="492" y="545" class="passo laranja">Comparação</text>
+  <text x="492" y="585">CHMv2 no ponto e máximo</text>
+  <text x="492" y="620">em um raio de 5 m</text>
+  <text x="981" y="545" class="passo laranja">Estimador adotado</text>
+  <text x="981" y="585">CHMv2 máximo em 5 m</text>
+  <text x="981" y="620" class="forte">MAE de 1,60 m</text>
+  <text x="720" y="660" class="nota centro">Na Área 1, nenhuma das 11 famílias de equações alométricas superou o controle constante.</text>
+  <rect x="18" y="694" width="1404" height="250" rx="18" fill="#f2f5fc" stroke="#afc1e0" stroke-width="2"/>
+  <rect x="43" y="716" width="201" height="47" rx="8" fill="#244493"/>
+  <text class="rotulo branco centro" x="143" y="748">INTEGRAÇÃO</text>
+  <text x="266" y="751" class="titulo azul">Porte e proximidade da rede elétrica</text>
+  <path d="M753 784V922" stroke="#afc1e0" stroke-width="2"/>
+  <text x="45" y="808" class="forte">Porte dos segmentos previstos como árvore</text>
+  <g class="centro">
+    <text x="145" y="859" class="forte">P1 · Baixo</text>
+    <text x="145" y="903">0 &lt; H &lt; 3 m</text>
+    <text x="380" y="859" class="forte">P2 · Intermediário</text>
+    <text x="380" y="903">3 ≤ H ≤ 6 m</text>
+    <rect x="526" y="823" width="201" height="97" rx="10" fill="#244493"/>
+    <text x="627" y="859" class="branco forte">P3 · Alto</text>
+    <text x="627" y="903" class="branco">H &gt; 6 m</text>
+  </g>
+  <text x="786" y="808" class="azul forte">Triagem dos P3 para vistoria</text>
+  <text x="786" y="849">Interseção em planta (d = 0 m) ou distância</text>
+  <text x="786" y="883">lateral de até 3 m da linha aérea cadastrada.</text>
+  <text x="786" y="920" class="nota">A projeção da copa não confirma contato com os cabos.</text>
+</svg>

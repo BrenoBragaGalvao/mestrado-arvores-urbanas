@@ -1,1 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="330" viewBox="0 0 760 330" role="img" aria-label="Comparação do NDVI no treinamento regional"><rect width="100%" height="100%" fill="white"/><g font-family="Arial,sans-serif" fill="#222"><text x="380" y="25" text-anchor="middle" font-size="21">F1-macro médio — 100 divisões regionais</text><path d="M177 50V245" stroke="#ddd"/><text x="177" y="267" font-size="13" text-anchor="middle">0,74</text><path d="M252.71428571428578 50V245" stroke="#ddd"/><text x="252.71428571428578" y="267" font-size="13" text-anchor="middle">0,76</text><path d="M328.42857142857156 50V245" stroke="#ddd"/><text x="328.42857142857156" y="267" font-size="13" text-anchor="middle">0,78</text><path d="M404.14285714285734 50V245" stroke="#ddd"/><text x="404.14285714285734" y="267" font-size="13" text-anchor="middle">0,80</text><path d="M479.85714285714266 50V245" stroke="#ddd"/><text x="479.85714285714266" y="267" font-size="13" text-anchor="middle">0,82</text><path d="M555.5714285714284 50V245" stroke="#ddd"/><text x="555.5714285714284" y="267" font-size="13" text-anchor="middle">0,84</text><path d="M631.2857142857142 50V245" stroke="#ddd"/><text x="631.2857142857142" y="267" font-size="13" text-anchor="middle">0,86</text><path d="M707 50V245" stroke="#ddd"/><text x="707" y="267" font-size="13" text-anchor="middle">0,88</text><text x="165" y="79" text-anchor="end" font-size="15">Área 1</text><path d="M332.5928571428572 75H594.5642857142855" stroke="#888" stroke-width="2"/><circle cx="332.5928571428572" cy="75" r="5" stroke="#777" stroke-width="2" fill="white"/><circle cx="594.5642857142855" cy="75" r="5" fill="#3535a4"/><text x="332.5928571428572" y="65" text-anchor="middle" font-size="12">0,7811</text><text x="594.5642857142855" y="92" text-anchor="middle" fill="#3535a4" font-size="12">0,8503</text><text x="165" y="126" text-anchor="end" font-size="15">Sagrada Família</text><path d="M254.9857142857145 122H310.25714285714287" stroke="#888" stroke-width="2"/><circle cx="254.9857142857145" cy="122" r="5" stroke="#777" stroke-width="2" fill="white"/><circle cx="310.25714285714287" cy="122" r="5" fill="#3535a4"/><text x="254.9857142857145" y="112" text-anchor="middle" font-size="12">0,7606</text><text x="310.25714285714287" y="139" text-anchor="middle" fill="#3535a4" font-size="12">0,7752</text><text x="165" y="173" text-anchor="end" font-size="15">Lomba Grande</text><path d="M579.042857142857 169H491.97142857142876" stroke="#888" stroke-width="2"/><circle cx="579.042857142857" cy="169" r="5" stroke="#777" stroke-width="2" fill="white"/><circle cx="491.97142857142876" cy="169" r="5" fill="#3535a4"/><text x="579.042857142857" y="159" text-anchor="middle" font-size="12">0,8462</text><text x="491.97142857142876" y="186" text-anchor="middle" fill="#3535a4" font-size="12">0,8232</text><text x="165" y="220" text-anchor="end" font-size="15">Cristo Rei</text><path d="M512.4142857142857 216H618.0357142857144" stroke="#888" stroke-width="2"/><circle cx="512.4142857142857" cy="216" r="5" stroke="#777" stroke-width="2" fill="white"/><circle cx="618.0357142857144" cy="216" r="5" fill="#3535a4"/><text x="512.4142857142857" y="206" text-anchor="middle" font-size="12">0,8286</text><text x="618.0357142857144" y="233" text-anchor="middle" fill="#3535a4" font-size="12">0,8565</text><text x="380" y="309" text-anchor="middle" font-size="14">○ HSV + Canny     ● HSV + Canny + NDVI</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="950" height="370" viewBox="0 0 950 370" role="img" aria-label="Efeito do NDVI na transferência geográfica com treino apenas na Área 1">
+<rect width="950" height="370" fill="#ffffff"/>
+<g font-family="Arial, sans-serif" fill="#183448">
+<text x="25" y="44" font-size="29" font-weight="bold">Efeito do NDVI na transferência geográfica</text>
+<g font-size="21" fill="#244866">
+<text x="26" y="82">F1-macro médio</text>
+<circle cx="502" cy="75" r="7" fill="#fff" stroke="#446078" stroke-width="3"/>
+<text x="520" y="82">Sem NDVI</text>
+<circle cx="668" cy="75" r="8" fill="#006745"/>
+<text x="686" y="82">Com NDVI</text>
+<text x="922" y="82" text-anchor="end">Δ (p.p.)</text></g>
+<g font-size="23" transform="translate(0,132)">
+<text x="26" y="8">Sagrada Família</text>
+<path d="M237 0H749" stroke="#d7e2e9" stroke-width="2"/>
+<path d="M496.05 0H362.32" stroke="#819aab" stroke-width="4"/>
+<circle cx="496.05" cy="0" r="7" fill="white" stroke="#446078" stroke-width="3"/>
+<circle cx="362.32" cy="0" r="8" fill="#006745"/>
+<text x="496.05" y="-13" text-anchor="middle" fill="#465e79" font-size="20">0,7810</text>
+<text x="362.32" y="29" text-anchor="middle" fill="#006745" font-size="20" font-weight="bold">0,7392</text>
+<text x="922" y="8" text-anchor="end" font-weight="bold">−4,18</text>
+</g>
+<g font-size="23" transform="translate(0,208)">
+<text x="26" y="8">Lomba Grande</text>
+<path d="M237 0H749" stroke="#d7e2e9" stroke-width="2"/>
+<path d="M413.46 0H614.53" stroke="#819aab" stroke-width="4"/>
+<circle cx="413.46" cy="0" r="7" fill="white" stroke="#446078" stroke-width="3"/>
+<circle cx="614.53" cy="0" r="8" fill="#006745"/>
+<text x="413.46" y="-13" text-anchor="middle" fill="#465e79" font-size="20">0,7551</text>
+<text x="614.53" y="29" text-anchor="middle" fill="#006745" font-size="20" font-weight="bold">0,8180</text>
+<text x="922" y="8" text-anchor="end" font-weight="bold">+6,28</text>
+</g>
+<g font-size="23" transform="translate(0,284)">
+<text x="26" y="8">Cristo Rei</text>
+<path d="M237 0H749" stroke="#d7e2e9" stroke-width="2"/>
+<path d="M708.06 0H560.77" stroke="#819aab" stroke-width="4"/>
+<circle cx="708.06" cy="0" r="7" fill="white" stroke="#446078" stroke-width="3"/>
+<circle cx="560.77" cy="0" r="8" fill="#006745"/>
+<text x="708.06" y="-13" text-anchor="middle" fill="#465e79" font-size="20">0,8472</text>
+<text x="560.77" y="29" text-anchor="middle" fill="#006745" font-size="20" font-weight="bold">0,8012</text>
+<text x="922" y="8" text-anchor="end" font-weight="bold">−4,60</text>
+</g>
+<path d="M237 334H749" stroke="#a3bac8" stroke-width="2"/>
+<g font-size="18" text-anchor="middle"><text x="237" y="358">0,70</text><text x="365" y="358">0,74</text><text x="493" y="358">0,78</text><text x="621" y="358">0,82</text><text x="749" y="358">0,86</text></g></g></svg>
