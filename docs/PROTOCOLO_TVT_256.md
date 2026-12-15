@@ -1,66 +1,40 @@
-# Revisão metodológica — treino, validação e teste em recortes de 256 pixels
+# Protocolo definitivo — treinamento na Área 1, validação e teste externos
 
-**Status: implementação em branch para execução e auditoria.** Os resultados científicos anteriores **não** foram recalculados automaticamente. Não substituir as tabelas finais antes de executar este protocolo com os GeoTIFFs e GeoPackages originais e conferir os resultados.
+**Revisão de 15/12/2026. Estado: treinamento confirmado; avaliação externa pendente.** Esta revisão substitui a proposta de partição interna da Área 1. Os resultados dessa proposta não constituem os resultados definitivos.
 
-## 1. Recortes e critérios de aceitação
+## Unidade espacial
 
-Os recortes têm **256 × 256 pixels**. A resolução nominal conferida pelo pipeline é **0,50 m/pixel**, resultando em **128 × 128 metros (1,6384 ha)**. O processamento original continua no script `recortar_256.py`: verifica resolução, CRS, bandas e cobertura; rejeita bordas incompletas, máscaras sem dados, duplicações e sobreposições. A Área 1 e Sagrada Família se sobrepõem na origem. O código protege a reserva da Área 1 e mantém um embargo geográfico de 25 m para recortes externos.
+Recortes completos e aceitos de 256 × 256 pixels (resolução de 0,50 m, lado 128 m, área 1,6384 ha). A grade é comum em EPSG:31982 e reserva toda a Área 1 com proteção mínima de 25 m. Nenhuma origem pode repetir terreno aceito por outra.
 
-**Inventário histórico**, sujeito a nova conferência: Área 1, 812 candidatos/675 aceitos; Sagrada Família, 1.764/816; Lomba Grande, 4.485/2.686; Cristo Rei, 1.806/1.521. O total histórico é **5.698 aceitos**. Esses números contabilizam **recortes**, não segmentos rotulados.
+## Resultados confirmados
 
-## 2. Partição supervisionada
+A conferência integral dos TIFFs da Área 1, com SHA-256 idêntico ao inventário original, reproduziu 675 recortes aceitos (812 candidatos, 56 bordas, 80 fora da cobertura e 1 máscara inválida). Os 510 pontos originais produziram 500 segmentos únicos em 221 recortes: 257 árvores e 243 gramíneas. As 500 referências foram usadas no treinamento dos oito classificadores com e sem NDVI (16 ajustes). A regressão logística ajustada reproduziu os coeficientes do modelo histórico. Isso é um controle de reprodução, **não** uma avaliação do desempenho externo.
 
-A nova função `dividir_tvt_256.py` utiliza **apenas referências presentes em recortes aceitos da Área 1**. Cada conjunto de segmentos de um mesmo recorte permanece junto. Grupos de 4 × 4 recortes são designados deterministicamente com semente fixa. As proporções **70% treinamento / 15% validação / 15% teste** são metas: recortes limítrofes de conjuntos distintos são excluídos por embargo de 25 m. Os percentuais efetivos podem diferir.
+| Região | Recortes aceitos | Função |
+|---|---:|---|
+| Área 1 | 675 (reconfirmado) | Treinamento |
+| Sagrada Família | 816 (inventário anterior) | Validação/teste |
+| Lomba Grande | 2.686 (inventário anterior) | Validação/teste |
+| Cristo Rei | 1.521 (inventário anterior) | Validação/teste |
 
-- **Treino:** ajusta normalização e classificador.
-- **Validação:** escolhe o classificador pelo F1-macro.
-- **Teste interno:** avalia o modelo escolhido, sem participação na escolha.
-- **Comparação geográfica externa:** aplica o modelo fixo em Sagrada Família, Lomba Grande e Cristo Rei. O pipeline existente atribui pseudo-rótulos usando CHMv2. As métricas externas devem ser apresentadas como **concordância com pseudo-rótulos automáticos**, não como validação independente de campo.
+Os recortes aceitos sem referências podem ser mapeados; não aumentam artificialmente os conjuntos supervisionados.
 
-Recortes válidos **sem rótulos** não são convertidos em treino, validação ou teste. Podem permanecer no fluxo de mapeamento operacional, mas não constituem um quarto conjunto de avaliação supervisionada. Recortes excluídos por embargo não são utilizados para medir desempenho.
+## Execução definitiva
 
-## 3. Como executar com os dados originais
+A validação e o teste externos são separados por faixas fixadas segundo contagens de recortes com referência, sem métricas ou classes dos modelos. Uma faixa inteira separa os conjuntos (mínimo de 25 m, nominalmente 128 m na grade); o código também verifica distâncias entre regiões. Os modelos são ajustados uma vez na Área 1. Seleção pela média não ponderada do F1-macro de validação completa das três regiões, desempate por AUC e dispersão regional. O teste é avaliado apenas para o classificador escolhido e sua ablação predefinida sem NDVI. As 100 reamostragens por recorte permanecem internas a cada conjunto.
 
-Após seguir as instruções de `experimentos/validacao_externa_regioes/README.md` para gerar `resultados/amostras.csv` e `resultados/inventario.csv`:
-
-```bash
-python experimentos/validacao_externa_regioes/dividir_tvt_256.py resultados
-python experimentos/validacao_externa_regioes/avaliar_tvt_256.py resultados
-```
-
-A saída `resultados/tvt_256/` inclui `amostras_tvt.csv`, `resumo_tvt.csv`, `protocolo_tvt.json`, `metricas_tvt.csv`, `selecao.json` e `modelo_selecionado.joblib`.
-
-**Atenção:** não recalcular inferências de altura e proximidade da rede com a versão antiga do modelo se a seleção do classificador tiver mudado. É necessário reexecutar o mapeamento de porte e rede elétrica com o modelo final, além de gerar novamente gráficos, ROC, tabelas e mapas.
-
-## 4. Pendências para a conclusão científica
-
-1. Executar os dois scripts com as amostras reais e verificar a quantidade por classe e a independência espacial.
-2. Verificar a proveniência dos rótulos da Área 1 e documentar a natureza automática dos rótulos externos.
-3. Conferir se a estratégia de grupos de 512 m e embargo de 25 m produz conjuntos suficientemente grandes e representativos. Ajustar somente usando treino/validação, sem consultar as métricas finais do teste.
-4. Recalcular os resultados de classificação e, caso o modelo mude, porte e proximidade com a rede.
-5. Atualizar **Artigo Científico — IEEE**, **Dissertação de Mestrado — Versão Final**, **Apresentação da Defesa de Mestrado**, **README** e **site**, incluindo figuras, tabelas e conclusões.
-6. Auditar a correspondência dos cinco materiais com os arquivos efetivamente gerados; compilar os projetos Overleaf antes de afirmar que estão atualizados.
-
-**Não usar os resultados históricos como se fossem resultados da nova partição.**
-
-## Execução verificada na Área 1 (15/12/2026)
-
-O processamento original reproduziu **500 segmentos distintos em 221 recortes**. A divisão espacial em faixas (linhas até 18 = treino; 20–23 = validação; 25 em diante = teste; 19 e 24 excluídas) produziu:
-
-| Conjunto | Recortes | Segmentos |
-|---|---:|---:|
-| Treino | 138 | 316 |
-| Validação | 32 | 70 |
-| Teste | 33 | 72 |
-| Excluídos por separação espacial | 18 | 42 |
-
-O HistGradientBoosting foi selecionado pela validação (F1-macro 0,8879) e obteve F1-macro 0,8050 e AUC-ROC 0,9122 no teste interno. A transferência geográfica com esse modelo **não foi reexecutada**.
-
-Reproduzir a divisão usada nessa avaliação:
+A avaliação externa utiliza pseudo-rótulos CHMv2; mede concordância automática, não acurácia contra verdade-terreno humana. Como as regiões já participaram de experimentos anteriores, a nova partição não constitui uma região inteiramente inédita: reportar essa limitação.
 
 ```bash
-python experimentos/validacao_externa_regioes/dividir_tvt_faixas_256.py resultados
-python experimentos/validacao_externa_regioes/avaliar_tvt_256.py resultados
+python experimentos/validacao_externa_regioes/recortar_256.py dados resultados_grade --processos 4
+python experimentos/validacao_externa_regioes/medir_256.py dados resultados_grade bdgd --processos 4
+python experimentos/validacao_externa_regioes/validar_testar_externas_256.py dados resultados_grade resultados_definitivos
 ```
 
-O arquivo dividir_tvt_256.py oferece outra estratégia, com grupos aleatórios. Não misturar os resultados das duas estratégias. Ver [resultados e proveniência](tvt_256/RESULTADOS_AREA1_2026-12-15.md).
+Não executar a avaliação histórica antes de congelar a seleção. Os arquivos da nova pasta incluem partição, amostras, ranking, métricas, curvas ROC, previsões, ablação e porte/rede recalculado pelo modelo selecionado. Ainda é necessário adaptar/exportar as figuras definitivas e verificar todos os resultados.
+
+## Bloqueio observado
+
+Os arquivos originais externos estão localizados no Drive, mas os pacotes ZIP/RAR têm entre 1,56 GB e 3,12 GB. O conector recusou a transferência de Cristo Rei com HTTP 413 (limite 268.435.456 bytes). Não foram localizados os produtos intermediários completos `amostras.csv`, `grade.gpkg`, `atributos/` e `medidas/` da execução anterior. Assim, não foi possível produzir novas métricas externas nesta sessão.
+
+Não publicar métricas históricas como resultados da nova divisão. Não fazer merge antes da execução real, atualização das figuras/documentos e homologação.
