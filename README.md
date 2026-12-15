@@ -139,12 +139,16 @@ O modelo recebe os atributos dos segmentos da Área 1. Os testes em Sagrada Fam�
 | Lomba Grande | 16.409 | 17.423 | 4400,74 |
 | Cristo Rei | 10.530 | 10.410 | 2492,01 |
 
-| Região | Candidatos | Aceitos | Treino | Teste | Só inferência |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Área 1 | 812 | 675 | 221 | 0 | 454 |
-| Sagrada Família | 1.764 | 816 | 0 | 816 | 0 |
-| Lomba Grande | 4.485 | 2.686 | 0 | 2.542 | 144 |
-| Cristo Rei | 1.806 | 1.521 | 0 | 1.505 | 16 |
+| Região | Candidatos | Aceitos | Recortes com referência | Aceitos sem referência |
+| --- | ---: | ---: | ---: | ---: |
+| Área 1 | 812 | 675 | 221 | 454 |
+| Sagrada Família | 1.764 | 816 | 816 | 0 |
+| Lomba Grande | 4.485 | 2.686 | 2.542 | 144 |
+| Cristo Rei | 1.806 | 1.521 | 1.505 | 16 |
+
+**Atenção:** esta é a tabela de **cobertura e disponibilidade de referências do experimento anterior**, não uma partição de treino/validação/teste. Na Área 1, as referências vêm dos pontos rotulados; nas regiões externas, são pseudo-rótulos automáticos derivados do CHMv2. Recortes sem referência podem receber previsões para mapeamento, mas não entram em métricas supervisionadas.
+
+**Protocolo TVT 256 (em implementação, resultados ainda não executados):** a nova divisão espacial separa as referências da Área 1 em treinamento, validação e teste interno; as regiões externas permanecem uma avaliação independente de transferência com modelo fixo. A meta inicial de 70%/15%/15% é subordinada à preservação de grupos espaciais e embargo de 25 m. A tabela definitiva dos três conjuntos e as novas métricas só poderão ser divulgadas após executar os scripts com as imagens e referências originais. [Protocolo e comandos de reprodução](docs/PROTOCOLO_TVT_256.md).
 
 ![Treino, teste, uso exclusivo para inferência e exclusões nas quatro imagens](docs/grade_256/grade.webp)
 
