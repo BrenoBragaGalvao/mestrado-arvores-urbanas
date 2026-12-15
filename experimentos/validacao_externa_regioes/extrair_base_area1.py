@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Reconstrói SOMENTE a base rotulada Area1 com a segmentação Quickshift de 256 px.
+"""Histórico. A execução vigente começa em recortar_256.py.
+
+Reconstrói SOMENTE a base rotulada Area1 com a segmentação Quickshift de 256 px.
 
 Reproduz o processamento por quadrantes do notebook V2, sem os recortes de
 512 px, sem K-Means e sem usar dados geográficos de teste. Os quadrantes sem

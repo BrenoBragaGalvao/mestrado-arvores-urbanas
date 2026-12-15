@@ -12,7 +12,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import calcular_transferencia as tr
+import historico_transferencia_500m as tr
 
 
 def base(regiao, deslocamento):

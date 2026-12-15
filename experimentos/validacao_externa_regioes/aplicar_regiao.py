@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Aplicação da Proposta 1 em região NÃO utilizada para ajuste dos modelos.
+"""Histórico. A execução vigente começa em recortar_256.py.
+
+Aplicação da Proposta 1 em região NÃO utilizada para ajuste dos modelos.
 
 Uma passagem completa pelos rasters, Quickshift independente em cada janela de
 até 256x256 pixels. Sem usar classes locais para treinar ou selecionar modelo.

@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Executa Quickshift REAL na imagem RGB inteira, sem modelos supervisionados.
+"""Histórico. A execução vigente começa em recortar_256.py.
+
+Executa Quickshift REAL na imagem RGB inteira, sem modelos supervisionados.
 
 Propósito: verificar a escala integral da segmentação nas quatro imagens
 regionais. NÃO é classificação árvore/grama e NÃO gera F1-macro.
