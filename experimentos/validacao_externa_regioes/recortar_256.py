@@ -84,7 +84,7 @@ def ler_regiao(entrada, regiao):
     return entrada/regiao/"rgb.tif", entrada/regiao/"multi.tif"
 
 
-def executar(entrada, pasta, processos=4, bandas=BASE/"bandas_verificadas_jilin.json"):
+def executar(entrada, pasta, processos=4, bandas=BASE/"bandas_verificadas_jilin.json", regioes=None, reserva=None):
     entrada, pasta = Path(entrada), Path(pasta)
     if processos < 1:
         raise ValueError("Informe ao menos um processo")
@@ -93,10 +93,19 @@ def executar(entrada, pasta, processos=4, bandas=BASE/"bandas_verificadas_jilin.
     for sub in ("imagens", "rgb", "rotulos_qs", "atributos"):
         (pasta/sub).mkdir(exist_ok=True, parents=True)
     spec = json.loads(Path(bandas).read_text(encoding="utf-8"))
-    aoi = gpd.read_file(entrada/"area1"/"AOI_new.shp").to_crs(EPSG).geometry.union_all()
-    with rio.open(ler_regiao(entrada, TREINO)[0]) as rgb:
-        grade = Grade(rgb.bounds.left, rgb.bounds.top)
-        zona = zona_protegida(rgb.bounds, aoi)
+    regioes = list(NOMES) if regioes is None else list(regioes)
+    if reserva is None:
+        aoi = gpd.read_file(entrada/"area1"/"AOI_new.shp").to_crs(EPSG).geometry.union_all()
+        with rio.open(ler_regiao(entrada, TREINO)[0]) as rgb:
+            grade = Grade(rgb.bounds.left, rgb.bounds.top)
+            zona = zona_protegida(rgb.bounds, aoi)
+    else:
+        if TREINO in regioes:
+            raise ValueError("Reserva externa não substitui os dados da Área 1 no treino")
+        origem, limites = reserva
+        grade = Grade(*origem)
+        zona = box(*limites)
+        aoi = zona # envoltória conservadora da reserva original, somente para processamento externo
     gpd.GeoDataFrame({"tipo":["area_reservada", "AOI"]},geometry=[zona,aoi],crs=EPSG).to_file(
         pasta/"zona_treino.gpkg", layer="treino", index=False)
     meta = dict(origem=[grade.x,grade.y], pixels=PIXELS, resolucao=RES, lado=LADO, ordem=list(NOMES),
@@ -108,7 +117,7 @@ def executar(entrada, pasta, processos=4, bandas=BASE/"bandas_verificadas_jilin.
         item["segmentos"] = fut.result()
 
     with ProcessPoolExecutor(max_workers=processos) as pool, rio.Env(GDAL_CACHEMAX=400*1024**2):
-        for reg in NOMES:
+        for reg in regioes:
             rgb_path, ms_path = ler_regiao(entrada, reg)
             with rio.open(rgb_path) as rgb, rio.open(ms_path) as ms:
                 r = verificar_fonte(rgb, 3, "uint8")
