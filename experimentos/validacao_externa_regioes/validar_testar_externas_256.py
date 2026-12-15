@@ -24,8 +24,8 @@ def particionar(aceitos, amostras):
     """Fixa faixas antes de treinar ou medir modelos; não consulta classes/escores."""
     refs = amostras.loc[amostras.referencia, ["regiao", "id_recorte"]].drop_duplicates()
     a = aceitos.copy()
-    a["conjunto"] = np.where(a.regiao == TREINO, "treino", "fora_avaliacao")
     a["com_referencia"] = a.id_recorte.isin(refs.id_recorte)
+    a["conjunto"] = np.where((a.regiao == TREINO) & a.com_referencia, "treino", "fora_avaliacao")
     escolhas = {}
     for reg in EXTERNAS:
         t = a[(a.regiao == reg) & a.com_referencia]
@@ -46,7 +46,7 @@ def particionar(aceitos, amostras):
         if not opcoes:
             raise ValueError(f"Sem faixas independentes em {reg}")
         _, _, _, eixo, corte = min(opcoes)
-        mask = a.regiao == reg
+        mask = (a.regiao == reg) & a.com_referencia
         a.loc[mask & (a[eixo] < corte), "conjunto"] = "validacao"
         a.loc[mask & (a[eixo] > corte), "conjunto"] = "teste"
         a.loc[mask & (a[eixo] == corte), "conjunto"] = "fora_avaliacao"
@@ -138,6 +138,8 @@ def executar(dados,pasta,destino):
     a.to_file(destino/"recortes_aceitos.gpkg",index=False)
     am.to_csv(destino/"amostras.csv",index=False)
     ref=am[am.referencia].copy()
+    for c in ("treino",*CONJUNTOS):
+        ref[ref.conjunto==c].to_csv(destino/f"referencias_{c}.csv",index=False)
     treino=ref[ref.regiao==TREINO]
     if set(treino.conjunto)!={"treino"}:
         raise ValueError("Área 1 não está exclusivamente no treino")
@@ -169,6 +171,33 @@ def executar(dados,pasta,destino):
         for sub in ("atributos","medidas"):
             (destino/sub).symlink_to((pasta/sub).resolve(),target_is_directory=True)
         inferir(destino,a,fixo)
+        # Infraestrutura contabilizada somente no território efetivamente aceito.
+        rede_rows=[]
+        for reg in NOMES:
+            cobertura=shapely.union_all(a.loc[a.regiao==reg,"geometry"].to_numpy())
+            p=gpd.read_file(pasta/"rede"/(reg+".gpkg"),layer="postes").to_crs(EPSG)
+            l=gpd.read_file(pasta/"rede"/(reg+".gpkg"),layer="linhas").to_crs(EPSG)
+            pts=p.geometry.to_numpy()
+            lin=l.geometry.to_numpy()
+            pts=pts[shapely.covers(cobertura,pts)]
+            # Geometria única de ponto, sem contagem duplicada de coordenadas.
+            n_postes=len(set(shapely.to_wkb(pts)))
+            trechos=shapely.intersection(lin[shapely.intersects(cobertura,lin)],cobertura)
+            ext=float(shapely.length(trechos).sum()/1000)
+            rede_rows.append(dict(regiao=reg,postes_distintos_coordenadas=n_postes,
+                                  extensao_cadastral_km=ext,
+                                  extensao_geometrica_unica_km=float(shapely.length(shapely.union_all(trechos))/1000)))
+        rede=pd.DataFrame(rede_rows)
+        porte=pd.read_csv(destino/"porte_rede.csv").merge(rede,on="regiao",validate="one_to_one")
+        porte.to_csv(destino/"porte_rede.csv",index=False)
+        teste[teste.ndvi=="com"][["regiao","modelo","vp","fn","fp","vn"]].to_csv(destino/"matrizes_confusao.csv",index=False)
+        consolidado={"modelo":nome,"recortes":a.groupby("regiao").size().to_dict(),
+                     "distribuicao":resumo.to_dict("records"),"ranking":rank.to_dict("records"),
+                     "teste_com_ndvi":teste[teste.ndvi=="com"].to_dict("records"),
+                     "media_regional_teste":teste[teste.ndvi=="com"][["f1_total","auc_total","acuracia_total"]].mean().to_dict(),
+                     "impacto_ndvi":comparacao.to_dict("records"),"porte_rede":porte.to_dict("records"),
+                     "limitacoes":"Referências externas CHMv2, não verdade-terreno humana. Comprimento cadastral soma trechos por circuito; comprimento geométrico único dissolve coincidências."}
+        (destino/"resultados_consolidados.json").write_text(pd.Series(consolidado).to_json(force_ascii=False,indent=2),encoding="utf-8")
     print(resumo.to_string(index=False))
     print(rank.to_string(index=False))
     print(teste[teste.ndvi=="com"][["regiao","f1_total","auc_total","acuracia_total"]].to_string(index=False))
