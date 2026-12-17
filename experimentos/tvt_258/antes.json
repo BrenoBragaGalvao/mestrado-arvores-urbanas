@@ -1,0 +1,330 @@
+{
+  "origem": [
+    481965.9796141586,
+    6775691.770391193
+  ],
+  "pixels": 256,
+  "resolucao": 0.5,
+  "lado": 128.0,
+  "ordem": [
+    "area1_caxias",
+    "sagrada_familia_caxias",
+    "lomba_grande_novo_hamburgo",
+    "cristo_rei_sao_leopoldo"
+  ],
+  "quickshift": {
+    "kernel_size": 3,
+    "max_dist": 5,
+    "ratio": 0.04,
+    "rng": 42
+  },
+  "campos": [
+    "mean_intensity",
+    "mean_edges",
+    "mean_ndvi"
+  ],
+  "bandas": [
+    "R",
+    "G",
+    "B",
+    "NIR"
+  ],
+  "imagens": {
+    "area1_caxias": {
+      "rgb": {
+        "linhas": 7294,
+        "colunas": 6942,
+        "crs": "EPSG:31982",
+        "tipo": "uint8",
+        "limites": [
+          481965.9796141586,
+          6772044.770391193,
+          485436.9796141586,
+          6775691.770391193
+        ],
+        "transform": [
+          0.5,
+          0.0,
+          481965.9796141586,
+          0.0,
+          -0.5,
+          6775691.770391193
+        ],
+        "nodata": [
+          null,
+          null,
+          null
+        ],
+        "cores": [
+          "red",
+          "green",
+          "blue"
+        ],
+        "sha256": "07571d1509e831e51e2aec114abb9b4b13a6790d2ccad2ed8fe6e6569204c740",
+        "arquivo": "AOI_RGB_NEW.tif"
+      },
+      "multiespectral": {
+        "linhas": 7294,
+        "colunas": 6942,
+        "crs": "EPSG:31982",
+        "tipo": "uint16",
+        "limites": [
+          481966.0,
+          6772045.0,
+          485437.0,
+          6775692.0
+        ],
+        "transform": [
+          0.5,
+          0.0,
+          481966.0,
+          0.0,
+          -0.5,
+          6775692.0
+        ],
+        "nodata": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cores": [
+          "red",
+          "green",
+          "blue",
+          "undefined"
+        ],
+        "sha256": "7ea21cf98989b2257a58764e8a23e06e2ab3776eb79d27fb738b938131f221db",
+        "arquivo": "AOI_NEW_MULTI.tif"
+      },
+      "ordem": [
+        3,
+        2,
+        1,
+        4
+      ]
+    },
+    "sagrada_familia_caxias": {
+      "rgb": {
+        "linhas": 10456,
+        "colunas": 10422,
+        "crs": "EPSG:31982",
+        "tipo": "uint8",
+        "limites": [
+          482066.4796141586,
+          6772069.270391193,
+          487277.4796141586,
+          6777297.270391193
+        ],
+        "transform": [
+          0.5,
+          0.0,
+          482066.4796141586,
+          0.0,
+          -0.5,
+          6777297.270391193
+        ],
+        "nodata": [
+          null,
+          null,
+          null
+        ],
+        "cores": [
+          "red",
+          "green",
+          "blue"
+        ],
+        "sha256": "b777c009cf2c043d5e19827d5d7006da511025fc74f7de34612d694198a780d6",
+        "arquivo": "rgb.tif"
+      },
+      "multiespectral": {
+        "linhas": 14643,
+        "colunas": 14566,
+        "crs": "EPSG:31982",
+        "tipo": "uint16",
+        "limites": [
+          481030.5,
+          6771031.0,
+          488313.5,
+          6778352.5
+        ],
+        "transform": [
+          0.5,
+          0.0,
+          481030.5,
+          0.0,
+          -0.5,
+          6778352.5
+        ],
+        "nodata": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cores": [
+          "red",
+          "green",
+          "blue",
+          "undefined"
+        ],
+        "sha256": "eb6aae4302f090680039886d8e35621d755167a6bee78becaf189acc87f54574",
+        "arquivo": "multi.tif"
+      },
+      "ordem": [
+        3,
+        2,
+        1,
+        4
+      ]
+    },
+    "lomba_grande_novo_hamburgo": {
+      "rgb": {
+        "linhas": 16409,
+        "colunas": 17423,
+        "crs": "EPSG:31982",
+        "tipo": "uint8",
+        "limites": [
+          491242.3209731818,
+          6705762.873159798,
+          499953.8209731818,
+          6713967.373159798
+        ],
+        "transform": [
+          0.5,
+          0.0,
+          491242.3209731818,
+          0.0,
+          -0.5,
+          6713967.373159798
+        ],
+        "nodata": [
+          null,
+          null,
+          null
+        ],
+        "cores": [
+          "red",
+          "green",
+          "blue"
+        ],
+        "sha256": "f74b58cba760bc7d891f84e10e0b0c2e05362813a8b225c25405bca917c857e9",
+        "arquivo": "rgb.tif"
+      },
+      "multiespectral": {
+        "linhas": 20074,
+        "colunas": 18349,
+        "crs": "EPSG:31982",
+        "tipo": "uint16",
+        "limites": [
+          490698.5,
+          6705459.5,
+          499873.0,
+          6715496.5
+        ],
+        "transform": [
+          0.5,
+          0.0,
+          490698.5,
+          0.0,
+          -0.5,
+          6715496.5
+        ],
+        "nodata": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cores": [
+          "red",
+          "green",
+          "blue",
+          "undefined"
+        ],
+        "sha256": "88cd29b308d34e1aecfdcbdcff637aaad3f99605900fdae045f2f1d0658fbe3e",
+        "arquivo": "multi.tif"
+      },
+      "ordem": [
+        3,
+        2,
+        1,
+        4
+      ]
+    },
+    "cristo_rei_sao_leopoldo": {
+      "rgb": {
+        "linhas": 10530,
+        "colunas": 10410,
+        "crs": "EPSG:31982",
+        "tipo": "uint8",
+        "limites": [
+          482650.7000000648,
+          6702083.525005451,
+          487855.7000000648,
+          6707348.525005451
+        ],
+        "transform": [
+          0.5,
+          0.0,
+          482650.7000000648,
+          0.0,
+          -0.5,
+          6707348.525005451
+        ],
+        "nodata": [
+          null,
+          null,
+          null
+        ],
+        "cores": [
+          "red",
+          "green",
+          "blue"
+        ],
+        "sha256": "88d89596c5f560bd4e354df5faac3454514fed1dd16586aa369c85719c89a3f5",
+        "arquivo": "rgb.tif"
+      },
+      "multiespectral": {
+        "linhas": 14602,
+        "colunas": 14460,
+        "crs": "EPSG:31982",
+        "tipo": "uint16",
+        "limites": [
+          481642.5,
+          6701065.5,
+          488872.5,
+          6708366.5
+        ],
+        "transform": [
+          0.5,
+          0.0,
+          481642.5,
+          0.0,
+          -0.5,
+          6708366.5
+        ],
+        "nodata": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cores": [
+          "red",
+          "green",
+          "blue",
+          "undefined"
+        ],
+        "sha256": "98d7da64c30b3d865fe2254de3d7a001928145789d68c865fa5336a6c78ab0f3",
+        "arquivo": "multi.tif"
+      },
+      "ordem": [
+        3,
+        2,
+        1,
+        4
+      ]
+    }
+  }
+}

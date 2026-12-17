@@ -1,0 +1,196 @@
+[
+  {
+    "doi": "10.1111/ecog.02881",
+    "titulo": "Cross‐validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure",
+    "autores": [
+      "David R. Roberts",
+      "Volker Bahn",
+      "Simone Ciuti",
+      "Mark S. Boyce",
+      "Jane Elith",
+      "Gurutzeta Guillera‐Arroita",
+      "Severin Hauenstein",
+      "José J. Lahoz‐Monfort",
+      "Boris Schröder",
+      "Wilfried Thuiller",
+      "David I. Warton",
+      "Brendan A. Wintle",
+      "Florian Hartig",
+      "Carsten F. Dormann"
+    ],
+    "periodico": "Ecography",
+    "ano": 2017,
+    "link": "https://doi.org/10.1111/ecog.02881"
+  },
+  {
+    "doi": "10.1007/978-3-540-88693-8_52",
+    "titulo": "Quick Shift and Kernel Methods for Mode Seeking",
+    "autores": [
+      "Andrea Vedaldi",
+      "Stefano Soatto"
+    ],
+    "periodico": "Lecture Notes in Computer Science",
+    "ano": 2008,
+    "link": "https://doi.org/10.1007/978-3-540-88693-8_52"
+  },
+  {
+    "doi": "10.1016/0034-4257(79)90013-0",
+    "titulo": "Red and photographic infrared linear combinations for monitoring vegetation",
+    "autores": [
+      "Compton J. Tucker"
+    ],
+    "periodico": "Remote Sensing of Environment",
+    "ano": 1979,
+    "link": "https://doi.org/10.1016/0034-4257(79)90013-0"
+  },
+  {
+    "doi": "10.1016/j.ufug.2023.127866",
+    "titulo": "Object-based classification of urban plant species from very high-resolution satellite imagery",
+    "autores": [
+      "Pierre Sicard",
+      "Fatimatou Coulibaly",
+      "Morgane Lameiro",
+      "Valda Araminiene",
+      "Alessandra De Marco",
+      "Beatrice Sorrentino",
+      "Alessandro Anav",
+      "Jacopo Manzini",
+      "Yasutomo Hoshika",
+      "Barbara Baesso Moura",
+      "Elena Paoletti"
+    ],
+    "periodico": "Urban Forestry &amp; Urban Greening",
+    "ano": 2023,
+    "link": "https://doi.org/10.1016/j.ufug.2023.127866"
+  },
+  {
+    "doi": "10.1016/j.rsase.2026.101928",
+    "titulo": "Modeling tree-related risk to infrastructure using LiDAR: a case study for an electric distribution system",
+    "autores": [
+      "Jason Parent",
+      "Chandi Witharana",
+      "Robert Fahey",
+      "Harshana Wedagedara",
+      "Diego Cerrai"
+    ],
+    "periodico": "Remote Sensing Applications: Society and Environment",
+    "ano": 2026,
+    "link": "https://doi.org/10.1016/j.rsase.2026.101928"
+  },
+  {
+    "doi": "10.1038/s41559-023-02206-6",
+    "titulo": "A high-resolution canopy height model of the Earth",
+    "autores": [
+      "Nico Lang",
+      "Walter Jetz",
+      "Konrad Schindler",
+      "Jan Dirk Wegner"
+    ],
+    "periodico": "Nature Ecology &amp; Evolution",
+    "ano": 2023,
+    "link": "https://doi.org/10.1038/s41559-023-02206-6"
+  },
+  {
+    "doi": "10.1080/01431161.2018.1433343",
+    "titulo": "Implementation of machine-learning classification in remote sensing: an applied review",
+    "autores": [
+      "Aaron E. Maxwell",
+      "Timothy A. Warner",
+      "Fang Fang"
+    ],
+    "periodico": "International Journal of Remote Sensing",
+    "ano": 2018,
+    "link": "https://doi.org/10.1080/01431161.2018.1433343"
+  },
+  {
+    "doi": "10.3390/land13101579",
+    "titulo": "Crown Width–Tree Height Models for Magnolia grandiflora, Prunus cerasifera, and Acer negundo Growing in Cities in Northeastern Greece",
+    "autores": [
+      "Styliani Chatziathanasiou",
+      "Kyriaki Kitikidou",
+      "Elias Milios"
+    ],
+    "periodico": "Land",
+    "ano": 2024,
+    "link": "https://doi.org/10.3390/land13101579"
+  },
+  {
+    "doi": "10.3390/land15030473",
+    "titulo": "Correction: Chatziathanasiou et al. Crown Width–Tree Height Models for Magnolia grandiflora, Prunus cerasifera, and Acer negundo Growing in Cities in Northeastern Greece. Land 2024, 13, 1579",
+    "autores": [
+      "Styliani Chatziathanasiou",
+      "Kyriaki Kitikidou",
+      "Elias Milios"
+    ],
+    "periodico": "Land",
+    "ano": 2026,
+    "link": "https://doi.org/10.3390/land15030473"
+  },
+  {
+    "doi": "10.1016/j.epsr.2026.112931",
+    "titulo": "GIS-driven computer vision to improve power distribution monitoring using satellite images",
+    "autores": [
+      "N. Rodrigues",
+      "P.C.M. Meira",
+      "R. Torquato",
+      "W. Freitas",
+      "F.C.L. Trindade"
+    ],
+    "periodico": "Electric Power Systems Research",
+    "ano": 2026,
+    "link": "https://doi.org/10.1016/j.epsr.2026.112931"
+  },
+  {
+    "doi": "10.1007/s10994-006-6226-1",
+    "titulo": "Extremely randomized trees",
+    "autores": [
+      "Pierre Geurts",
+      "Damien Ernst",
+      "Louis Wehenkel"
+    ],
+    "periodico": "Machine Learning",
+    "ano": 2006,
+    "link": "https://doi.org/10.1007/s10994-006-6226-1"
+  },
+  {
+    "doi": "10.1109/tpami.1986.4767851",
+    "titulo": "A Computational Approach to Edge Detection",
+    "autores": [
+      "John Canny"
+    ],
+    "periodico": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+    "ano": 1986,
+    "link": "https://doi.org/10.1109/tpami.1986.4767851"
+  },
+  {
+    "doi": "10.1016/j.isprsjprs.2009.06.004",
+    "titulo": "Object based image analysis for remote sensing",
+    "autores": [
+      "T. Blaschke"
+    ],
+    "periodico": "ISPRS Journal of Photogrammetry and Remote Sensing",
+    "ano": 2010,
+    "link": "https://doi.org/10.1016/j.isprsjprs.2009.06.004"
+  },
+  {
+    "doi": "10.1023/a:1010933404324",
+    "titulo": "Random Forests",
+    "autores": [
+      "Leo Breiman"
+    ],
+    "periodico": "Machine Learning",
+    "ano": 2001,
+    "link": "https://doi.org/10.1023/a:1010933404324"
+  },
+  {
+    "doi": "10.1007/bf00994018",
+    "titulo": "Support-vector networks",
+    "autores": [
+      "Corinna Cortes",
+      "Vladimir Vapnik"
+    ],
+    "periodico": "Machine Learning",
+    "ano": 1995,
+    "link": "https://doi.org/10.1007/bf00994018"
+  }
+]
