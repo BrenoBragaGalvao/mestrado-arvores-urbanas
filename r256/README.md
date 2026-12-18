@@ -18,3 +18,9 @@ As imagens Jilin-1, coordenadas, rótulos individuais e evidências visuais fica
 4. Rode python src/figuras.py. As duas figuras de fluxo usadas no site vêm das páginas 7 e 14 da defesa. Os projetos editoriais e seus geradores acompanham a entrega interna.
 
 O arquivo de resultados de referência é out/fonte.json no pacote interno. A reprodução do sensoriamento original exige acesso ao acervo, aos rasters de altura e à versão da rede informada no estudo. Os scripts e dados históricos de outras pastas registram etapas anteriores e não substituem a execução desta revisão.
+
+## Conferência automatizada e anexos
+
+A execução de referência usou Python 3.12. As tabelas em auditoria reúnem o comparativo antes e depois, a cobertura e as métricas por classe, a análise dos raios e as matrizes de rastreabilidade científica. Células relativas vazias indicam denominador histórico nulo. O código e as tabelas públicas não incluem imagens, polígonos identificados ou coordenadas individuais do acervo restrito.
+
+Na raiz dos dois pacotes de pesquisa extraídos, execute python src/executar.py para conferir as assinaturas, a transformação espacial dos pontos e os resultados. A opção --ajustar usa uma cópia isolada em cache, treina os modelos, reconstrói as tabelas e verifica os resultados quantitativos. A opção --mapas reavalia as 861.435 previsões de cada variante selecionada e reconstitui as camadas usando a banda de segmentos do GeoTIFF como entrada. A opção --lotes relê as imagens dos sete arquivos do acervo. Para a inspeção editorial, src/auditar.py também requer os três PDFs em saida e as cópias do site em release e site_local fornecidas na entrega privada.

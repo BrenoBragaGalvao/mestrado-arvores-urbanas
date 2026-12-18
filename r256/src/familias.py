@@ -1,4 +1,4 @@
-"""Ajuste em quatro dobras espaciais, seleção na validação externa às dobras e teste reservado."""
+"""Famílias de classificadores, espaço de busca e regras de predição do R256."""
 import numpy as np
 SEMENTE=42
 from sklearn.pipeline import Pipeline

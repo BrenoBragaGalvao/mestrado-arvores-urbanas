@@ -1,7 +1,7 @@
 import pandas as pd,numpy as np,json,hashlib,geopandas as gp
 from pathlib import Path
 from sklearn.metrics import f1_score
-P=Path('out')
+P=Path('out');Path('cache').mkdir(exist_ok=True)
 def read(f):return pd.read_csv(P/(f+'.csv'))
 a=read('mapa');a.iloc[:,:28].to_csv('cache/meta.csv',index=False)
 g=gp.read_file(P/'recorte/grade.gpkg');g.drop(columns='geometry').to_csv(P/'grade.csv',index=False)
