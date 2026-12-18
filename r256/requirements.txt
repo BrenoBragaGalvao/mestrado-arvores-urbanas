@@ -1,0 +1,16 @@
+pandas==2.2.3
+numpy==2.3.5
+pyarrow==26.0.1
+shapely==2.2.0
+scikit-learn==1.8.0
+scikit-image==0.26.0
+joblib==1.5.3
+threadpoolctl==3.6.0
+matplotlib==3.10.8
+rasterio==1.5.2
+geopandas==1.2.1
+pyogrio==0.13.0
+pyproj==3.8.0
+pymupdf==1.26.6
+pillow==13.0.0
+scipy==1.17.0

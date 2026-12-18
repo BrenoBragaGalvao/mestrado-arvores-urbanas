@@ -1,157 +1,313 @@
 # Identificação de Árvores Urbanas e Análise Exploratória de Porte e Proximidade com a Rede Elétrica
 
-**Breno Braga Galvão** · Universidade de Brasília · Orientação de Díbio Leandro Borges  
-[Site da pesquisa](https://brenobragagalvao.github.io/mestrado-arvores-urbanas/#inicio) · Revisão de 16 de dezembro de 2026
+Breno Braga Galvão · Universidade de Brasília · Orientação de Díbio Leandro Borges
 
-## O que o estudo encontrou
+**Versão de trabalho R256 · Revisão científica em andamento.** Os testes externos têm leituras provisórias de IA. A validação humana externa permanece pendente.
 
-**10.798 segmentos com altura estimada acima de 6 m ficaram a até 3 m da rede aérea.** A distância é horizontal. Cada polígono representa um candidato à vistoria. Uma mesma copa pode produzir vários polígonos.
+## Índice geral
 
-A pesquisa em Informática da Universidade de Brasília combina quatro imagens Jilin-1 no Rio Grande do Sul, classificação supervisionada, o modelo de altura CHMv2 e linhas aéreas da RGE. A primeira proposta distingue segmentos de árvore e gramínea. A segunda investiga porte e proximidade.
+- [01 Introdução — Onde a vegetação merece vistoria?](#s1)
+- [02 Revisão Bibliográfica — Fundamentação do Método](#s2)
+- [03 Metodologia Geral — Pipeline da Pesquisa](#s3)
+- [04 Proposta 1 — Identificação da Vegetação](#s4)
+- [05 Proposta 2 — Estimativa de Altura](#s5)
+- [06 Integração Final — Porte e Proximidade com a Rede Elétrica](#s6)
+- [07 Conclusões](#s7)
+- [08 Referências Bibliográficas](#s8)
 
-![Exemplo da Área 1, com imagem, classificação de porte e rede aérea](docs/tvt_258/10.png)
+<a id="s1"></a>
 
-[Artigo IEEE](docs/tvt_258/Artigo_IEEE_258.pdf) · [Dissertação](docs/tvt_258/Dissertacao_Mestrado_258.pdf) · [Apresentação](docs/tvt_258/Apresentacao_Defesa_Mestrado_258.pdf) · [Atlas com 21 figuras](docs/tvt_258/Atlas_Mestrado_258.pdf)
+## 01 Introdução — Onde a vegetação merece vistoria?
 
-## Uma grade para quatro imagens
+Uma copa vista de cima pode cruzar a projeção de um cabo e ainda estar vários metros abaixo dele. A pesquisa identifica onde vale a pena conferir a vegetação em campo. O objetivo é distinguir árvores de gramíneas e combinar a altura do dossel com a distância horizontal à rede aérea.
 
-Cada recorte aceito contém **258 × 258 pixels** de 0,50 m, cobre **129 × 129 m** e ocupa 1,6641 ha. Os oito rasters originais RGB e multiespectrais foram conferidos por assinatura, bandas, resolução e sistema de coordenadas. A grade comum usa SIRGAS 2000 / UTM 22S. A leitura preserva a resolução, com interpolação bilinear para alinhamento e vizinho mais próximo para máscaras.
+Nas quatro regiões, 19.116 segmentos atendem aos critérios de triagem. Um segmento é uma parte da imagem. Uma só árvore pode gerar vários segmentos.
 
-A Área 1 e Sagrada Família têm 12,21 km² de interseção entre os retângulos originais. A primeira teve prioridade. O total de **5.645 recortes** cobre 93,938445 km². A área da união coincide com a soma das áreas. Nenhuma célula aceita repete terreno ou conteúdo de imagem.
+<a id="s2"></a>
 
-![Células aceitas em Caxias do Sul, São Leopoldo e Novo Hamburgo](docs/tvt_258/20.png)
+## 02 Revisão Bibliográfica — Fundamentação do Método
 
-| Origem | Recortes | Segmentos | Candidatos | Máximo zero |
-| --- | ---: | ---: | ---: | ---: |
-| Área 1 | 634 | 118.213 | 43.174 | 19.455 |
-| Cristo Rei | 1.521 | 313.511 | 191.846 | 28.972 |
-| Lomba Grande | 2.639 | 580.236 | 395.606 | 147.965 |
-| Sagrada Família | 851 | 176.060 | 103.921 | 24.939 |
+A análise por objetos combina informação espectral e estrutura espacial. A literatura sobre validação espacial mostra por que o teste deve separar terrenos vizinhos. A literatura sobre redes elétricas distingue uma localização para conferência de uma previsão de falha. As fontes usadas nesta revisão estão na seção 08.
 
-O mapeamento cobre 1.188.020 segmentos. O número de candidatos resulta da classificação binária. As superfícies urbanas sem representação entre os rótulos podem produzir falsos positivos.
+<a id="s3"></a>
 
-## Treino, validação e teste
+## 03 Metodologia Geral — Pipeline da Pesquisa
 
-A divisão usa os **206 recortes experimentais**. As proporções correspondem à quantidade de recortes. Só os segmentos com rótulo participam das métricas.
+![Da imagem à triagem para vistoria. As duas propostas convergem na análise de porte e distância.](docs/r256/fluxo7.png)
 
-| Conjunto | Recortes | % | Segmentos | Rótulos | Árvores | Gramíneas |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Treino | 146 | 70,87 | 27.269 | 313 | 149 | 164 |
-| Validação | 31 | 15,05 | 5.718 | 74 | 42 | 32 |
-| Teste | 29 | 14,08 | 5.243 | 76 | 50 | 26 |
-| Total | 206 | 100,00 | 38.230 | 463 | 241 | 222 |
+Quatro imagens Jilin-1 cobrem a Área 1 e Sagrada Família, em Caxias do Sul, Lomba Grande, em Novo Hamburgo, e Cristo Rei, em São Leopoldo. A grade comum utiliza apenas recortes completos de 256 × 256 pixels, equivalentes a 128 × 128 m. A Área 1 teve prioridade na interseção com Sagrada Família. Foram removidos 813 recortes por sobreposição e 27 pela faixa de 25 m.
 
-![Posições e quantidades dos três conjuntos experimentais](docs/tvt_258/03.png)
+| Região | Grade | Excluídos | Válidos | Segmentos | Candidatos |
+| --- | --- | --- | --- | --- | --- |
+| Área 1 | 812 | 137 | 675 | 123.603 | 39.369 |
+| Sagrada Família | 1.764 | 948 | 816 | 166.315 | 105.593 |
+| Lomba Grande | 4.485 | 1.799 | 2.686 | 580.982 | 521.329 |
+| Cristo Rei | 1.806 | 285 | 1.521 | 308.457 | 195.144 |
+| Total | 8.867 | 3.169 | 5.698 | 1.179.357 | 861.435 |
 
-Os 510 pontos originais correspondem a 483 segmentos distintos em 217 recortes aceitos. Onze recortes com 20 referências formaram as faixas de separação. Outros 5.428 não têm rótulo e servem exclusivamente para mapeamento.
+A união dos 5.698 recortes cobre 93,36 km², sem duplicações. A segmentação Quickshift em RGB produziu 1.179.357 objetos. A máscara espectral selecionou 861.435. Cada segmento herda a partição do seu recorte.
 
-A busca geométrica considerou a proximidade à meta de 70%, 15% e 15%, o equilíbrio de classes e o aproveitamento de rótulos. A semente foi 42. A menor distância entre os conjuntos foi de 129 m. A ausência de terreno repetido é verificável. A paisagem pode continuar correlacionada a distâncias maiores.
+![Experimento 1 multirregional e Experimento 2 de transferência geográfica. O teste comum fica fora do desenvolvimento dos dois modelos.](docs/r256/fluxo14.png)
 
-Os pontos independentes do CHMv2 estão na Área 1. A avaliação mede generalização espacial nessa área. A classificação nas outras origens requer validação independente futura. O histórico já havia explorado parte dos pontos desta nova divisão.
+<a id="s4"></a>
 
-## Segmentação e atributos
+## 04 Proposta 1 — Identificação da Vegetação
 
-![Fluxo das duas propostas, das imagens à triagem de vistoria](docs/tvt_258/01.png)
+### Rotulagem e separação espacial
 
-Quickshift trabalhou no RGB convertido para Lab, com núcleo 3, distância máxima 5, razão 0,04 e semente 42. A ordem multiespectral verificada é 3, 2, 1 e 4 para vermelho, verde, azul e NIR. Cada segmento recebe brilho HSV médio, densidade de bordas Canny no NIR e, no contraste com NDVI, a média de (NIR − vermelho) / (NIR + vermelho). As coordenadas e o CHMv2 ficaram fora do classificador.
+Dos 510 pontos do pesquisador, 500 representam segmentos únicos válidos. A separação espacial reteve 20 e a máscara excluiu 12. Restaram 468 originais. A IA examinou 1.200 objetos em RGB sem consultar previsões. Sugeriu 713 árvores e 182 gramíneas, indicou 286 dúvidas e rejeitou 19 casos. Novos rótulos humanos confirmados nesta rodada — zero.
 
-O treino utilizou quatro dobras espaciais com exclusão de vizinhos imediatos. Avaliaram-se 464 configurações, incluindo as referências de base e o controle, em 1.856 ajustes internos. A escolha operou sobre o F1-macro de validação após otimização em treino.
+| Exp. | Conjunto | Rec. rotulados | Originais | IA | Uso | Pseudo* |
+| --- | --- | --- | --- | --- | --- | --- |
+| E1 | Treino | 273 | 308 | 235 | 543 | 270 |
+| E1 | Validação | 96 | 57 | 132 | 189 | 0 |
+| E1 | Teste comum | 148 | 103 | 345 | 448 | 0 |
+| E2 | Treino | 166 | 308 | 54 | 362 | 180 |
+| E2 | Validação | 37 | 57 | 29 | 86 | 0 |
+| E2 | Teste comum | 61 | 103 | 85 | 188 | 0 |
+| E2 | Externo | 147 | 0 | 443 | 443 | 0 |
 
-## Desempenho dos classificadores
+Os pseudorrótulos entram apenas no ensaio auxiliar de treino. A fila de aprendizado ativo para revisão humana inclui outros 119 casos. Os objetos sem referência só contribuem para a inferência.
 
-O **Extra Trees sem NDVI** venceu na validação com F1-macro de **0,9040**. A configuração tem 150 árvores, profundidade máxima 8, fração de atributos 0,67, mínimo de 24 exemplos por folha, cinco por divisão, pesos equilibrados e limiar de 0,5.
+### Seleção por F1-macro na validação
 
-| Classificador | Histórico | Base | Ajustado | Ganho | Sem NDVI |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Regressão logística | 0,7939 | 0,8168 | 0,8038 | -0,0130 | 0,8466 |
-| KNN | 0,6982 | 0,8187 | 0,8187 | 0,0000 | 0,8766 |
-| Extra Trees | 0,6512 | 0,8235 | 0,8745 | 0,0510 | 0,9040 |
-| HistGradientBoosting | 0,6303 | 0,7702 | 0,8187 | 0,0485 | 0,8235 |
-| SVM RBF | 0,5270 | 0,8299 | 0,8187 | -0,0112 | 0,8899 |
-| Gaussian Naive Bayes | 0,5214 | 0,7251 | 0,8866 | 0,1615 | 0,8612 |
-| Random Forest | 0,4837 | 0,8480 | 0,8480 | 0,0000 | 0,8500 |
-| Dummy | 0,3201 | 0,3019 | 0,3019 | 0,0000 | 0,3019 |
+Comparamos a média de brilho no canal V e a fração de bordas de Canny no infravermelho, com e sem o NDVI como terceiro atributo. A máscara comum usa NDVI médio a partir de 0,2904, NIR acima do verde em 80% dos pixels e excesso de verde positivo em 50%. A comparação mede a contribuição extra do índice para o classificador.
 
-Base e ajustado usam NDVI na mesma validação. Ganho é a diferença entre as duas colunas. A última coluna mostra o ajuste sem NDVI. O histórico resume outras regiões com pseudo-rótulos de altura e serve somente para contextualização.
+| Classificador | E1 sem | E1 com | E2 sem | E2 com |
+| --- | --- | --- | --- | --- |
+| Regressão logística | 0,8488 | 0,7738 | 0,8219 | 0,7417 |
+| KNN | 0,8493 | 0,8386 | 0,8097 | 0,8219 |
+| Extra Trees | 0,8924 | 0,8821 | 0,8473 | 0,8879 |
+| HistGradientBoosting | 0,8627 | 0,8458 | 0,8473 | 0,8425 |
+| SVM RBF | 0,8493 | 0,8217 | 0,8473 | 0,8311 |
+| Gaussian Naive Bayes | 0,8353 | 0,8048 | 0,8516 | 0,8516 |
+| Random Forest | 0,8493 | 0,8235 | 0,8345 | 0,8646 |
+| Dummy | 0,4538 | 0,4538 | 0,4379 | 0,4379 |
 
-Em Sagrada Família, a regra anterior tratou 892 objetos de altura zero como gramínea. A logística classificou 323 deles como árvore. A SVM marcou 751 e o Random Forest, 778. Essas discordâncias afetaram fortemente a classificação anterior. Em Lomba Grande, o Extra Trees superou a logística por apenas 0,0004. O efeito da distribuição de atributos e da origem dos rótulos impede atribuir a diferença apenas ao algoritmo.
+Extra Trees teve a maior média das duas variantes na validação de cada experimento. AUC-ROC e acurácia nas tabelas de teste correspondem à variante com NDVI. Os intervalos usam 1.000 reamostragens de blocos de 2 × 2 recortes.
 
-O maior ganho da busca com NDVI foi do Gaussian Naive Bayes. Extra Trees e HistGradientBoosting também melhoraram. KNN e Random Forest mantiveram o F1. SVM e logística perderam desempenho na validação.
+### Experimento 1 — Treinamento multirregional
 
-## Teste reservado e efeito do NDVI
+| Região | Treino | Validação | Teste | Faixa | Total |
+| --- | --- | --- | --- | --- | --- |
+| Área 1 | 442 | 78 | 103 | 52 | 675 |
+| Sagrada Família | 552 | 121 | 121 | 22 | 816 |
+| Lomba Grande | 1.805 | 386 | 395 | 100 | 2.686 |
+| Cristo Rei | 1.014 | 195 | 234 | 78 | 1.521 |
+| Total | 3.813 | 780 | 853 | 252 | 5.698 |
 
-![Matriz de confusão e curvas ROC de teste](docs/tvt_258/06.png)
+![Faixas de treino, validação, teste e separação. O afastamento mínimo entre partições de desenvolvimento e teste foi de 128 m.](docs/r256/div.png)
 
-**F1-macro de 0,7578** em 76 segmentos de 29 recortes. Foram 40 acertos de árvore, 19 de gramínea, 7 falsos positivos e 10 falsos negativos. O F1 de árvore foi 0,8247 e o de gramínea, 0,6909. A precisão foi 0,8511, a sensibilidade 0,8000, a especificidade 0,7308 e a acurácia balanceada 0,7654.
+| Região | n | F1 sem | F1 com | Δ pp | AUC-ROC | Acurácia |
+| --- | --- | --- | --- | --- | --- | --- |
+| Área 1 | 188 | 0,7660 | 0,7922 | 2,62 | 0,8942 | 0,8298 |
+| Sagrada Família | 84 | 0,8586 | 0,8232 | -3,54 | 0,9594 | 0,8810 |
+| Lomba Grande | 105 | 0,9533 | 0,9542 | 0,09 | 0,9979 | 0,9619 |
+| Cristo Rei | 71 | 0,6658 | 0,6183 | -4,75 | 0,8594 | 0,8310 |
+| Total | 448 | 0,8242 | 0,8274 | 0,32 | 0,9404 | 0,8705 |
 
-| Extra Trees | F1-macro | Acurácia | AUC-ROC |
-| --- | ---: | ---: | ---: |
-| Sem NDVI | 0,7578 | 0,7763 | 0,8631 |
-| Com NDVI | 0,8327 | 0,8421 | 0,9400 |
-| Diferença | 0,0749 | 0,0658 | 0,0769 |
+| Região | Teste | Com leitura | Duas classes | A / G | IC 95% do F1 |
+| --- | --- | --- | --- | --- | --- |
+| Área 1 | 103 | 61 | 16 | 131 / 57 | 0,726 a 0,848 |
+| Sagrada Família | 121 | 30 | 5 | 69 / 15 | 0,702 a 0,914 |
+| Lomba Grande | 395 | 30 | 12 | 73 / 32 | 0,881 a 1,000 |
+| Cristo Rei | 234 | 27 | 2 | 64 / 7 | 0,467 a 0,710 |
+| Total | 853 | 148 | 35 | 337 / 111 | 0,784 a 0,865 |
 
-O intervalo de 95% por 4.000 reamostragens de blocos foi de 0,4927 a 0,8952 para o modelo principal, com desvio entre blocos de 0,1093. O NDVI melhorou quatro blocos, empatou onze e piorou um. A diferença pareada teve intervalo de −0,0084 a 0,2109. Um contraste adicional com os mesmos hiperparâmetros do vencedor e NDVI produziu 0,8407. Manteve-se a escolha anterior ao teste.
+No teste de 448 objetos, o F1-macro passou de 0,8242 para 0,8274. O contraste de 0,32 ponto percentual tem intervalo de −2,04 a 2,45. A queda em Cristo Rei merece investigação, pois há apenas sete gramíneas no teste.
 
-## Como o raio altera a altura
+![Matrizes de confusão por região no E1 com NDVI.](docs/r256/matE11.png)
 
-O máximo do CHMv2 é calculado no disco de 5 m em torno de um ponto interno do polígono. Os centros dos pixels do raster contínuo são transformados para UTM. Mantemos a posição e a distância do máximo. O código zero pode representar ausência de dados ou altura zero.
+### Experimento 2 — Transferência geográfica
 
-Na versão anterior, os 146.728 casos sem porte em 642.490 candidatos tinham máximo zero. Uma conferência em 5.698 pontos, um por recorte antigo, reproduziu o cálculo anterior de 5 m.
+O desenvolvimento ficou restrito à Área 1. Dos 675 recortes válidos, 442 foram para treino, 78 para validação, 103 para teste e 52 para separação. Entre os 623 alocados, 264 têm referência utilizada. A base da Área 1 reúne 468 referências originais e 168 leituras provisórias. O teste interno de referência usa apenas os 103 segmentos do pesquisador, em 45 recortes.
 
-| Método | Com sinal | Sem sinal | 0 < H < 2 m | 2 a 6 m | Acima de 6 m |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Ponto | 432.092 | 302.455 | 18.114 | 109.045 | 304.933 |
-| 1 m | 442.160 | 292.387 | 18.257 | 110.271 | 313.632 |
-| 2 m | 463.373 | 271.174 | 18.331 | 112.982 | 332.060 |
-| 3 m | 481.935 | 252.612 | 18.338 | 114.615 | 348.982 |
-| 4 m | 498.545 | 236.002 | 18.122 | 115.361 | 365.062 |
-| 5 m | 513.216 | 221.331 | 17.691 | 115.553 | 379.972 |
-| Interno | 500.659 | 233.888 | 18.074 | 115.765 | 366.820 |
+| Treino do E2 | n treino | Sem NDVI | Com NDVI | Variação (pp) |
+| --- | --- | --- | --- | --- |
+| Originais | 308 | 0,8121 | 0,8215 | 0,94 |
+| Originais e IA | 362 | 0,7818 | 0,8403 | 5,85 |
+| Com pseudo | 542 | 0,8121 | 0,8392 | 2,71 |
 
-Dos **734.547 candidatos**, 302.455 tinham zero no ponto central. A busca de 5 m atribuiu sinal positivo a **81.124** deles e manteve 221.331 com zero. Não houve falhas de cobertura detectadas nos discos completos. O cálculo restrito ao polígono inclui 150 casos sem centro de pixel válido.
+No teste do pesquisador, o F1-macro do modelo ampliado passou de 0,7818 para 0,8403, com AUC-ROC de 0,9462. A variação com NDVI foi de 5,85 pontos percentuais, com intervalo de 1,03 a 11,41. O ganho de 1,89 ponto pela ampliação do treino tem intervalo de −2,88 a 6,90. O efeito da ampliação continua incerto.
 
-![Exemplo de máxima de 5 m fora do polígono](docs/tvt_258/17.png)
+### Cobertura externa e impacto do NDVI
 
-Em 194.923 candidatos o máximo positivo escolhido ficou fora do segmento. Outros 11.061 registros, que podem pertencer também ao grupo anterior, compartilharam um pixel de máximo positivo. O teste contém seis acertos de árvore e seis falsos positivos com altura zero. Filtrar por altura antes da avaliação distorceria a leitura da classificação.
+O modelo congelado foi aplicado aos 5.023 recortes das demais regiões. Na próxima tabela, a Área 1 agrega originais e IA. As três regiões externas têm somente leituras de IA. Os valores externos medem concordância provisória. O desempenho frente a referências humanas externas é não estimável.
 
-**Candangolândia.** Nas dez árvores do DF, o máximo em 5 m apresentou erro absoluto médio de 1,60 m, RMSE de 1,99 m e viés de +0,14 m. O erro absoluto médio foi 2,76 m para os valores ETH 2020 arquivados e 1,30 m em 2 m de raio no CHMv2. Os 5 m são o critério predefinido. O resultado do DF não valida a precisão no RS.
+| Região | n | F1 sem | F1 com | Δ pp | AUC-ROC | Acurácia |
+| --- | --- | --- | --- | --- | --- | --- |
+| Área 1 | 188 | 0,7989 | 0,8255 | 2,65 | 0,9354 | 0,8511 |
+| Sagrada Família | 142 | 0,8134 | 0,8588 | 4,53 | 0,9735 | 0,9155 |
+| Lomba Grande | 170 | 0,8758 | 0,9452 | 6,93 | 0,9906 | 0,9529 |
+| Cristo Rei | 131 | 0,7011 | 0,7519 | 5,08 | 0,9098 | 0,9237 |
+| Externas | 443 | 0,8313 | 0,8954 | 6,41 | 0,9726 | 0,9323 |
 
-**Alometria.** Onze famílias de equações foram adaptadas para aproximar o CHMv2 em 257 pontos de árvore da Área 1. As previsões históricas e a repetição dos ajustes divergiram nos valores por família. O controle constante manteve erro menor nos dois cálculos. A estimativa final utiliza diretamente o produto de dossel.
+| Região | Teste | Com leitura | Duas classes | A / G | IC 95% do F1 |
+| --- | --- | --- | --- | --- | --- |
+| Área 1 | 103 | 61 | 16 | 131 / 57 | 0,754 a 0,883 |
+| Sagrada Família | 816 | 50 | 9 | 120 / 22 | 0,770 a 0,918 |
+| Lomba Grande | 2.686 | 50 | 22 | 114 / 56 | 0,895 a 0,985 |
+| Cristo Rei | 1.521 | 47 | 3 | 122 / 9 | 0,611 a 0,858 |
+| Externas | 5.023 | 147 | 34 | 356 / 87 | 0,855 a 0,929 |
 
-## Porte e proximidade da rede
+| Região | F1 sem | F1 com | Δ pp | IC 95% de Δ | Δ vs. Área 1 |
+| --- | --- | --- | --- | --- | --- |
+| Área 1 | 0,7989 | 0,8255 | 2,65 | -1,97 a 8,26 | 0,00 |
+| Sagrada Família | 0,8134 | 0,8588 | 4,53 | -0,92 a 11,07 | 3,33 |
+| Lomba Grande | 0,8758 | 0,9452 | 6,93 | 1,00 a 14,92 | 11,97 |
+| Cristo Rei | 0,7011 | 0,7519 | 5,08 | 1,03 a 10,86 | -7,36 |
+| Externas | 0,8313 | 0,8954 | 6,41 | 2,63 a 11,59 | 7,00 |
 
-Ficaram fora da análise de porte 17.691 candidatos com sinal inferior a 2 m e 221.331 com máximo zero. Entre os **495.525 elegíveis**, 115.553 têm de 2 a 6 m (23,32%) e 379.972 têm mais de 6 m (76,68%). A primeira categoria inclui os dois limites.
+Os 443 objetos externos incluem 356 árvores e 87 gramíneas. A concordância agregada passou de 0,8313 para 0,8954. Entre os 147 recortes com leitura binária, 34 têm as duas classes e 113 têm uma só. Os outros 4.876 estão sem leitura binária. O F1-macro local e a AUC exigem duas classes.
 
-| Porte | Total | Interseção | Lateral | Próximos | % |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| 2 a 6 m | 115.553 | 5.324 | 3.030 | 8.354 | 7,23 |
-| Acima de 6 m | 379.972 | 6.687 | 4.111 | 10.798 | 2,84 |
+![Recortes com e sem leitura disponível no E2.](docs/r256/coberturaE2.png)
 
-A base BDGD da RGE, com referência em 31/12/2025, fornece as linhas aéreas. A interseção corresponde à distância zero. A faixa lateral inclui distâncias positivas de até 3 m. Cada segmento entra apenas uma vez. O retângulo original da Área 1 contém 7.722 postes, dos quais 6.660 estão nos recortes aceitos.
+![F1-macro local onde as duas classes estão presentes.](docs/r256/localE2.png)
 
-O mapeamento permite localizar segmentos para vistoria e investigar a origem do máximo de altura. A quantidade de segmentos não estima indivíduos. A proximidade em planta não comprova contato físico ou risco elétrico. A próxima avaliação deve incluir referências externas, negativos e medições de campo contemporâneas às imagens.
+![Matrizes do E2 com NDVI. As regiões externas contam com leituras provisórias.](docs/r256/matE21.png)
 
-## Dados, código e referências
+### Comparação pareada no teste comum
 
-[Código e reprodução](https://github.com/BrenoBragaGalvao/mestrado-arvores-urbanas/tree/main/experimentos/tvt_258) · [Resultados consolidados](docs/tvt_258/resultados_consolidados.json) · [Partições](docs/tvt_258/distribuicao_experimental.csv) · [Modelos](docs/tvt_258/comparacao_classificadores.csv) · [Altura](docs/tvt_258/auditoria_chmv2.csv) · [Rede](docs/tvt_258/proximidade_rede.csv)
+| Teste compartilhado | n | E1 | E2 | Δ pp | IC 95% de Δ |
+| --- | --- | --- | --- | --- | --- |
+| Área 1 | 188 | 0,7922 | 0,8255 | -3,33 | -6,92 a 1,22 |
+| Sagrada Família | 84 | 0,8232 | 0,8440 | -2,08 | -7,54 a 3,33 |
+| Lomba Grande | 105 | 0,9542 | 0,9660 | -1,18 | -4,60 a 0,00 |
+| Cristo Rei | 71 | 0,6183 | 0,7661 | -14,78 | -28,20 a -2,48 |
+| Externas | 260 | 0,8558 | 0,8952 | -3,95 | -7,01 a -1,06 |
+| Total | 448 | 0,8274 | 0,8637 | -3,63 | -5,93 a -1,17 |
 
-A contribuição aplicada reúne a grade única, a ligação entre rótulos e segmentos, a auditoria da origem dos máximos e a triagem por distância. Os métodos têm antecedentes na literatura. As imagens de origem continuam sujeitas às respectivas permissões.
+Nos 260 segmentos externos compartilhados, o E1 teve 0,8558 e o E2 teve 0,8952 com NDVI. A diferença foi de −3,95 pontos percentuais. O resultado depende da fonte de leitura e da configuração escolhida em cada validação.
 
-- David R. Roberts et al. (2017). [Cross‐validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure](https://doi.org/10.1111/ecog.02881). Ecography.
-- Andrea Vedaldi et al. (2008). [Quick Shift and Kernel Methods for Mode Seeking](https://doi.org/10.1007/978-3-540-88693-8_52). Lecture Notes in Computer Science.
-- Compton J. Tucker (1979). [Red and photographic infrared linear combinations for monitoring vegetation](https://doi.org/10.1016/0034-4257(79)90013-0). Remote Sensing of Environment.
-- Pierre Sicard et al. (2023). [Object-based classification of urban plant species from very high-resolution satellite imagery](https://doi.org/10.1016/j.ufug.2023.127866). Urban Forestry &amp; Urban Greening.
-- Jason Parent et al. (2026). [Modeling tree-related risk to infrastructure using LiDAR: a case study for an electric distribution system](https://doi.org/10.1016/j.rsase.2026.101928). Remote Sensing Applications: Society and Environment.
-- Nico Lang et al. (2023). [A high-resolution canopy height model of the Earth](https://doi.org/10.1038/s41559-023-02206-6). Nature Ecology &amp; Evolution.
-- Aaron E. Maxwell et al. (2018). [Implementation of machine-learning classification in remote sensing: an applied review](https://doi.org/10.1080/01431161.2018.1433343). International Journal of Remote Sensing.
-- Styliani Chatziathanasiou et al. (2024). [Crown Width–Tree Height Models for Magnolia grandiflora, Prunus cerasifera, and Acer negundo Growing in Cities in Northeastern Greece](https://doi.org/10.3390/land13101579). Land.
-- Styliani Chatziathanasiou et al. (2026). [Correction: Chatziathanasiou et al. Crown Width–Tree Height Models for Magnolia grandiflora, Prunus cerasifera, and Acer negundo Growing in Cities in Northeastern Greece. Land 2024, 13, 1579](https://doi.org/10.3390/land15030473). Land.
-- N. Rodrigues et al. (2026). [GIS-driven computer vision to improve power distribution monitoring using satellite images](https://doi.org/10.1016/j.epsr.2026.112931). Electric Power Systems Research.
-- Pierre Geurts et al. (2006). [Extremely randomized trees](https://doi.org/10.1007/s10994-006-6226-1). Machine Learning.
-- John Canny (1986). [A Computational Approach to Edge Detection](https://doi.org/10.1109/tpami.1986.4767851). IEEE Transactions on Pattern Analysis and Machine Intelligence.
-- T. Blaschke (2010). [Object based image analysis for remote sensing](https://doi.org/10.1016/j.isprsjprs.2009.06.004). ISPRS Journal of Photogrammetry and Remote Sensing.
-- Leo Breiman (2001). [Random Forests](https://doi.org/10.1023/a:1010933404324). Machine Learning.
-- Corinna Cortes et al. (1995). [Support-vector networks](https://doi.org/10.1007/bf00994018). Machine Learning.
-- [Meta e WRI, Canopy Height Maps v2](https://ai.meta.com/blog/world-resources-institute-dino-canopy-height-maps-v2/).
-- [Taylor Geospatial, distribuição e codificação de zeros](https://source.coop/tge-labs/meta-chm-v2).
-- [ANEEL, BDGD RGE 396](https://www.arcgis.com/home/item.html?id=19380ec7194a49409c429a149e2c50be).
+| Região | Árvores | Gramíneas | Fora | Incertos | Árvores (ha) |
+| --- | --- | --- | --- | --- | --- |
+| Área 1 | 31.599 | 7.770 | 84.234 | 6.761 | 260,15 |
+| Sagrada Família | 87.508 | 18.085 | 60.722 | 12.779 | 630,45 |
+| Lomba Grande | 352.672 | 168.657 | 59.653 | 123.008 | 2604,29 |
+| Cristo Rei | 171.623 | 23.521 | 113.313 | 22.055 | 1256,92 |
+| Total | 643.402 | 218.033 | 317.922 | 164.603 | 4751,80 |
+
+![Proporção de área classificada como árvore pelo E2 com NDVI.](docs/r256/arvores.png)
+
+![Os 164.603 objetos com escore de 0,40 a 0,60 estão incluídos nas classes previstas.](docs/r256/incertos.png)
+
+<a id="s5"></a>
+
+## 05 Proposta 2 — Estimativa de Altura
+
+Comparamos dez árvores medidas com HeightCzech na Candangolândia, DF. O máximo do CHMv2 a 5 m teve MAE de 1,60 m, RMSE de 1,99 m e viés de +0,14 m. O menor MAE nessa amostra foi 1,30 m a 2 m. Mantivemos o raio de 5 m definido no protocolo.
+
+| Estimativa | MAE (m) | RMSE (m) | Viés (m) |
+| --- | --- | --- | --- |
+| CHMv2 original | 1,80 | 2,50 | -1,56 |
+| ETH 2020 | 2,76 | 3,32 | -1,26 |
+| Centro | 2,06 | 2,69 | -1,96 |
+| Raio de 1 m | 1,56 | 2,37 | -1,46 |
+| Raio de 2 m | 1,30 | 1,87 | -0,66 |
+| Raio de 3 m | 1,40 | 1,78 | -0,16 |
+| Raio de 4 m | 1,50 | 1,89 | 0,04 |
+| Raio de 5 m | 1,60 | 1,99 | 0,14 |
+
+![Erros em relação às medições no Distrito Federal.](docs/r256/campo.png)
+
+A análise alométrica histórica avaliou 11 famílias de equações em 257 pontos. O alvo era o próprio CHMv2 a 5 m. Os resultados não justificaram substituir esse produto. A amostra de campo do DF limita a extrapolação ao Rio Grande do Sul.
+
+<a id="s6"></a>
+
+## 06 Integração Final — Porte e Proximidade com a Rede Elétrica
+
+| Região | Zero | Abaixo de 2 m | 2 a 6 m | Acima de 6 m |
+| --- | --- | --- | --- | --- |
+| Área 1 | 8.298 | 1.930 | 8.825 | 12.546 |
+| Sagrada Família | 12.188 | 2.171 | 12.238 | 60.911 |
+| Lomba Grande | 111.352 | 7.997 | 69.211 | 164.112 |
+| Cristo Rei | 14.411 | 3.167 | 19.499 | 134.546 |
+| Total | 146.249 | 15.265 | 109.773 | 372.115 |
+
+Dos 643.402 segmentos previstos como árvore, 481.888 atingiram pelo menos 2 m. Calculamos a distância mínima em planta entre o polígono e a linha aérea da BDGD ANEEL/RGE de 31/12/2025. A interseção tem distância zero. A faixa lateral vai de mais de zero até 3 m.
+
+| Região | 2 a 6 m | Acima de 6 m | Interseção | Lateral | Total |
+| --- | --- | --- | --- | --- | --- |
+| Área 1 | 1.848 | 1.707 | 2.393 | 1.162 | 3.555 |
+| Sagrada Família | 1.730 | 2.036 | 2.440 | 1.326 | 3.766 |
+| Lomba Grande | 1.859 | 2.539 | 2.778 | 1.620 | 4.398 |
+| Cristo Rei | 3.066 | 4.331 | 4.654 | 2.743 | 7.397 |
+| Total | 8.503 | 10.613 | 12.265 | 6.851 | 19.116 |
+
+![Segmentos a até 3 m da projeção da rede por recorte.](docs/r256/rede.png)
+
+São 12.265 interseções em planta e 6.851 indicações laterais. Do total, 8.503 têm de 2 a 6 m e 10.613 ultrapassam 6 m. Essa triagem exige vistoria para verificar a posição dos condutores e a vegetação.
+
+<a id="s7"></a>
+
+## 07 Conclusões
+
+### Originalidade e contribuições da pesquisa
+
+A pesquisa adaptou a grade e a vinculação das referências para comparar dois desenhos no mesmo teste. A evidência empírica reúne o efeito pareado do NDVI e o resultado incerto da ampliação do treino. A aplicação liga cada indicação de vistoria ao segmento de origem. As técnicas usadas são conhecidas. A revisão dirigida não estabelece pioneirismo.
+
+### Limitações e próximos passos
+
+A dependência espacial residual, as omissões da máscara, a escassez de gramíneas e a ausência de revisão humana externa limitam a transferência. O máximo de altura pode vir de uma copa vizinha. É preciso revisar as classes às cegas e conferir a geometria no campo. A análise não determina risco, contato ou necessidade de poda.
+
+### Documentos e reprodutibilidade
+
+O artigo IEEE, a dissertação da UnB e a defesa com oito seções estão em revisão. As imagens originais e coordenadas ficam no acervo de pesquisa. A IA auxiliou na programação, leitura visual provisória, redação e conferência. A revisão científica e as autorizações de distribuição cabem aos autores.
+
+[Repositório da pesquisa](https://github.com/BrenoBragaGalvao/mestrado-arvores-urbanas)
+
+[Código, protocolo e tabelas da revisão R256](https://github.com/BrenoBragaGalvao/mestrado-arvores-urbanas/tree/estudo/experimentos-256-revisao/r256)
+
+[regional.csv](docs/r256/regional.csv)
+
+[contrastes.csv](docs/r256/contrastes.csv)
+
+[validacao.csv](docs/r256/validacao.csv)
+
+[conjuntos.csv](docs/r256/conjuntos.csv)
+
+<a id="s8"></a>
+
+## 08 Referências Bibliográficas
+
+Revisão dirigida sobre classificação de vegetação, validação espacial, aprendizado ativo, altura e distribuição elétrica. Os links DOI remetem às publicações.
+
+[David R. Roberts et al. (2017). Cross‐validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure](https://doi.org/10.1111/ecog.02881)
+
+[Andrea Vedaldi et al. (2008). Quick Shift and Kernel Methods for Mode Seeking](https://doi.org/10.1007/978-3-540-88693-8_52)
+
+[Compton J. Tucker (1979). Red and photographic infrared linear combinations for monitoring vegetation](https://doi.org/10.1016/0034-4257(79)90013-0)
+
+[Pierre Sicard et al. (2023). Object-based classification of urban plant species from very high-resolution satellite imagery](https://doi.org/10.1016/j.ufug.2023.127866)
+
+[Jason Parent et al. (2026). Modeling tree-related risk to infrastructure using LiDAR: a case study for an electric distribution system](https://doi.org/10.1016/j.rsase.2026.101928)
+
+[Nico Lang et al. (2023). A high-resolution canopy height model of the Earth](https://doi.org/10.1038/s41559-023-02206-6)
+
+[Aaron E. Maxwell et al. (2018). Implementation of machine-learning classification in remote sensing: an applied review](https://doi.org/10.1080/01431161.2018.1433343)
+
+[Styliani Chatziathanasiou et al. (2024). Crown Width–Tree Height Models for Magnolia grandiflora, Prunus cerasifera, and Acer negundo Growing in Cities in Northeastern Greece](https://doi.org/10.3390/land13101579)
+
+[Styliani Chatziathanasiou et al. (2026). Correction: Chatziathanasiou et al. Crown Width–Tree Height Models for Magnolia grandiflora, Prunus cerasifera, and Acer negundo Growing in Cities in Northeastern Greece. Land 2024, 13, 1579](https://doi.org/10.3390/land15030473)
+
+[N. Rodrigues et al. (2026). GIS-driven computer vision to improve power distribution monitoring using satellite images](https://doi.org/10.1016/j.epsr.2026.112931)
+
+[Pierre Geurts et al. (2006). Extremely randomized trees](https://doi.org/10.1007/s10994-006-6226-1)
+
+[John Canny (1986). A Computational Approach to Edge Detection](https://doi.org/10.1109/tpami.1986.4767851)
+
+[T. Blaschke (2010). Object based image analysis for remote sensing](https://doi.org/10.1016/j.isprsjprs.2009.06.004)
+
+[Leo Breiman (2001). Random Forests](https://doi.org/10.1023/a:1010933404324)
+
+[Corinna Cortes et al. (1995). Support-vector networks](https://doi.org/10.1007/bf00994018)
+
+[Yuguo Qian et al. (2020). A new index to differentiate tree and grass based on high resolution image and object-based methods](https://doi.org/10.1016/j.ufug.2020.126661)
+
+[Devis Tuia et al. (2011). A Survey of Active Learning Algorithms for Supervised Remote Sensing Image Classification](https://doi.org/10.1109/JSTSP.2011.2139193)
+
+[Pierre Ploton et al. (2020). Spatial validation reveals poor predictive performance of large-scale ecological mapping models](https://doi.org/10.1038/s41467-020-18321-y)
+
+[Meta e WRI — CHMv2, Source Cooperative](https://source.coop/tge-labs/meta-chm-v2)
+
+[ANEEL — BDGD, RGE, 31/12/2025](https://www.arcgis.com/home/item.html?id=19380ec7194a49409c429a149e2c50be)
