@@ -132,9 +132,9 @@ Para cada classe $c$, sejam $VP_c$, $FP_c$ e $FN_c$ as contagens de verdadeiros 
  F1_c=\frac{2VP_c}{2VP_c+FP_c+FN_c},\qquad
  F1_{\mathrm{macro}}=\frac{F1_A+F1_G}{2}.
 \end{equation}
-Assim, cada classe contribui com metade da medida, mesmo quando a maioria dos exemplos pertence a uma única classe. A acurácia é a fração de acertos. Para árvores, a precisão mede a fração de acertos entre as previsões de árvore e a revocação mede a fração de árvores de referência recuperadas.
+A acurácia global é a proporção de acertos no total de segmentos, com peso igual por segmento. Por classe, a precisão divide os acertos pelo número de previsões e a revocação, pelo número de referências. Somente nas médias macro de precisão, revocação e F1 cada classe recebe peso de 50\%.
 
-Escolhemos a família com maior média dos dois F1-macro de validação. Para o mapeamento, usamos sua variante de melhor desempenho. O Extra Trees empregou 150 árvores de decisão, pesos de classe equilibrados, mínimo de 25 amostras para dividir um nó e oito por folha. Cada divisão considerou o conjunto de atributos, sem limite prévio de profundidade. Mantivemos a semente 42 nos estimadores aleatórios. Aplicamos o modelo fixo ao teste interno e aos três destinos. Para obter o F1-macro externo conjunto, somamos as matrizes de confusão antes de calcular os F1 por classe.
+Escolhemos a família com maior média dos dois F1-macro de validação. Para o mapeamento, usamos sua variante de melhor desempenho. O Extra Trees empregou 150 árvores de decisão, pesos de classe equilibrados, mínimo de 25 amostras para dividir um nó e oito por folha. Cada divisão considerou o conjunto de atributos, sem limite prévio de profundidade. Mantivemos a semente 42 nos estimadores aleatórios. Aplicamos o modelo fixo ao teste interno e aos três destinos. No teste externo conjunto, somamos as três matrizes de confusão antes de calcular as métricas.
 
 \subsection{Altura e proximidade com a rede aérea}
 
@@ -218,24 +218,24 @@ Maioria & 0,4379 & 0,4379 & 0,4379 & 0,4456\\
 \end{tabular*}
 \end{table}
 
-A Tabela~\ref{tab:externo} detalha a transferência das oito variantes com NDVI. O controle por maioria acertou 80,36\% ao classificar tudo como árvore, mas perdeu todas as gramíneas e obteve F1-macro de 0,4456. A regressão logística teve a maior precisão para árvore, ao custo de perder 36 das 356 árvores de referência. O Extra Trees perdeu 16 e incluiu 15 gramíneas entre as previsões de árvore.
+A Tabela~\ref{tab:externo} compara os oito classificadores com NDVI. O Dummy previu apenas árvores. Acertou 80,36\% dos segmentos e obteve F1-macro de 0,4456. Como não previu gramíneas, atribuímos por convenção precisão zero a essa classe. A SVM teve a maior precisão macro (0,8930) e a regressão logística, a maior revocação macro (0,9092).
 
 \begin{table*}[!t]
 \quadrodados
-\caption{Teste externo nas 443 referências das três regiões. A precisão e a revocação referem-se às árvores}
+\caption{Classificadores com NDVI nos 443 segmentos das três regiões externas}
 \label{tab:externo}
 \begin{tabular*}{.86\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
 \toprule
-Classificador & Acurácia & Precisão & Revocação & F1-macro com NDVI\\
+Classificador & Acurácia global & Precisão macro & Revocação macro & F1-macro\\
 \midrule
-\textbf{Extra Trees} & \textbf{0,9300} & \textbf{0,9577} & \textbf{0,9551} & \textbf{0,8896}\\
-HistGradientBoosting & 0,9052 & 0,9313 & 0,9522 & 0,8443\\
-Bayes gaussiano & 0,9029 & 0,9433 & 0,9354 & 0,8482\\
-SVM RBF & 0,9300 & 0,9526 & 0,9607 & 0,8877\\
-KNN & 0,9007 & 0,9785 & 0,8961 & 0,8599\\
-Random Forest & 0,8916 & 0,9096 & 0,9607 & 0,8114\\
-Regressão logística & 0,9029 & 0,9786 & 0,8989 & 0,8626\\
-Dummy (maioria) & 0,8036 & 0,8036 & 1,0000 & 0,4456\\
+\textbf{Extra Trees} & \textbf{0,9300} & \textbf{0,8880} & \textbf{0,8913} & \textbf{0,8896}\\
+HistGradientBoosting & 0,9052 & 0,8581 & 0,8324 & 0,8443\\
+Bayes gaussiano & 0,9029 & 0,8439 & 0,8528 & 0,8482\\
+SVM RBF & 0,9300 & 0,8930 & 0,8826 & 0,8877\\
+KNN & 0,9007 & 0,8311 & 0,9078 & 0,8599\\
+Random Forest & 0,8916 & 0,8503 & 0,7849 & 0,8114\\
+Regressão logística & 0,9029 & 0,8341 & 0,9092 & 0,8626\\
+Dummy (maioria) & 0,8036 & 0,4018 & 0,5000 & 0,4456\\
 \bottomrule
 \end{tabular*}
 \end{table*}
@@ -247,7 +247,7 @@ Dummy (maioria) & 0,8036 & 0,8036 & 1,0000 & 0,4456\\
 \label{fig:rede}
 \end{figure*}
 
-O modelo escolhido acertou 161 dos 188 exemplos do teste interno e 412 dos 443 exemplos externos. No conjunto externo, a acurácia foi de 93,00\%. Para a classe árvore, a precisão foi de 0,9577 e a revocação, de 0,9551. Com o mesmo número de acertos, a SVM atingiu F1-macro de 0,8877, próximo dos 0,8896 do Extra Trees. Essa diferença descritiva não estabelece superioridade estatística.
+O Extra Trees acertou 161 dos 188 exemplos do teste interno e 412 dos 443 do teste externo. Neste último, obteve acurácia global de 93,00\%, precisão macro de 0,8880 e revocação macro de 0,8913. A SVM teve o mesmo número de acertos e F1-macro de 0,8877, próximo dos 0,8896 do Extra Trees. Essa diferença descritiva não estabelece superioridade estatística.
 
 \begin{table}[!t]
 \quadrodados

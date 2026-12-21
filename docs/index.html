@@ -190,7 +190,7 @@
         </div>
         <div id="teste">
           <h3>Teste sem novo treino</h3>
-          <p>Nas três regiões externas, o Extra Trees com NDVI acertou <strong>412 dos 443 segmentos</strong> rotulados em 147 recortes (93,00%). O autor definiu os rótulos finais após a interpretação inicial das imagens RGB com apoio de IA. A avaliação mede a concordância com esses rótulos de imagem.</p>
+          <p>Nas três regiões externas, o Extra Trees com NDVI acertou <strong>412 dos 443 segmentos</strong> rotulados em 147 recortes, com acurácia global de <strong>93,00%</strong>. O autor definiu os rótulos finais após a interpretação inicial das imagens RGB com apoio de IA. A avaliação mede a concordância com esses rótulos de imagem.</p>
           <figure>
             <figcaption>F1-macro do Extra Trees com NDVI. O cálculo atribui o mesmo peso a árvores e gramíneas.</figcaption>
             <ul class="barras scores">
@@ -206,31 +206,33 @@
       </div>
       <details class="expandir" id="modelos">
         <summary>Comparar os oito classificadores</summary>
-        <p>O Extra Trees obteve o maior F1-macro externo (<strong>0,8896</strong>), seguido pela SVM RBF (<strong>0,8877</strong>). Ambos acertaram 412 dos 443 segmentos.</p>
-        <p class="nota" id="teste-externo">Teste com NDVI nas três regiões externas. A precisão e a revocação referem-se à classe árvore.<span> Deslize a tabela para ver as demais colunas.</span></p>
+        <p>O Extra Trees e a SVM RBF acertaram 412 dos 443 segmentos. O Extra Trees acertou dois segmentos de gramínea a mais e dois de árvore a menos. Com isso, obteve o maior F1-macro externo (<strong>0,8896</strong>), seguido pela SVM RBF (<strong>0,8877</strong>).</p>
+        <p>A <strong>acurácia global</strong> dá o mesmo peso a cada segmento. Dos 443 segmentos, 356 eram de árvore e 87 de gramínea. Nas <strong>médias macro</strong>, cada classe tem peso de 50%. Neste teste, a revocação macro equivale à <strong>acurácia balanceada</strong>.</p>
+        <p class="nota" id="teste-externo">Teste com NDVI nas três regiões externas.<span> Deslize a tabela para ver as demais colunas.</span></p>
         <div class="rolagem" role="region" aria-labelledby="teste-externo" tabindex="0">
           <table aria-labelledby="teste-externo">
             <thead>
               <tr>
                 <th scope="col">Classificador</th>
-                <th scope="col">Acurácia</th>
-                <th scope="col">Precisão</th>
-                <th scope="col">Revocação</th>
-                <th scope="col">F1-macro com NDVI</th>
+                <th scope="col">Acurácia global</th>
+                <th scope="col">Precisão macro</th>
+                <th scope="col">Revocação macro</th>
+                <th scope="col">F1-macro</th>
               </tr>
             </thead>
             <tbody>
-              <tr class="destaque"><th scope="row">Extra Trees</th><td>0,9300</td><td>0,9577</td><td>0,9551</td><td>0,8896</td></tr>
-              <tr><th scope="row">HistGradient<wbr>Boosting</th><td>0,9052</td><td>0,9313</td><td>0,9522</td><td>0,8443</td></tr>
-              <tr><th scope="row">Bayes gaussiano</th><td>0,9029</td><td>0,9433</td><td>0,9354</td><td>0,8482</td></tr>
-              <tr><th scope="row">SVM RBF</th><td>0,9300</td><td>0,9526</td><td>0,9607</td><td>0,8877</td></tr>
-              <tr><th scope="row">KNN</th><td>0,9007</td><td>0,9785</td><td>0,8961</td><td>0,8599</td></tr>
-              <tr><th scope="row">Random Forest</th><td>0,8916</td><td>0,9096</td><td>0,9607</td><td>0,8114</td></tr>
-              <tr><th scope="row">Regressão logística</th><td>0,9029</td><td>0,9786</td><td>0,8989</td><td>0,8626</td></tr>
-              <tr><th scope="row">Dummy (maioria)</th><td>0,8036</td><td>0,8036</td><td>1,0000</td><td>0,4456</td></tr>
+              <tr class="destaque"><th scope="row">Extra Trees</th><td>0,9300</td><td>0,8880</td><td>0,8913</td><td>0,8896</td></tr>
+              <tr><th scope="row">HistGradient<wbr>Boosting</th><td>0,9052</td><td>0,8581</td><td>0,8324</td><td>0,8443</td></tr>
+              <tr><th scope="row">Bayes gaussiano</th><td>0,9029</td><td>0,8439</td><td>0,8528</td><td>0,8482</td></tr>
+              <tr><th scope="row">SVM RBF</th><td>0,9300</td><td>0,8930</td><td>0,8826</td><td>0,8877</td></tr>
+              <tr><th scope="row">KNN</th><td>0,9007</td><td>0,8311</td><td>0,9078</td><td>0,8599</td></tr>
+              <tr><th scope="row">Random Forest</th><td>0,8916</td><td>0,8503</td><td>0,7849</td><td>0,8114</td></tr>
+              <tr><th scope="row">Regressão logística</th><td>0,9029</td><td>0,8341</td><td>0,9092</td><td>0,8626</td></tr>
+              <tr><th scope="row">Dummy (maioria)</th><td>0,8036</td><td>0,4018</td><td>0,5000</td><td>0,4456</td></tr>
             </tbody>
           </table>
         </div>
+        <p class="nota">O Dummy classificou todos os segmentos como árvore. Como não previu gramíneas, atribuímos precisão zero a essa classe no cálculo da média macro.</p>
         <p>O Extra Trees liderou a validação pela média das variantes com e sem NDVI. A versão com NDVI, com 150 árvores de decisão, produziu os mapas.</p>
         <p class="nota" id="validacao-modelos">F1-macro na validação da Área 1.</p>
         <div class="rolagem" role="region" aria-labelledby="validacao-modelos" tabindex="0">

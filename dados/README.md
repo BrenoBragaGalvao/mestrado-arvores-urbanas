@@ -42,9 +42,18 @@ Na validação, `n` é o total de 86 referências, `selecionados` é a quantidad
 
 [classificacao.csv](classificacao.csv) registra 96 avaliações dos oito classificadores, com e sem NDVI (`j` igual a 1 ou 0), em seis grupos. O campo `grupo` distingue `V`, `E`, `X` e os três destinos individuais `1`, `2` e `3`. A linha `X` já agrega os destinos. Para o resultado conjunto, use essa linha diretamente.
 
-- `n` é o tamanho do conjunto. A matriz de confusão tem linhas de referência e colunas de previsão, na ordem gramínea e árvore. A primeira linha é `tn, fp` e a segunda é `fn, tp`.
-- `acc` é a acurácia. As colunas `pr` e `rc` representam a precisão e a revocação para árvores. A coluna `macro` contém o F1-macro. O cálculo atribui o mesmo peso às duas classes e usa os valores intermediários `f1` e `f0` sem arredondamento.
-- Os slides 20 a 23 usam a validação da Área 1 e o teste externo. Para reproduzir a tabela do slide 21, selecione `j = 1` e `grupo = X` e consulte `acc`, `pr`, `rc` e `macro`. O teste interno da Área 1 é um conjunto separado.
+`n` é o tamanho do conjunto. A matriz de confusão tem linhas de referência e colunas de previsão, na ordem gramínea e árvore. A primeira linha é `tn, fp` e a segunda é `fn, tp`. As colunas `pr` e `rc` guardam a precisão e a revocação de árvores. As colunas `f1` e `f0` guardam o F1 de árvores e de gramíneas, respectivamente.
+
+Para reproduzir o **slide 21**, selecione `j = 1` (com NDVI) e `grupo = X` (443 segmentos das três regiões externas). Use as quatro colunas abaixo e arredonde apenas os resultados finais para quatro casas decimais.
+
+| Métrica | Coluna | Cálculo |
+|---|---|---|
+| Acurácia global | `acc` | `(tp + tn) / n` |
+| Precisão macro | `pr_macro` | `(pr + tn / (tn + fn)) / 2` |
+| Revocação macro | `rc_macro` | `(rc + tn / (tn + fp)) / 2` |
+| F1-macro | `macro` | `(f1 + f0) / 2` |
+
+A acurácia global dá o mesmo peso a cada segmento. Nas médias macro, cada classe tem peso de 50%. A revocação macro equivale à acurácia balanceada. Quando o classificador não prevê nenhuma ocorrência de uma classe, a precisão dessa classe recebe valor zero. O Dummy previu apenas árvores e, por isso, a precisão de gramíneas vale zero. No teste externo, sua precisão macro é 0,4018.
 
 ## Porte e rede elétrica
 

@@ -106,7 +106,9 @@ def avaliar(r, params):
     treino = ref[ref.uso == "T"]
     dados = {g: ref[ref.uso == g] for g in ["V", "E", "X"]}
     dados.update({str(i): ref[ref.reg == i] for i in [1, 2, 3]})
-    controle = ler("classificacao").set_index(["k", "j", "grupo"]).sort_index()
+    campos = ["n", "tn", "fp", "fn", "tp", "acc", "pr", "rc", "f1", "f0", "macro",
+              "pr_macro", "rc_macro"]
+    controle = ler("classificacao").set_index(["k", "j", "grupo"])[campos].sort_index()
     conferir(controle.index.is_unique and len(controle) == 96, "Métricas duplicadas ou ausentes")
     pares = set(zip(params.k, params.ndvi))
     conferir(len(params) == 16 and pares == {(k, j) for k in MODELOS for j in (0, 1)},
@@ -122,7 +124,9 @@ def avaliar(r, params):
             med = [len(y), *confusion_matrix(y, p, labels=[0, 1]).ravel(),
                    (p == y).mean(), precision_score(y, p, zero_division=0),
                    recall_score(y, p), f1_score(y, p), f1_score(y, p, pos_label=0),
-                   f1_score(y, p, average="macro")]
+                   f1_score(y, p, average="macro"),
+                   precision_score(y, p, average="macro", zero_division=0),
+                   recall_score(y, p, average="macro", zero_division=0)]
             np.testing.assert_allclose(med, controle.loc[(h.k, h.ndvi, g)].values,
                                        rtol=0, atol=1e-12, err_msg=f"{h.k}/{h.ndvi}/{g}")
     val = controle.xs("V", level="grupo").macro.groupby("k").mean()
@@ -132,7 +136,8 @@ def avaliar(r, params):
     colunas = ["n", "tn", "fp", "fn", "tp"]
     np.testing.assert_array_equal(et.loc[["1", "2", "3"], colunas].sum(), et.loc["X", colunas])
     np.testing.assert_array_equal(et.loc["X", colunas], [443, 72, 15, 16, 340])
-    rotulos = {"acc": "Acurácia", "pr": "Precisão", "rc": "Revocação", "macro": "F1-macro com NDVI"}
+    rotulos = {"acc": "Acurácia global", "pr_macro": "Precisão macro",
+               "rc_macro": "Revocação macro", "macro": "F1-macro"}
 
     def quatro_casas(valor):
         return f"{valor:.4f}".replace(".", ",")
@@ -144,7 +149,9 @@ def avaliar(r, params):
     nomes.update(NB="Bayes gaussiano", Dummy="Dummy (maioria)")
     externo = controle.xs((1, "X"), level=("j", "grupo")).loc[val.sort_values(ascending=False).index]
     tabela = externo[list(rotulos)].rename(index=nomes, columns=rotulos).rename_axis("Classificador")
-    print(tabela.to_string(float_format=quatro_casas))
+    print(tabela.reset_index().to_string(index=False, float_format=quatro_casas))
+    print("A acurácia global dá o mesmo peso a cada segmento. Nas médias macro, cada classe pesa 50%.")
+    print("O Dummy só previu árvores. Para gramíneas, adotamos precisão zero.")
     return escolhido
 
 

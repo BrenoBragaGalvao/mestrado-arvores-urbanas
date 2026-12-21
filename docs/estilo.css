@@ -178,6 +178,7 @@ footer .wrap { gap: 1rem; flex-wrap: wrap }
   .toolbar label { display: initial }
   .can { border: none; padding: 0 }
   th,td { font-size: .91em }
+  #modelos thead th:not(:first-child, :last-child) { white-space: normal }
 }
 @media (max-width: 480px) {
   :root { font-size: 16px }
@@ -196,11 +197,29 @@ footer .wrap { gap: 1rem; flex-wrap: wrap }
   footer { font-size: .79rem }
 }
 @media screen and (max-width: 650px) {
-  #teste-externo span { display: inline }
   #modelos th, #modelos td { padding-inline: .36em }
   #modelos th:first-child {
-    position: sticky; left: 0; min-width: min(33vw, 11.7rem); max-width: min(33vw, 11.7rem); background: var(--papel);
+    position: sticky; left: 0; min-width: min(33vw, 9rem); max-width: min(33vw, 9rem); background: var(--papel);
     white-space: normal; overflow-wrap: anywhere; box-shadow: 1px 0 var(--linha);
+  }
+}
+@media screen and (max-width: 515px) {
+  #teste-externo span { display: inline }
+  /* A coluna do modelo fica fixa ao lado de três métricas completas. */
+  #modelos table[aria-labelledby="teste-externo"] {
+    --nome: min(27vw, 125px);
+    table-layout: fixed;
+    width: calc(100% + (100% - var(--nome)) / 3);
+  }
+  #modelos table[aria-labelledby="teste-externo"] th:first-child {
+    width: var(--nome); min-width: 0; max-width: none;
+  }
+  #modelos th, #modelos td { padding-inline: .22em }
+}
+@media screen and (max-width: 383px) {
+  #modelos table[aria-labelledby="teste-externo"] {
+    --nome: 33vw;
+    width: calc(200% - var(--nome));
   }
 }
 @media (max-width: 360px) {
