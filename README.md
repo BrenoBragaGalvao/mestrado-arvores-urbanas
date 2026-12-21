@@ -21,6 +21,44 @@ A distância é horizontal. Uma copa pode originar vários segmentos. A equipe d
 
 Cristo Rei concentra o maior número de indicações. A Área 1 tem a maior proporção entre os segmentos altos. [Compare os mapas das quatro regiões](https://brenobragagalvao.github.io/mestrado-arvores-urbanas/#mapas).
 
+## Exemplos para vistoria nas quatro regiões
+
+Os mapas dos [slides 29 a 32 da defesa](docs/arquivos/defesa.pdf#page=34) mostram uma seleção de segmentos com **altura estimada acima de 6 m**. Em vermelho, a linha aérea toca ou cruza o segmento em planta. Em laranja, a linha passa a até 3 m do segmento, sem tocá-lo. Os pontos azul-escuros indicam os postes.
+
+**H** é a altura estimada. **d** é a menor distância horizontal até a linha. Consulte os [dados dos exemplos](dados/exemplos_integracao.csv) ou clique em cada figura para abrir o mapa em PDF.
+
+### Área 1, Caxias do Sul · Recorte 99
+
+[![Área 1, Caxias do Sul · Recorte 99. No recorte 99, a linha cruza a copa de A e passa a 2,22 m da copa de B.](docs/figuras/integracao-0.jpg)](defesa/fig/prioridades0.pdf)
+
+**A** · H = 7 m e d = 0,00 m &nbsp; · &nbsp; **B** · H = 18 m e d = 2,22 m
+
+No recorte 99, a linha cruza a copa de A e passa a 2,22 m da copa de B.
+
+### Sagrada Família, Caxias do Sul · Recorte 871
+
+[![Sagrada Família, Caxias do Sul · Recorte 871. No mapa, a linha cruza a copa da árvore A e passa a 1,71 m da copa da árvore B.](docs/figuras/integracao-1.jpg)](defesa/fig/prioridades1.pdf)
+
+**A** · H = 8 m e d = 0,00 m &nbsp; · &nbsp; **B** · H = 7 m e d = 1,71 m
+
+No mapa, a linha cruza a copa da árvore A e passa a 1,71 m da copa da árvore B.
+
+### Lomba Grande, Novo Hamburgo · Recorte 2345
+
+[![Lomba Grande, Novo Hamburgo · Recorte 2345. A árvore B é 1 m mais alta que a árvore A. Só a copa de A cruza a linha no mapa.](docs/figuras/integracao-2.jpg)](defesa/fig/prioridades2.pdf)
+
+**A** · H = 10 m e d = 0,00 m &nbsp; · &nbsp; **B** · H = 11 m e d = 0,47 m
+
+A árvore B é 1 m mais alta que a árvore A. Só a copa de A cruza a linha no mapa.
+
+### Cristo Rei, São Leopoldo · Recorte 4252
+
+[![Cristo Rei, São Leopoldo · Recorte 4252. A árvore B fica a 1,60 m da linha e entra na triagem pelo critério de proximidade lateral.](docs/figuras/integracao-3.jpg)](defesa/fig/prioridades3.pdf)
+
+**A** · H = 12 m e d = 0,00 m &nbsp; · &nbsp; **B** · H = 10 m e d = 1,60 m
+
+A árvore B fica a 1,60 m da linha e entra na triagem pelo critério de proximidade lateral.
+
 ## Da imagem à classificação
 
 As quatro imagens Jilin-1 cobrem **93,36 km²** em recortes sem sobreposição de 256 × 256 pixels. A 0,5 m por pixel, cada recorte mede 128 × 128 m. O Quickshift delimitou 1.179.357 segmentos.
@@ -80,15 +118,15 @@ python analise/recortes_vistoria.py
 python analise/figuras_artigo.py
 ```
 
-O [programa](analise/verificar.py) recalcula os seis cortes de NDVI, ajusta as 16 configurações, verifica 96 avaliações e confere medições, matrizes e totais por região. Os [oito CSV](dados/) permitem essa verificação sem baixar imagens de satélite. A reclassificação integral requer a matriz de atributos do acervo, descrita no [dicionário](dados/README.md#verificação). As imagens integrais e os dados brutos permanecem no acervo da pesquisa.
+O [programa](analise/verificar.py) recalcula os seis cortes de NDVI, ajusta as 16 configurações, verifica 96 avaliações e confere medições, matrizes e totais por região. Os [arquivos CSV](dados/) permitem essa verificação sem baixar imagens de satélite. A reclassificação integral requer a matriz de atributos do acervo, descrita no [dicionário](dados/README.md#verificação). As imagens integrais e os dados brutos permanecem no acervo da pesquisa.
 
 O artigo inclui uma [análise de sensibilidade por recorte](analise/incerteza.py) com 10.000 reamostragens pareadas e uma [comparação espacial](analise/recortes_vistoria.py) entre a interseção e a faixa lateral. A faixa acrescenta 255 recortes aos 1.513 com interseção. O [último comando](analise/figuras_artigo.py) recria os mapas de amostragem e vistoria e os gráficos de desempenho e altura.
 
-## Conferência dos mapas da integração final
+## Auditoria visual de cinco recortes
 
-A [auditoria ilustrada](docs/arquivos/auditoria.pdf) compara a imagem RGB aos contornos do Quickshift. Os cinco recortes apresentados na defesa reúnem 953 segmentos, dos quais 272 foram classificados como árvore. A inspeção visual sinalizou 137 contornos incertos. Entre os 56 casos que a regra de altura e distância selecionou, 33 exigem revisão por possível confusão com via (17), sombra (13) ou borda (3).
+A [auditoria ilustrada](docs/arquivos/auditoria.pdf) compara a imagem RGB aos contornos do Quickshift. A auditoria examina os recortes 107, 871, 2345, 4252 e 4705. Essa seleção é distinta dos exemplos A e B dos slides 29 a 32, mesmo quando o recorte é o mesmo. Os cinco recortes auditados reúnem 953 segmentos, dos quais 272 foram classificados como árvore. A inspeção visual sinalizou 137 contornos incertos. Entre os 56 casos que a regra de altura e distância selecionou, 33 exigem revisão por possível confusão com via (17), sombra (13) ou borda (3).
 
-No recorte 107, os segmentos 68 e 59 sobre a rua receberam 1 m de altura e ficaram fora da seleção. O segmento 64 recebeu 10 m e entrou por interseção. Os mapas mostram as dúvidas em branco tracejado, sem preenchimento. A marcação posterior preserva as 10.885 previsões automáticas. Não há rótulos independentes nos cinco recortes que permitam transformar os alertas em erros confirmados.
+No recorte 107, os segmentos 68 e 59 sobre a rua receberam 1 m de altura e ficaram fora da seleção. O segmento 64 recebeu 10 m e entrou por interseção. A sinalização de dúvidas na auditoria preserva as 10.885 indicações automáticas. Não há rótulos independentes nos cinco recortes que permitam transformar os alertas em erros confirmados.
 
 A [tabela por segmento](dados/auditoria_mapas.csv) registra essas observações separadamente. Para conferir as previsões e os totais, execute `python analise/auditar_mapas.py`. O [programa](analise/auditar_mapas.py) também aceita `--segmentos` para refazer a seleção a partir da matriz original.
 

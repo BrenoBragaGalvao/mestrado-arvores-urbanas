@@ -615,31 +615,35 @@ O simples toque do polígono no traçado já caracteriza interseção. Se houver
 
 \subsection{Leitura dos mapas por região}
 
-As Figuras~\ref{fig:m0} a~\ref{fig:m3} mostram o que a regra seleciona em cada região. À esquerda está a imagem RGB original. À direita, as cores representam a combinação de porte e distância. O tracejado branco substitui a cor onde o contorno inclui trechos de via, construções, sombras ou bordas que dificultam distinguir uma copa. As letras A e B identificam os exemplos discutidos no texto.
+As Figuras~\ref{fig:m0} a~\ref{fig:m3} apresentam um recorte de cada região. Ao lado da imagem RGB, o mapa destaca dois segmentos com altura estimada superior a 6\,m. Em cada par, o traçado cruza o segmento A, em vermelho. O segmento B, em laranja, fica na faixa lateral de 3\,m, sem tocar a linha. Ambos atendem à regra de seleção.
 
-\imagem{m0}{fig/mapa0.pdf}{1}{Área 1, recorte 107. O segmento A tem altura de 7\,m e intercepta a linha. B tem 8\,m e está a 1,49\,m do traçado. Ambos entram na triagem.}
+\imagem{m0}{fig/prioridades0.pdf}{1}{Área 1, recorte 99. A linha cruza o segmento A, com altura estimada de 7\,m, e passa a 2,22\,m de B, com 18\,m.}
 
-No recorte 107, o modelo indicou 74 segmentos como árvore. Destes, 29 superaram 6\,m, 11 interceptaram a rede acima desse limite e três entraram pela faixa lateral. Os segmentos 68 e 59 cobrem trechos da rua e receberam altura de 1\,m. O corte de porte impediu a inclusão de ambos. Já o segmento 64, junto à margem do telhado e sobre a via, teve NDVI médio de 0,2865, pouco acima do limiar de 0,2778. O CHMv2 atribuiu a ele 10\,m. A interseção o incluiu na lista, embora a imagem deixe dúvida sobre a presença de uma copa.
+Na Área 1, o segmento mais alto do par ficaria fora de uma busca restrita às interseções (Figura~\ref{fig:m0}). O mapa destaca dois exemplos das 14 indicações do recorte 99. Ao todo, 12 segmentos interceptam o traçado e dois ficam na faixa lateral.
 
-\imagem{m1}{fig/mapa1.pdf}{1}{Sagrada Família, recorte 871. A está a 1,23\,m da linha e tem altura de 1\,m. B tem 9\,m e intercepta a rede em planta. Apenas B cumpre os dois critérios.}
+\imagem{m1}{fig/prioridades1.pdf}{1}{Sagrada Família, recorte 871. O segmento A tem 8\,m e intercepta a linha. O segmento B tem 7\,m e fica a 1,71\,m do traçado.}
 
-Em Sagrada Família, a sombra dificulta distinguir a copa de B (Figura~\ref{fig:m1}). No ponto interno, o CHMv2 registra zero. O máximo em 5\,m chega a 9\,m. A ampliação da busca altera a seleção e torna especialmente importante verificar a que objeto se refere a altura.
+Em Sagrada Família, a altura estimada de B supera o limite de porte em apenas 1\,m (Figura~\ref{fig:m1}). Se o CHMv2 indicasse 6\,m para esse segmento, a proximidade da linha seria insuficiente para incluí-lo. No recorte 871, cinco das 15 indicações se devem à proximidade lateral.
 
-\imagem{m2}{fig/mapa2.pdf}{1}{Lomba Grande, recorte 2.345. A tem 11\,m de altura e está a 0,47\,m da linha. B, com 8\,m, fica a 3,62\,m. Somente A está dentro da faixa lateral.}
+\clearpage
+\imagem{m2}{fig/prioridades2.pdf}{1}{Lomba Grande, recorte 2.345. A linha cruza o segmento A, com altura estimada de 10\,m. O segmento B, com 11\,m, fica a 0,47\,m da linha.}
 
-Em Lomba Grande, os dois segmentos superam 6\,m (Figura~\ref{fig:m2}). A distância de B excede o limite em 0,62\,m, pouco mais que o lado de um pixel da grade de análise. Um deslocamento da linha ou da borda do polígono em direção à outra geometria poderia mudar essa decisão. A proximidade do limite justifica conferir a posição de B em campo.
+Em Lomba Grande, dois dos cinco segmentos selecionados ficam na faixa lateral. A distância de B ao traçado é menor que o lado de um pixel da grade de análise, de 0,50\,m (Figura~\ref{fig:m2}). O valor de 0,47\,m descreve a separação entre duas geometrias cuja exatidão posicional em campo permanece desconhecida. Um pequeno deslocamento pode transformar a indicação lateral em interseção sem alterar a inclusão de B na triagem.
 
-\imagem{m3}{fig/mapa3.pdf}{1}{Cristo Rei, recorte 4.252. Os dois segmentos cruzam a linha. A supera o corte de altura, com 11\,m. O contorno de B inclui parte da rua e recebe 3\,m.}
+\imagem{m3}{fig/prioridades3.pdf}{1}{Cristo Rei, recorte 4.252. O segmento A tem 12\,m e intercepta o traçado. O segmento B tem 10\,m e fica a 1,60\,m da linha.}
 
-Em Cristo Rei, os dois segmentos destacados têm distância zero, e a diferença de altura determina qual deles entra na seleção (Figura~\ref{fig:m3}). O recorte 4.705, apresentado na Figura~\ref{fig:d15}, ilustra por que a interseção isolada pode levar a uma indicação diferente. Ali, A cruza o traçado e tem 4\,m de altura estimada. B alcança 14\,m e fica a 2,33\,m da linha. Dos dois, apenas B atende à regra de porte e proximidade.
+Em Cristo Rei, a faixa lateral acrescenta cinco indicações às dez interseções do recorte 4.252 (Figura~\ref{fig:m3}). Em cada um dos quatro recortes, pelo menos um segmento acima de 6\,m intercepta o traçado. A faixa lateral amplia, portanto, o conjunto de segmentos a examinar em locais já indicados pelo primeiro critério.
 
-\subsection{Conferência visual dos cinco recortes}
+\clearpage
+\subsection{Conferência visual de cinco recortes}
 
-A conferência partiu dos quatro recortes regionais e do exemplo da introdução. Em cada um, a revisão comparou a imagem RGB sem sobreposição com os contornos do Quickshift, associando cada polígono ao identificador usado na classificação. Partes separadas do mesmo segmento contam uma vez. Os cinco recortes reúnem 953 segmentos. O filtro e o Extra Trees classificaram 272 deles como árvore. Nenhum dos cinco recortes integra o conjunto de referências rotuladas.
+A amostra da auditoria difere da seleção dos mapas. Ambas incluem os recortes 871, 2.345 e 4.252. Na Área 1, a auditoria examinou o recorte 107 e o mapa mostra o 99 (Figura~\ref{fig:m0}). A auditoria abrange ainda o recorte 4.705 de Cristo Rei, apresentado na introdução (Figura~\ref{fig:d15}).
 
-Para cada segmento previsto como árvore, a leitura visual assistida pelo ChatGPT registrou a principal fonte de dúvida quando não foi possível separar a copa de uma via, construção, sombra ou borda. A marcação de dúvida não altera o rótulo atribuído pelo modelo. Um contorno sem marcação tampouco equivale à confirmação de uma árvore em campo.
+Dos 953 segmentos dos cinco recortes, 272 passaram pelo filtro espectral e receberam do Extra Trees a classificação de árvore. A conferência comparou seus contornos com a imagem RGB original. Cada segmento contou uma vez, mesmo quando dividido em partes. Os exemplos desta subseção seguem a numeração dos segmentos dentro de cada recorte, o que permite localizar cada caso na tabela de dados.
 
-\begin{quadro}{auditvisual}{Leitura das previsões nos cinco recortes ilustrados. As duas últimas colunas se restringem aos segmentos selecionados pela regra de porte e proximidade.}{lrrrr}
+A leitura visual assistida pelo ChatGPT registrou a principal fonte de dúvida na identificação da copa e preservou as previsões do modelo. Nenhum dos cinco recortes dispõe de rótulos de referência.
+
+\begin{quadro}{auditvisual}{Auditoria visual das previsões em cinco recortes. As duas últimas colunas abrangem apenas os segmentos selecionados pela regra de porte e proximidade.}{lrrrr}
 Recorte & Previstos como árvore & Com dúvida & Selecionados & Com dúvida\\\midrule
 107 & 74 & 38 & 14 & 10\\
 871 & 70 & 39 & 15 & 7\\
@@ -649,7 +653,15 @@ Recorte & Previstos como árvore & Com dúvida & Selecionados & Com dúvida\\\mi
 Total & 272 & 137 & 56 & 33\\
 \end{quadro}
 
-Dos 56 segmentos selecionados nos cinco recortes, 33 merecem conferência visual adicional. Em 17, a principal dúvida é a presença de uma via. Em outros 13, é a sombra. Nos três restantes, a dificuldade está no limite entre superfícies (Tabela~\ref{tab:auditvisual}). Os 23 sem alerta permanecem sujeitos à vistoria. A escolha intencional destes exemplos e a falta de uma referência independente impedem interpretar as dúvidas como erros confirmados ou estimar sua frequência nas quatro regiões. Por isso, os totais a seguir preservam a saída automática.
+Dos 56 segmentos selecionados, 33 suscitaram dúvidas (Tabela~\ref{tab:auditvisual}). A principal dificuldade foi distinguir a copa de uma via em 17 casos, de uma sombra em 13 e da borda de outra superfície em três. Os 23 sem alerta também exigem vistoria. A escolha intencional dos recortes e a ausência de referência independente impedem tratar as dúvidas como erros confirmados ou estimar sua frequência nas quatro regiões.
+
+No recorte 107, 29 dos 74 segmentos classificados como árvore superaram 6\,m. Entre eles, 11 interceptam a linha, como o segmento 75, com 7\,m. Outros três ficam na faixa lateral, como o segmento 145, com 8\,m de altura e a 1,49\,m da linha. Os segmentos 59 e 68 cobrem parte da rua e ficaram fora da seleção com altura estimada de 1\,m. Já o segmento 64, na margem de um telhado e sobre a via, apresentou NDVI médio de 0,2865, pouco acima do limiar de 0,2778. A altura estimada de 10\,m e a interseção com a linha levaram à sua inclusão, embora a presença de uma copa seja incerta.
+
+No recorte 871, o segmento 134 ficou fora da seleção com 1\,m de altura, embora esteja a 1,23\,m da linha. Já o segmento 21 intercepta o traçado. Nele, o CHMv2 indica zero no ponto interno e 9\,m no raio de 5\,m. O uso do máximo local determina sua inclusão. A sombra dificulta verificar se esse máximo pertence à copa de interesse.
+
+Em Lomba Grande, o segmento 26 do recorte 2.345 tem altura estimada de 8\,m e fica a 3,62\,m do traçado. A distância excede o limite em 0,62\,m, pouco mais que o lado de um pixel. Nesse caso, um erro de posição pode afetar a própria inclusão na lista de vistoria.
+
+No recorte 4.252, os segmentos 87 e 72 interceptam a linha. O primeiro entrou na seleção com 11\,m de altura. O segundo, cujo contorno inclui parte da rua, ficou de fora com 3\,m. Nesse par, a diferença de porte explica a seleção.
 
 \subsection{Prioridades absolutas e relativas}
 
@@ -699,7 +711,7 @@ A análise alométrica examinou outra questão. Seu alvo foi o máximo local do 
 
 \subsection{O que muda ao considerar a faixa lateral?}
 
-O segmento B de Cristo Rei, apresentado na Figura~\ref{fig:d15}, sintetiza a situação que uma busca limitada às interseções deixa de fora. A inclusão desse segmento muda o que examinar no recorte 4.705. O recorte, porém, já tinha outras quatro interseções acima de 6\,m. Em Sagrada Família, o recorte 1.309 ilustra a outra possibilidade. Seus sete segmentos selecionados estão todos na faixa lateral. Sem ela, o recorte inteiro desapareceria da lista.
+No recorte 4.705 de Cristo Rei (Figura~\ref{fig:d15}), a busca restrita às interseções deixa de fora o segmento de 14\,m situado a 2,33\,m da linha. A faixa lateral o acrescenta à lista de vistoria em um local onde quatro segmentos acima de 6\,m já interceptam o traçado. Em Sagrada Família, o recorte 1.309 ilustra a outra possibilidade. Seus sete segmentos selecionados estão todos na faixa lateral. Sem ela, o recorte inteiro desapareceria da lista.
 
 Nas quatro regiões, a faixa lateral respondeu por 36,7\% das 10.885 indicações. A maioria delas se concentrou em recortes já selecionados por interseção. A diferença entre acrescentar 3.999 segmentos e acrescentar 255 recortes tem consequência prática. O primeiro número descreve quantos polígonos a equipe terá a mais para examinar. O segundo mostra quanto se amplia a cobertura espacial da busca na grade de 128\,m. Ambos dependem da representação adotada. Nenhum deles equivale ao número de árvores a podar ou ao número de deslocamentos de uma equipe.
 
@@ -728,7 +740,9 @@ Arquivos & Conferência possível\\\midrule
 \texttt{recortes.csv} e \texttt{triagem.csv} & Somar as classes de porte, as interseções e as aproximações laterais por região.\\
 \bottomrule\end{tabularx}\end{table}
 
-O programa \texttt{auditar\_mapas.py} confere os registros dos cinco recortes em \texttt{auditoria\_mapas.csv}. O programa \texttt{verificar.py} recalcula os seis limiares, ajusta as 16 configurações e confere as métricas em seis conjuntos. O programa \texttt{incerteza.py} repete a reamostragem dos recortes, e \texttt{recortes\_vistoria.py} identifica aqueles acrescentados pela faixa lateral. O código e as versões das dependências estão na pasta \texttt{analise}. Os totais podem ser verificados a partir das tabelas públicas. Repetir a segmentação e recalcular cada altura e distância exige as imagens e as geometrias do acervo original.
+O arquivo \texttt{exemplos\_integracao.csv} reúne as alturas e distâncias dos oito segmentos destacados nas Figuras~\ref{fig:m0} a~\ref{fig:m3}. Os 272 registros da auditoria visual estão em \texttt{auditoria\_mapas.csv} e podem ser conferidos com o programa \texttt{auditar\_mapas.py}.
+
+O programa \texttt{verificar.py} recalcula os seis limiares, ajusta as 16 configurações e confere as métricas em seis conjuntos. O programa \texttt{incerteza.py} repete a reamostragem dos recortes, e \texttt{recortes\_vistoria.py} identifica aqueles acrescentados pela faixa lateral. O código e as versões das dependências estão na pasta \texttt{analise}. Os totais podem ser verificados a partir das tabelas públicas. Repetir a segmentação e recalcular cada altura e distância exige as imagens e as geometrias do acervo original.
 
 \subsection{Conclusão}
 

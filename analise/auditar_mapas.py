@@ -1,4 +1,4 @@
-"""Confere as previsões e a triagem nos cinco recortes ilustrados.
+"""Confere os quatro mapas da defesa e os cinco recortes da auditoria original.
 
 A revisão visual sinaliza casos para conferência. Não atribui rótulos de
 referência, não altera o treino e não estima uma taxa de erro populacional.
@@ -14,8 +14,8 @@ else:
 import numpy as np
 import pandas as pd
 
-# Pares A e B das figuras. Cada tupla contém sid, h0, h5 e distância em metros.
-EXEMPLOS = {
+# Pares da auditoria original, independentes dos destaques da defesa. Cada tupla contém sid, h0, h5 e distância em metros.
+PARES_AUDITORIA = {
     107: ((75, 0, 7, 0), (145, 7, 8, 1.489310)),
     871: ((134, 0, 1, 1.231652), (21, 0, 9, 0)),
     2345: ((81, 10, 11, 0.468616), (26, 0, 8, 3.622861)),
@@ -29,7 +29,7 @@ MEDIDAS = ["pixels", *v.ATRIBUTOS, "nir_g", "exg", "h0", "h5"]
 
 def conferir_csv(d, tab, referencias):
     v.conferir(len(d) == 272 and not d.duplicated(CHAVE).any(), "Segmentos ausentes ou repetidos")
-    v.conferir(set(d.tile) == set(EXEMPLOS), "Conjunto de recortes divergente")
+    v.conferir(set(d.tile) == set(PARES_AUDITORIA), "Conjunto de recortes divergente")
     v.conferir(not d.tile.isin(referencias.tile).any(), "Há recortes com rótulos de referência")
     v.conferir(d.revisao.isin(REVISOES).all(), "Código de revisão desconhecido")
     v.conferir(np.isfinite(d[MEDIDAS + ["d_m"]]).all().all(), "Medida ausente ou infinita")
@@ -44,7 +44,7 @@ def conferir_csv(d, tab, referencias):
 
     casos = d[d.letra.notna()].set_index(["tile", "letra"])
     v.conferir(casos.index.is_unique and len(casos) == 10, "São esperados cinco pares A e B")
-    for tile, par in EXEMPLOS.items():
+    for tile, par in PARES_AUDITORIA.items():
         for letra, esperado in zip("AB", par, strict=True):
             linha = casos.loc[(tile, letra), ["sid", "h0", "h5", "d_m"]]
             np.testing.assert_allclose(linha.to_numpy(float), esperado, rtol=0, atol=1e-6,
@@ -61,7 +61,7 @@ def conferir_csv(d, tab, referencias):
 
 def conferir_parquet(arquivo, d, tab, modelo, corte):
     """Reclassifica todos os segmentos dos recortes, sem usar as previsões arquivadas."""
-    bruto = pd.read_parquet(arquivo, engine="pyarrow", filters=[("tile", "in", list(EXEMPLOS))],
+    bruto = pd.read_parquet(arquivo, engine="pyarrow", filters=[("tile", "in", list(PARES_AUDITORIA))],
                             columns=CHAVE + MEDIDAS + ["dist_ate3"])
     v.conferir(not bruto.duplicated(CHAVE).any(), "Segmento repetido no Parquet")
     np.testing.assert_array_equal(bruto.groupby("tile").size(), tab.seg)
@@ -78,9 +78,40 @@ def conferir_parquet(arquivo, d, tab, modelo, corte):
     print(f"Parquet conferido em {len(bruto)} segmentos. Distâncias verificadas até 3 m.")
 
 
+def conferir_exemplos(arquivo, modelo, corte, auditoria):
+    """Verifica os oito segmentos realçados nos slides 29 a 32."""
+    e = v.ler("exemplos_integracao")
+    pares = [(99, 87, 84), (871, 100, 43), (2345, 132, 81), (4252, 48, 70)]
+    esperado = [(29 + i, i, t, sid, letra, classe)
+                for i, (t, a, b) in enumerate(pares)
+                for sid, letra, classe in [(a, "A", 1), (b, "B", 2)]]
+    colunas = ["slide", "reg", "tile", "sid", "letra", "classe_mapa"]
+    pd.testing.assert_frame_equal(e[colunas], pd.DataFrame(esperado, columns=colunas))
+    v.conferir(v.filtro(e, corte).all(), "Exemplo rejeitado pelo filtro")
+    v.conferir((modelo.predict(e[v.ATRIBUTOS].to_numpy()) == 1).all(), "Classe divergente")
+    v.conferir(e.h5.gt(6).all() and e.d_m.between(0, 3).all(), "Exemplo fora da triagem")
+    np.testing.assert_array_equal(e.letra.eq("A"), e.d_m.eq(0))
+    np.testing.assert_array_equal(e.h5, [7, 18, 8, 7, 10, 11, 12, 10])
+    np.testing.assert_allclose(e.d_m.round(2), [0, 2.22, 0, 1.71, 0, .47, 0, 1.60])
+    # O identificador de um segmento é local ao recorte. A letra varia com a figura.
+    base = e.set_index(CHAVE).sort_index()
+    conj = base.loc[base.index.get_level_values("tile").isin(PARES_AUDITORIA)]
+    col = MEDIDAS + ["d_m"]
+    np.testing.assert_allclose(conj[col], auditoria.set_index(CHAVE).loc[conj.index, col],
+                               rtol=0, atol=1e-12)
+    if arquivo is not None:
+        bruto = pd.read_parquet(arquivo, engine="pyarrow",
+                                filters=[("tile", "in", e.tile.unique().tolist())],
+                                columns=CHAVE + MEDIDAS + ["dist_ate3"])
+        ex = bruto.set_index(CHAVE).loc[base.index]
+        np.testing.assert_allclose(base[MEDIDAS], ex[MEDIDAS], rtol=0, atol=1e-12)
+        np.testing.assert_allclose(base.d_m, ex.dist_ate3, rtol=0, atol=1e-6)
+    print("Slides 29 a 32 conferidos nos oito segmentos A e B.")
+
+
 def auditar(arquivo=None):
     d = v.ler("auditoria_mapas")
-    tab = v.ler("recortes").set_index("tile").loc[list(EXEMPLOS)]
+    tab = v.ler("recortes").set_index("tile").loc[list(PARES_AUDITORIA)]
     r = v.ler("referencias")
     conferir_csv(d, tab, r)
     corte = v.ler("percentis").loc[lambda x: x.regra.eq(0.015), "corte"].item()
@@ -88,6 +119,7 @@ def auditar(arquivo=None):
     treino = r[r.passa & r.uso.eq("T")]
     params = v.ler("parametros").query("k == 'ET' and ndvi == 1").params.item()
     modelo = v.ajustar("ET", params, treino, v.ATRIBUTOS)
+    conferir_exemplos(arquivo, modelo, corte, d)
     v.conferir(v.filtro(d, corte).all(), "O filtro espectral rejeitou segmentos auditados")
     v.conferir((modelo.predict(d[v.ATRIBUTOS].to_numpy()) == 1).all(),
                "O Extra Trees classificou segmentos auditados como gramínea")

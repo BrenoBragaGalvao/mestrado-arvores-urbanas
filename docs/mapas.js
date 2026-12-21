@@ -3,23 +3,35 @@
 const regioes = [
   {
     nome: "Área 1, Caxias do Sul",
-    recorte: 107,
-    caso: "A (7 m) cruza a linha e B (8 m) fica a 1,49 m dela. Na rua, os segmentos 68 e 59 têm 1 m e ficam fora da seleção.",
+    recorte: 99,
+    alturaA: 7,
+    alturaB: 18,
+    distanciaB: "2,22",
+    caso: "No recorte 99, a linha cruza a copa de A e passa a 2,22 m da copa de B.",
   },
   {
     nome: "Sagrada Família, Caxias do Sul",
     recorte: 871,
-    caso: "A tem 1 m de altura. B (9 m) cruza a linha e entra na triagem. A sombra dificulta reconhecer a copa de B.",
+    alturaA: 8,
+    alturaB: 7,
+    distanciaB: "1,71",
+    caso: "No mapa, a linha cruza a copa da árvore A e passa a 1,71 m da copa da árvore B.",
   },
   {
     nome: "Lomba Grande, Novo Hamburgo",
     recorte: 2345,
-    caso: "A (11 m) fica a 0,47 m da linha. B (8 m) fica a 3,62 m e sai da faixa de triagem.",
+    alturaA: 10,
+    alturaB: 11,
+    distanciaB: "0,47",
+    caso: "A árvore B é 1 m mais alta que a árvore A. Só a copa de A cruza a linha no mapa.",
   },
   {
     nome: "Cristo Rei, São Leopoldo",
     recorte: 4252,
-    caso: "A (11 m) e B (3 m) cruzam a linha. Só A supera 6 m. O contorno de B inclui parte da rua.",
+    alturaA: 12,
+    alturaB: 10,
+    distanciaB: "1,60",
+    caso: "A árvore B fica a 1,60 m da linha e entra na triagem pelo critério de proximidade lateral.",
   },
 ];
 
@@ -42,13 +54,16 @@ function mudarRegiao() {
   el("janela").dataset.regiao = String(i);
   el("mapa").src = "figuras/mapa-" + i + ".jpg";
   el("satelite").src = "figuras/satelite-" + i + ".jpg";
-  el("mapa").alt = "Mapa de triagem de " + regiao.nome + ", recorte " + regiao.recorte;
+  el("mapa").alt = regiao.nome + ", recorte " + regiao.recorte +
+    ". A cruza a linha em planta. B fica a " + regiao.distanciaB + " m da linha.";
+  el("medida-a").textContent = "H = " + regiao.alturaA + " m   d = 0,00 m";
+  el("medida-b").textContent = "H = " + regiao.alturaB + " m   d = " + regiao.distanciaB + " m";
   el("recorte").textContent = "Recorte " + regiao.recorte;
   const local = document.createElement("strong");
   local.textContent = regiao.nome + ". ";
   el("caso").replaceChildren(local, regiao.caso);
   // A troca de região deixa os marcadores A e B visíveis.
-  corte.value = i === 3 ? 27 : 0;
+  corte.value = i === 3 ? 16 : 0;
   comparar();
 }
 
