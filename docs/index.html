@@ -6,8 +6,8 @@
 <title>Árvores urbanas e rede elétrica | Breno Braga Galvão · UnB</title>
 <meta name="description" content="Mapas e resultados da pesquisa de mestrado de Breno Braga Galvão na UnB. Identificação de árvores urbanas, estimativa de altura e proximidade com a rede elétrica em quatro regiões do Rio Grande do Sul.">
 <meta name="theme-color" content="#113f36">
-<link rel="stylesheet" href="estilo.css?v=49">
-<script defer src="mapas.js?v=49"></script>
+<link rel="stylesheet" href="estilo.css?v=50">
+<script defer src="mapas.js?v=50"></script>
 </head>
 <body id="inicio">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -30,9 +30,9 @@
   <section class="wrap hero" aria-labelledby="pergunta">
     <div class="chamada">
       <p class="kicker">Universidade de Brasília · 2026</p>
-      <h1 id="pergunta">Onde a vegetação <em>merece vistoria?</em></h1>
-      <p class="lead">Em quatro regiões do Rio Grande do Sul, o modelo indicou <strong>10.885 segmentos para vistoria</strong> com altura estimada acima de 6&nbsp;m e a até 3&nbsp;m da rede elétrica aérea.</p>
-      <p class="aviso">Uma copa pode ocupar vários segmentos. Só a vistoria confirma se há contato com os cabos.</p>
+      <h1 id="pergunta">Onde vistoriar <em>a vegetação?</em></h1>
+      <p class="lead">Em quatro regiões do Rio Grande do Sul, o modelo indicou <strong>10.885 segmentos para vistoria</strong>. Todos têm altura estimada acima de 6&nbsp;m e ficam a até 3&nbsp;m da rede elétrica aérea.</p>
+      <p class="aviso">Uma copa pode ocupar vários segmentos da imagem. Só a vistoria em campo confirma se os galhos tocam os cabos.</p>
       <div class="acoes">
         <a class="primary" href="#resultados">Explorar resultados <span aria-hidden="true">↓</span></a>
         <a href="arquivos/defesa.pdf">Defesa em PDF <span aria-hidden="true"><i class="seta" aria-hidden="true"></i></span></a>
@@ -59,7 +59,7 @@
       <figcaption>
         <div class="referencia">
           <span class="escala">32&nbsp;m</span>
-          <span id="ajuda">Deslize para comparar com o satélite.</span>
+          <span id="ajuda">Deslize para ver a imagem de satélite.</span>
           <span class="norte">N ↑</span>
         </div>
         <div aria-live="polite" aria-atomic="true">
@@ -68,11 +68,11 @@
             <div><b class="ponto inter">A</b><strong>Interseção em planta</strong><span id="medida-a">H = 12&nbsp;m &nbsp; d = 0,00&nbsp;m</span></div>
             <div><b class="ponto lado">B</b><strong>Proximidade lateral</strong><span id="medida-b">H = 10&nbsp;m &nbsp; d = 1,60&nbsp;m</span></div>
           </div>
-          <p id="caso"><strong>Cristo Rei, São Leopoldo.</strong> A revisão visual sinalizou 10 dos 15 segmentos, 6 junto a vias, 3 em sombras e 1 em uma borda incerta. Todos continuam no mapa.</p>
+          <p id="caso"><strong>Cristo Rei, São Leopoldo.</strong> Dos 15 segmentos, 10 exigem atenção na vistoria. Seis ficam junto a vias, três em áreas de sombra e um em uma borda de difícil interpretação.</p>
         </div>
         <details><summary>Legenda e mapas das quatro regiões</summary>
-          <p>A triagem automática mostra todos os segmentos com <strong>altura estimada (H) acima de 6&nbsp;m</strong> e <strong>distância horizontal (d) de até 3&nbsp;m</strong> da rede. A e B destacam dois deles.</p>
-          <p>Os contornos sobre vias, sombras ou bordas continuam no mapa. Os <a href="#auditoria">alertas visuais</a> indicam onde conferir a presença de copa em campo.</p>
+          <p>O mapa mostra todos os segmentos classificados como árvore com <strong>altura estimada (H) acima de 6&nbsp;m</strong> e <strong>distância horizontal (d) de até 3&nbsp;m</strong> da rede. A e B destacam dois deles.</p>
+          <p>A triagem preserva os segmentos com <a href="#auditoria">alertas visuais</a>. Em trechos com vias, sombras ou bordas pouco definidas, a equipe precisa conferir se há uma copa no local.</p>
           <ul class="legenda">
             <li><i class="inter"></i><span><strong>Interseção em planta.</strong> A linha toca ou cruza o segmento.</span></li>
             <li><i class="lado"></i><span><strong>Proximidade lateral.</strong> Até 3&nbsp;m da linha, sem tocá-la.</span></li>
@@ -97,8 +97,8 @@
       <h2 id="regional">Onde começar a vistoria?</h2>
       <div class="duas">
         <div>
-          <p>Entre os 372.967 segmentos com altura estimada acima de 6&nbsp;m, <strong>2,92%</strong> ficam a até 3&nbsp;m de uma linha aérea. Medimos a distância horizontal do polígono à linha mais próxima. Os limites são exploratórios.</p>
-          <p>Uma busca só por interseções deixaria de fora <strong>36,7% dos segmentos prioritários</strong>.</p>
+          <p>Dos 372.967 segmentos com altura estimada acima de 6&nbsp;m, <strong>2,92%</strong> ficam a até 3&nbsp;m da rede. A distância é horizontal, do segmento à linha mais próxima. Os limites de altura e distância são exploratórios.</p>
+          <p>Se a busca considerasse apenas as interseções, deixaria de fora <strong>36,7% dos segmentos prioritários</strong>.</p>
           <div class="faixas" aria-hidden="true"><i class="inter"></i><i class="lado"></i></div>
           <div class="serie">
             <div><i class="inter"></i> <b>6.886</b><br>Interseção em planta<br><small>d = 0&nbsp;m</small></div>
@@ -126,7 +126,7 @@
         <summary>Consultar os valores por região</summary>
         <div class="rolagem" role="region" aria-label="Detalhamento da triagem" tabindex="0">
           <table>
-            <caption>Segmentos prioritários com altura estimada acima de 6&nbsp;m e distância de até 3&nbsp;m. A proporção usa como denominador todos os segmentos acima de 6&nbsp;m da região.</caption>
+            <caption>A última coluna mostra, entre os segmentos acima de 6&nbsp;m de cada região, a parcela que fica a até 3&nbsp;m da rede.</caption>
             <thead><tr><th scope="col">Região</th><th scope="col">Interseção</th><th scope="col">Lateral</th><th scope="col">Prioritários</th><th scope="col">Proporção</th></tr></thead>
             <tbody>
               <tr><th scope="row">Cristo Rei</th><td>2.818</td><td>1.651</td><td>4.469</td><td>3,31%</td></tr>
@@ -142,17 +142,17 @@
   </section>
   <section id="auditoria" class="wrap espacamento" aria-labelledby="titulo-auditoria">
     <p class="kicker">Auditoria visual de cinco recortes</p>
-    <h2 id="titulo-auditoria">Quando o contorno passa pela rua</h2>
+    <h2 id="titulo-auditoria">Quando o contorno inclui a rua</h2>
     <div class="duas">
       <div>
         <h3>O que aconteceu no recorte 107?</h3>
-        <p>Dois segmentos sobre a rua, 68 e 59, receberam altura estimada de 1&nbsp;m e ficaram fora da seleção. Em outro trecho da mesma via, o segmento 64 recebeu 10&nbsp;m e entrou na lista porque cruza a linha.</p>
-        <p>A auditoria original examinou os recortes 107, 871, 2345, 4252 e 4705. O comparador usa o 99 na Área 1. As letras A e B destacam outros segmentos nos três recortes em comum.</p>
+        <p>Os segmentos 68 e 59 ficam sobre a rua. Ambos cruzam a linha no mapa, mas a altura estimada de 1&nbsp;m os deixou fora da triagem. Na mesma via, o segmento 64 entrou na lista porque cruza a linha e tem altura estimada de 10&nbsp;m.</p>
+        <p>A auditoria examinou os recortes 107, 871, 2345, 4252 e 4705. Na Área 1, o comparador mostra o recorte 99. Nos três recortes em comum, as letras A e B identificam outros pares de segmentos.</p>
       </div>
       <div>
         <h3>O que isso muda para a vistoria?</h3>
-        <p>Dos 272 segmentos classificados como árvore nos cinco recortes auditados, 56 atenderam à regra. <strong>33 dos 56 pedem revisão</strong> por possível confusão com vias, sombras ou bordas. Os outros 23 também precisam de verificação em campo.</p>
-        <p>Os cinco recortes da auditoria não permitem estimar a taxa de erro das quatro regiões. As 10.885 indicações correspondem à saída automática.</p>
+        <p>Nos cinco recortes auditados, o modelo classificou 272 segmentos como árvore. Desses, 56 atenderam aos critérios de altura e distância. A revisão visual sinalizou <strong>33 dos 56</strong> por possível confusão com vias, sombras ou bordas. Os outros 23 também precisam de verificação em campo.</p>
+        <p>Esses alertas não permitem estimar a taxa de erro nas quatro regiões. As 10.885 indicações da triagem automática permanecem no levantamento.</p>
         <p><a href="arquivos/auditoria.pdf">Ver os segmentos na auditoria em PDF</a> · <a href="https://github.com/BrenoBragaGalvao/mestrado-arvores-urbanas/blob/main/dados/auditoria_mapas.csv">Consultar a tabela</a></p>
       </div>
     </div>
@@ -164,16 +164,16 @@
       <div>
         <h3>Uma grade sem sobreposição</h3>
         <p>Quatro imagens Jilin-1 cobrem 93,36&nbsp;km² em Caxias do Sul, Novo Hamburgo e São Leopoldo. Cada um dos <strong>5.698 recortes</strong> mede 256 × 256 pixels, o equivalente a 128 × 128&nbsp;m.</p>
-        <p>O Quickshift reuniu pixels semelhantes em 1.179.357 segmentos. O filtro de vegetação selecionou 866.513 candidatos que atendiam aos três critérios abaixo.</p>
+        <p>O Quickshift agrupou pixels semelhantes em 1.179.357 segmentos. O filtro de vegetação selecionou os 866.513 que atenderam aos três critérios abaixo.</p>
         <ul class="regras">
-          <li>NDVI médio igual ou superior a <strong>0,2778</strong> (valor arredondado do percentil de 1,5% no treino).</li>
+          <li>Índice de vegetação por diferença normalizada (NDVI) médio de pelo menos <strong>0,2778</strong>. O valor corresponde ao percentil de 1,5% no treino, arredondado para quatro casas.</li>
           <li>Infravermelho próximo (NIR) maior que o verde em pelo menos <strong>80%</strong> dos pixels.</li>
           <li>Excesso de verde (ExG) positivo em pelo menos <strong>50%</strong> dos pixels.</li>
         </ul>
       </div>
       <div>
         <h3>Árvore ou gramínea?</h3>
-        <p>O classificador Extra Trees usou brilho, densidade de bordas no NIR e o índice de vegetação por diferença normalizada (NDVI) para identificar <strong>650.669 segmentos de árvore</strong> e 215.844 de gramínea.</p>
+        <p>O Extra Trees classificou <strong>650.669 segmentos como árvore</strong> e 215.844 como gramínea. Para distinguir as classes, o modelo usou o brilho, a densidade de bordas no infravermelho próximo e o NDVI.</p>
         <figure class="passos">
           <div>
             <img loading="lazy" src="figuras/recorte84_rgb.png" width="256" height="256" alt="Imagem Jilin-1 do recorte 84 com vias, telhados e vegetação.">
@@ -189,7 +189,7 @@
       <summary>Ver os segmentos e as classes nas quatro regiões</summary>
       <div class="rolagem" role="region" aria-label="Contagens da classificação" tabindex="0">
         <table>
-          <caption>O total de candidatos corresponde à soma dos segmentos classificados como árvore e como gramínea.</caption>
+          <caption>Cada candidato recebeu uma das duas classificações, árvore ou gramínea.</caption>
           <thead><tr><th scope="col">Região</th><th scope="col">Recortes</th><th scope="col">Segmentos</th><th scope="col">Candidatos</th><th scope="col">Árvore</th><th scope="col">Gramínea</th></tr></thead>
           <tbody>
             <tr><th scope="row">Área 1</th><td>675</td><td>123.603</td><td>40.821</td><td>33.583</td><td>7.238</td></tr>
@@ -204,8 +204,8 @@
     <article id="particoes">
       <div class="duas">
         <div>
-          <h3>Treino e validação na Área 1</h3>
-          <p>Dos 1.082 segmentos rotulados, 639 ficam na Área 1. Duas faixas de 128&nbsp;m separam os conjuntos para reduzir a influência de recortes vizinhos.</p>
+          <h3>Como os conjuntos foram separados?</h3>
+          <p>Dos 1.082 segmentos rotulados em 412 recortes, 639 ficam na Área 1. Duas faixas de 128&nbsp;m separam treino, validação e teste interno para reduzir a influência de recortes vizinhos.</p>
           <figure class="particao">
             <img src="figuras/particao.png" loading="lazy" alt="Grade da Área 1. Duas faixas cinzas dividem os recortes destinados a treino, validação e teste interno." width="538" height="608">
             <figcaption>
@@ -221,8 +221,9 @@
           </figure>
         </div>
         <div id="teste">
-          <h3>Teste sem novo treino</h3>
-          <p>Nas três regiões externas, o Extra Trees com NDVI acertou <strong>412 dos 443 segmentos</strong> rotulados em 147 recortes, com acurácia global de <strong>93,00%</strong>. O autor definiu os rótulos finais após a interpretação inicial das imagens RGB com apoio de IA. A avaliação mede a concordância com esses rótulos de imagem.</p>
+          <h3>Teste nas outras três regiões</h3>
+          <p>Sem novo treino, o Extra Trees com NDVI acertou <strong>412 dos 443 segmentos</strong> em 147 recortes. A acurácia global foi de <strong>93,00%</strong>.</p>
+          <p>Parte das referências, incluindo todas as do teste externo, veio da interpretação visual de imagens RGB com apoio de IA. O autor definiu os rótulos finais. A avaliação mede a concordância com esses rótulos, que não passaram por verificação independente em campo.</p>
           <figure>
             <figcaption>F1-macro do Extra Trees com NDVI</figcaption>
             <ul class="barras scores">
@@ -233,12 +234,12 @@
               <li><span>Externo conjunto</span><i style="--l:88.96%"></i><b>0,8896</b></li>
             </ul>
           </figure>
-          <p class="nota">Cristo Rei tinha apenas nove referências de gramínea. O modelo classificou quatro delas como árvore.</p>
+          <p class="nota">Em Cristo Rei, o modelo classificou quatro das nove referências de gramínea como árvore.</p>
         </div>
       </div>
       <details class="expandir" id="modelos">
         <summary>Comparar os oito classificadores</summary>
-        <p>O Extra Trees e a SVM RBF acertaram 412 dos 443 segmentos. O Extra Trees acertou dois segmentos de gramínea a mais e dois de árvore a menos. Com isso, obteve o maior F1-macro externo (<strong>0,8896</strong>), seguido pela SVM RBF (<strong>0,8877</strong>).</p>
+        <p>O Extra Trees e a SVM RBF empataram com 412 acertos. Em relação à SVM, o Extra Trees acertou dois segmentos a mais de gramínea e dois a menos de árvore. O F1-macro do Extra Trees foi de <strong>0,8896</strong> e o da SVM, de <strong>0,8877</strong>.</p>
         <p class="nota" id="teste-externo">Teste com NDVI nas três regiões externas, com 356 segmentos de árvore e 87 de gramínea.<span> Deslize a tabela para ver as demais colunas.</span></p>
         <div class="rolagem" role="region" aria-labelledby="teste-externo" tabindex="0">
           <table aria-labelledby="teste-externo">
@@ -263,7 +264,7 @@
             </tbody>
           </table>
         </div>
-        <p>O Extra Trees liderou a validação pela média das variantes com e sem NDVI. A versão com NDVI, com 150 árvores de decisão, produziu os mapas.</p>
+        <p>Na validação, o Extra Trees obteve a maior média de F1-macro entre as versões com e sem NDVI. A versão escolhida para gerar os mapas usa NDVI e 150 árvores de decisão.</p>
         <p class="nota" id="validacao-modelos">F1-macro na validação da Área 1.</p>
         <div class="rolagem" role="region" aria-labelledby="validacao-modelos" tabindex="0">
           <table aria-labelledby="validacao-modelos">
@@ -296,19 +297,22 @@
       <h2 id="chm">O que muda perto dos 6 metros?</h2>
       <div class="duas">
         <div>
-          <p>Para cada segmento arbóreo, usamos o maior valor do mapa de altura de copas CHMv2 em um raio de 5&nbsp;m a partir de um ponto interno. Esse raio ajuda a compensar deslocamentos entre imagens.</p>
-          <p>Nas dez árvores medidas com o HeightCzech na Candangolândia (DF), o erro absoluto médio foi de <strong>1,60&nbsp;m</strong>, a raiz do erro quadrático médio foi de 1,99&nbsp;m e o viés foi de +0,14&nbsp;m. A precisão no Rio Grande do Sul ainda exige verificação em campo.</p>
+          <p>A altura estimada de cada segmento é o maior valor do mapa de altura de copas CHMv2 num raio de 5&nbsp;m em torno de um ponto interno. Essa busca ajuda a compensar pequenos deslocamentos entre as imagens, mas pode alcançar uma copa vizinha.</p>
+          <p>A comparação com as medições do HeightCzech em dez árvores da Candangolândia (DF) resultou em erro absoluto médio de <strong>1,60&nbsp;m</strong>, raiz do erro quadrático médio de 1,99&nbsp;m e viés de +0,14&nbsp;m.</p>
         </div>
-        <div class="can">
-          <h3>O caso da árvore CAN-08</h3>
-          <dl><div><dt>Medição em campo</dt><dd>10,20&nbsp;m</dd></div><div><dt>CHMv2 em 5&nbsp;m</dt><dd>6,00&nbsp;m</dd></div></dl>
-          <p>Em campo, as dez árvores superavam 6&nbsp;m. No mapa, apenas nove passaram desse limite. A CAN-08 ficou exatamente no corte e saiu da seleção por altura.</p>
+        <div class="limite">
+          <h3>Árvores acima de 6 metros no DF</h3>
+          <dl>
+            <div><dt>Em campo</dt><dd>10 de 10</dd></div>
+            <div><dt>No CHMv2</dt><dd>9 de 10</dd></div>
+          </dl>
+          <p>Uma das dez árvores ficou exatamente em 6&nbsp;m no mapa e, por isso, não passaria pelo critério de altura. Para estimar o erro nas quatro regiões gaúchas, ainda são necessárias medições locais.</p>
         </div>
       </div>
       <details class="expandir">
         <summary>Ver a distribuição do porte e a análise alométrica</summary>
         <p>Dos 650.669 segmentos arbóreos, 372.967 ultrapassaram 6&nbsp;m e 127.301 apresentaram altura positiva até 6&nbsp;m. Os outros 150.401 registraram zero no CHMv2 e ficaram sem estimativa de porte.</p>
-        <p>Na análise complementar, 11 famílias de equações alométricas estimaram entre 6,152&nbsp;m e 6,225&nbsp;m para o ponto 37 da Área 1. O CHMv2 registrou 22&nbsp;m no ponto e máximo de 28&nbsp;m no raio de 5&nbsp;m. A diferença ilustra por que uma medição local é importante.</p>
+        <p>Para o ponto 37 da Área 1, as 11 famílias de equações alométricas estimaram alturas entre 6,152&nbsp;m e 6,225&nbsp;m. O CHMv2 registrou 22&nbsp;m no ponto e 28&nbsp;m no raio de 5&nbsp;m. Uma medição no local permitiria avaliar essas estimativas.</p>
       </details>
     </div>
   </section>
@@ -316,7 +320,7 @@
     <div>
       <p class="kicker">Publicações e dados</p>
       <h2 id="titulo">Identificação de Árvores Urbanas e Análise Exploratória de Porte e Proximidade com a Rede Elétrica</h2>
-      <p>Breno Braga Galvão · 2026<br>Orientador Prof. Dr. Díbio Leandro Borges</p>
+      <p>Breno Braga Galvão · 2026<br>Orientação de Díbio Leandro Borges</p>
       <p class="nota">Programa de Pós-Graduação em Informática<br>Departamento de Ciência da Computação<br>Universidade de Brasília</p>
     </div>
     <div>
@@ -350,25 +354,10 @@
     <div class="wrap espacamento">
       <p class="kicker">Integridade na pesquisa</p>
       <h2 id="declaracao-ia">Declaração de uso de inteligência artificial</h2>
-      <div class="duas">
-        <div>
-          <h3>Redação, programação e figuras</h3>
-          <p>Usei o <strong>ChatGPT (OpenAI)</strong> para organizar a pesquisa bibliográfica, redigir e revisar textos, traduzir o resumo e preparar o artigo, a dissertação e os materiais da defesa. A ferramenta também gerou e revisou código para as análises em Python, as tabelas, os gráficos, os mapas e este site. Usei o ChatGPT para comparar os contornos com as imagens RGB na auditoria dos cinco recortes.</p>
-          <p>Nesta revisão, usei o recurso Codex, baseado em GPT-6. Os arquivos da pesquisa não identificam as versões usadas em todas as etapas anteriores.</p>
-        </div>
-        <div>
-          <h3>Interpretação das imagens</h3>
-          <p>Defini os 1.082 rótulos finais. O ChatGPT auxiliou a leitura preliminar das imagens RGB de <strong>611 segmentos</strong>, dos quais 168 pertencem à Área 1 e 443 às regiões externas. As demais 471 referências partiram das minhas marcações.</p>
-          <p>Na defesa, o ChatGPT gerou a ilustração da CAN-03 a partir do registro da CAN-08. O valor exibido, 15,50&nbsp;m, é a medida de campo da CAN-03. A ilustração serve apenas para explicar o procedimento.</p>
-        </div>
-      </div>
-      <div class="metodos-ia">
-        <h3>Modelos preditivos</h3>
-        <p>Comparei oito classificadores para distinguir árvores de gramíneas. O ambiente de reprodução usa scikit-learn 1.8.0. Apliquei o Extra Trees com NDVI para mapear a vegetação e consultei o CHMv2, produto de um modelo previamente treinado, para estimar a altura do dossel.</p>
-      </div>
-      <p class="assinatura-ia">A autoria, a conferência das fontes e dos dados e a validação científica final cabem aos pesquisadores. Nenhuma ferramenta de IA é autora ou coautora.</p>
-      <p class="nota">Breno Braga Galvão · Universidade de Brasília</p>
       <p class="nota">Diretrizes de referência · <a href="https://www.in.gov.br/web/dou/-/portaria-cnpq-n-2.664-de-6-de-marco-de-2026-691779232">Portaria CNPq nº 2.664/2026</a> e <a href="https://www.in.gov.br/web/dou/-/portaria-cnpq-n-3.004-de-16-de-novembro-de-2026-745254401">Portaria CNPq nº 3.004/2026</a></p>
+      <p>Usei o ChatGPT (OpenAI) na revisão bibliográfica, na redação, na programação em Python, na análise visual e na produção de figuras. Nesta revisão, usei o Codex (GPT-6). Classifiquei a vegetação com o Extra Trees e estimei a altura com o CHMv2.</p>
+      <p class="assinatura-ia">Nenhuma ferramenta de IA é autora ou coautora.<br>
+A responsabilidade pela originalidade, precisão e integridade do trabalho é minha.</p>
     </div>
   </section>
 </main>

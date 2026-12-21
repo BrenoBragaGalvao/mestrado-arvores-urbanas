@@ -1,10 +1,10 @@
 # Dados da defesa
 
-Os onze arquivos CSV usam UTF-8, vírgula entre colunas e ponto decimal. Os números de slide correspondem ao rodapé da [defesa](../docs/arquivos/defesa.pdf). As páginas de transição do índice ficam fora dessa numeração.
+Os 11 arquivos CSV usam codificação UTF-8, vírgula para separar as colunas e ponto decimal. A numeração dos slides segue o rodapé da [defesa](../docs/arquivos/defesa.pdf) e exclui as páginas de transição do índice.
 
 ## Regiões e amostragem
 
-O campo `reg` identifica a região. O campo `tile` identifica um recorte único de 256 × 256 pixels, equivalente a 128 × 128 m.
+A coluna `reg` identifica a região e `tile` identifica o recorte. Cada recorte tem 256 × 256 pixels e cobre uma área de 128 × 128 m.
 
 | reg | Região | Município (RS) | Recortes | Com referência | Rótulos finais |
 |---|---|---|---:|---:|---:|
@@ -14,15 +14,19 @@ O campo `reg` identifica a região. O campo `tile` identifica um recorte único 
 | 3 | Cristo Rei | São Leopoldo | 1.521 | 47 | 131 |
 | **Total** | | | **5.698** | **412** | **1.082** |
 
-O campo `uso` distingue treino (`T`), validação (`V`), teste interno (`E`) e faixas de separação (`B`) na Área 1. Os 52 recortes de separação participam do mapa. O código `X` identifica as regiões externas. As colunas `linha` e `coluna` situam os recortes na grade comum. A contagem parte de zero nas extremidades norte e oeste e cresce para sul e leste. Cada passo equivale a 128 m. A avaliação externa reúne **443 referências de 147 recortes**. O mapa cobre todos os 5.023 recortes externos.
+Na Área 1, a coluna `uso` distingue treino (`T`), validação (`V`), teste interno (`E`) e faixas de separação (`B`). O mapa inclui os 52 recortes dessas faixas. Nas três regiões externas, `uso` recebe o código `X`. O mapa cobre os 5.023 recortes externos, dos quais 147 fornecem as **443 referências da avaliação externa**.
+
+As colunas `linha` e `coluna` situam cada recorte na grade comum. A numeração começa em zero no canto noroeste. As linhas avançam para o sul e as colunas para o leste, em intervalos de 128 m.
 
 ## Referências e seleção
 
-[referencias.csv](referencias.csv) contém 1.091 segmentos antes do filtro. O par `tile`, `sid` distingue o segmento dentro do recorte. O identificador `id` equivale a `10000 × tile + sid`. O rótulo `y` vale 1 para árvore e 0 para gramínea.
+[referencias.csv](referencias.csv) reúne 1.091 segmentos antes do filtro. O par `tile` e `sid` identifica cada segmento. A coluna `id` corresponde a `10000 × tile + sid`. A classe de referência `y` vale 1 para árvore e 0 para gramínea.
 
-O campo `origem` registra a procedência da anotação inicial. O slide 9 atribui a decisão final dos rótulos ao autor. Das 480 referências com origem `pesquisador`, 471 passaram no filtro. As 611 de origem `IA_RGB` vieram de interpretação assistida por IA sobre imagens RGB e passaram no filtro. Esse grupo inclui as 443 referências externas. A avaliação mede concordância com esses rótulos de imagem. A conferência de campo no DF trata da altura.
+A coluna `origem` distingue as anotações iniciais feitas pelo pesquisador (`pesquisador`) das que contaram com o auxílio do ChatGPT na leitura das imagens RGB (`IA_RGB`). A decisão final sobre cada rótulo coube ao autor. Os registros não identificam as versões do ChatGPT usadas na leitura inicial. Todas as referências de origem `IA_RGB` passaram pelo filtro, inclusive as 443 externas.
 
-Para reproduzir a base final, selecione `passa=True`. Restam 741 segmentos de árvore e 341 de gramínea. Os nove rejeitados incluem cinco do treino e quatro do teste interno.
+A avaliação mede a concordância das previsões com esses rótulos de imagem. A verificação em campo no Distrito Federal avaliou a altura das árvores.
+
+Para reproduzir a base final, selecione `passa=True`. Restam 741 segmentos de árvore e 341 de gramínea. Das 480 referências com origem `pesquisador`, 471 passaram pelo filtro. Das nove excluídas, cinco pertencem ao treino e quatro ao teste interno.
 
 | Campo | Significado |
 |---|---|
@@ -32,17 +36,17 @@ Para reproduzir a base final, selecione `passa=True`. Restam 741 segmentos de á
 | `brilho`, `bordas` | Brilho médio em HSV e fração de bordas Canny no infravermelho próximo |
 | `passa` | Resultado conjunto de NDVI ≥ corte, `nir_g` ≥ 0,80 e `exg` ≥ 0,50 |
 
-[percentis.csv](percentis.csv) documenta os seis cortes do slide 17. A fração `regra` define o quantil de NDVI em 316 referências de treino com origem `pesquisador`. O quantil de 1,5% corresponde a `0.27775748527724714`, exibido como 0,2778. Use o valor integral no filtro. As colunas `preservados` e `treino` contam, respectivamente, as referências retidas entre as 316 e o conjunto de treino retido de ambas as origens.
+[percentis.csv](percentis.csv) registra os seis cortes do slide 17. A coluna `regra` indica o quantil do NDVI calculado sobre 316 referências de treino com origem `pesquisador`. Para o quantil de 1,5%, use o valor completo `0.27775748527724714` no filtro. O slide exibe 0,2778. A coluna `preservados` conta quantas dessas 316 referências passaram pelo filtro. A coluna `treino` conta as referências de treino que passaram pelo filtro, considerando as duas origens.
 
-Na validação, `n` é o total de 86 referências, `selecionados` é a quantidade admitida pelo filtro e `acertos` é a quantidade corretamente classificada. O F1-macro `condicional` usa apenas os selecionados. O indicador `macro` considera os 86, com rejeição como erro da classe de origem.
+Na validação, `n` representa as 86 referências. A coluna `selecionados` conta as que passaram pelo filtro e `acertos` conta as classificações corretas. A coluna `condicional` informa o F1-macro dos segmentos selecionados. A coluna `macro` inclui as 86 referências no cálculo e contabiliza cada rejeição como erro da classe de referência.
 
 ## Classificadores
 
-[parametros.csv](parametros.csv) traz o código `k`, o nome do modelo e a configuração em JSON. Todos usam brilho e bordas. A coluna `ndvi` indica se o NDVI entra também como atributo do classificador. O filtro se aplica às duas variantes. A opção `escala` ativa a padronização ajustada no treino.
+[parametros.csv](parametros.csv) identifica cada modelo pelo código `k` e registra sua configuração em JSON. Todos usam brilho e bordas. A coluna `ndvi` indica se o classificador também usa o NDVI. O filtro espectral vale para as duas variantes. A opção `escala` ativa a padronização ajustada nos dados de treino.
 
-[classificacao.csv](classificacao.csv) registra 96 avaliações dos oito classificadores, com e sem NDVI (`j` igual a 1 ou 0), em seis grupos. O campo `grupo` distingue `V`, `E`, `X` e os três destinos individuais `1`, `2` e `3`. A linha `X` já agrega os destinos. Para o resultado conjunto, use essa linha diretamente.
+[classificacao.csv](classificacao.csv) registra 96 avaliações dos oito classificadores em seis grupos, com NDVI (`j = 1`) e sem NDVI (`j = 0`). A coluna `grupo` distingue a validação (`V`), o teste interno (`E`), o conjunto das regiões externas (`X`) e cada região externa em separado (`1`, `2` e `3`).
 
-`n` é o tamanho do conjunto. A matriz de confusão tem linhas de referência e colunas de previsão, na ordem gramínea e árvore. A primeira linha é `tn, fp` e a segunda é `fn, tp`. As colunas `pr` e `rc` guardam a precisão e a revocação de árvores. As colunas `f1` e `f0` guardam o F1 de árvores e de gramíneas, respectivamente.
+O campo `n` indica quantos segmentos entraram na avaliação. Na matriz de confusão, as linhas correspondem às classes de referência e as colunas às previsões, ambas na ordem gramínea e árvore. A primeira linha contém `tn, fp` e a segunda, `fn, tp`. As colunas `pr` e `rc` registram a precisão e a revocação da classe árvore. As colunas `f1` e `f0` registram o F1 de árvores e de gramíneas, respectivamente.
 
 Para reproduzir o **slide 21**, selecione `j = 1` (com NDVI) e `grupo = X` (443 segmentos das três regiões externas). Use as quatro colunas abaixo e arredonde apenas os resultados finais para quatro casas decimais.
 
@@ -53,23 +57,23 @@ Para reproduzir o **slide 21**, selecione `j = 1` (com NDVI) e `grupo = X` (443 
 | Revocação macro | `rc_macro` | `(rc + tn / (tn + fp)) / 2` |
 | F1-macro | `macro` | `(f1 + f0) / 2` |
 
-A revocação macro equivale à acurácia balanceada. Para reproduzir o cálculo quando não há previsões de uma classe, use `zero_division=0` na função `precision_score`.
+A revocação macro equivale à acurácia balanceada. Se o modelo não prevê nenhum segmento de uma classe, a precisão dessa classe vale zero. Para reproduzir essa convenção, defina `zero_division=0` em `precision_score`.
 
 ## Porte e rede elétrica
 
-[recortes.csv](recortes.csv) registra as contagens por recorte. [triagem.csv](triagem.csv) as agrega por região e inclui o total geral. Ao somar as quatro regiões, exclua a linha `total`.
+[recortes.csv](recortes.csv) registra as contagens por recorte. [triagem.csv](triagem.csv) reúne as contagens por região e o total geral. Ao somar as quatro regiões, exclua a linha `total`.
 
 | Campo | Unidade e critério |
 |---|---|
 | `seg`, `cand` | Segmentos Quickshift e candidatos que passaram no filtro |
 | `g`, `a` | Candidatos classificados como gramínea e árvore |
-| `nula`, `baixa`, `alta` | Segmentos de árvore com máximo do CHMv2 em raio de 5 m igual a zero, acima de zero até 6 m ou acima de 6 m |
-| `inter`, `lat` | Segmentos acima de 6 m em interseção com a linha aérea em planta ou a distância lateral positiva de até 3 m |
+| `nula`, `baixa`, `alta` | Segmentos classificados como árvore, separados pela maior altura do CHMv2 em um raio de 5 m. As faixas são 0 m, mais de 0 até 6 m e mais de 6 m, respectivamente |
+| `inter`, `lat` | Segmentos acima de 6 m que tocam ou cruzam a linha aérea no mapa (`inter`) ou ficam a uma distância lateral positiva de até 3 m (`lat`) |
 | `pri` | Soma de `inter` e `lat` por região. O percentual do slide 33 usa `alta` no denominador |
 
-A distância horizontal refere-se à rede da BDGD da ANEEL/RGE de 31/12/2025. Uma mesma copa pode gerar vários segmentos. A contagem indica prioridades de vistoria. Somente a avaliação em campo pode confirmar contato com a rede.
+A distância horizontal é a menor distância entre o segmento e a linha aérea cadastrada na BDGD da ANEEL/RGE em 31/12/2025. Uma copa pode ocupar vários segmentos. As contagens orientam as vistorias. Só a verificação em campo confirma o contato com a rede.
 
-[campo.csv](campo.csv) reúne dez medições na Candangolândia (DF). A coluna `arvore` identifica cada exemplar. A altura observada com HeightCzech está em `manual_informado_m`. A leitura pontual do CHMv2 está em `r0` e os máximos em raios de 1 a 5 m estão em `r1` a `r5`. O erro do slide 26 é `r5 − manual_informado_m`, em metros.
+[campo.csv](campo.csv) reúne medições de dez árvores na Candangolândia (DF). A coluna `arvore` identifica o exemplar e `manual_informado_m` registra a altura observada com o HeightCzech. A leitura do CHMv2 no ponto fica em `r0`. As colunas `r1` a `r5` contêm os máximos nos raios de 1 a 5 m. O erro do slide 26 é `r5 − manual_informado_m`, em metros.
 
 [alometria.csv](alometria.csv) registra o ensaio complementar de 257 pontos da Área 1. O campo `ponto_id` identifica cada ponto. A largura circular equivalente e as alturas estão em metros. As colunas `altura_meta_pixel_m` e `altura_meta_max_5m_m` registram o CHMv2 no ponto e o máximo em 5 m. As previsões `raio5_250m_*` e `raio5_500m_*` usam blocos espaciais de 250 e 500 m, incluindo o controle constante. O slide 27 usa o ponto 37 e as 11 equações com blocos de 250 m. Essas previsões vêm do arquivo `prev/out/alometria/v3_11_familias_meta_257_previsoes.csv` do acervo Experimentos_R256.
 
@@ -88,13 +92,13 @@ A distância horizontal refere-se à rede da BDGD da ANEEL/RGE de 31/12/2025. Um
 | [32](../defesa/fig/prioridades3.pdf) | Cristo Rei | 4252 | 10 | 5 | 15 |
 | **Total** | | | **35** | **14** | **49** |
 
-O campo `partes` conta os polígonos que compõem o segmento. O segmento 87 do recorte 99 e o 98 do recorte 4252 têm duas partes separadas cada um. Por isso, os 49 segmentos aparecem em 51 partes no conjunto dos mapas. Para conferir as contagens por recorte e por região, consulte [recortes.csv](recortes.csv) e [triagem.csv](triagem.csv).
+A coluna `partes` conta os polígonos de cada segmento. O segmento 87 do recorte 99 e o 98 do recorte 4252 têm duas partes separadas cada um. Por isso, os 49 segmentos ocupam 51 polígonos nos mapas.
 
-As coordenadas `x_m` e `y_m` localizam o ponto interno de consulta ao CHMv2 a partir do canto superior esquerdo do recorte, em metros para a direita e para baixo. Cada metro corresponde a dois pixels. O campo `h0` registra a altura nesse ponto e `h5` o máximo no raio de 5 m. O cálculo de `d_m` considera todas as partes do polígono. As colunas de área e atributos seguem o dicionário da auditoria abaixo.
+As coordenadas `x_m` e `y_m` localizam o ponto de consulta ao CHMv2 dentro do segmento. A origem fica no canto superior esquerdo do recorte. As coordenadas crescem para a direita e para baixo, respectivamente, em metros. Cada metro corresponde a dois pixels. A coluna `h0` registra a altura nesse ponto e `h5`, o máximo no raio de 5 m. O cálculo de `d_m` considera todas as partes do segmento. A tabela da auditoria, abaixo, descreve os demais atributos.
 
 ### Exemplos A e B
 
-[exemplos_integracao.csv](exemplos_integracao.csv) preserva as medidas dos oito exemplos identificados nas figuras. No arquivo completo, `letra` identifica um exemplo de interseção (A) e um de proximidade lateral (B) por recorte. O campo fica vazio nos outros 41 segmentos.
+[exemplos_integracao.csv](exemplos_integracao.csv) reúne os oito exemplos identificados nos mapas. Na tabela completa, a coluna `letra` marca um exemplo de interseção (A) e um de proximidade lateral (B) por recorte. Os outros 41 segmentos têm esse campo vazio.
 
 | Slide e mapa | Região | Recorte | A · segmento e altura | B · segmento e altura | Distância de B |
 |---|---|---:|---|---|---:|
@@ -103,11 +107,13 @@ As coordenadas `x_m` e `y_m` localizam o ponto interno de consulta ao CHMv2 a pa
 | [31](../defesa/fig/prioridades2.pdf) | Lomba Grande | 2345 | 132 · 10 m | 81 · 11 m | 0,47 m |
 | [32](../defesa/fig/prioridades3.pdf) | Cristo Rei | 4252 | 48 · 12 m | 70 · 10 m | 1,60 m |
 
-A linha e os postes vêm do cadastro da distribuidora. As distâncias são arredondadas a duas casas decimais apenas na exibição.
+As figuras mostram a rede e os postes do cadastro da distribuidora. As distâncias são arredondadas para duas casas decimais apenas na exibição.
 
 ## Conferência visual da integração
 
-[auditoria_mapas.csv](auditoria_mapas.csv) registra uma linha por segmento classificado como árvore nos recortes 107, 871, 2345, 4252 e 4705. São 272 linhas. A chave é o par `tile` e `sid`. Contornos separados do mesmo segmento contam uma vez. Nenhum desses recortes contém referências rotuladas. O campo `letra` preserva os pares da auditoria original. Essa conferência incluiu o recorte 107 da Área 1 e o caso 4705 de Cristo Rei. No mapa do slide 29, o exemplo vem do recorte 99. Nos recortes em comum, a escolha dos pares também mudou. Use `tile` e `sid` para relacionar os registros.
+[auditoria_mapas.csv](auditoria_mapas.csv) reúne os 272 segmentos classificados como árvore nos recortes 107, 871, 2345, 4252 e 4705. Cada segmento ocupa uma linha, mesmo quando tem várias partes. Nenhum dos cinco recortes contém referências rotuladas.
+
+Os recortes 871, 2345 e 4252 aparecem tanto na auditoria quanto nos mapas dos slides 29 a 32. Na Área 1, a auditoria usou o recorte 107 e o slide 29 mostra o 99. A auditoria também incluiu o recorte 4705 de Cristo Rei. Para comparar os arquivos, use o par `tile` e `sid`. A coluna `letra` guarda os exemplos da auditoria original, cuja seleção difere da que aparece nos slides.
 
 | Coluna | Leitura |
 | --- | --- |
@@ -118,9 +124,19 @@ A linha e os postes vêm do cadastro da distribuidora. As distâncias são arred
 | `classe_mapa` | 1 para interseção acima de 6 m, 2 para faixa lateral acima de 6 m, 3 para altura positiva até 6 m junto à linha, 4 para altura positiva a mais de 3 m, 5 para altura nula ou ausente |
 | `revisao` | Principal motivo de dúvida na leitura visual da imagem RGB com o contorno original, ou `sem_alerta` |
 
-O código `via` indica possível sobreposição com a rua ou seu entorno imediato. O código `construcao` aponta telhados ou outras superfícies construídas. `sombra` indica dificuldade de distinguir a copa de uma superfície escura. `borda` marca a transição incerta entre superfícies ou o limite da imagem. `sem_alerta` significa apenas que a inspeção não destacou dúvida. A anotação é qualitativa, posterior ao teste e sujeita a revisão humana. A [auditoria](../docs/arquivos/auditoria.pdf) documenta os exemplos. Nenhuma dessas marcas altera o treino, as métricas ou os totais automáticos.
+### Códigos de revisão
 
-O script [auditar_mapas.py](../analise/auditar_mapas.py) confere os identificadores, as classes e as contagens dos 49 segmentos para vistoria, compara os oito exemplos A e B e reproduz as previsões e as contagens da auditoria original. Com a opção `--segmentos`, o programa refaz a seleção a partir dos 768 segmentos dos quatro mapas e a classificação dos 953 segmentos dos cinco recortes da auditoria. Os dois conjuntos compartilham três recortes. O programa compara os atributos e as distâncias disponíveis até 3 m com a matriz original. As geometrias completas permanecem no acervo.
+- `via` indica possível sobreposição com a rua ou seu entorno imediato.
+- `construcao` indica telhados ou outras superfícies construídas.
+- `sombra` indica dificuldade para distinguir a copa de uma superfície escura.
+- `borda` marca uma transição incerta entre superfícies ou o limite da imagem.
+- `sem_alerta` indica que a inspeção visual não levantou dúvidas.
+
+A [auditoria visual](../docs/arquivos/auditoria.pdf) ocorreu após o teste. Os alertas são qualitativos, estão sujeitos à revisão humana e não permitem estimar a taxa de erro regional. A auditoria preserva o treino, as métricas e as contagens automáticas.
+
+O programa [auditar_mapas.py](../analise/auditar_mapas.py) confere os identificadores, as classes e as contagens dos 49 segmentos prioritários, compara os oito exemplos A e B e reproduz as previsões e as contagens da auditoria original.
+
+Com a opção `--segmentos`, o programa refaz a seleção entre os 768 segmentos dos quatro mapas e a classificação dos 953 segmentos dos cinco recortes auditados. Também compara os atributos e as distâncias de até 3 m com a matriz original.
 
 ## Verificação
 
@@ -132,7 +148,7 @@ python analise/verificar.py
 python analise/auditar_mapas.py
 ```
 
-O [programa](../analise/verificar.py) recalcula os cortes, treina os modelos, confronta as matrizes e métricas, verifica as alturas e agrega os recortes. Os CSV trazem atributos já extraídos e previsões alométricas já ajustadas. As imagens Jilin-1 completas e as geometrias originais permanecem no acervo da pesquisa.
+O programa [verificar.py](../analise/verificar.py) recalcula os cortes, treina os oito classificadores com o scikit-learn 1.8.0, compara as matrizes e as métricas, verifica as alturas e soma as contagens por região. Os arquivos CSV contêm os atributos extraídos das imagens e as previsões dos modelos alométricos já ajustados. As imagens Jilin-1 completas e as geometrias originais permanecem no acervo da pesquisa.
 
 Para refazer a classificação de todos os segmentos, use o arquivo original `out/segmentos.parquet` do acervo privado `Dados_espaciais_R256.zip`. Extraia a matriz fora do repositório e execute
 
@@ -146,6 +162,10 @@ O programa `verificar.py` aceita também a matriz em NPZ, com os vetores `tile`,
 
 ## Declaração de uso de inteligência artificial
 
-O autor usou o ChatGPT (OpenAI) na leitura preliminar das imagens RGB de 611 segmentos, incluindo os 443 externos. O valor `IA_RGB` identifica essa procedência na coluna `origem`. Os rótulos finais foram definidos pelo autor. O ChatGPT também apoiou a redação deste dicionário e gerou código para organizar as tabelas, reproduzir métricas e conferir a consistência dos registros. A inspeção visual dos mapas contou com apoio do ChatGPT. Nesta revisão foi utilizado o recurso Codex (GPT-6). As versões usadas nas leituras anteriores não constam dos registros.
+A [declaração do projeto](https://brenobragagalvao.github.io/mestrado-arvores-urbanas/#uso-de-ia) detalha os usos de IA com base nas Portarias CNPq nº 2.664/2026 e nº 3.004/2026.
 
-A análise preditiva inclui os oito classificadores reproduzidos com scikit-learn 1.8.0 e a consulta ao produto CHMv2. A validação científica final é de responsabilidade humana. A [declaração do projeto](https://brenobragagalvao.github.io/mestrado-arvores-urbanas/#uso-de-ia) detalha as etapas e as finalidades com base nas Portarias CNPq nº 2.664/2026 e nº 3.004/2026.
+Usei o ChatGPT (OpenAI) na leitura inicial das imagens RGB, na revisão dos mapas, na programação em Python e na redação deste dicionário. Nesta revisão, usei o Codex (GPT-6).
+
+Nenhuma ferramenta de IA é autora ou coautora.
+
+A responsabilidade pela originalidade, precisão e integridade do trabalho é minha.

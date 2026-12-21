@@ -19,7 +19,7 @@ const regioes = [
     alturaA: 8,
     alturaB: 7,
     distanciaB: "1,71",
-    caso: "A revisão visual sinalizou 7 dos 15 segmentos, 3 junto a vias e 4 em sombras. Todos continuam no mapa.",
+    caso: "Em 7 dos 15 segmentos, a imagem deixa dúvida sobre a presença de uma copa. Três ficam junto a vias e quatro em áreas de sombra.",
   },
   {
     nome: "Lomba Grande, Novo Hamburgo",
@@ -29,7 +29,7 @@ const regioes = [
     alturaA: 10,
     alturaB: 11,
     distanciaB: "0,47",
-    caso: "Uma sombra dificulta distinguir a copa em 1 dos 5 segmentos prioritários.",
+    caso: "Em um dos cinco segmentos prioritários, a sombra dificulta identificar a copa.",
   },
   {
     nome: "Cristo Rei, São Leopoldo",
@@ -39,7 +39,7 @@ const regioes = [
     alturaA: 12,
     alturaB: 10,
     distanciaB: "1,60",
-    caso: "A revisão visual sinalizou 10 dos 15 segmentos, 6 junto a vias, 3 em sombras e 1 em uma borda incerta. Todos continuam no mapa.",
+    caso: "Dos 15 segmentos, 10 exigem atenção na vistoria. Seis ficam junto a vias, três em áreas de sombra e um em uma borda de difícil interpretação.",
   },
 ];
 
@@ -107,7 +107,7 @@ function ordenar(modo) {
   lista.replaceChildren(...linhas);
   el("interpretacao").textContent = contagem
     ? "Cristo Rei concentra o maior número de segmentos prioritários. A Área 1 tem a maior proporção entre os segmentos acima de 6 m."
-    : "A Área 1 tem a maior proporção. Ali, cerca de 14 em cada 100 segmentos com mais de 6 m ficam a até 3 m da rede.";
+    : "Na Área 1, cerca de 14 em cada 100 segmentos acima de 6 m ficam a até 3 m da rede. É a maior proporção entre as quatro regiões.";
 }
 
 for (const botao of botoes) {

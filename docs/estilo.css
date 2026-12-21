@@ -178,10 +178,10 @@ article { margin-top: clamp(3rem,5.4vw,5rem) }
 #teste-externo span { display: none }
 .nota { color: var(--secundaria) }
 #altura { background: #e9f0e7 }
-.can { padding-left: 1.7em; border-left: 2px solid #a1bfae }
-.can dl { display: flex; gap: 1.85em }
-.can dt { font-size: .87em }
-.can dd { font: clamp(1.75rem,3.1vw,2.9rem) var(--serif); white-space: nowrap; color: var(--folha); margin-top: .1em }
+.limite { padding-left: 1.7em; border-left: 2px solid #a1bfae }
+.limite dl { display: flex; flex-wrap: wrap; gap: 1.85em }
+.limite dt { font-size: .87em }
+.limite dd { font: clamp(1.75rem,3.1vw,2.9rem) var(--serif); white-space: nowrap; color: var(--folha); margin-top: .1em }
 #titulo { font-size: clamp(1.95rem,3.1vw,2.9rem); line-height: 1.12 }
 .arquivos li { border-bottom: 1px solid var(--linha) }
 .arquivos a { padding-block: .88em; gap: .5em; font-weight: 600 }
@@ -212,7 +212,7 @@ footer .wrap { gap: 1rem; flex-wrap: wrap }
   h1 { font-size: clamp(2.65rem,10.3vw,4.6rem) }
   .credito { margin-top: 1.75rem; padding-top: 1em }
   .toolbar label { display: initial }
-  .can { border: none; padding: 0 }
+  .limite { border: none; padding: 0 }
   th,td { font-size: .91em }
   #modelos thead th:not(:first-child, :last-child) { white-space: normal }
 }
@@ -227,7 +227,7 @@ footer .wrap { gap: 1rem; flex-wrap: wrap }
   .particao { grid-template-columns: .77fr 1fr; gap: .75rem }
   .particao figcaption { font-size: .8rem }
   .legenda li { gap: .44em }
-  .can dl { gap: 1rem }
+  .limite dl { gap: 1rem }
   .toolbar select { font-size: .98rem }
   .toolbar label { display: none }
   footer { font-size: .79rem }
@@ -280,13 +280,10 @@ footer .wrap { gap: 1rem; flex-wrap: wrap }
 
 #uso-de-ia { background: #edf3eb; border-top: 1px solid var(--linha) }
 #declaracao-ia { font-size: clamp(1.8rem, 3.2vw, 2.9rem); line-height: 1.13 }
-#uso-de-ia .duas { margin-top: 2rem; row-gap: 1.75rem }
-#uso-de-ia h3 { font-size: 1.12rem; line-height: 1.32 }
-#uso-de-ia p { max-width: 78ch }
-.metodos-ia { margin-block: 1.75rem; padding-block: 1.6rem; border-block: 1px solid #c0d2c4 }
+#uso-de-ia p { max-width: 78ch; text-wrap: pretty }
 .assinatura-ia { font-weight: 600 }
 @media print {
-  #uso-de-ia { break-before: page; background: white; font-size: 10pt }
+  #uso-de-ia { break-inside: avoid; background: white; font-size: 10pt }
   #uso-de-ia a { overflow-wrap: anywhere }
 }
 
