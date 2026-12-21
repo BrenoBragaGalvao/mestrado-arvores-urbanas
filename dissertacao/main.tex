@@ -615,24 +615,26 @@ O simples toque do polígono no traçado já caracteriza interseção. Se houver
 
 \subsection{Leitura dos mapas por região}
 
-As Figuras~\ref{fig:m0} a~\ref{fig:m3} apresentam um recorte de cada região. Ao lado da imagem RGB, o mapa destaca dois segmentos com altura estimada superior a 6\,m. Em cada par, o traçado cruza o segmento A, em vermelho. O segmento B, em laranja, fica na faixa lateral de 3\,m, sem tocar a linha. Ambos atendem à regra de seleção.
+As Figuras~\ref{fig:m0} a~\ref{fig:m3} mostram, ao lado da imagem RGB, todos os segmentos selecionados em cada recorte. O vermelho indica interseção e o laranja, proximidade lateral. Em cada mapa, a linha cruza o segmento A. O segmento B fica na faixa lateral de 3\,m, sem tocar a linha.
 
 \imagem{m0}{fig/prioridades0.pdf}{1}{Área 1, recorte 99. A linha cruza o segmento A, com altura estimada de 7\,m, e passa a 2,22\,m de B, com 18\,m.}
 
-Na Área 1, o segmento mais alto do par ficaria fora de uma busca restrita às interseções (Figura~\ref{fig:m0}). O mapa destaca dois exemplos das 14 indicações do recorte 99. Ao todo, 12 segmentos interceptam o traçado e dois ficam na faixa lateral.
+Das 14 indicações do recorte 99, 12 correspondem a interseções e duas à proximidade lateral (Figura~\ref{fig:m0}). O segmento A conta uma vez, embora tenha duas partes. À esquerda de B, a linha cruza três segmentos vizinhos que o modelo classificou como árvore. O segmento 94, com altura estimada de 14\,m, aparece em vermelho. Os segmentos 92 e 93, com 6\,m e 5\,m, respectivamente, ficaram fora da seleção porque a regra exige altura superior a 6\,m.
 
 \imagem{m1}{fig/prioridades1.pdf}{1}{Sagrada Família, recorte 871. O segmento A tem 8\,m e intercepta a linha. O segmento B tem 7\,m e fica a 1,71\,m do traçado.}
 
-Em Sagrada Família, a altura estimada de B supera o limite de porte em apenas 1\,m (Figura~\ref{fig:m1}). Se o CHMv2 indicasse 6\,m para esse segmento, a proximidade da linha seria insuficiente para incluí-lo. No recorte 871, cinco das 15 indicações se devem à proximidade lateral.
+Em Sagrada Família, o recorte 871 reúne 15 indicações, dez por interseção e cinco por proximidade lateral (Figura~\ref{fig:m1}). A altura estimada de B supera o limite de porte em apenas 1\,m. Uma redução de 1\,m na estimativa excluiria B da seleção, embora sua distância à linha permanecesse a mesma.
 
 \clearpage
 \imagem{m2}{fig/prioridades2.pdf}{1}{Lomba Grande, recorte 2.345. A linha cruza o segmento A, com altura estimada de 10\,m. O segmento B, com 11\,m, fica a 0,47\,m da linha.}
 
-Em Lomba Grande, dois dos cinco segmentos selecionados ficam na faixa lateral. A distância de B ao traçado é menor que o lado de um pixel da grade de análise, de 0,50\,m (Figura~\ref{fig:m2}). O valor de 0,47\,m descreve a separação entre duas geometrias cuja exatidão posicional em campo permanece desconhecida. Um pequeno deslocamento pode transformar a indicação lateral em interseção sem alterar a inclusão de B na triagem.
+Em Lomba Grande, três dos cinco segmentos selecionados interceptam o traçado e dois ficam na faixa lateral (Figura~\ref{fig:m2}). A distância de B à linha é menor que o lado de um pixel da grade de análise, de 0,50\,m. Um pequeno deslocamento do traçado ou da borda do segmento pode transformar a indicação lateral em interseção sem alterar a inclusão de B na triagem.
 
 \imagem{m3}{fig/prioridades3.pdf}{1}{Cristo Rei, recorte 4.252. O segmento A tem 12\,m e intercepta o traçado. O segmento B tem 10\,m e fica a 1,60\,m da linha.}
 
-Em Cristo Rei, a faixa lateral acrescenta cinco indicações às dez interseções do recorte 4.252 (Figura~\ref{fig:m3}). Em cada um dos quatro recortes, pelo menos um segmento acima de 6\,m intercepta o traçado. A faixa lateral amplia, portanto, o conjunto de segmentos a examinar em locais já indicados pelo primeiro critério.
+Em Cristo Rei, o recorte 4.252 reúne 15 indicações, dez por interseção e cinco por proximidade lateral (Figura~\ref{fig:m3}). Os quatro mapas somam 49 segmentos prioritários, dos quais 35 interceptam o traçado e 14 ficam na faixa lateral.
+
+O modelo pode atribuir a classe árvore a um segmento que inclui parte da via ou uma sombra. O máximo de altura no raio de 5\,m pode vir de uma copa vizinha. Essas indicações permanecem no mapa para vistoria.
 
 \clearpage
 \subsection{Conferência visual de cinco recortes}
@@ -740,7 +742,7 @@ Arquivos & Conferência possível\\\midrule
 \texttt{recortes.csv} e \texttt{triagem.csv} & Somar as classes de porte, as interseções e as aproximações laterais por região.\\
 \bottomrule\end{tabularx}\end{table}
 
-O arquivo \texttt{exemplos\_integracao.csv} reúne as alturas e distâncias dos oito segmentos destacados nas Figuras~\ref{fig:m0} a~\ref{fig:m3}. Os 272 registros da auditoria visual estão em \texttt{auditoria\_mapas.csv} e podem ser conferidos com o programa \texttt{auditar\_mapas.py}.
+O arquivo \texttt{prioridades\_integracao.csv} reúne os 49 segmentos selecionados nas Figuras~\ref{fig:m0} a~\ref{fig:m3}. O arquivo \texttt{exemplos\_integracao.csv} detalha os oito exemplos assinalados com A ou B. Os 272 registros da auditoria visual estão em \texttt{auditoria\_mapas.csv} e podem ser conferidos com o programa \texttt{auditar\_mapas.py}.
 
 O programa \texttt{verificar.py} recalcula os seis limiares, ajusta as 16 configurações e confere as métricas em seis conjuntos. O programa \texttt{incerteza.py} repete a reamostragem dos recortes, e \texttt{recortes\_vistoria.py} identifica aqueles acrescentados pela faixa lateral. O código e as versões das dependências estão na pasta \texttt{analise}. Os totais podem ser verificados a partir das tabelas públicas. Repetir a segmentação e recalcular cada altura e distância exige as imagens e as geometrias do acervo original.
 

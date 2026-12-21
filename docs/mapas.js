@@ -4,34 +4,42 @@ const regioes = [
   {
     nome: "Área 1, Caxias do Sul",
     recorte: 99,
+    intersecao: 12,
+    lateral: 2,
     alturaA: 7,
     alturaB: 18,
     distanciaB: "2,22",
-    caso: "No recorte 99, a linha cruza a copa de A e passa a 2,22 m da copa de B.",
+    caso: "À esquerda do polígono B, o segmento 94 cruza a linha e tem 14 m de altura estimada. Os contornos sobre a via exigem conferência em campo.",
   },
   {
     nome: "Sagrada Família, Caxias do Sul",
     recorte: 871,
+    intersecao: 10,
+    lateral: 5,
     alturaA: 8,
     alturaB: 7,
     distanciaB: "1,71",
-    caso: "No mapa, a linha cruza a copa da árvore A e passa a 1,71 m da copa da árvore B.",
+    caso: "A revisão visual sinalizou 7 dos 15 segmentos, 3 junto a vias e 4 em sombras. Todos continuam no mapa.",
   },
   {
     nome: "Lomba Grande, Novo Hamburgo",
     recorte: 2345,
+    intersecao: 3,
+    lateral: 2,
     alturaA: 10,
     alturaB: 11,
     distanciaB: "0,47",
-    caso: "A árvore B é 1 m mais alta que a árvore A. Só a copa de A cruza a linha no mapa.",
+    caso: "Uma sombra dificulta distinguir a copa em 1 dos 5 segmentos prioritários.",
   },
   {
     nome: "Cristo Rei, São Leopoldo",
     recorte: 4252,
+    intersecao: 10,
+    lateral: 5,
     alturaA: 12,
     alturaB: 10,
     distanciaB: "1,60",
-    caso: "A árvore B fica a 1,60 m da linha e entra na triagem pelo critério de proximidade lateral.",
+    caso: "A revisão visual sinalizou 10 dos 15 segmentos, 6 junto a vias, 3 em sombras e 1 em uma borda incerta. Todos continuam no mapa.",
   },
 ];
 
@@ -42,9 +50,7 @@ const corte = el("corte");
 function comparar() {
   const valor = Number(corte.value);
   el("janela").style.setProperty("--pos", valor + "%");
-  el("janela").style.setProperty("--offset", valor === 0 ? "19px" : valor === 100 ? "-19px" : "0px");
-  el("janela").querySelector(".foto").hidden = valor < 25;
-  el("janela").querySelector(".tema").hidden = valor > 70;
+  el("janela").toggleAttribute("data-dividida", valor > 0 && valor < 100);
   corte.setAttribute("aria-valuetext", valor + "% de imagem de satélite, " + (100 - valor) + "% de mapa");
 }
 
@@ -52,9 +58,14 @@ function mudarRegiao() {
   const i = Number(origem.value);
   const regiao = regioes[i];
   el("janela").dataset.regiao = String(i);
-  el("mapa").src = "figuras/mapa-" + i + ".jpg";
-  el("satelite").src = "figuras/satelite-" + i + ".jpg";
-  el("mapa").alt = regiao.nome + ", recorte " + regiao.recorte +
+  el("mapa").src = "figuras/mapa-" + i + ".jpg?v=49";
+  el("satelite").src = "figuras/satelite-" + i + ".jpg?v=49";
+  const quantidade = regiao.intersecao + regiao.lateral;
+  const resumo = regiao.intersecao + " em interseção e " + regiao.lateral + " na faixa lateral.";
+  el("quantidade").textContent = quantidade + " segmentos prioritários";
+  el("distribuicao").textContent = resumo;
+  el("mapa").alt = regiao.nome + ", recorte " + regiao.recorte + ". " + quantidade +
+    " segmentos prioritários, " + resumo.slice(0, -1) +
     ". A cruza a linha em planta. B fica a " + regiao.distanciaB + " m da linha.";
   el("medida-a").textContent = "H = " + regiao.alturaA + " m   d = 0,00 m";
   el("medida-b").textContent = "H = " + regiao.alturaB + " m   d = " + regiao.distanciaB + " m";
@@ -62,8 +73,8 @@ function mudarRegiao() {
   const local = document.createElement("strong");
   local.textContent = regiao.nome + ". ";
   el("caso").replaceChildren(local, regiao.caso);
-  // A troca de região deixa os marcadores A e B visíveis.
-  corte.value = i === 3 ? 16 : 0;
+  // A troca de região mostra a triagem inteira, inclusive junto às bordas.
+  corte.value = 0;
   comparar();
 }
 

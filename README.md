@@ -21,43 +21,53 @@ A distância é horizontal. Uma copa pode originar vários segmentos. A equipe d
 
 Cristo Rei concentra o maior número de indicações. A Área 1 tem a maior proporção entre os segmentos altos. [Compare os mapas das quatro regiões](https://brenobragagalvao.github.io/mestrado-arvores-urbanas/#mapas).
 
-## Exemplos para vistoria nas quatro regiões
+## Todos os segmentos prioritários dos quatro recortes
 
-Os mapas dos [slides 29 a 32 da defesa](docs/arquivos/defesa.pdf#page=34) mostram uma seleção de segmentos com **altura estimada acima de 6 m**. Em vermelho, a linha aérea toca ou cruza o segmento em planta. Em laranja, a linha passa a até 3 m do segmento, sem tocá-lo. Os pontos azul-escuros indicam os postes.
+Os [slides 29 a 32 da defesa](docs/arquivos/defesa.pdf#page=34) mostram **todas as 49 indicações automáticas** dos quatro recortes abaixo. Entram na triagem os segmentos classificados como árvore com altura estimada **H acima de 6 m** e distância horizontal **d de até 3 m** da linha aérea.
 
-**H** é a altura estimada. **d** é a menor distância horizontal até a linha. Consulte os [dados dos exemplos](dados/exemplos_integracao.csv) ou clique em cada figura para abrir o mapa em PDF.
+| Região | Recorte | Interseção | Faixa lateral | Total |
+| --- | ---: | ---: | ---: | ---: |
+| Área 1 | 99 | 12 | 2 | 14 |
+| Sagrada Família | 871 | 10 | 5 | 15 |
+| Lomba Grande | 2345 | 3 | 2 | 5 |
+| Cristo Rei | 4252 | 10 | 5 | 15 |
+| **Total** | | **35** | **14** | **49** |
+
+Em vermelho, a projeção da linha toca ou cruza o segmento. Em laranja, a linha passa a até 3 m dele, sem tocá-lo. Os pontos azul-escuros indicam os postes. **A e B** destacam dois segmentos em cada mapa.
+
+Os mapas mantêm os contornos sobre vias, sombras e bordas. Um alerta visual indica que a equipe deve conferir se há uma copa no local. Consulte os [49 segmentos prioritários](dados/prioridades_integracao.csv) e os [oito destaques A e B](dados/exemplos_integracao.csv). Clique nas figuras para abrir os mapas em PDF.
 
 ### Área 1, Caxias do Sul · Recorte 99
 
-[![Área 1, Caxias do Sul · Recorte 99. No recorte 99, a linha cruza a copa de A e passa a 2,22 m da copa de B.](docs/figuras/integracao-0.jpg)](defesa/fig/prioridades0.pdf)
+[![Área 1, Caxias do Sul · Recorte 99. 12 segmentos em interseção e 2 na faixa lateral.](docs/figuras/integracao-0.jpg)](defesa/fig/prioridades0.pdf)
 
 **A** · H = 7 m e d = 0,00 m &nbsp; · &nbsp; **B** · H = 18 m e d = 2,22 m
 
-No recorte 99, a linha cruza a copa de A e passa a 2,22 m da copa de B.
+À esquerda do polígono B, o segmento 94 cruza a linha e tem 14 m de altura estimada. Os contornos sobre a via exigem conferência em campo.
 
 ### Sagrada Família, Caxias do Sul · Recorte 871
 
-[![Sagrada Família, Caxias do Sul · Recorte 871. No mapa, a linha cruza a copa da árvore A e passa a 1,71 m da copa da árvore B.](docs/figuras/integracao-1.jpg)](defesa/fig/prioridades1.pdf)
+[![Sagrada Família, Caxias do Sul · Recorte 871. 10 segmentos em interseção e 5 na faixa lateral.](docs/figuras/integracao-1.jpg)](defesa/fig/prioridades1.pdf)
 
 **A** · H = 8 m e d = 0,00 m &nbsp; · &nbsp; **B** · H = 7 m e d = 1,71 m
 
-No mapa, a linha cruza a copa da árvore A e passa a 1,71 m da copa da árvore B.
+A revisão visual sinalizou 7 dos 15 segmentos, 3 junto a vias e 4 em sombras. Todos continuam no mapa.
 
 ### Lomba Grande, Novo Hamburgo · Recorte 2345
 
-[![Lomba Grande, Novo Hamburgo · Recorte 2345. A árvore B é 1 m mais alta que a árvore A. Só a copa de A cruza a linha no mapa.](docs/figuras/integracao-2.jpg)](defesa/fig/prioridades2.pdf)
+[![Lomba Grande, Novo Hamburgo · Recorte 2345. 3 segmentos em interseção e 2 na faixa lateral.](docs/figuras/integracao-2.jpg)](defesa/fig/prioridades2.pdf)
 
 **A** · H = 10 m e d = 0,00 m &nbsp; · &nbsp; **B** · H = 11 m e d = 0,47 m
 
-A árvore B é 1 m mais alta que a árvore A. Só a copa de A cruza a linha no mapa.
+Uma sombra dificulta distinguir a copa em 1 dos 5 segmentos prioritários.
 
 ### Cristo Rei, São Leopoldo · Recorte 4252
 
-[![Cristo Rei, São Leopoldo · Recorte 4252. A árvore B fica a 1,60 m da linha e entra na triagem pelo critério de proximidade lateral.](docs/figuras/integracao-3.jpg)](defesa/fig/prioridades3.pdf)
+[![Cristo Rei, São Leopoldo · Recorte 4252. 10 segmentos em interseção e 5 na faixa lateral.](docs/figuras/integracao-3.jpg)](defesa/fig/prioridades3.pdf)
 
 **A** · H = 12 m e d = 0,00 m &nbsp; · &nbsp; **B** · H = 10 m e d = 1,60 m
 
-A árvore B fica a 1,60 m da linha e entra na triagem pelo critério de proximidade lateral.
+A revisão visual sinalizou 10 dos 15 segmentos, 6 junto a vias, 3 em sombras e 1 em uma borda incerta. Todos continuam no mapa.
 
 ## Da imagem à classificação
 
@@ -124,7 +134,7 @@ O artigo inclui uma [análise de sensibilidade por recorte](analise/incerteza.py
 
 ## Auditoria visual de cinco recortes
 
-A [auditoria ilustrada](docs/arquivos/auditoria.pdf) compara a imagem RGB aos contornos do Quickshift. A auditoria examina os recortes 107, 871, 2345, 4252 e 4705. Essa seleção é distinta dos exemplos A e B dos slides 29 a 32, mesmo quando o recorte é o mesmo. Os cinco recortes auditados reúnem 953 segmentos, dos quais 272 foram classificados como árvore. A inspeção visual sinalizou 137 contornos incertos. Entre os 56 casos que a regra de altura e distância selecionou, 33 exigem revisão por possível confusão com via (17), sombra (13) ou borda (3).
+A [auditoria ilustrada](docs/arquivos/auditoria.pdf) compara a imagem RGB aos contornos do Quickshift. A auditoria original examinou os recortes 107, 871, 2345, 4252 e 4705. Os slides 29 a 32 mostram o recorte 99 na Área 1 e destacam outros pares A e B nos três recortes em comum. Os cinco recortes auditados reúnem 953 segmentos, dos quais 272 foram classificados como árvore. A inspeção visual sinalizou 137 contornos incertos. Entre os 56 casos que a regra de altura e distância selecionou, 33 exigem revisão por possível confusão com via (17), sombra (13) ou borda (3).
 
 No recorte 107, os segmentos 68 e 59 sobre a rua receberam 1 m de altura e ficaram fora da seleção. O segmento 64 recebeu 10 m e entrou por interseção. A sinalização de dúvidas na auditoria preserva as 10.885 indicações automáticas. Não há rótulos independentes nos cinco recortes que permitam transformar os alertas em erros confirmados.
 

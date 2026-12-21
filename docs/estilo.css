@@ -60,25 +60,38 @@ h3 { font-size: clamp(1.7rem,2.4vw,2.15rem); letter-spacing: -.035em }
 .toolbar select { background: transparent; border: 1px solid #9aaa9e; padding: .4em .55em; border-radius: 4px; font-weight: 600 }
 .toolbar label, #recorte { font-size: .9em; color: var(--secundaria) }
 #recorte { margin-left: auto; font-variant-numeric: tabular-nums }
-.janela { --pos: 16%; position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 6px; color: white; background: var(--tinta); user-select: none }
-.janela img, .cursor, .tag, .escala, .norte, #corte { position: absolute }
-.janela img { inset: 0 }
+.janela {
+  --pos: 0%; position: relative; aspect-ratio: 1; color: white; background: var(--tinta);
+  border-radius: 6px; user-select: none; margin-bottom: 2.35rem;
+}
+.janela img, .cursor, #corte { position: absolute; inset: 0 }
+.janela img { border-radius: inherit }
 #satelite { clip-path: inset(0 calc(100% - var(--pos)) 0 0) }
-.cursor { left: var(--pos); top: 0; bottom: 0; display: grid; place-items: center; width: 2px; transform: translateX(-50%); background: white; box-shadow: 0 0 3px #0007 }
-.cursor span { transform: translateX(clamp(-19px, var(--offset, 0px), 19px)); position: absolute; width: 40px; height: 40px; border-radius: 100%; background: white; color: var(--tinta); display: grid; place-items: center; font: bold 26px/1 Arial, sans-serif; box-shadow: 0 2px 6px #0004 }
-.tag, .norte, .escala { background: #0c2223d9; border-radius: 3px; font-size: .78rem; font-weight: 600; line-height: 1; padding: .55em .72em }
-.tag { top: 14px }
-.janela:is([data-regiao="1"],[data-regiao="2"]) .tema { right: 20% }
-.janela[data-regiao="3"] .tema { top: 13% }
-.janela[data-regiao="1"] .tema { top: 16% }
-.foto { left: 14px }
-.tema, .norte { right: 14px }
-.escala, .norte { bottom: 14px; z-index: 1; pointer-events: none }
-.escala { left: 14px; width: 25%; text-align: center; border-bottom: 3px solid white }
-#corte { opacity: 0; margin: 0; inset: 0; width: 100%; height: 100%; cursor: ew-resize; touch-action: pan-y }
+.cursor { pointer-events: none }
+.janela[data-dividida] .cursor::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px;
+  transform: translateX(-50%); background: white; box-shadow: 0 0 3px #0007;
+}
+.cursor::after {
+  content: ""; position: absolute; left: 0; right: 0; top: calc(100% + 1.05rem); height: 4px;
+  background: linear-gradient(to right, var(--folha) var(--pos), #b7c9bf var(--pos)); border-radius: 3px;
+}
+.cursor span {
+  position: absolute; left: clamp(0px, calc(var(--pos) - 1rem), calc(100% - 2rem));
+  top: calc(100% + .15rem); width: 2rem; height: 2rem; border-radius: 50%; z-index: 1;
+  background: var(--tinta); color: white; display: grid; place-items: center; font: bold 1.4rem/1 Arial, sans-serif;
+}
+#corte { opacity: 0; margin: 0; width: 100%; height: calc(100% + 2.35rem); cursor: ew-resize; touch-action: pan-y }
 .janela:focus-within { outline: 3px solid #2073db; outline-offset: 3px }
+.janela:has(#corte:disabled) { margin-bottom: .4rem }
+.janela:has(#corte:disabled) .cursor, .janela:has(#corte:disabled) + figcaption #ajuda { display: none }
 figcaption { color: var(--secundaria); font-size: .9rem; line-height: 1.5 }
-#ajuda { font-size: .82rem; margin: .65em 0 .35em }
+.referencia { margin-bottom: .7em; display: flex; align-items: center; justify-content: space-between; gap: .4em; font-size: .82rem }
+.escala { width: 25%; border-bottom: 3px solid var(--tinta); text-align: center; flex: none }
+.norte { font-weight: bold; white-space: nowrap }
+#ajuda { text-align: center; font-size: .93em; line-height: 1.24 }
+.totais-recorte { display: flex; flex-wrap: wrap; gap: 0 .6em; color: var(--tinta); margin-top: .65em }
+@media print { .janela { margin-bottom: .3rem } }
 #caso { color: var(--tinta); margin-top: .6em }
 .medidas, .mapas-fixos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6em }
 .medidas { margin: .55em 0; padding-block: .65em; border-block: 1px solid var(--linha); font-size: .88em; line-height: 1.4 }

@@ -361,17 +361,17 @@ As equações alométricas não superaram o controle constante, cujo MAE frente 
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=.975\linewidth]{prioridades0.pdf}\par\medskip
-\includegraphics[width=.975\linewidth]{prioridades1.pdf}
-\caption{Exemplos de Caxias do Sul. Na Área 1 (recorte 99, acima), o segmento A tem altura estimada de 7\,m e intercepta o traçado. B tem 18\,m e fica a 2,22\,m da linha. Em Sagrada Família (recorte 871, abaixo), A tem 8\,m e cruza a linha. B tem 7\,m e fica a 1,71\,m dela.}
+\includegraphics[width=.95\linewidth]{prioridades0.pdf}\par\smallskip
+\includegraphics[width=.95\linewidth]{prioridades1.pdf}
+\caption{Caxias do Sul. Na Área 1 (recorte 99, acima), há 14 indicações (12 interseções e duas laterais). A (7\,m) intercepta a linha e B (18\,m) fica a 2,22\,m dela. Em Sagrada Família (871, abaixo), há 15 indicações (dez interseções e cinco laterais). A linha cruza A (8\,m) e passa a 1,71\,m de B (7\,m).}
 \label{fig:rede}
 \end{figure*}
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=.975\linewidth]{prioridades2.pdf}\par\medskip
-\includegraphics[width=.975\linewidth]{prioridades3.pdf}
-\caption{Em Lomba Grande (recorte 2.345, acima), a linha cruza o segmento A (10\,m) e passa a 0,47\,m de B (11\,m). Em Cristo Rei (recorte 4.252, abaixo), A (12\,m) intercepta a linha e B (10\,m) fica a 1,60\,m dela. As alturas são estimativas do máximo local do CHMv2.}
+\includegraphics[width=.95\linewidth]{prioridades2.pdf}\par\smallskip
+\includegraphics[width=.95\linewidth]{prioridades3.pdf}
+\caption{No recorte 2.345 de Lomba Grande (acima), há cinco indicações (três interseções e duas laterais). A linha cruza A (10\,m) e passa a 0,47\,m de B (11\,m). Em Cristo Rei (4.252, abaixo), há 15 indicações (dez interseções e cinco laterais). A (12\,m) intercepta a linha e B (10\,m) fica a 1,60\,m dela.}
 \label{fig:rede-externa}
 \end{figure*}
 
@@ -381,7 +381,7 @@ Dos 650.669 segmentos classificados como árvore, 150.401 apresentaram altura nu
 
 Entre os segmentos acima de 6\,m, 6.886 tocaram ou cruzaram o traçado aéreo e 3.999 ficaram ao lado, dentro da faixa de 3\,m. O total de 10.885 equivale a 2,92\% dos segmentos de maior porte. A faixa lateral responde por 36,7\% dos 10.885 selecionados.
 
-As Figs.~\ref{fig:rede} e~\ref{fig:rede-externa} destacam dois segmentos por região, ambos com altura estimada acima de 6\,m. A intercepta o traçado em planta e B fica na faixa lateral de 3\,m, sem tocar a linha. Os mapas mostram uma seleção de casos, sem enumerar todas as indicações da triagem.
+As Figs.~\ref{fig:rede} e~\ref{fig:rede-externa} mostram todas as 49 indicações automáticas dos quatro recortes. Em vermelho aparecem as 35 interseções e, em laranja, as 14 indicações laterais. Em cada mapa, A destaca uma interseção e B, uma indicação lateral. Os mapas e as contagens incluem os possíveis artefatos de classificação em ruas, sombras ou bordas.
 
 \begin{table}[!t]
 \quadrodados
@@ -414,7 +414,7 @@ A Tabela~\ref{tab:prioridades} distingue o volume de indicações da proporção
 
 \subsection{Onde a faixa lateral acrescenta locais?}
 
-Os 3.999 segmentos laterais representam um acréscimo de 58,07\% sobre as 6.886 interseções. Contudo, 3.604 deles (90,12\%) estão em recortes que já continham pelo menos uma interseção. No recorte 99 da Área 1 (Fig.~\ref{fig:rede}), por exemplo, a triagem identificou 12 interseções e duas indicações laterais. A faixa lateral ampliou a lista de segmentos a examinar no mesmo local.
+Os 3.999 segmentos laterais representam um acréscimo de 58,07\% sobre as 6.886 interseções. Contudo, 3.604 deles (90,12\%) estão em recortes que já continham pelo menos uma interseção. No recorte 99 da Área 1 (Fig.~\ref{fig:rede}), por exemplo, a faixa lateral ampliou de 12 para 14 o número de segmentos a examinar no mesmo local.
 
 Os outros 395 segmentos acrescentam 255 recortes aos 1.513 da regra inicial (Tabela~\ref{tab:recortes}). O aumento é de 16,85\%. Dos novos recortes, 172 têm apenas uma indicação. No outro extremo, o recorte 1.309 de Sagrada Família e o 5.493 de Cristo Rei têm sete indicações laterais cada, sem interseção. A Fig.~\ref{fig:novos} mostra onde a regra altera a cobertura espacial da triagem.
 
@@ -453,7 +453,9 @@ Em Pequim, Qian \emph{et al.}~\cite{qian} obtiveram acurácia global de 84,0\% e
 
 A leitura RGB e a classificação usam informações da mesma cena e podem compartilhar erros. A amostra de árvores e gramíneas não mede a frequência de telhados e pavimentos que passam pelo filtro. Uma nova avaliação deve incluir superfícies construídas e segmentos rejeitados, com intérpretes independentes sem acesso às previsões.
 
-A auditoria diagnóstica abrangeu cinco recortes (107, 871, 2.345, 4.252 e 4.705), três dos quais também ilustram a triagem nas Figs.~\ref{fig:rede} e~\ref{fig:rede-externa}. Ao comparar os contornos com a imagem RGB, não pudemos confirmar visualmente a presença de copa em 137 dos 272 segmentos previstos como árvore. Dos 56 que atenderam à regra de vistoria, 33 exigem revisão por possível confusão com vias (17), sombras (13) ou bordas (3). No recorte 107, dois segmentos sobre a rua (59 e 68) receberam 1\,m e ficaram fora da seleção. O segmento 64, também sobre a via, recebeu 10\,m e entrou por interseção. Mantivemos as previsões nas contagens. A revisão desses cinco recortes não permite estimar a taxa de erro regional.
+Em uma auditoria diagnóstica separada, examinamos cinco recortes (107, 871, 2.345, 4.252 e 4.705). Três deles também aparecem nas Figs.~\ref{fig:rede} e~\ref{fig:rede-externa}. A leitura RGB deixou dúvidas sobre a presença de copa em 137 dos 272 segmentos classificados como árvore. Dos 56 que atenderam à regra de vistoria, 33 exigem revisão por possível confusão com vias (17), sombras (13) ou bordas (3).
+
+No recorte 871 (Fig.~\ref{fig:rede}), sete das 15 indicações exigem revisão por possível confusão com sombras (quatro casos) ou vias (três). No recorte 107, dois segmentos sobre a rua (59 e 68) receberam 1\,m e ficaram fora da seleção. O segmento 64, também sobre a via, recebeu 10\,m e entrou por interseção. A revisão desses cinco recortes não permite estimar a taxa de erro regional.
 
 \subsection{O que uma indicação permite decidir?}
 
@@ -469,10 +471,10 @@ O Extra Trees com NDVI atingiu F1-macro externo de 0,8896, com variação expres
 
 A faixa lateral acrescentou 3.999 segmentos, dos quais 395 ampliaram a seleção em 255 recortes. Para medir inclusões e omissões, a vistoria deve abranger locais selecionados e excluídos, sobretudo perto dos limites de 6 e 3\,m.
 
-\balance
-
 \section*{Dados e código}
 As tabelas e os programas de reprodução estão em \url{https://github.com/BrenoBragaGalvao/mestrado-arvores-urbanas}. Refazer a segmentação e as distâncias exige as imagens e geometrias do acervo.
+
+\balance
 
 \section*{Agradecimentos e declaração de uso de IA}
 O ChatGPT (OpenAI) apoiou a pesquisa bibliográfica e gerou versões de texto para os resumos e as Seções I a VI. Auxiliou a revisão e a tradução, montou tabelas e gerou código Python para as análises, mapas e gráficos (Figs.~\ref{fig:amostra} e~\ref{fig:variacao} a~\ref{fig:novos}). Apoiou a inspeção dos mapas e a leitura inicial de 611 segmentos, incluindo os 443 externos. O primeiro autor definiu os rótulos. Esta revisão usou o Codex (GPT-6). O acervo não identifica as versões anteriores. A IA preditiva abrange os classificadores da Seção III e o produto CHMv2. A autoria e a validação final cabem aos pesquisadores, conforme as diretrizes das Portarias CNPq nº 2.664/2026 e nº 3.004/2026.

@@ -6,8 +6,8 @@
 <title>Árvores urbanas e rede elétrica | Breno Braga Galvão · UnB</title>
 <meta name="description" content="Mapas e resultados da pesquisa de mestrado de Breno Braga Galvão na UnB. Identificação de árvores urbanas, estimativa de altura e proximidade com a rede elétrica em quatro regiões do Rio Grande do Sul.">
 <meta name="theme-color" content="#113f36">
-<link rel="stylesheet" href="estilo.css">
-<script defer src="mapas.js"></script>
+<link rel="stylesheet" href="estilo.css?v=49">
+<script defer src="mapas.js?v=49"></script>
 </head>
 <body id="inicio">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -51,24 +51,28 @@
         <span id="recorte">Recorte 4252</span>
       </div>
       <div class="janela" id="janela" data-regiao="3">
-        <img src="figuras/mapa-3.jpg" id="mapa" width="1024" height="1024" alt="Cristo Rei, recorte 4252. A cruza a linha em planta. B fica a 1,60 m da linha.">
-        <img src="figuras/satelite-3.jpg" id="satelite" width="1024" height="1024" alt="">
-        <span aria-hidden="true" class="tag foto" hidden>Jilin-1</span><span aria-hidden="true" class="tag tema">Triagem</span>
-        <span class="escala">32&nbsp;m</span><span class="norte">N ↑</span>
+        <img src="figuras/mapa-3.jpg?v=49" id="mapa" width="1024" height="1024" alt="Cristo Rei, recorte 4252. A triagem indicou 15 segmentos prioritários, 10 em interseção e 5 na faixa lateral.">
+        <img src="figuras/satelite-3.jpg?v=49" id="satelite" width="1024" height="1024" alt="">
         <span aria-hidden="true" class="cursor"><span>↔</span></span>
-        <input id="corte" type="range" min="0" max="100" value="16" disabled aria-label="Porcentagem da imagem sem o mapa de triagem" aria-describedby="ajuda">
+        <input id="corte" type="range" min="0" max="100" value="0" disabled aria-label="Porcentagem da imagem de satélite sem a triagem" aria-describedby="ajuda">
       </div>
       <figcaption>
-        <p id="ajuda">Deslize para comparar a imagem de satélite com os exemplos para vistoria.</p>
+        <div class="referencia">
+          <span class="escala">32&nbsp;m</span>
+          <span id="ajuda">Deslize para comparar com o satélite.</span>
+          <span class="norte">N ↑</span>
+        </div>
         <div aria-live="polite" aria-atomic="true">
+          <p class="totais-recorte"><strong id="quantidade">15 segmentos prioritários</strong> <span id="distribuicao">10 em interseção e 5 na faixa lateral.</span></p>
           <div class="medidas">
             <div><b class="ponto inter">A</b><strong>Interseção em planta</strong><span id="medida-a">H = 12&nbsp;m &nbsp; d = 0,00&nbsp;m</span></div>
             <div><b class="ponto lado">B</b><strong>Proximidade lateral</strong><span id="medida-b">H = 10&nbsp;m &nbsp; d = 1,60&nbsp;m</span></div>
           </div>
-          <p id="caso"><strong>Cristo Rei, São Leopoldo.</strong> A árvore B fica a 1,60 m da linha e entra na triagem pelo critério de proximidade lateral.</p>
+          <p id="caso"><strong>Cristo Rei, São Leopoldo.</strong> A revisão visual sinalizou 10 dos 15 segmentos, 6 junto a vias, 3 em sombras e 1 em uma borda incerta. Todos continuam no mapa.</p>
         </div>
         <details><summary>Legenda e mapas das quatro regiões</summary>
-          <p><strong>H</strong> indica a altura estimada e <strong>d</strong>, a distância horizontal até a linha aérea. Os exemplos mostram uma seleção de segmentos com altura estimada acima de 6&nbsp;m.</p>
+          <p>A triagem automática mostra todos os segmentos com <strong>altura estimada (H) acima de 6&nbsp;m</strong> e <strong>distância horizontal (d) de até 3&nbsp;m</strong> da rede. A e B destacam dois deles.</p>
+          <p>Os contornos sobre vias, sombras ou bordas continuam no mapa. Os <a href="#auditoria">alertas visuais</a> indicam onde conferir a presença de copa em campo.</p>
           <ul class="legenda">
             <li><i class="inter"></i><span><strong>Interseção em planta.</strong> A linha toca ou cruza o segmento.</span></li>
             <li><i class="lado"></i><span><strong>Proximidade lateral.</strong> Até 3&nbsp;m da linha, sem tocá-la.</span></li>
@@ -76,12 +80,12 @@
           </ul>
           <p>Jilin-1, CHMv2 e BDGD (RGE, 2025). SIRGAS 2000 / UTM 22S.</p>
           <ul class="mapas-fixos" aria-label="Abrir figura completa de cada região">
-            <li><a href="figuras/integracao-0.jpg">Área 1 · 99</a></li>
-            <li><a href="figuras/integracao-1.jpg">Sagrada Família · 871</a></li>
-            <li><a href="figuras/integracao-2.jpg">Lomba Grande · 2345</a></li>
-            <li><a href="figuras/integracao-3.jpg">Cristo Rei · 4252</a></li>
+            <li><a href="figuras/integracao-0.jpg?v=49">Área 1 · 99</a></li>
+            <li><a href="figuras/integracao-1.jpg?v=49">Sagrada Família · 871</a></li>
+            <li><a href="figuras/integracao-2.jpg?v=49">Lomba Grande · 2345</a></li>
+            <li><a href="figuras/integracao-3.jpg?v=49">Cristo Rei · 4252</a></li>
           </ul>
-          <p><a href="https://github.com/BrenoBragaGalvao/mestrado-arvores-urbanas/blob/main/dados/exemplos_integracao.csv">Consultar os dados dos exemplos</a></p>
+          <p><a href="https://github.com/BrenoBragaGalvao/mestrado-arvores-urbanas/blob/main/dados/prioridades_integracao.csv">Os 49 segmentos dos mapas</a> · <a href="https://github.com/BrenoBragaGalvao/mestrado-arvores-urbanas/blob/main/dados/exemplos_integracao.csv">Destaques A e B</a></p>
         </details>
       </figcaption>
       <noscript><a href="arquivos/atlas.pdf">Ver todos os mapas no atlas</a></noscript>
@@ -143,7 +147,7 @@
       <div>
         <h3>O que aconteceu no recorte 107?</h3>
         <p>Dois segmentos sobre a rua, 68 e 59, receberam altura estimada de 1&nbsp;m e ficaram fora da seleção. Em outro trecho da mesma via, o segmento 64 recebeu 10&nbsp;m e entrou na lista porque cruza a linha.</p>
-        <p>A auditoria examina os recortes 107, 871, 2345, 4252 e 4705. Os exemplos A e B do comparador usam outra seleção de segmentos. Na Área 1, o comparador mostra o recorte 99.</p>
+        <p>A auditoria original examinou os recortes 107, 871, 2345, 4252 e 4705. O comparador usa o 99 na Área 1. As letras A e B destacam outros segmentos nos três recortes em comum.</p>
       </div>
       <div>
         <h3>O que isso muda para a vistoria?</h3>
