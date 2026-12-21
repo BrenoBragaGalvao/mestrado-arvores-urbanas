@@ -164,7 +164,7 @@ O programa `verificar.py` aceita também a matriz em NPZ, com os vetores `tile`,
 
 A [declaração do projeto](https://brenobragagalvao.github.io/mestrado-arvores-urbanas/#uso-de-ia) detalha os usos de IA com base nas Portarias CNPq nº 2.664/2026 e nº 3.004/2026.
 
-Usei o ChatGPT (OpenAI) na leitura inicial das imagens RGB, na revisão dos mapas, na programação em Python e na redação deste dicionário. Nesta revisão, usei o Codex (GPT-6).
+O ChatGPT (OpenAI) auxiliou na redação e na revisão deste dicionário, na leitura inicial das imagens RGB, na revisão dos mapas e na programação em Python. Nesta revisão, usei o Codex (GPT-6).
 
 Nenhuma ferramenta de IA é autora ou coautora.
 
