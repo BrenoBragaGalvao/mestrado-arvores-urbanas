@@ -309,7 +309,7 @@ Apliquei o filtro e o classificador, sem alterar seus parâmetros, aos 5.023 rec
 
 O Quickshift operou separadamente na composição RGB de cada recorte, com largura de núcleo 3, distância máxima 5, razão 0,04 e semente 42. Cada segmento recebeu um número local que pode se repetir em outras janelas. Por isso, o par formado pelo identificador do recorte e pelo número do segmento serve de chave para relacionar os atributos, os rótulos e os resultados das etapas seguintes.
 
-Na Área 1, parte das referências veio das minhas marcações originais. Para as demais referências dessa região e para todas as regiões externas, usei o ChatGPT \mbox{(OpenAI)} na interpretação preliminar das imagens RGB de candidatos já selecionados. Em todos os casos, a decisão final entre árvore e gramínea foi minha. O campo \texttt{origem} de \texttt{referencias.csv} distingue as marcações originais (\texttt{pesquisador}) das leituras assistidas (\texttt{IA\_RGB}). A base não registra a versão do modelo em cada leitura.
+Na Área 1, parte das referências veio das minhas marcações originais. Nas demais referências dessa região e em todas as externas, contei com o auxílio do ChatGPT \mbox{(OpenAI)} para a leitura inicial das imagens RGB dos candidatos já selecionados. Em todos os casos, a decisão final entre árvore e gramínea foi minha. O campo \texttt{origem} de \texttt{referencias.csv} distingue as marcações originais (\texttt{pesquisador}) das leituras assistidas (\texttt{IA\_RGB}). A base não registra a versão do modelo em cada leitura.
 
 \begin{quadro}{origem}{Segmentos de referência antes e depois do filtro espectral, por partição. As exclusões estão discriminadas pela classe de referência.}{lrrrr}
 Partição & Antes & Árvores excluídas & Gramíneas excluídas & Depois\\\midrule
@@ -644,7 +644,7 @@ A amostra da auditoria difere da seleção dos mapas. Ambas incluem os recortes 
 
 Dos 953 segmentos dos cinco recortes, 272 passaram pelo filtro espectral e receberam do Extra Trees a classificação de árvore. A conferência comparou seus contornos com a imagem RGB original. Cada segmento contou uma vez, mesmo quando dividido em partes. Os exemplos desta subseção seguem a numeração dos segmentos dentro de cada recorte, o que permite localizar cada caso na tabela de dados.
 
-A leitura visual com apoio do ChatGPT registrou as dúvidas sobre a identificação das copas sem alterar as previsões do modelo. Nenhum dos cinco recortes dispõe de rótulos de referência.
+Com o auxílio do ChatGPT, registrei as dúvidas sobre a presença de copas nas imagens. Mantive as previsões do modelo. Nenhum dos cinco recortes dispõe de rótulos de referência.
 
 \begin{quadro}{auditvisual}{Auditoria visual das previsões em cinco recortes. As duas últimas colunas abrangem apenas os segmentos selecionados pela regra de porte e proximidade.}{lrrrr}
 Recorte & Previstos como árvore & Com dúvida & Selecionados & Com dúvida\\\midrule
@@ -770,10 +770,8 @@ A faixa lateral mudou sobretudo o que examinar nos locais já selecionados. Nele
 
 \begingroup
 \rightskip=0pt plus 3em\parfillskip=0pt plus .62\linewidth
-\noindent O ChatGPT (OpenAI) auxiliou na redação e na revisão dos textos, na pesquisa bibliográfica, na programação em Python, na análise visual e na produção de figuras. Nesta revisão, usei o Codex (GPT-6).\par
+\noindent O ChatGPT (OpenAI) auxiliou na elaboração e na revisão do código em Python. Também contei com seu apoio na pesquisa bibliográfica, na redação e na revisão dos textos, na análise visual e na preparação das figuras. O Codex (GPT-6) auxiliou na revisão deste material.\par
 \endgroup
-
-\medskip\noindent Classifiquei a vegetação com o Extra Trees e estimei a altura com o CHMv2.
 
 \bigskip
 \noindent Nenhuma ferramenta de IA é autora ou coautora.\par

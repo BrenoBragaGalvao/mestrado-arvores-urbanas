@@ -168,7 +168,7 @@ Os projetos compartilham as figuras da [defesa](defesa/). Para gerar o PDF, exec
 
 Consulte a [declaração no site](https://brenobragagalvao.github.io/mestrado-arvores-urbanas/#uso-de-ia) e as diretrizes de referência da [Portaria CNPq nº 2.664/2026](https://www.in.gov.br/web/dou/-/portaria-cnpq-n-2.664-de-6-de-marco-de-2026-691779232) e da [Portaria CNPq nº 3.004/2026](https://www.in.gov.br/web/dou/-/portaria-cnpq-n-3.004-de-16-de-novembro-de-2026-745254401).
 
-O ChatGPT (OpenAI) auxiliou na redação e na revisão dos textos, na pesquisa bibliográfica, na programação em Python, na análise visual e na produção de figuras. Nesta revisão, usei o Codex (GPT-6). Classifiquei a vegetação com o Extra Trees e estimei a altura com o CHMv2.
+O ChatGPT (OpenAI) auxiliou na elaboração e na revisão do código em Python. Também contei com seu apoio na pesquisa bibliográfica, na redação e na revisão dos textos, na análise visual e na preparação das figuras. O Codex (GPT-6) auxiliou na revisão deste material.
 
 Nenhuma ferramenta de IA é autora ou coautora.<br>
 A responsabilidade pela originalidade, precisão e integridade do trabalho é minha.
