@@ -75,9 +75,14 @@ Em um ambiente virtual com Python 3.12, execute na raiz do repositório
 ```sh
 python -m pip install -r analise/requirements.txt
 python analise/verificar.py
+python analise/incerteza.py
+python analise/recortes_vistoria.py
+python analise/figuras_artigo.py
 ```
 
 O [programa](analise/verificar.py) recalcula os seis cortes de NDVI, ajusta as 16 configurações, verifica 96 avaliações e confere medições, matrizes e totais por região. Os [oito CSV](dados/) permitem essa verificação sem baixar imagens de satélite. A reclassificação integral requer a matriz de atributos do acervo, descrita no [dicionário](dados/README.md#verificação). As imagens integrais e os dados brutos permanecem no acervo da pesquisa.
+
+O artigo inclui uma [análise de sensibilidade por recorte](analise/incerteza.py) com 10.000 reamostragens pareadas e uma [comparação espacial](analise/recortes_vistoria.py) entre a interseção e a faixa lateral. A faixa acrescenta 255 recortes aos 1.513 com interseção. O [último comando](analise/figuras_artigo.py) recria os mapas de amostragem e vistoria e os gráficos de desempenho e altura.
 
 ## Arquivos editáveis
 
