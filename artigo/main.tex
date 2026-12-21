@@ -194,7 +194,7 @@ Total & 1.179.357 & 866.513 & 650.669 & 215.844\\
 
 \subsection{Validação e transferência geográfica}
 
-O Extra Trees obteve a maior média de F1-macro na validação (0,8764). Com NDVI, os F1 de árvore e gramínea foram 0,95385 e 0,85714. A média entre as duas classes chegou a 0,9055. A Tabela~\ref{tab:modelos} mostra que o acréscimo de NDVI teve efeitos distintos por família. No Extra Trees, a diferença entre as duas variantes foi de 0,0582 na validação. Para a regressão logística, a medida caiu de 0,8345 para 0,7417.
+O Extra Trees obteve a maior média de F1-macro na validação (0,8764). Com NDVI, o F1-macro chegou a 0,9055. A Tabela~\ref{tab:modelos} mostra que o acréscimo de NDVI teve efeitos distintos por família. No Extra Trees, a diferença entre as duas variantes foi de 0,0582 na validação. Para a regressão logística, a medida caiu de 0,8345 para 0,7417.
 
 \begin{table}[!t]
 \quadrodados
@@ -222,20 +222,20 @@ A Tabela~\ref{tab:externo} detalha a transferência das oito variantes com NDVI.
 
 \begin{table*}[!t]
 \quadrodados
-\caption{Teste externo com NDVI nas 443 referências das três regiões}
+\caption{Teste externo nas 443 referências das três regiões. A precisão e a revocação referem-se às árvores}
 \label{tab:externo}
-\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\begin{tabular*}{.86\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
 \toprule
-Classificador & Acurácia & Precisão (árvores) & Revocação (árvores) & F1 (árvores) & F1 (gramíneas) & F1-macro\\
+Classificador & Acurácia & Precisão & Revocação & F1-macro com NDVI\\
 \midrule
-Extra Trees & 0,9300 & 0,9577 & 0,9551 & 0,9564 & 0,8229 & \textbf{0,8896}\\
-HistGradientBoosting & 0,9052 & 0,9313 & 0,9522 & 0,9417 & 0,7470 & 0,8443\\
-Bayes gaussiano & 0,9029 & 0,9433 & 0,9354 & 0,9394 & 0,7571 & 0,8482\\
-SVM RBF & 0,9300 & 0,9526 & 0,9607 & 0,9566 & 0,8187 & 0,8877\\
-KNN & 0,9007 & 0,9785 & 0,8961 & 0,9355 & 0,7843 & 0,8599\\
-Random Forest & 0,8916 & 0,9096 & 0,9607 & 0,9344 & 0,6883 & 0,8114\\
-Regressão logística & 0,9029 & 0,9786 & 0,8989 & 0,9370 & 0,7882 & 0,8626\\
-Maioria & 0,8036 & 0,8036 & 1,0000 & 0,8911 & 0,0000 & 0,4456\\
+\textbf{Extra Trees} & \textbf{0,9300} & \textbf{0,9577} & \textbf{0,9551} & \textbf{0,8896}\\
+HistGradientBoosting & 0,9052 & 0,9313 & 0,9522 & 0,8443\\
+Bayes gaussiano & 0,9029 & 0,9433 & 0,9354 & 0,8482\\
+SVM RBF & 0,9300 & 0,9526 & 0,9607 & 0,8877\\
+KNN & 0,9007 & 0,9785 & 0,8961 & 0,8599\\
+Random Forest & 0,8916 & 0,9096 & 0,9607 & 0,8114\\
+Regressão logística & 0,9029 & 0,9786 & 0,8989 & 0,8626\\
+Dummy (maioria) & 0,8036 & 0,8036 & 1,0000 & 0,4456\\
 \bottomrule
 \end{tabular*}
 \end{table*}
@@ -247,32 +247,31 @@ Maioria & 0,8036 & 0,8036 & 1,0000 & 0,8911 & 0,0000 & 0,4456\\
 \label{fig:rede}
 \end{figure*}
 
-O modelo escolhido acertou 161 dos 188 exemplos do teste interno e 412 dos 443 exemplos externos. No conjunto externo, a acurácia foi de 93,00\%. Para árvore, a precisão foi de 0,9577, a revocação de 0,9551 e o F1 de 0,9564. Para gramínea, o F1 foi de 0,8229. Com o mesmo número de acertos, a SVM atingiu F1-macro de 0,8877, próximo dos 0,8896 do Extra Trees. Essa diferença descritiva não estabelece superioridade estatística.
+O modelo escolhido acertou 161 dos 188 exemplos do teste interno e 412 dos 443 exemplos externos. No conjunto externo, a acurácia foi de 93,00\%. Para a classe árvore, a precisão foi de 0,9577 e a revocação, de 0,9551. Com o mesmo número de acertos, a SVM atingiu F1-macro de 0,8877, próximo dos 0,8896 do Extra Trees. Essa diferença descritiva não estabelece superioridade estatística.
 
 \begin{table}[!t]
 \quadrodados
 \caption{Matrizes de confusão do Extra Trees com NDVI}
 \label{tab:matriz}
-\setlength{\tabcolsep}{0pt}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
 \toprule
-Conjunto & GG & GA & AG & AA & $F1_A$ & $F1_G$ & F1-macro\\
+Conjunto & GG & GA & AG & AA & F1-macro\\
 \midrule
-Área 1, validação & 18 & 1 & 5 & 62 & 0,9538 & 0,8571 & 0,9055\\
-Área 1, teste interno & 44 & 13 & 14 & 117 & 0,8966 & 0,7652 & 0,8309\\
+Área 1, validação & 18 & 1 & 5 & 62 & 0,9055\\
+Área 1, teste interno & 44 & 13 & 14 & 117 & 0,8309\\
 \midrule
-Sagrada Família & 17 & 5 & 9 & 111 & 0,9407 & 0,7083 & 0,8245\\
-Lomba Grande & 50 & 6 & 1 & 113 & 0,9700 & 0,9346 & 0,9523\\
-Cristo Rei & 5 & 4 & 6 & 116 & 0,9587 & 0,5000 & 0,7293\\
+Sagrada Família & 17 & 5 & 9 & 111 & 0,8245\\
+Lomba Grande & 50 & 6 & 1 & 113 & 0,9523\\
+Cristo Rei & 5 & 4 & 6 & 116 & 0,7293\\
 \midrule
-Externo conjunto & 72 & 15 & 16 & 340 & 0,9564 & 0,8229 & 0,8896\\
+Externo conjunto & 72 & 15 & 16 & 340 & 0,8896\\
 \bottomrule
 \end{tabular*}
 \par\smallskip
 \raggedright Nas contagens, a primeira letra indica a referência e a segunda, a previsão. A indica árvore e G indica gramínea.
 \end{table}
 
-A Tabela~\ref{tab:matriz} explica a variação entre os destinos. Em Lomba Grande, o modelo acertou 50 das 56 gramíneas e 113 das 114 árvores. Em Cristo Rei, confundiu quatro das nove gramíneas com árvores. Apesar de acertar 121 dos 131 exemplos dessa região, o modelo obteve F1 de apenas 0,5000 para gramínea. A baixa representação dessa classe torna a estimativa regional sensível a poucas mudanças de rótulo ou previsão.
+A Tabela~\ref{tab:matriz} explica a variação entre os destinos. Em Lomba Grande, o modelo acertou 50 das 56 gramíneas e 113 das 114 árvores. Em Cristo Rei, confundiu quatro das nove gramíneas com árvores. Embora tenha acertado 121 dos 131 exemplos dessa região, o modelo obteve F1-macro de 0,7293. A baixa representação dessa classe torna a estimativa regional sensível a poucas mudanças de rótulo ou previsão.
 
 \subsection{Conferência da altura e contraste alométrico}
 

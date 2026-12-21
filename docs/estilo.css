@@ -138,20 +138,8 @@ article { margin-top: clamp(3rem,5.4vw,5rem) }
 .scores i { --barra: var(--folha); background: linear-gradient(to right,var(--barra) var(--l),#deebe2 var(--l)) }
 .scores li:first-child i { --barra:#315884 }
 .scores li:last-child i { --barra:var(--tinta) }
-.f1 {
-  display: grid; grid-template-columns: repeat(3,1fr);
-  padding-block: .75em; border-block: 1px solid var(--linha);
-  font-size: .88rem; text-align: center; line-height: 1.35;
-}
-.f1 div + div { border-left: 1px solid var(--linha) }
-.f1 dd { font: clamp(1.45rem,2.6vw,2.2rem) var(--serif); color: var(--folha); margin-top: .12em }
-.f1 div:last-child dd { color: var(--tinta); font-weight: bold }
-#comparacao { margin-bottom: .7em }
-#comparacao span { display: none }
-#modelos th[scope="colgroup"] { text-align: center; background: #e9f0e7 }
-#modelos thead tr + tr th { text-align: right; padding-left: .6em }
-#modelos :is(th[scope="colgroup"] + th, thead tr + tr th:nth-child(4), td:nth-child(5)) { border-left: 1px solid var(--linha) }
-#modelos th[rowspan] { vertical-align: bottom }
+#modelos .nota { margin-bottom: .7em }
+#teste-externo span { display: none }
 .nota { color: var(--secundaria) }
 #altura { background: #e9f0e7 }
 .can { padding-left: 1.7em; border-left: 2px solid #a1bfae }
@@ -206,14 +194,11 @@ footer .wrap { gap: 1rem; flex-wrap: wrap }
   .toolbar select { font-size: .98rem }
   .toolbar label { display: none }
   footer { font-size: .79rem }
-  .f1 { font-size: .8rem }
 }
-@media screen and (max-width: 1000px) {
-  #comparacao span { display: inline }
-  #modelos th[scope="colgroup"] { white-space: normal; text-wrap: balance }
-  #modelos thead tr + tr th:is(:nth-child(4), :nth-child(5)) { white-space: normal }
-  #modelos th, #modelos td, #modelos thead tr + tr th { padding-inline: .36em }
-  #modelos :is(th[rowspan], th[scope="row"]) {
+@media screen and (max-width: 650px) {
+  #teste-externo span { display: inline }
+  #modelos th, #modelos td { padding-inline: .36em }
+  #modelos th:first-child {
     position: sticky; left: 0; min-width: min(33vw, 11.7rem); max-width: min(33vw, 11.7rem); background: var(--papel);
     white-space: normal; overflow-wrap: anywhere; box-shadow: 1px 0 var(--linha);
   }

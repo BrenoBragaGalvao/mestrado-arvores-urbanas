@@ -132,12 +132,19 @@ def avaliar(r, params):
     colunas = ["n", "tn", "fp", "fn", "tp"]
     np.testing.assert_array_equal(et.loc[["1", "2", "3"], colunas].sum(), et.loc["X", colunas])
     np.testing.assert_array_equal(et.loc["X", colunas], [443, 72, 15, 16, 340])
-    rotulos = {"f1": "F1 (árvores)", "f0": "F1 (gramíneas)", "macro": "F1-macro"}
+    rotulos = {"acc": "Acurácia", "pr": "Precisão", "rc": "Revocação", "macro": "F1-macro com NDVI"}
+
+    def quatro_casas(valor):
+        return f"{valor:.4f}".replace(".", ",")
+
     print("16 configurações × 6 conjuntos. Extra Trees com NDVI")
-    print(et[["n", *rotulos]].rename(columns=rotulos).to_string(float_format="{:.4f}".format))
+    print(et[["n", "macro"]].rename(columns=rotulos).to_string(float_format=quatro_casas))
     print("Teste externo conjunto com NDVI nos 443 segmentos")
-    externo = controle.xs((1, "X"), level=("j", "grupo"))
-    print(externo[list(rotulos)].rename(columns=rotulos).to_string(float_format="{:.4f}".format))
+    nomes = params[params.ndvi == 1].set_index("k").modelo.to_dict()
+    nomes.update(NB="Bayes gaussiano", Dummy="Dummy (maioria)")
+    externo = controle.xs((1, "X"), level=("j", "grupo")).loc[val.sort_values(ascending=False).index]
+    tabela = externo[list(rotulos)].rename(index=nomes, columns=rotulos).rename_axis("Classificador")
+    print(tabela.to_string(float_format=quatro_casas))
     return escolhido
 
 

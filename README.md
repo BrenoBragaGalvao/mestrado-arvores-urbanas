@@ -40,17 +40,17 @@ Na Área 1, os conjuntos de treino, validação e teste interno ocupam 442, 78 e
 
 **Extra Trees com NDVI**
 
-| Conjunto | Recortes com referência | Segmentos rotulados | F1 (árvores) | F1 (gramíneas) | F1-macro |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Área 1 · treino | 167 | 365 | — | — | — |
-| Área 1 · validação | 37 | 86 | 0,9538 | 0,8571 | 0,9055 |
-| Área 1 · teste interno | 61 | 188 | 0,8966 | 0,7652 | 0,8309 |
-| Sagrada Família | 50 | 142 | 0,9407 | 0,7083 | 0,8245 |
-| Lomba Grande | 50 | 170 | 0,9700 | 0,9346 | 0,9523 |
-| Cristo Rei | 47 | 131 | 0,9587 | 0,5000 | 0,7293 |
-| **Teste externo conjunto** | **147** | **443** | **0,9564** | **0,8229** | **0,8896** |
+| Conjunto | Recortes com referência | Segmentos rotulados | F1-macro com NDVI |
+| --- | ---: | ---: | ---: |
+| Área 1 · treino | 167 | 365 | — |
+| Área 1 · validação | 37 | 86 | 0,9055 |
+| Área 1 · teste interno | 61 | 188 | 0,8309 |
+| Sagrada Família | 50 | 142 | 0,8245 |
+| Lomba Grande | 50 | 170 | 0,9523 |
+| Cristo Rei | 47 | 131 | 0,7293 |
+| **Teste externo conjunto** | **147** | **443** | **0,8896** |
 
-O modelo acertou **412 de 443** referências externas, com acurácia de 93,00%. Para o teste externo conjunto, somamos as matrizes de confusão das três regiões. Calculamos o F1 de cada classe e tiramos a média dos dois valores antes de arredondar. Em Cristo Rei, quatro das nove gramíneas foram classificadas como árvore.
+O modelo acertou **412 de 443** referências externas, com acurácia de 93,00%. Calculamos o F1-macro do teste externo a partir da soma das matrizes de confusão das três regiões. Árvores e gramíneas têm o mesmo peso na média. Em Cristo Rei, quatro das nove gramíneas foram classificadas como árvore.
 
 [Compare os oito classificadores no site](https://brenobragagalvao.github.io/mestrado-arvores-urbanas/#modelos) ou consulte os [resultados completos](dados/classificacao.csv).
 
