@@ -43,7 +43,7 @@ Na validação, `n` é o total de 86 referências, `selecionados` é a quantidad
 [classificacao.csv](classificacao.csv) registra 96 avaliações dos oito classificadores, com e sem NDVI (`j` igual a 1 ou 0), em seis grupos. O campo `grupo` distingue `V`, `E`, `X` e os três destinos individuais `1`, `2` e `3`. A linha `X` já agrega os destinos. Para o resultado conjunto, use essa linha diretamente.
 
 - `n` é o tamanho do conjunto. A matriz de confusão tem linhas de referência e colunas de previsão, na ordem gramínea e árvore. A primeira linha é `tn, fp` e a segunda é `fn, tp`.
-- `acc` é a acurácia. As colunas `pr`, `rc` e `f1` representam precisão, revocação e F1 de árvore. O F1 de gramínea é `f0`. A coluna `macro` contém a média dos dois F1.
+- `acc` é a acurácia. As colunas `pr` e `rc` representam a precisão e a revocação para árvores. As tabelas usam **F1 (árvores)** para `f1`, **F1 (gramíneas)** para `f0` e **F1-macro** para `macro`. Cada classe tem peso de 50% na média, calculada antes do arredondamento.
 - Os slides 20 a 23 usam a validação da Área 1 e o teste externo. O teste interno da Área 1 é um conjunto separado.
 
 ## Porte e rede elétrica

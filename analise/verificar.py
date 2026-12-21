@@ -132,8 +132,12 @@ def avaliar(r, params):
     colunas = ["n", "tn", "fp", "fn", "tp"]
     np.testing.assert_array_equal(et.loc[["1", "2", "3"], colunas].sum(), et.loc["X", colunas])
     np.testing.assert_array_equal(et.loc["X", colunas], [443, 72, 15, 16, 340])
-    print("16 configurações x 6 conjuntos. F1-macro de Extra Trees com NDVI:")
-    print(controle.loc[("ET", 1), ["n", "macro"]].round(4).to_string())
+    rotulos = {"f1": "F1 (árvores)", "f0": "F1 (gramíneas)", "macro": "F1-macro"}
+    print("16 configurações × 6 conjuntos. Extra Trees com NDVI")
+    print(et[["n", *rotulos]].rename(columns=rotulos).to_string(float_format="{:.4f}".format))
+    print("Teste externo conjunto com NDVI nos 443 segmentos")
+    externo = controle.xs((1, "X"), level=("j", "grupo"))
+    print(externo[list(rotulos)].rename(columns=rotulos).to_string(float_format="{:.4f}".format))
     return escolhido
 
 

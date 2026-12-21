@@ -190,9 +190,14 @@
         </div>
         <div id="teste">
           <h3>Teste sem novo treino</h3>
-          <p>Nas três regiões externas, o Extra Trees acertou <strong>412 dos 443 segmentos</strong> rotulados em 147 recortes (93,00%). O autor definiu os rótulos finais após a interpretação inicial das imagens RGB com apoio de IA. A avaliação mede a concordância com esses rótulos de imagem.</p>
+          <p>Nas três regiões externas, o Extra Trees com NDVI acertou <strong>412 dos 443 segmentos</strong> rotulados em 147 recortes (93,00%). O autor definiu os rótulos finais após a interpretação inicial das imagens RGB com apoio de IA. A avaliação mede a concordância com esses rótulos de imagem.</p>
+          <dl class="f1" aria-label="Extra Trees com NDVI nas três regiões externas">
+            <div><dt>F1 (árvores)</dt><dd>0,9564</dd></div>
+            <div><dt>F1 (gramíneas)</dt><dd>0,8229</dd></div>
+            <div><dt>F1-macro</dt><dd>0,8896</dd></div>
+          </dl>
           <figure>
-            <figcaption>F1-macro do Extra Trees com NDVI. O índice dá o mesmo peso ao F1 de árvore e ao de gramínea.</figcaption>
+            <figcaption>O F1-macro é a média dos dois F1, com o mesmo peso para cada classe. O cálculo usa os valores antes do arredondamento.</figcaption>
             <ul class="barras scores">
               <li><span>Área 1 · validação</span><i style="--l:90.55%"></i><b>0,9055</b></li>
               <li><span>Sagrada Família</span><i style="--l:82.45%"></i><b>0,8245</b></li>
@@ -207,19 +212,37 @@
       <details class="expandir" id="modelos">
         <summary>Comparar os oito classificadores</summary>
         <p>O Extra Trees liderou a validação pela média das variantes com e sem NDVI. A versão com NDVI, com 150 árvores de decisão, produziu os mapas.</p>
+        <p class="nota" id="comparacao">Validação na Área 1 e teste nos 443 segmentos das três regiões externas.<span> Deslize a tabela para ver as demais colunas.</span></p>
         <div class="rolagem" role="region" aria-label="Resultados dos oito modelos" tabindex="0">
-          <table>
-            <caption>F1-macro na validação da Área 1 e no teste externo conjunto. A última coluna mostra a acurácia externa.</caption>
-            <thead><tr><th scope="col">Classificador</th><th scope="col">Validação<br>sem NDVI</th><th scope="col">Validação<br>com NDVI</th><th scope="col">Média na<br>validação</th><th scope="col">Teste externo<br>com NDVI</th><th scope="col">Acurácia externa<br>com NDVI</th></tr></thead>
+          <table aria-labelledby="comparacao">
+            <colgroup span="1"></colgroup>
+            <colgroup span="3"></colgroup>
+            <colgroup span="4"></colgroup>
+            <thead>
+              <tr>
+                <th scope="col" rowspan="2">Classificador</th>
+                <th scope="colgroup" colspan="3">F1-macro na validação</th>
+                <th scope="colgroup" colspan="4">Teste externo com NDVI</th>
+              </tr>
+              <tr>
+                <th scope="col">Sem NDVI</th>
+                <th scope="col">Com NDVI</th>
+                <th scope="col">Média</th>
+                <th scope="col">F1 (árvores)</th>
+                <th scope="col">F1 (gramíneas)</th>
+                <th scope="col">F1-macro</th>
+                <th scope="col">Acurácia</th>
+              </tr>
+            </thead>
             <tbody>
-              <tr class="destaque"><th scope="row">Extra Trees</th><td>0,8473</td><td>0,9055</td><td>0,8764</td><td>0,8896</td><td>0,9300</td></tr>
-              <tr><th scope="row">HistGradientBoosting</th><td>0,8295</td><td>0,8697</td><td>0,8496</td><td>0,8443</td><td>0,9052</td></tr>
-              <tr><th scope="row">Bayes gaussiano</th><td>0,8516</td><td>0,8390</td><td>0,8453</td><td>0,8482</td><td>0,9029</td></tr>
-              <tr><th scope="row">SVM RBF</th><td>0,8605</td><td>0,8106</td><td>0,8355</td><td>0,8877</td><td>0,9300</td></tr>
-              <tr><th scope="row">KNN</th><td>0,8097</td><td>0,8345</td><td>0,8221</td><td>0,8599</td><td>0,9007</td></tr>
-              <tr><th scope="row">Random Forest</th><td>0,8473</td><td>0,7668</td><td>0,8071</td><td>0,8114</td><td>0,8916</td></tr>
-              <tr><th scope="row">Regressão logística</th><td>0,8345</td><td>0,7417</td><td>0,7881</td><td>0,8626</td><td>0,9029</td></tr>
-              <tr><th scope="row">Dummy (maioria)</th><td>0,4379</td><td>0,4379</td><td>0,4379</td><td>0,4456</td><td>0,8036</td></tr>
+              <tr class="destaque"><th scope="row">Extra Trees</th><td>0,8473</td><td>0,9055</td><td>0,8764</td><td>0,9564</td><td>0,8229</td><td>0,8896</td><td>0,9300</td></tr>
+              <tr><th scope="row">HistGradient<wbr>Boosting</th><td>0,8295</td><td>0,8697</td><td>0,8496</td><td>0,9417</td><td>0,7470</td><td>0,8443</td><td>0,9052</td></tr>
+              <tr><th scope="row">Bayes gaussiano</th><td>0,8516</td><td>0,8390</td><td>0,8453</td><td>0,9394</td><td>0,7571</td><td>0,8482</td><td>0,9029</td></tr>
+              <tr><th scope="row">SVM RBF</th><td>0,8605</td><td>0,8106</td><td>0,8355</td><td>0,9566</td><td>0,8187</td><td>0,8877</td><td>0,9300</td></tr>
+              <tr><th scope="row">KNN</th><td>0,8097</td><td>0,8345</td><td>0,8221</td><td>0,9355</td><td>0,7843</td><td>0,8599</td><td>0,9007</td></tr>
+              <tr><th scope="row">Random Forest</th><td>0,8473</td><td>0,7668</td><td>0,8071</td><td>0,9344</td><td>0,6883</td><td>0,8114</td><td>0,8916</td></tr>
+              <tr><th scope="row">Regressão logística</th><td>0,8345</td><td>0,7417</td><td>0,7881</td><td>0,9370</td><td>0,7882</td><td>0,8626</td><td>0,9029</td></tr>
+              <tr><th scope="row">Dummy (maioria)</th><td>0,4379</td><td>0,4379</td><td>0,4379</td><td>0,8911</td><td>0,0000</td><td>0,4456</td><td>0,8036</td></tr>
             </tbody>
           </table>
         </div>
