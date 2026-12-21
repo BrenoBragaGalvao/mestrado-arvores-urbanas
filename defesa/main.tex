@@ -380,7 +380,7 @@ Sobrepomos o traçado da rede aos segmentos arbóreos.\par
 \textcolor{nuloMapa}{\rule[1bp]{2.5bp}{2.7bp}\kern1bp\rule[1bp]{2.5bp}{2.7bp}\kern1bp\rule[1bp]{2.5bp}{2.7bp}}~Altura nula ou ausente}\par}
 \endgroup\vspace{-2.7bp}
 \begin{block}{O que muda entre A e B?}
-\textbf{A (11 m)} e \textbf{B (3 m)} cruzam a linha em planta. Só A supera o limite de 6 m.
+\textbf{A (11 m)} e \textbf{B (3 m)} cruzam a linha. Em B, o tracejado indica dúvida sobre a copa.
 \end{block}
 \end{frame}
 
@@ -1175,12 +1175,12 @@ Medimos a \textbf{menor distância horizontal} $d$ entre o segmento arbóreo e a
 
 \begin{frame}{{\large Integração Final — Área 1 · Porte e Proximidade com a Rede Elétrica}}
 \small\raggedright
-\graf{mapa0}{.735}\par\smallskip{\centering\footnotesize O segmento A cruza a projeção da linha. O segmento B fica a 1,49 m dela. Ambos superam 6 m de altura.\par}
+\graf{mapa0}{.735}\par\smallskip{\centering\footnotesize A cruza a linha e B fica a 1,49 m dela. Os contornos tracejados sobre a rua exigem conferência.\par}
 \end{frame}
 
 \begin{frame}{{\large Integração Final — Sagrada Família · Porte e Proximidade com a Rede Elétrica}}
 \small\raggedright
-\graf{mapa1}{.735}\par\smallskip{\centering\footnotesize O segmento A está a 1,23 m da linha, mas tem apenas 1 m de altura estimada. O segmento B satisfaz os dois critérios.\par}
+\graf{mapa1}{.735}\par\smallskip{\centering\footnotesize Só B atende aos dois critérios. A sombra dificulta distinguir a copa no trecho em que a linha passa.\par}
 \end{frame}
 
 \begin{frame}{{\large Integração Final — Lomba Grande · Porte e Proximidade com a Rede Elétrica}}
@@ -1190,7 +1190,7 @@ Medimos a \textbf{menor distância horizontal} $d$ entre o segmento arbóreo e a
 
 \begin{frame}{{\large Integração Final — Cristo Rei · Porte e Proximidade com a Rede Elétrica}}
 \small\raggedright
-\graf{mapa3}{.735}\par\smallskip{\centering\footnotesize Os dois segmentos interceptam a linha em planta. Só A ultrapassa 6 m. A imagem não informa a altura dos cabos.\par}
+\graf{mapa3}{.735}\par\smallskip{\centering\footnotesize Os dois segmentos cruzam a linha. Só A supera 6 m. Em B, o contorno inclui parte da rua.\par}
 \end{frame}
 
 \begin{frame}{Integração Final — 10.885 segmentos são prioritários para vistoria}
@@ -1430,13 +1430,13 @@ Integramos, para \textbf{cada segmento arbóreo}, a classificação da vegetaç�
 \centering
 {\normalsize\ta{Se bastasse a interseção}}\par\smallskip
 \mapaCaso{1}\par\smallskip
-\textbf{A} cruza a linha no mapa e tem \textbf{4~m} de altura.
+\textbf{A (4~m)} cruza a linha e inclui parte da rua.
 \end{column}
 \begin{column}{.481\linewidth}
 \centering
 {\normalsize\tv{Com a triagem proposta}}\par\smallskip
 \mapaCaso{2}\par\smallskip
-\textbf{B} tem \textbf{14~m} de altura e fica a \textbf{2,33~m} da linha.
+\textbf{B (14~m)} fica a \textbf{2,33~m} da linha.
 \end{column}
 \end{columns}
 \endgroup
@@ -1481,5 +1481,26 @@ Galvão (2026). Imagens Jilin-1, rotulagem dos 1.082 segmentos das quatro regiõ
 \bigskip\centering
 \href{https://github.com/BrenoBragaGalvao/mestrado-arvores-urbanas/blob/3766454f539068a19a61b6b09112b0a164d530a8/transferencia_r256/referencias.md}{\beamergotobutton{Bibliografia completa e fontes dos dados}}
 \end{frame}
+
+% Nota de transparência após as referências, fora da numeração da exposição.
+\begingroup
+\renewcommand{\secaoRodape}{Integridade na pesquisa}
+\renewcommand{\paginacaoDefesa}{Declaração}
+\begin{frame}[noframenumbering]{Declaração de uso de inteligência artificial}
+\small\raggedright
+\tv{IA generativa \enspace$\cdot$\enspace ChatGPT (OpenAI)}\par\smallskip
+Usei o ChatGPT para estruturar e redigir textos, revisar a literatura e programar em Python. Também o usei para criar tabelas, gráficos e slides e conferir os mapas. Nesta revisão, usei o recurso Codex (GPT-6). O acervo não identifica as versões anteriores.
+\par\medskip
+\tv{Leitura das imagens e ilustração}\par\smallskip
+O ChatGPT auxiliou a leitura inicial de 611 dos 1.082 segmentos rotulados, incluindo os 443 externos. Defini os rótulos finais. O ChatGPT gerou a ilustração da CAN-03 a partir do registro da CAN-08, com a medida da CAN-03.
+\par\medskip
+\tv{IA preditiva}\par\smallskip
+Comparei oito classificadores para distinguir árvores de gramíneas. Usei o Extra Trees com NDVI no mapa e o produto CHMv2 para estimar a altura.
+\par\medskip
+\destaque{A autoria, a verificação dos dados e a validação científica final são de responsabilidade humana.}
+\par\smallskip
+{\scriptsize\color{ardosia}Referências \enspace Portarias CNPq nº 2.664/2026 e nº 3.004/2026.}
+\end{frame}
+\endgroup
 
 \end{document}

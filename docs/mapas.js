@@ -4,12 +4,12 @@ const regioes = [
   {
     nome: "Área 1, Caxias do Sul",
     recorte: 107,
-    caso: "A (7 m) cruza a linha e B (8 m) fica a 1,49 m dela. Ambos são prioritários.",
+    caso: "A (7 m) cruza a linha e B (8 m) fica a 1,49 m dela. Na rua, os segmentos 68 e 59 têm 1 m e ficam fora da seleção.",
   },
   {
     nome: "Sagrada Família, Caxias do Sul",
     recorte: 871,
-    caso: "A fica a 1,23 m da linha, mas tem só 1 m de altura. B (9 m) cruza a linha e é prioritário.",
+    caso: "A tem 1 m de altura. B (9 m) cruza a linha e entra na triagem. A sombra dificulta reconhecer a copa de B.",
   },
   {
     nome: "Lomba Grande, Novo Hamburgo",
@@ -19,7 +19,7 @@ const regioes = [
   {
     nome: "Cristo Rei, São Leopoldo",
     recorte: 4252,
-    caso: "A (11 m) e B (3 m) cruzam a linha em planta. Só A supera 6 m.",
+    caso: "A (11 m) e B (3 m) cruzam a linha. Só A supera 6 m. O contorno de B inclui parte da rua.",
   },
 ];
 

@@ -241,3 +241,21 @@ footer .wrap { gap: 1rem; flex-wrap: wrap }
   .rolagem { overflow: visible }
   #modelos table { font-size: .8rem }
 }
+
+#uso-de-ia { background: #edf3eb; border-top: 1px solid var(--linha) }
+#declaracao-ia { font-size: clamp(1.8rem, 3.2vw, 2.9rem); line-height: 1.13 }
+#uso-de-ia .duas { margin-top: 2rem; row-gap: 1.75rem }
+#uso-de-ia h3 { font-size: 1.12rem; line-height: 1.32 }
+#uso-de-ia p { max-width: 78ch }
+.metodos-ia { margin-block: 1.75rem; padding-block: 1.6rem; border-block: 1px solid #c0d2c4 }
+.assinatura-ia { font-weight: 600 }
+@media print {
+  #uso-de-ia { break-before: page; background: white; font-size: 10pt }
+  #uso-de-ia a { overflow-wrap: anywhere }
+}
+
+.legenda .incerto { background: #435e71; width: 1.3em; display: inline-grid; place-items: center }
+.legenda .incerto::after { content: ""; width: 90%; border-top: 2px dashed white }
+#auditoria { border-bottom: 1px solid #b8ccc5 }
+#auditoria .duas { align-items: start }
+#auditoria h3 { margin-top: 0 }

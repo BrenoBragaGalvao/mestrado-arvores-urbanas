@@ -1,6 +1,6 @@
 # Dados da defesa
 
-Os oito arquivos CSV usam UTF-8, vírgula entre colunas e ponto decimal. Os números de slide correspondem ao rodapé da [defesa](../docs/arquivos/defesa.pdf). As páginas de transição do índice ficam fora dessa numeração.
+Os nove arquivos CSV usam UTF-8, vírgula entre colunas e ponto decimal. Os números de slide correspondem ao rodapé da [defesa](../docs/arquivos/defesa.pdf). As páginas de transição do índice ficam fora dessa numeração.
 
 ## Regiões e amostragem
 
@@ -73,6 +73,23 @@ A distância horizontal refere-se à rede da BDGD da ANEEL/RGE de 31/12/2025. Um
 
 [alometria.csv](alometria.csv) registra o ensaio complementar de 257 pontos da Área 1. O campo `ponto_id` identifica cada ponto. A largura circular equivalente e as alturas estão em metros. As colunas `altura_meta_pixel_m` e `altura_meta_max_5m_m` registram o CHMv2 no ponto e o máximo em 5 m. As previsões `raio5_250m_*` e `raio5_500m_*` usam blocos espaciais de 250 e 500 m, incluindo o controle constante. O slide 27 usa o ponto 37 e as 11 equações com blocos de 250 m. Essas previsões vêm do arquivo `prev/out/alometria/v3_11_familias_meta_257_previsoes.csv` do acervo Experimentos_R256.
 
+## Conferência visual da integração
+
+[auditoria_mapas.csv](auditoria_mapas.csv) registra uma linha por segmento classificado como árvore nos recortes 107, 871, 2345, 4252 e 4705. São 272 linhas. A chave é o par `tile` e `sid`. Contornos separados do mesmo segmento contam uma vez. Nenhum desses recortes contém referências rotuladas. A letra A ou B aponta os destaques das figuras.
+
+| Coluna | Leitura |
+| --- | --- |
+| `pixels` | Número de pixels de 0,5 m de lado no segmento |
+| `brilho`, `bordas`, `ndvi`, `nir_g`, `exg` | Atributos originais descritos em Referências e seleção |
+| `h0`, `h5` | Altura no ponto interno e maior altura no raio de 5 m, em metros |
+| `d_m` | Menor distância horizontal entre o polígono e a linha aérea, em metros, inclusive acima de 3 m |
+| `classe_mapa` | 1 para interseção acima de 6 m, 2 para faixa lateral acima de 6 m, 3 para altura positiva até 6 m junto à linha, 4 para altura positiva a mais de 3 m, 5 para altura nula ou ausente |
+| `revisao` | Principal motivo de dúvida na leitura visual da imagem RGB com o contorno original, ou `sem_alerta` |
+
+O código `via` indica possível sobreposição com a rua ou seu entorno imediato. O código `construcao` aponta telhados ou outras superfícies construídas. `sombra` indica dificuldade de distinguir a copa de uma superfície escura. `borda` marca a transição incerta entre superfícies ou o limite da imagem. `sem_alerta` significa apenas que a inspeção não destacou dúvida. A anotação é qualitativa, posterior ao teste e sujeita a revisão humana. A [auditoria](../docs/arquivos/auditoria.pdf) documenta os exemplos. Nenhuma dessas marcas altera o treino, as métricas ou os totais automáticos.
+
+O script [auditar_mapas.py](../analise/auditar_mapas.py) verifica os campos e reproduz as previsões e as contagens da conferência. A opção `--segmentos` compara também os 953 registros da matriz privada e as distâncias disponíveis até 3 m. As geometrias completas permanecem no acervo.
+
 ## Verificação
 
 Na raiz do repositório, com Python 3.12 em ambiente virtual, execute
@@ -80,6 +97,7 @@ Na raiz do repositório, com Python 3.12 em ambiente virtual, execute
 ```sh
 python -m pip install -r analise/requirements.txt
 python analise/verificar.py
+python analise/auditar_mapas.py
 ```
 
 O [programa](../analise/verificar.py) recalcula os cortes, treina os modelos, confronta as matrizes e métricas, verifica as alturas e agrega os recortes. Os CSV trazem atributos já extraídos e previsões alométricas já ajustadas. As imagens Jilin-1 completas e as geometrias originais permanecem no acervo da pesquisa.
@@ -92,3 +110,9 @@ python analise/verificar.py --segmentos /caminho/out/segmentos.parquet
 ```
 
 O programa aceita também a matriz em NPZ, com os vetores `tile`, `reg`, `sid`, `brilho`, `bordas`, `ndvi`, `nir_g`, `exg`, `h5` e `dist_ate3`. O valor infinito em `dist_ate3` indica ausência de linha no raio pesquisado de 3 m. Os atributos e as relações espaciais são pré-calculados. O programa aplica o filtro e o classificador aos atributos e compara os resultados de porte e distância com as contagens dos 5.698 recortes.
+
+## Declaração de uso de inteligência artificial
+
+O autor usou o ChatGPT (OpenAI) na leitura preliminar das imagens RGB de 611 segmentos, incluindo os 443 externos. O valor `IA_RGB` identifica essa procedência na coluna `origem`. Os rótulos finais foram definidos pelo autor. O ChatGPT também apoiou a redação deste dicionário e gerou código para organizar as tabelas, reproduzir métricas e conferir a consistência dos registros. A inspeção visual dos mapas contou com apoio do ChatGPT. Nesta revisão foi utilizado o recurso Codex (GPT-6). As versões usadas nas leituras anteriores não constam dos registros.
+
+A análise preditiva inclui os oito classificadores reproduzidos com scikit-learn 1.8.0 e a consulta ao produto CHMv2. A validação científica final é de responsabilidade humana. A [declaração do projeto](https://brenobragagalvao.github.io/mestrado-arvores-urbanas/#uso-de-ia) detalha as etapas e as finalidades com base nas Portarias CNPq nº 2.664/2026 e nº 3.004/2026.

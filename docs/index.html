@@ -31,7 +31,7 @@
     <div class="chamada">
       <p class="kicker">Universidade de Brasília · 2026</p>
       <h1 id="pergunta">Onde a vegetação <em>merece vistoria?</em></h1>
-      <p class="lead">Em quatro regiões do Rio Grande do Sul, identificamos <strong>10.885 segmentos arbóreos</strong> com altura estimada acima de 6&nbsp;m e a até 3&nbsp;m da rede elétrica aérea.</p>
+      <p class="lead">Em quatro regiões do Rio Grande do Sul, o modelo indicou <strong>10.885 segmentos para vistoria</strong> com altura estimada acima de 6&nbsp;m e a até 3&nbsp;m da rede elétrica aérea.</p>
       <p class="aviso">Uma copa pode ocupar vários segmentos. Só a vistoria confirma se há contato com os cabos.</p>
       <div class="acoes">
         <a class="primary" href="#resultados">Explorar resultados <span aria-hidden="true">↓</span></a>
@@ -59,8 +59,8 @@
         <input id="corte" type="range" min="0" max="100" value="27" disabled aria-label="Porcentagem da imagem sem o mapa de triagem" aria-describedby="ajuda">
       </div>
       <figcaption>
-        <p id="ajuda">Deslize a divisória para comparar a imagem e o mapa.</p>
-        <p id="caso" aria-live="polite"><strong>Cristo Rei, São Leopoldo.</strong> A (11&nbsp;m) e B (3&nbsp;m) cruzam a linha em planta. Só A supera 6&nbsp;m.</p>
+        <p id="ajuda">Deslize para comparar. O traço branco descontínuo indica dúvida sobre a copa.</p>
+        <p id="caso" aria-live="polite"><strong>Cristo Rei, São Leopoldo.</strong> A (11&nbsp;m) e B (3&nbsp;m) cruzam a linha. Só A supera 6&nbsp;m. O contorno de B inclui parte da rua.</p>
         <details><summary>Legenda do mapa</summary>
           <ul class="legenda">
             <li><i class="inter"></i>Acima de 6&nbsp;m, em interseção</li>
@@ -69,7 +69,9 @@
             <li><i class="longe"></i>Altura positiva, a mais de 3&nbsp;m</li>
             <li><i class="zero"></i>Altura nula ou ausente</li>
             <li><i class="linha"></i>Poste e linha aérea</li>
+            <li><i class="incerto"></i>Copa incerta na imagem RGB</li>
           </ul>
+          <p>As cores mostram previsões do modelo. <a href="#auditoria">Ver como os contornos foram revistos</a>.</p>
           <p>Jilin-1, CHMv2 e BDGD da ANEEL/RGE, de 31/12/2025. Projeção SIRGAS 2000 / UTM 22S.</p>
         </details>
       </figcaption>
@@ -123,6 +125,23 @@
           </table>
         </div>
       </details>
+    </div>
+  </section>
+  <section id="auditoria" class="wrap espacamento" aria-labelledby="titulo-auditoria">
+    <p class="kicker">Conferência dos mapas</p>
+    <h2 id="titulo-auditoria">Quando o contorno passa pela rua</h2>
+    <div class="duas">
+      <div>
+        <h3>O que aconteceu no recorte 107?</h3>
+        <p>Dois segmentos sobre a rua, 68 e 59, receberam altura estimada de 1&nbsp;m e ficaram fora da seleção. Em outro trecho da mesma via, o segmento 64 recebeu 10&nbsp;m e entrou na lista porque cruza a linha.</p>
+        <p>O traço branco descontínuo marca os casos em que a imagem deixa dúvida sobre a copa. A composição de satélite e os contornos originais foram preservados.</p>
+      </div>
+      <div>
+        <h3>O que isso muda para a vistoria?</h3>
+        <p>Dos 272 segmentos classificados como árvore nos cinco exemplos, 56 atenderam à regra. <strong>33 dos 56 pedem revisão</strong> por possível confusão com vias, sombras ou bordas. Os outros 23 também precisam de verificação em campo.</p>
+        <p>Os cinco exemplos foram escolhidos para ilustrar o método. Eles não permitem estimar a taxa de erro das quatro regiões. As 10.885 indicações correspondem à saída automática.</p>
+        <p><a href="arquivos/auditoria.pdf">Ver os segmentos na auditoria em PDF</a> · <a href="https://github.com/BrenoBragaGalvao/mestrado-arvores-urbanas/blob/main/dados/auditoria_mapas.csv">Consultar a tabela</a></p>
+      </div>
     </div>
   </section>
   <section class="wrap espacamento" id="metodo" aria-labelledby="fluxo">
@@ -293,9 +312,11 @@
         <li><a href="arquivos/dissertacao.pdf">Dissertação <span>PDF <i class="seta" aria-hidden="true"></i></span></a></li>
         <li><a href="arquivos/artigo.pdf">Artigo <span>PDF <i class="seta" aria-hidden="true"></i></span></a></li>
         <li><a href="arquivos/atlas.pdf">Atlas das quatro regiões <span>PDF <i class="seta" aria-hidden="true"></i></span></a></li>
+        <li><a href="arquivos/auditoria.pdf">Auditoria dos cinco recortes <span>PDF <i class="seta" aria-hidden="true"></i></span></a></li>
         <li><a href="arquivos/roteiro.pdf">Roteiro da defesa <span>PDF <i class="seta" aria-hidden="true"></i></span></a></li>
         <li><a href="https://github.com/BrenoBragaGalvao/mestrado-arvores-urbanas/tree/main/dados">Tabelas da pesquisa <span>GitHub <i class="seta" aria-hidden="true"></i></span></a></li>
       </ul>
+      <p class="nota"><a href="#uso-de-ia">Consultar a declaração de uso de IA ↓</a></p>
       <details id="fontes">
         <summary>Fontes e referências</summary>
         <p>Imagens Jilin-1, rótulos dos segmentos e medições de campo do acervo da pesquisa. Altura da copa do CHMv2 (Meta/WRI). Linhas aéreas e postes da BDGD (ANEEL/RGE, 31/12/2025).</p>
@@ -310,6 +331,31 @@
           <li><a href="https://doi.org/10.1016/j.epsr.2026.112931">Rodrigues et al. (2026)</a> · Rede elétrica</li>
         </ul>
       </details>
+    </div>
+  </section>
+  <section id="uso-de-ia" aria-labelledby="declaracao-ia">
+    <div class="wrap espacamento">
+      <p class="kicker">Integridade na pesquisa</p>
+      <h2 id="declaracao-ia">Declaração de uso de inteligência artificial</h2>
+      <div class="duas">
+        <div>
+          <h3>Redação, programação e figuras</h3>
+          <p>Usei o <strong>ChatGPT (OpenAI)</strong> para organizar a pesquisa bibliográfica, redigir e revisar textos, traduzir o resumo e preparar o artigo, a dissertação e os materiais da defesa. A ferramenta também gerou e revisou código para as análises em Python, as tabelas, os gráficos, os mapas e este site. Usei o ChatGPT para comparar os contornos com as imagens RGB na auditoria dos cinco recortes.</p>
+          <p>Nesta revisão, usei o recurso Codex, baseado em GPT-6. Os arquivos da pesquisa não identificam as versões usadas em todas as etapas anteriores.</p>
+        </div>
+        <div>
+          <h3>Interpretação das imagens</h3>
+          <p>Defini os 1.082 rótulos finais. O ChatGPT auxiliou a leitura preliminar das imagens RGB de <strong>611 segmentos</strong>, dos quais 168 pertencem à Área 1 e 443 às regiões externas. As demais 471 referências partiram das minhas marcações.</p>
+          <p>Na defesa, o ChatGPT gerou a ilustração da CAN-03 a partir do registro da CAN-08. O valor exibido, 15,50&nbsp;m, é a medida de campo da CAN-03. A ilustração serve apenas para explicar o procedimento.</p>
+        </div>
+      </div>
+      <div class="metodos-ia">
+        <h3>Modelos preditivos</h3>
+        <p>Comparei oito classificadores para distinguir árvores de gramíneas. O ambiente de reprodução usa scikit-learn 1.8.0. Apliquei o Extra Trees com NDVI para mapear a vegetação e consultei o CHMv2, produto de um modelo previamente treinado, para estimar a altura do dossel.</p>
+      </div>
+      <p class="assinatura-ia">A autoria, a conferência das fontes e dos dados e a validação científica final cabem aos pesquisadores. Nenhuma ferramenta de IA é autora ou coautora.</p>
+      <p class="nota">Breno Braga Galvão · Universidade de Brasília</p>
+      <p class="nota">Diretrizes de referência · <a href="https://www.in.gov.br/web/dou/-/portaria-cnpq-n-2.664-de-6-de-marco-de-2026-691779232">Portaria CNPq nº 2.664/2026</a> e <a href="https://www.in.gov.br/web/dou/-/portaria-cnpq-n-3.004-de-16-de-novembro-de-2026-745254401">Portaria CNPq nº 3.004/2026</a></p>
     </div>
   </section>
 </main>

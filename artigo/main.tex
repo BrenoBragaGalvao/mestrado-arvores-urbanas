@@ -362,7 +362,8 @@ As equações alométricas não superaram o controle constante, cujo MAE frente 
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=.95\linewidth]{mapa0.pdf}
-\caption{Área 1, recorte 107. A linha intercepta o segmento A, com altura estimada de 7\,m. O segmento B, com 8\,m, fica a 1,49\,m do traçado. A faixa lateral inclui B, mas o recorte já estava selecionado por interseção. Fontes da imagem e da sobreposição incluem Jilin-1, CHMv2 e BDGD da RGE.}
+\caption{Área 1, recorte 107. A (7\,m) intercepta a linha e B (8\,m) fica a 1,49\,m dela. Nos polígonos com traço branco descontínuo, a imagem RGB não permite distinguir com segurança uma copa. A triagem automática inclui ambos os destaques. Elaboração com Jilin-1, CHMv2 e BDGD da RGE.}
+
 \label{fig:rede}
 \end{figure*}
 
@@ -440,28 +441,31 @@ Usamos a validação para escolher o limiar e o modelo. A reamostragem do teste 
 
 Em Pequim, Qian \emph{et al.}~\cite{qian} obtiveram acurácia global de 84,0\% e 88,0\% na classificação supervisionada sem e com TGDI, respectivamente, e 90,5\% com regras baseadas no índice. Comparar esses métodos aos 93,00\% deste estudo exigiria aplicar todos às mesmas cenas e referências. Nosso contraste pareado isola a inclusão do NDVI no classificador após um filtro comum.
 
-Todos os rótulos externos tiveram leitura assistida por IA. A base registra essa origem, sem detalhar a versão do modelo de IA ou cada revisão. As referências e o classificador compartilham informações visuais, o que pode induzir erros comuns. As duas classes avaliadas também deixam sem estimativa a frequência de telhados e pavimentos que passam pelo filtro. Para avaliar o processo completo, uma nova amostra deve incluir superfícies construídas e segmentos rejeitados, com intérpretes independentes sem acesso às previsões.
+A leitura RGB e a classificação usam informações da mesma cena e podem compartilhar erros. A amostra de árvores e gramíneas não mede a frequência de telhados e pavimentos que passam pelo filtro. Uma nova avaliação deve incluir superfícies construídas e segmentos rejeitados, com intérpretes independentes sem acesso às previsões.
+
+Na revisão dos cinco recortes da defesa (107, 871, 2.345, 4.252 e 4.705), o confronto do contorno com a imagem RGB deixou dúvida sobre a copa em 137 dos 272 segmentos previstos como árvore. Dos 56 que atenderam à regra de vistoria, 33 exigem revisão por possível confusão com vias (17), sombras (13) ou bordas (3). No recorte 107, dois segmentos sobre a rua (59 e 68) receberam 1\,m e ficaram fora da seleção. O segmento 64, também sobre a via, recebeu 10\,m e entrou por interseção. Mantivemos as previsões na contagem e marcamos as dúvidas no mapa. Esses exemplos escolhidos para ilustração não estimam a taxa de erro regional.
 
 \subsection{O que uma indicação permite decidir?}
 
-A faixa lateral muda sobretudo o que examinar em locais já sinalizados. Nos 1.104 recortes com os dois tipos de indicação, a equipe pode procurar tanto interseções quanto aproximações laterais. Os 255 recortes adicionais ampliam a cobertura espacial. A redução desse efeito em blocos maiores mostra que sua magnitude depende da escala. Uma copa pode ocupar recortes vizinhos e um recorte pode abranger vários vãos. Estimar visitas e custos exigiria conhecer acessos e rotas.
+Nos 1.104 recortes com os dois tipos de indicação, a equipe pode procurar tanto interseções quanto aproximações laterais. Os 255 recortes adicionais ampliam a cobertura. O efeito diminui em blocos maiores. Converter esses números em visitas ou custos exigiria conhecer os acessos e as rotas.
 
-O máximo de altura e o ponto mais próximo da linha podem estar em extremidades opostas do polígono. Uma árvore vizinha pode fornecer o máximo, e um erro cadastral pode converter uma interseção em indicação lateral. Como não foi possível confirmar a simultaneidade das imagens, do produto de altura e do cadastro, podas, crescimento e mudanças de traçado também podem afetar a seleção.
+O ponto de maior altura pode estar longe da linha ou pertencer a outra copa. Erros cadastrais podem alterar a categoria de distância. As datas das imagens, do produto de altura e do cadastro podem diferir, o que torna a seleção sensível a podas, crescimento e mudanças de traçado.
 
 \balance
 
-A conferência por celular no Distrito Federal abrange dez árvores acima de 6\,m. Permanecem desconhecidos o erro local no Rio Grande do Sul e a frequência de inclusão indevida de árvores menores. Brandt \emph{et al.}~\cite{brandt} obtiveram MAE de 3,0\,m no SatLidar v2 com referência a laser. As diferenças de referência e de unidade espacial impedem interpretar o menor erro desta amostra como ganho de exatidão.
-
-Para medir inclusões e omissões em campo, a amostra deve cobrir interseções, laterais, casos afastados e segmentos sem altura positiva. A prioridade é medir o porte e a separação até o condutor em ambos os lados dos limites de 6 e 3\,m.
+A amostra do DF inclui apenas dez árvores acima de 6\,m. Desconhecemos o erro no Rio Grande do Sul e a frequência de inclusão de árvores menores. O MAE de 3,0\,m obtido por Brandt \emph{et al.}~\cite{brandt} no SatLidar v2 usa referência a laser e outra unidade espacial, o que impede comparação direta.
 
 \section{Conclusões}
 
-O Extra Trees com NDVI obteve F1-macro externo de 0,8896. A variação regional e a escassez de gramíneas em Cristo Rei justificam apresentar o resultado por destino e classe. O NDVI melhorou o desempenho conjunto do Extra Trees, cuja vantagem sobre a SVM permanece incerta.
+O Extra Trees com NDVI atingiu F1-macro externo de 0,8896, com variação expressiva entre regiões. Incluir o NDVI melhorou o resultado conjunto, mas a vantagem sobre a SVM permanece incerta.
 
-Incluir a faixa lateral acrescentou 3.999 segmentos em relação à busca por interseções. Apenas 395 deles ampliaram a cobertura da lista, em 255 recortes distintos. Verificar em campo esses novos locais e uma amostra dos locais excluídos permitirá avaliar a utilidade da regra para a inspeção da rede.
+A faixa lateral acrescentou 3.999 segmentos, dos quais 395 ampliaram a seleção em 255 recortes. Para medir inclusões e omissões, a vistoria deve abranger locais selecionados e excluídos, sobretudo perto dos limites de 6 e 3\,m.
 
-\section*{Disponibilidade de dados e código}
-Os atributos, rótulos, partições, parâmetros, medições e contagens por recorte permitem reproduzir as análises e os gráficos em Python. A segmentação e o recálculo das distâncias exigem imagens e geometrias do acervo, ausentes do pacote público. Código e dados em \url{https://github.com/BrenoBragaGalvao/mestrado-arvores-urbanas}.
+\section*{Dados e código}
+As tabelas e os programas de reprodução estão em \url{https://github.com/BrenoBragaGalvao/mestrado-arvores-urbanas}. Refazer a segmentação e as distâncias exige as imagens e geometrias do acervo.
+
+\section*{Agradecimentos e declaração de uso de IA}
+O ChatGPT (OpenAI) apoiou a pesquisa bibliográfica e gerou versões de texto para os resumos e as Seções I a VI. Auxiliou a revisão e a tradução, montou tabelas e gerou código Python para as análises, mapas e gráficos (Figs.~2 e 5 a 8). Apoiou a inspeção dos mapas e a leitura inicial de 611 segmentos, incluindo os 443 externos. O primeiro autor definiu os rótulos. Esta revisão usou o Codex (GPT-6). O acervo não identifica as versões anteriores. A IA preditiva abrange os classificadores da Seção III e o produto CHMv2. A autoria e a validação final cabem aos pesquisadores, conforme as diretrizes das Portarias CNPq nº 2.664/2026 e nº 3.004/2026.
 
 \begin{thebibliography}{18}\raggedright
 \bibitem{blaschke} T. Blaschke, “Object based image analysis for remote sensing,” \emph{ISPRS Journal of Photogrammetry and Remote Sensing}, vol.~65, n.~1, pp.~2--16, 2010. \doiart{10.1016/j.isprsjprs.2009.06.004}.

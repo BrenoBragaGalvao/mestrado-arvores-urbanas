@@ -7,7 +7,7 @@ Orientador Prof. Dr. Díbio Leandro Borges
 
 ## Onde começar a vistoria?
 
-Em quatro regiões do Rio Grande do Sul, **10.885 segmentos arbóreos** têm altura estimada acima de 6 m e ficam a até 3 m da rede aérea. A projeção da linha toca ou cruza 6.886 desses segmentos. Os outros 3.999 ficam na faixa lateral. Uma busca restrita às interseções deixaria de fora **36,7%** das indicações.
+Em quatro regiões do Rio Grande do Sul, **10.885 segmentos classificados como árvore** têm altura estimada acima de 6 m e ficam a até 3 m da rede aérea. A projeção da linha toca ou cruza 6.886 desses segmentos. Os outros 3.999 ficam na faixa lateral. Uma busca restrita às interseções deixaria de fora **36,7%** das indicações.
 
 A distância é horizontal. Uma copa pode originar vários segmentos. A equipe de campo precisa identificar cada árvore e verificar a distância real entre os galhos e os cabos.
 
@@ -84,12 +84,30 @@ O [programa](analise/verificar.py) recalcula os seis cortes de NDVI, ajusta as 1
 
 O artigo inclui uma [análise de sensibilidade por recorte](analise/incerteza.py) com 10.000 reamostragens pareadas e uma [comparação espacial](analise/recortes_vistoria.py) entre a interseção e a faixa lateral. A faixa acrescenta 255 recortes aos 1.513 com interseção. O [último comando](analise/figuras_artigo.py) recria os mapas de amostragem e vistoria e os gráficos de desempenho e altura.
 
+## Conferência dos mapas da integração final
+
+A [auditoria ilustrada](docs/arquivos/auditoria.pdf) compara a imagem RGB aos contornos do Quickshift. Os cinco recortes apresentados na defesa reúnem 953 segmentos, dos quais 272 foram classificados como árvore. A inspeção visual sinalizou 137 contornos incertos. Entre os 56 casos que a regra de altura e distância selecionou, 33 exigem revisão por possível confusão com via (17), sombra (13) ou borda (3).
+
+No recorte 107, os segmentos 68 e 59 sobre a rua receberam 1 m de altura e ficaram fora da seleção. O segmento 64 recebeu 10 m e entrou por interseção. Os mapas mostram as dúvidas em branco tracejado, sem preenchimento. A marcação posterior preserva as 10.885 previsões automáticas. Não há rótulos independentes nos cinco recortes que permitam transformar os alertas em erros confirmados.
+
+A [tabela por segmento](dados/auditoria_mapas.csv) registra essas observações separadamente. Para conferir as previsões e os totais, execute `python analise/auditar_mapas.py`. O [programa](analise/auditar_mapas.py) também aceita `--segmentos` para refazer a seleção a partir da matriz original.
+
 ## Arquivos editáveis
 
 | Documento | Fonte | Compilação |
 | --- | --- | --- |
-| Defesa · 41 slides numerados e 7 retornos ao índice | [defesa/main.tex](defesa/main.tex) | pdfLaTeX |
+| Defesa · 41 slides numerados, 7 retornos ao índice e declaração final de IA | [defesa/main.tex](defesa/main.tex) | pdfLaTeX |
 | Artigo no formato IEEE | [artigo/main.tex](artigo/main.tex) | pdfLaTeX |
 | Dissertação | [dissertacao/main.tex](dissertacao/main.tex) | pdfLaTeX e BibTeX |
 
 Para gerar cada PDF, execute `latexmk -pdf main.tex` na pasta do documento. Os projetos compartilham as figuras da [defesa](defesa/). O [site](docs/index.html) funciona de forma estática. Para abri-lo localmente, execute `python -m http.server 8000 --directory docs` e acesse `http://localhost:8000`.
+
+## Declaração de uso de inteligência artificial
+
+Breno Braga Galvão utilizou o ChatGPT (OpenAI) na pesquisa bibliográfica, na organização dos argumentos, na redação e revisão dos materiais e na tradução do resumo. A ferramenta também gerou e revisou código para o tratamento dos dados, a comparação dos classificadores, as análises de sensibilidade, a preparação de mapas, gráficos e tabelas e o desenvolvimento do site. O ChatGPT também auxiliou a conferir os contornos sobre as imagens RGB. Nesta revisão foi usado o recurso Codex (GPT-6). O acervo não identifica a versão de cada uso anterior.
+
+O ChatGPT auxiliou a leitura preliminar de imagens RGB em 611 das 1.082 referências, sendo 168 na Área 1 e 443 nas regiões externas. O autor definiu os rótulos finais. A ilustração da CAN-03 na defesa foi gerada pelo ChatGPT a partir do registro da CAN-08 e do valor medido para a CAN-03.
+
+A IA preditiva compreende a comparação de oito classificadores, com reprodução em scikit-learn 1.8.0, o mapeamento pelo Extra Trees com NDVI e a consulta ao produto de altura CHMv2. A autoria e a validação dos dados, das fontes, do código e das conclusões cabem aos pesquisadores. Nenhuma ferramenta de IA é autora ou coautora.
+
+Consulte a [declaração no site](https://brenobragagalvao.github.io/mestrado-arvores-urbanas/#uso-de-ia) e as diretrizes de referência da [Portaria CNPq nº 2.664/2026](https://www.in.gov.br/web/dou/-/portaria-cnpq-n-2.664-de-6-de-marco-de-2026-691779232) e da [Portaria CNPq nº 3.004/2026](https://www.in.gov.br/web/dou/-/portaria-cnpq-n-3.004-de-16-de-novembro-de-2026-745254401).
