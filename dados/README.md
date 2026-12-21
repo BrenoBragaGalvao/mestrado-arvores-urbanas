@@ -1,0 +1,85 @@
+# Dados da defesa
+
+Os oito arquivos CSV usam UTF-8, vírgula entre colunas e ponto decimal. Os números de slide correspondem ao rodapé da [defesa](../docs/arquivos/defesa.pdf). As páginas de transição do índice ficam fora dessa numeração.
+
+## Regiões e amostragem
+
+O campo `reg` identifica a região. O campo `tile` identifica um recorte único de 256 × 256 pixels, equivalente a 128 × 128 m.
+
+| reg | Região | Município (RS) | Recortes | Com referência | Rótulos finais |
+|---|---|---|---:|---:|---:|
+| 0 | Área 1 | Caxias do Sul | 675 | 265 | 639 |
+| 1 | Sagrada Família | Caxias do Sul | 816 | 50 | 142 |
+| 2 | Lomba Grande | Novo Hamburgo | 2.686 | 50 | 170 |
+| 3 | Cristo Rei | São Leopoldo | 1.521 | 47 | 131 |
+| **Total** | | | **5.698** | **412** | **1.082** |
+
+O campo `uso` distingue treino (`T`), validação (`V`), teste interno (`E`) e faixas de separação (`B`) na Área 1. Os 52 recortes de separação participam do mapa. O código `X` identifica as regiões externas. As colunas `linha` e `coluna` situam os recortes na grade comum. A contagem parte de zero nas extremidades norte e oeste e cresce para sul e leste. Cada passo equivale a 128 m. A avaliação externa reúne **443 referências de 147 recortes**. O mapa cobre todos os 5.023 recortes externos.
+
+## Referências e seleção
+
+[referencias.csv](referencias.csv) contém 1.091 segmentos antes do filtro. O par `tile`, `sid` distingue o segmento dentro do recorte. O identificador `id` equivale a `10000 × tile + sid`. O rótulo `y` vale 1 para árvore e 0 para gramínea.
+
+O campo `origem` registra a procedência da anotação inicial. O slide 9 atribui a decisão final dos rótulos ao autor. Das 480 referências com origem `pesquisador`, 471 passaram no filtro. As 611 de origem `IA_RGB` vieram de interpretação assistida por IA sobre imagens RGB e passaram no filtro. Esse grupo inclui as 443 referências externas. A avaliação mede concordância com esses rótulos de imagem. A conferência de campo no DF trata da altura.
+
+Para reproduzir a base final, selecione `passa=True`. Restam 741 segmentos de árvore e 341 de gramínea. Os nove rejeitados incluem cinco do treino e quatro do teste interno.
+
+| Campo | Significado |
+|---|---|
+| `ndvi` | NDVI médio do segmento |
+| `nir_g` | Fração dos pixels em que o infravermelho próximo supera o verde |
+| `exg` | Fração dos pixels em que duas vezes o verde supera a soma de vermelho e azul |
+| `brilho`, `bordas` | Brilho médio em HSV e fração de bordas Canny no infravermelho próximo |
+| `passa` | Resultado conjunto de NDVI ≥ corte, `nir_g` ≥ 0,80 e `exg` ≥ 0,50 |
+
+[percentis.csv](percentis.csv) documenta os seis cortes do slide 17. A fração `regra` define o quantil de NDVI em 316 referências de treino com origem `pesquisador`. O quantil de 1,5% corresponde a `0.27775748527724714`, exibido como 0,2778. Use o valor integral no filtro. As colunas `preservados` e `treino` contam, respectivamente, as referências retidas entre as 316 e o conjunto de treino retido de ambas as origens.
+
+Na validação, `n` é o total de 86 referências, `selecionados` é a quantidade admitida pelo filtro e `acertos` é a quantidade corretamente classificada. O F1-macro `condicional` usa apenas os selecionados. O indicador `macro` considera os 86, com rejeição como erro da classe de origem.
+
+## Classificadores
+
+[parametros.csv](parametros.csv) traz o código `k`, o nome do modelo e a configuração em JSON. Todos usam brilho e bordas. A coluna `ndvi` indica se o NDVI entra também como atributo do classificador. O filtro se aplica às duas variantes. A opção `escala` ativa a padronização ajustada no treino.
+
+[classificacao.csv](classificacao.csv) registra 96 avaliações dos oito classificadores, com e sem NDVI (`j` igual a 1 ou 0), em seis grupos. O campo `grupo` distingue `V`, `E`, `X` e os três destinos individuais `1`, `2` e `3`. A linha `X` já agrega os destinos. Para o resultado conjunto, use essa linha diretamente.
+
+- `n` é o tamanho do conjunto. A matriz de confusão tem linhas de referência e colunas de previsão, na ordem gramínea e árvore. A primeira linha é `tn, fp` e a segunda é `fn, tp`.
+- `acc` é a acurácia. As colunas `pr`, `rc` e `f1` representam precisão, revocação e F1 de árvore. O F1 de gramínea é `f0`. A coluna `macro` contém a média dos dois F1.
+- Os slides 20 a 23 usam a validação da Área 1 e o teste externo. O teste interno da Área 1 é um conjunto separado.
+
+## Porte e rede elétrica
+
+[recortes.csv](recortes.csv) registra as contagens por recorte. [triagem.csv](triagem.csv) as agrega por região e inclui o total geral. Ao somar as quatro regiões, exclua a linha `total`.
+
+| Campo | Unidade e critério |
+|---|---|
+| `seg`, `cand` | Segmentos Quickshift e candidatos que passaram no filtro |
+| `g`, `a` | Candidatos classificados como gramínea e árvore |
+| `nula`, `baixa`, `alta` | Segmentos de árvore com máximo do CHMv2 em raio de 5 m igual a zero, acima de zero até 6 m ou acima de 6 m |
+| `inter`, `lat` | Segmentos acima de 6 m em interseção com a linha aérea em planta ou a distância lateral positiva de até 3 m |
+| `pri` | Soma de `inter` e `lat` por região. O percentual do slide 33 usa `alta` no denominador |
+
+A distância horizontal refere-se à rede da BDGD da ANEEL/RGE de 31/12/2025. Uma mesma copa pode gerar vários segmentos. A contagem indica prioridades de vistoria. Somente a avaliação em campo pode confirmar contato com a rede.
+
+[campo.csv](campo.csv) reúne dez medições na Candangolândia (DF). A coluna `arvore` identifica cada exemplar. A altura observada com HeightCzech está em `manual_informado_m`. A leitura pontual do CHMv2 está em `r0` e os máximos em raios de 1 a 5 m estão em `r1` a `r5`. O erro do slide 26 é `r5 − manual_informado_m`, em metros.
+
+[alometria.csv](alometria.csv) registra o ensaio complementar de 257 pontos da Área 1. O campo `ponto_id` identifica cada ponto. A largura circular equivalente e as alturas estão em metros. As colunas `altura_meta_pixel_m` e `altura_meta_max_5m_m` registram o CHMv2 no ponto e o máximo em 5 m. As previsões `raio5_250m_*` e `raio5_500m_*` usam blocos espaciais de 250 e 500 m, incluindo o controle constante. O slide 27 usa o ponto 37 e as 11 equações com blocos de 250 m. Essas previsões vêm do arquivo `prev/out/alometria/v3_11_familias_meta_257_previsoes.csv` do acervo Experimentos_R256.
+
+## Verificação
+
+Na raiz do repositório, com Python 3.12 em ambiente virtual, execute
+
+```sh
+python -m pip install -r analise/requirements.txt
+python analise/verificar.py
+```
+
+O [programa](../analise/verificar.py) recalcula os cortes, treina os modelos, confronta as matrizes e métricas, verifica as alturas e agrega os recortes. Os CSV trazem atributos já extraídos e previsões alométricas já ajustadas. As imagens Jilin-1 completas e as geometrias originais permanecem no acervo da pesquisa.
+
+Para refazer a classificação de todos os segmentos, use o arquivo original `out/segmentos.parquet` do acervo privado `Dados_espaciais_R256.zip`. Extraia a matriz fora do repositório e execute
+
+```sh
+python -m pip install pyarrow==27.0.0
+python analise/verificar.py --segmentos /caminho/out/segmentos.parquet
+```
+
+O programa aceita também a matriz em NPZ, com os vetores `tile`, `reg`, `sid`, `brilho`, `bordas`, `ndvi`, `nir_g`, `exg`, `h5` e `dist_ate3`. O valor infinito em `dist_ate3` indica ausência de linha no raio pesquisado de 3 m. Os atributos e as relações espaciais são pré-calculados. O programa aplica o filtro e o classificador aos atributos e compara os resultados de porte e distância com as contagens dos 5.698 recortes.

@@ -1,6 +1,0 @@
-{
-  "filtro": "A",
-  "modelo": "ET",
-  "ndvi_mapa": 1,
-  "regra": "Maior média do F1 macro em V nas duas variantes do fluxo. Desempate pelo mínimo, ordem A/B/C e ordem original das famílias."
-}

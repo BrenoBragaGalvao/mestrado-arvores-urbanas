@@ -1,0 +1,137 @@
+% Esquema vetorial editável da defesa. Coordenadas em pontos, de cima para baixo.
+\begingroup%
+\sffamily%
+\definecolor{pv}{HTML}{087553}%
+\definecolor{po}{HTML}{B65309}%
+\definecolor{pa}{HTML}{315884}%
+\definecolor{ptxt}{HTML}{19374F}%
+\definecolor{psub}{HTML}{2A3947}%
+\definecolor{pcopa}{HTML}{C4E1CC}%
+\definecolor{pint}{HTML}{BB3150}%
+\begin{tikzpicture}[x=1bp,y=-1bp,line join=round,line cap=round,
+  every node/.style={inner sep=0pt,outer sep=0pt,text=ptxt},
+  caixa/.style={draw=#1,fill=#1!2.5,rounded corners=6bp,line width=.72bp},
+  aba/.style={fill=#1,text=white,font=\fontsize{8.75}{9}\selectfont\bfseries,
+    rounded corners=2.5bp,minimum height=12bp,anchor=west,inner xsep=7bp},
+  titulo/.style={font=\fontsize{10.1}{10.6}\selectfont\bfseries,anchor=west},
+  itemtop/.style={font=\fontsize{9.15}{9.6}\selectfont\bfseries,anchor=west},
+  legenda/.style={font=\fontsize{8.15}{8.6}\selectfont,anchor=west,text=psub},
+  setaP/.style={draw=#1,line width=.9bp,-{Stealth[length=4.2bp,width=3.6bp]}},
+  selo/.style={fill=white,draw=#1,line width=.72bp},
+  linha/.style={draw=#1,line width=.85bp}]
+\path[use as bounding box] (-1,-1) rectangle (441,208);
+\path[caixa=pv] (0,6) rectangle (193,139);
+\path[caixa=po] (247,6) rectangle (440,139);
+\path[caixa=pa] (0,153) rectangle (440,207);
+\node[aba=pv] at (7,6) {PROPOSTA 1};
+\node[aba=po] at (254,6) {PROPOSTA 2};
+\node[aba=pa] at (7,153) {INTEGRAÇÃO FINAL};
+\node[titulo,text=pv] at (7,21) {Identificação da vegetação};
+\node[titulo,text=po] at (254,21) {Estimativa de altura};
+\draw[setaP=pv] (193.3,20)--(246.5,20);
+\draw[setaP=pv] (137,139.4)--(137,152.5);
+\draw[setaP=po] (344,139.4)--(344,152.5);
+\draw[pv!62,line width=.62bp] (15,39)--(15,127);
+\foreach \yy in {39,61,83,105,127}
+  \path[selo=pv] (15,\yy) circle[radius=8.05bp];
+\draw[po!62,line width=.62bp] (262,39)--(262,123.5);
+\foreach \yy in {39,58.5,78,97.5,123.5}
+  \path[selo=po] (262,\yy) circle[radius=8.05bp];
+% Proposta 1
+\newcommand{\esquerdaP}[3]{%
+  \node[itemtop] at (28,#1-4.35) {#2};
+  \node[legenda] at (28,#1+4.45) {#3};}
+\esquerdaP{39}{4 imagens e 5.698 recortes únicos}{$256\times256$ pixels por recorte ($128\times128$ m).}
+\esquerdaP{61}{Segmentação com Quickshift}{1.179.357 segmentos nas quatro regiões.}
+\esquerdaP{83}{Filtro de vegetação}{NDVI $\geq 0{,}2778$, NIR e ExG.}
+\esquerdaP{105}{Seleção de candidatos}{866.513 candidatos à classificação.}
+\esquerdaP{127}{Extra Trees entre 8 classificadores}{Treino na Área 1 e teste nas outras três.}
+% Proposta 2
+\newcommand{\direitaP}[3]{%
+  \node[itemtop] at (275,#1-4.35) {#2};
+  \node[legenda] at (275,#1+4.45) {#3};}
+\direitaP{39}{Mapa de altura CHMv2}{Altura da copa acima do solo.}
+\direitaP{58.5}{Conferência em campo}{10 árvores na Candangolândia (DF).}
+\direitaP{78}{Máximo do CHMv2 em 5 m}{Erro absoluto médio de 1,60 m.}
+\direitaP{97.5}{Análise complementar}{11 famílias de equações alométricas.}
+% Faixas de altura do CHMv2 entre os 650.669 segmentos arbóreos.
+\newcommand{\faixaAlturaP}[4]{%
+  \node[anchor=west,font=\fontsize{8.25}{8.6}\selectfont\bfseries] at (275,#1) {#2};
+  \node[anchor=east,text=psub,font=\fontsize{8.45}{8.6}\selectfont] at (389.5,#1) {#3};
+  \node[anchor=east,text=po,font=\fontsize{8.45}{8.6}\selectfont\bfseries] at (431,#1) {#4};}
+\draw[po!42,line width=.45bp] (275,107.7)--(431,107.7);
+\faixaAlturaP{113.5}{0 m no CHMv2}{150.401}{23,11\%}
+\faixaAlturaP{123.5}{Acima de 0 até 6 m}{127.301}{19,56\%}
+\faixaAlturaP{133.5}{Acima de 6 m}{372.967}{57,32\%}
+% Símbolos das duas sequências
+\begin{scope}[linha=pv]
+  \draw (10.7,34.7) rectangle (19.3,43.3) (15,34.7)--(15,43.3) (10.7,39)--(19.3,39);
+  \draw (10.5,56.7) rectangle (19.5,65.3) (10.5,61.2)--(14,59.8)--(16.7,62.1)--(19.5,60) (14,59.8)--(13.5,56.7) (16.7,62.1)--(15.6,65.3);
+  \draw (10,79.5)--(20,79.5)--(16.2,83.7)--(16.2,86.7)--(13.8,87.7)--(13.8,83.7)--cycle;
+  \draw (10.4,105.5)--(13.6,108.4)--(19.4,101.5);
+  \draw (15,123.2)--(15,126.7) (10.8,130.2)--(10.8,126.7)--(19.2,126.7)--(19.2,130.2) (15,126.7)--(15,130.2);
+  \foreach \x/\y in {15/123,10.8/130.7,15/130.7,19.2/130.7}
+    \fill[pv] (\x,\y) circle[radius=1.2bp];
+\end{scope}
+\begin{scope}[linha=po]
+  \draw (257.7,34.7) rectangle (266.3,43.3) (260.55,34.7)--(260.55,43.3) (263.45,34.7)--(263.45,43.3)
+        (257.7,37.55)--(266.3,37.55) (257.7,40.45)--(266.3,40.45);
+  \fill[po] (260.55,37.55) rectangle (263.45,40.45);
+  \draw (259.7,57.8) circle[radius=2.9bp] (259.7,60.7)--(259.7,62.7) (258,62.7)--(261.4,62.7)
+    (265.4,54.2)--(265.4,62.7) (264.1,54.2)--(266.7,54.2) (264.1,62.7)--(266.7,62.7);
+  \draw (262,78) circle[radius=4.1bp] (262,72.6)--(262,75) (262,81)--(262,83.4)
+        (256.6,78)--(259,78) (265,78)--(267.4,78);
+  \fill[po] (262,78) circle[radius=1.08bp];
+  \draw (257.5,93.3)--(257.5,101.8)--(266.8,101.8) (259,99.8)--(261.3,96.6)--(263.3,97.7)--(266.7,93.4);
+  \draw (257.4,127.7) rectangle (259.4,124.3) (261,127.7) rectangle (263,121.4) (264.6,127.7) rectangle (266.6,119.4);
+\end{scope}
+% Da classificação dos segmentos à estimativa de altura
+\begin{scope}[shift={(220,25)},scale=.62,shift={(-220,-31)}]
+\fill[pv!12] (217.5,84.5) ellipse[x radius=15bp,y radius=1.5bp];
+\path[draw=pv,fill=pcopa,line width=.85bp]
+ (216.8,68) .. controls (211,68) and (208,65) .. (207.3,63)
+ .. controls (200.5,61.8) and (198,54) .. (203.7,48.9)
+ .. controls (202.1,42.5) and (206,37.1) .. (210.1,36.6)
+ .. controls (211.8,29.3) and (222.4,29) .. (225.3,36.1)
+ .. controls (231.4,36.8) and (233.3,44.5) .. (231.4,49)
+ .. controls (237.7,54.2) and (233.8,62.4) .. (227.7,63)
+ .. controls (225.5,66.9) and (221.7,68) .. cycle;
+\draw[pv,line width=1.3bp] (217.3,45)--(217.3,84.4) (208.6,52.6)--(217.3,60)--(225.7,50.8) (210,84.4)--(224.5,84.4);
+\draw[po,densely dotted,line width=.5bp] (219,31.4)--(241,31.4) (225.6,84.4)--(241,84.4);
+\draw[po,line width=.65bp,{Stealth[length=2.6bp]}-{Stealth[length=2.6bp]}] (239,31.4)--(239,84.4);
+\end{scope}
+\definecolor{pgrama}{HTML}{567310}
+\newcommand{\classeP}[5]{%
+  \node[text=#1,font=\fontsize{10.9}{11}\selectfont\bfseries] at (220,#2) {#3};
+  \node[text=#1,font=\fontsize{8.05}{8.55}\selectfont\bfseries,align=center] at (220,#2+13.9) {segmentos\\#4};
+  \node[text=#1,font=\fontsize{9.05}{9.3}\selectfont\bfseries] at (220,#2+27.8) {#5};}
+\classeP{pv}{66.3}{650.669}{arbóreos}{75,09\%}
+\draw[pa!35,line width=.52bp] (201,101)--(239,101);
+\classeP{pgrama}{108}{215.844}{de gramínea}{24,91\%}
+% Integração espacial
+\node[font=\bfseries\fontsize{9.3}{10}\selectfont,text=pa] at (254,157.6) {Distância horizontal até a rede aérea};
+\node[itemtop] at (9,171.5) {Porte acima de 6 m};
+\node[legenda] at (9,184) {372.967 segmentos};
+\node[legenda] at (9,194.3) {arbóreos};
+\draw[setaP=pa] (92.5,183)--(103.5,183);
+\foreach \xx in {119,229}{
+ \begin{scope}[shift={(\xx,183)}]
+ \path[fill=pcopa,draw=pv,line width=.8bp] (-8,-2)--(-5,-7)--(1,-8)--(7,-5)--(8,1)--(4,7)--(-2,8)--(-8,4)--cycle;
+ \end{scope}
+}
+\draw[pint,line width=1.7bp] (109,193)--(129,173);
+\draw[po,line width=1.7bp] (239,193)--(248.5,173);
+\draw[pa,densely dotted,line width=.8bp] (237,183)--(243.6,183);
+\node[itemtop] at (134,171.5) {Interseção};
+\node[legenda] at (134,183) {$d=0$ m};
+\node[itemtop,text=pint] at (134,194.4) {6.886 segmentos};
+\node[itemtop] at (253,171.5) {Proximidade lateral};
+\node[legenda] at (253,183) {$0<d\leq 3$ m};
+\node[itemtop,text=po] at (253,194.4) {3.999 segmentos};
+\node[font=\fontsize{13}{14}\selectfont\bfseries,text=pa] at (213.5,183) {$+$};
+\draw[setaP=pa] (335.5,183)--(346,183);
+\node[font=\bfseries\fontsize{15.2}{16}\selectfont,text=pa] at (393,167.35) {10.885};
+\node[align=center,text=ptxt,font=\fontsize{8.55}{9.6}\selectfont] at (393,185.3) {segmentos prioritários\\para vistoria};
+\node[font=\bfseries\fontsize{8.8}{9.3}\selectfont,text=pa] at (393,200.2) {2,92\% dos 372.967};
+\end{tikzpicture}%
+\endgroup
