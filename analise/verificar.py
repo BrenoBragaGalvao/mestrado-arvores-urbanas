@@ -150,8 +150,6 @@ def avaliar(r, params):
     externo = controle.xs((1, "X"), level=("j", "grupo")).loc[val.sort_values(ascending=False).index]
     tabela = externo[list(rotulos)].rename(index=nomes, columns=rotulos).rename_axis("Classificador")
     print(tabela.reset_index().to_string(index=False, float_format=quatro_casas))
-    print("A acurácia global dá o mesmo peso a cada segmento. Nas médias macro, cada classe pesa 50%.")
-    print("O Dummy só previu árvores. Para gramíneas, adotamos precisão zero.")
     return escolhido
 
 

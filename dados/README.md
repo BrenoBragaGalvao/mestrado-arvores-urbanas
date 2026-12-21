@@ -53,7 +53,7 @@ Para reproduzir o **slide 21**, selecione `j = 1` (com NDVI) e `grupo = X` (443 
 | Revocação macro | `rc_macro` | `(rc + tn / (tn + fp)) / 2` |
 | F1-macro | `macro` | `(f1 + f0) / 2` |
 
-A acurácia global dá o mesmo peso a cada segmento. Nas médias macro, cada classe tem peso de 50%. A revocação macro equivale à acurácia balanceada. Quando o classificador não prevê nenhuma ocorrência de uma classe, a precisão dessa classe recebe valor zero. O Dummy previu apenas árvores e, por isso, a precisão de gramíneas vale zero. No teste externo, sua precisão macro é 0,4018.
+A revocação macro equivale à acurácia balanceada. Para reproduzir o cálculo quando não há previsões de uma classe, use `zero_division=0` na função `precision_score`.
 
 ## Porte e rede elétrica
 

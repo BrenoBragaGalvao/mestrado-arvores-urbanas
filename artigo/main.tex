@@ -132,7 +132,7 @@ Para cada classe $c$, sejam $VP_c$, $FP_c$ e $FN_c$ as contagens de verdadeiros 
  F1_c=\frac{2VP_c}{2VP_c+FP_c+FN_c},\qquad
  F1_{\mathrm{macro}}=\frac{F1_A+F1_G}{2}.
 \end{equation}
-A acurácia global é a proporção de acertos no total de segmentos, com peso igual por segmento. Por classe, a precisão divide os acertos pelo número de previsões e a revocação, pelo número de referências. Somente nas médias macro de precisão, revocação e F1 cada classe recebe peso de 50\%.
+A acurácia global é a fração de acertos no total de segmentos. Em cada classe, dividimos os acertos pelo número de previsões para obter a precisão e pelo número de referências para obter a revocação. Para cada métrica macro, calculamos a média aritmética simples dos valores das duas classes. Se o denominador é zero, atribuímos zero à métrica.
 
 Escolhemos a família com maior média dos dois F1-macro de validação. Para o mapeamento, usamos sua variante de melhor desempenho. O Extra Trees empregou 150 árvores de decisão, pesos de classe equilibrados, mínimo de 25 amostras para dividir um nó e oito por folha. Cada divisão considerou o conjunto de atributos, sem limite prévio de profundidade. Mantivemos a semente 42 nos estimadores aleatórios. Aplicamos o modelo fixo ao teste interno e aos três destinos. No teste externo conjunto, somamos as três matrizes de confusão antes de calcular as métricas.
 
@@ -218,7 +218,7 @@ Maioria & 0,4379 & 0,4379 & 0,4379 & 0,4456\\
 \end{tabular*}
 \end{table}
 
-A Tabela~\ref{tab:externo} compara os oito classificadores com NDVI. O Dummy previu apenas árvores. Acertou 80,36\% dos segmentos e obteve F1-macro de 0,4456. Como não previu gramíneas, atribuímos por convenção precisão zero a essa classe. A SVM teve a maior precisão macro (0,8930) e a regressão logística, a maior revocação macro (0,9092).
+A Tabela~\ref{tab:externo} compara os oito classificadores com NDVI. O controle por maioria acertou 80,36\% dos segmentos e obteve F1-macro de 0,4456. A SVM teve a maior precisão macro (0,8930) e a regressão logística, a maior revocação macro (0,9092).
 
 \begin{table*}[!t]
 \quadrodados

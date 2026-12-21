@@ -192,7 +192,7 @@
           <h3>Teste sem novo treino</h3>
           <p>Nas três regiões externas, o Extra Trees com NDVI acertou <strong>412 dos 443 segmentos</strong> rotulados em 147 recortes, com acurácia global de <strong>93,00%</strong>. O autor definiu os rótulos finais após a interpretação inicial das imagens RGB com apoio de IA. A avaliação mede a concordância com esses rótulos de imagem.</p>
           <figure>
-            <figcaption>F1-macro do Extra Trees com NDVI. O cálculo atribui o mesmo peso a árvores e gramíneas.</figcaption>
+            <figcaption>F1-macro do Extra Trees com NDVI</figcaption>
             <ul class="barras scores">
               <li><span>Área 1 · validação</span><i style="--l:90.55%"></i><b>0,9055</b></li>
               <li><span>Sagrada Família</span><i style="--l:82.45%"></i><b>0,8245</b></li>
@@ -207,8 +207,7 @@
       <details class="expandir" id="modelos">
         <summary>Comparar os oito classificadores</summary>
         <p>O Extra Trees e a SVM RBF acertaram 412 dos 443 segmentos. O Extra Trees acertou dois segmentos de gramínea a mais e dois de árvore a menos. Com isso, obteve o maior F1-macro externo (<strong>0,8896</strong>), seguido pela SVM RBF (<strong>0,8877</strong>).</p>
-        <p>A <strong>acurácia global</strong> dá o mesmo peso a cada segmento. Dos 443 segmentos, 356 eram de árvore e 87 de gramínea. Nas <strong>médias macro</strong>, cada classe tem peso de 50%. Neste teste, a revocação macro equivale à <strong>acurácia balanceada</strong>.</p>
-        <p class="nota" id="teste-externo">Teste com NDVI nas três regiões externas.<span> Deslize a tabela para ver as demais colunas.</span></p>
+        <p class="nota" id="teste-externo">Teste com NDVI nas três regiões externas, com 356 segmentos de árvore e 87 de gramínea.<span> Deslize a tabela para ver as demais colunas.</span></p>
         <div class="rolagem" role="region" aria-labelledby="teste-externo" tabindex="0">
           <table aria-labelledby="teste-externo">
             <thead>
@@ -232,7 +231,6 @@
             </tbody>
           </table>
         </div>
-        <p class="nota">O Dummy classificou todos os segmentos como árvore. Como não previu gramíneas, atribuímos precisão zero a essa classe no cálculo da média macro.</p>
         <p>O Extra Trees liderou a validação pela média das variantes com e sem NDVI. A versão com NDVI, com 150 árvores de decisão, produziu os mapas.</p>
         <p class="nota" id="validacao-modelos">F1-macro na validação da Área 1.</p>
         <div class="rolagem" role="region" aria-labelledby="validacao-modelos" tabindex="0">

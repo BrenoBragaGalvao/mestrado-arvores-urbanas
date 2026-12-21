@@ -50,13 +50,13 @@ Na Área 1, os conjuntos de treino, validação e teste interno ocupam 442, 78 e
 | Cristo Rei | 47 | 131 | 0,7293 |
 | **Teste externo conjunto** | **147** | **443** | **0,8896** |
 
-No teste externo, o Extra Trees com NDVI acertou **412 dos 443 segmentos**, sendo 340 dos 356 de árvore e 72 dos 87 de gramínea. Somamos as matrizes de confusão das três regiões antes de calcular os resultados conjuntos.
+No teste externo, o Extra Trees com NDVI acertou **412 dos 443 segmentos** (93,00%), sendo 340 dos 356 de árvore e 72 dos 87 de gramínea. Somamos as matrizes de confusão das três regiões antes de calcular os resultados conjuntos.
 
 | Acurácia global | Precisão macro | Revocação macro | F1-macro |
 | ---: | ---: | ---: | ---: |
 | 0,9300 | 0,8880 | 0,8913 | 0,8896 |
 
-A **acurácia global** dá o mesmo peso a cada segmento (412 acertos em 443, ou 93,00%). Para as **médias macro**, calculamos a precisão, a revocação e o F1 separadamente para árvores e gramíneas. Cada classe tem peso de 50% em cada média. Neste teste, a revocação macro equivale à **acurácia balanceada** (89,13%). Em Cristo Rei, o modelo classificou quatro das nove gramíneas como árvore.
+Em Cristo Rei, o modelo classificou quatro das nove gramíneas como árvore.
 
 [Compare os oito classificadores no site](https://brenobragagalvao.github.io/mestrado-arvores-urbanas/#modelos) ou consulte os [resultados completos](dados/classificacao.csv).
 

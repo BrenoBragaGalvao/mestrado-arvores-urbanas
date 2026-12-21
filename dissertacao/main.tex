@@ -228,14 +228,14 @@ Atribui-se à árvore a classe positiva A e à gramínea a classe G. A matriz de
  P_A=\frac{VP}{VP+FP},\quad R_A=\frac{VP}{VP+FN}.
  \label{eq:metricas}
 \end{equation}
-A acurácia global dá o mesmo peso a cada segmento. A precisão $P_A$ mede a proporção de acertos entre as previsões de árvore e a revocação $R_A$, a fração das árvores de referência que o modelo reconheceu. Para gramíneas, $P_G=VN/(VN+FN)$ e $R_G=VN/(VN+FP)$. Nas médias macro, cada classe recebe peso de 50\%. Assim, $P_{\mathrm{macro}}=(P_A+P_G)/2$ e $R_{\mathrm{macro}}=(R_A+R_G)/2$. Nesta classificação binária, a revocação macro equivale à acurácia balanceada. O cálculo do F1 por classe e da sua média segue a expressão
+A acurácia global é a proporção de acertos no total de segmentos. A precisão $P_A$ mede a proporção de acertos entre as previsões de árvore e a revocação $R_A$, a fração das árvores de referência que o modelo reconheceu. Para gramíneas, $P_G=VN/(VN+FN)$ e $R_G=VN/(VN+FP)$. A média macro é a média aritmética simples dos valores por classe. Assim, $P_{\mathrm{macro}}=(P_A+P_G)/2$ e $R_{\mathrm{macro}}=(R_A+R_G)/2$. Nesta classificação binária, a revocação macro equivale à acurácia balanceada. O cálculo do F1 por classe e da sua média segue a expressão
 \begin{equation}
  F_{1,A}=\frac{2VP}{2VP+FP+FN},\quad
  F_{1,G}=\frac{2VN}{2VN+FP+FN},\quad
  F_{1,\mathrm{macro}}=\frac{F_{1,A}+F_{1,G}}{2}.
  \label{eq:macro}
 \end{equation}
-Quando o denominador é zero, atribui-se zero à métrica por convenção. É o caso da precisão para gramíneas no Dummy, que só prevê árvores. No teste externo conjunto, somam-se as matrizes das três regiões antes de aplicar as equações. A média dos três F1-macro regionais daria peso igual a cada região.
+Quando o denominador é zero, atribui-se zero à métrica. No teste externo conjunto, somam-se as matrizes das três regiões antes de aplicar as equações. A média dos três F1-macro regionais daria peso igual a cada região.
 
 \subsection{Altura e geometria da rede}
 
@@ -348,7 +348,7 @@ O segmento $s$ segue para o classificador quando satisfaz conjuntamente os três
 \end{equation}
 O limiar $\tau$ provém do treino. Para calcular o percentil $100p$ dos 316 valores de NDVI ordenados, tomou-se a posição $1+315p$, com interpolação linear entre posições consecutivas. Para $p=0{,}015$, a posição 5,725 situa-se entre o quinto e o sexto valores. O limite de $0{,}277757485\ldots$ é apresentado como $0{,}2778$ nas tabelas. A execução conserva a precisão do quantil calculado.
 
-\begin{quadro}{perc}{Escolha do corte de NDVI com Extra Trees na validação da Área 1. O F1-macro condicional inclui apenas os selecionados. O F1-macro completo considera os 86 casos. Ambos dão o mesmo peso às duas classes.}{lrrrrrr}
+\begin{quadro}{perc}{Escolha do corte de NDVI com Extra Trees na validação da Área 1. O F1-macro condicional inclui apenas os selecionados. O F1-macro completo considera os 86 casos.}{lrrrrrr}
 Percentil & Corte & Treino & Selecionados & Acertos & Condicional & Completo\\\midrule
 1\% & 0,2702 & 366 & 86 & 79 & 0,8879 & 0,8879\\
 \textbf{1,5\%} & \textbf{0,2778} & \textbf{365} & \textbf{86} & \textbf{80} & \textbf{0,9055} & \textbf{0,9055}\\
