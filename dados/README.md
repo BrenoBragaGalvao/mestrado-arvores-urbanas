@@ -115,6 +115,8 @@ As figuras mostram a rede e os postes do cadastro da distribuidora. As distânci
 
 Os recortes 871, 2345 e 4252 aparecem tanto na auditoria quanto nos mapas dos slides 29 a 32. Na Área 1, a auditoria usou o recorte 107 e o slide 29 mostra o 99. A auditoria também incluiu o recorte 4705 de Cristo Rei. Para comparar os arquivos, use o par `tile` e `sid`. A coluna `letra` guarda os exemplos da auditoria original, cuja seleção difere da que aparece nos slides.
 
+O [exemplo da conclusão](../defesa/triagem2238.pdf) usa o recorte 2238 de Lomba Grande, fora dessa amostra de auditoria. A corresponde ao segmento 135 (6 m, interseção) e B ao segmento 116 (16 m, distância horizontal de 1,89 m). A altura é o máximo do CHMv2 num raio de 5 m. Dos dois, apenas B supera 6 m e fica a até 3 m da rede. No recorte completo, 12 segmentos selecionados interceptam a linha e cinco ficam na faixa lateral.
+
 | Coluna | Leitura |
 | --- | --- |
 | `pixels` | Número de pixels de 0,5 m de lado no segmento |

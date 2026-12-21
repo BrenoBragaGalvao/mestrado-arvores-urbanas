@@ -7,7 +7,7 @@ Orientação de Díbio Leandro Borges
 
 ## Onde começar a vistoria?
 
-Em quatro regiões do Rio Grande do Sul, a triagem apontou **10.885 segmentos para vistoria**. O modelo os classificou como árvore, com altura estimada acima de 6 m e distância horizontal de até 3 m da rede aérea. A projeção da linha toca ou cruza 6.886 segmentos. Se a busca considerasse apenas essas interseções, deixaria de fora os **3.999 segmentos da faixa lateral (36,7%)**.
+Em quatro regiões do Rio Grande do Sul, a triagem apontou **10.885 segmentos para vistoria**. São segmentos classificados como árvore, com altura estimada acima de 6 m e distância horizontal de até 3 m da rede aérea. A projeção da linha toca ou cruza 6.886 segmentos. Se a busca considerasse apenas essas interseções, deixaria de fora os **3.999 segmentos da faixa lateral (36,7%)**.
 
 Uma mesma copa pode ocupar vários segmentos. Em campo, a equipe precisa identificar as árvores e medir a distância entre galhos e cabos.
 
@@ -86,7 +86,7 @@ O filtro de vegetação exige que cada segmento atenda aos três critérios abai
 
 O [corte do NDVI](dados/percentis.csv) corresponde ao percentil de 1,5% calculado com 316 referências de treino. O filtro usa o valor sem arredondamento.
 
-Dos **866.513 candidatos** que passaram pelo filtro, o Extra Trees classificou 650.669 como árvore e 215.844 como gramínea. O modelo usou o NDVI, o brilho e a densidade de bordas no infravermelho próximo.
+Para classificar os **866.513 candidatos** que passaram pelo filtro, usei o Extra Trees com três atributos. Com o NDVI, o brilho e a densidade de bordas no infravermelho próximo, obtive 650.669 segmentos de árvore e 215.844 de gramínea.
 
 ## Transferência geográfica
 
@@ -94,7 +94,7 @@ A base reúne 1.082 segmentos rotulados em 412 recortes. Parte das referências,
 
 Na Área 1, foram usados 442 recortes para treino, 78 para validação e 103 para teste interno. Outros 52 recortes formaram duas faixas de separação de 128 m para reduzir a influência de áreas vizinhas.
 
-A comparação incluiu oito classificadores, cada um com e sem NDVI como atributo. O Extra Trees obteve a maior média de F1-macro na validação (0,8764). A versão com NDVI e 150 árvores de decisão foi aplicada às outras três regiões sem novo treino.
+A comparação incluiu oito classificadores, cada um com e sem NDVI como atributo. A maior média de F1-macro na validação foi a do Extra Trees (0,8764). A versão com NDVI e 150 árvores de decisão foi aplicada às outras três regiões sem novo treino.
 
 **Extra Trees com NDVI**
 
@@ -108,21 +108,23 @@ A comparação incluiu oito classificadores, cada um com e sem NDVI como atribut
 | Cristo Rei | 47 | 131 | 0,7293 |
 | **Teste externo conjunto** | **147** | **443** | **0,8896** |
 
-Nas três regiões externas, o Extra Trees com NDVI acertou **412 dos 443 segmentos** (93,00%). Foram 340 acertos entre os 356 segmentos de árvore e 72 entre os 87 de gramínea. As métricas da tabela resultam da soma das três matrizes de confusão.
+Nas três regiões externas, a classificação com Extra Trees e NDVI coincidiu com os rótulos de **412 dos 443 segmentos** (93,00%). Foram 340 acertos entre os 356 segmentos de árvore e 72 entre os 87 de gramínea. As métricas da tabela resultam da soma das três matrizes de confusão.
 
 | Acurácia global | Precisão macro | Revocação macro | F1-macro |
 | ---: | ---: | ---: | ---: |
 | 0,9300 | 0,8880 | 0,8913 | 0,8896 |
 
-Em Cristo Rei, o modelo classificou quatro das nove gramíneas como árvore.
+Em Cristo Rei, quatro das nove gramíneas receberam a classificação de árvore.
 
 [Compare os oito classificadores no site](https://brenobragagalvao.github.io/mestrado-arvores-urbanas/#modelos) ou consulte os [resultados completos](dados/classificacao.csv).
 
 ## Altura e rede aérea
 
-Para estimar a altura de cada segmento, a pesquisa adotou o maior valor do [CHMv2](https://registry.opendata.aws/dataforgood-fb-forestsv2/) num raio de 5 m em torno de um ponto interno. Dos 650.669 segmentos classificados como árvore, 372.967 ultrapassaram 6 m e 127.301 tiveram altura positiva de até 6 m. Nos outros 150.401, o CHMv2 registrou zero.
+Para estimar a altura de cada segmento, a pesquisa adotou o maior valor do [CHMv2](https://registry.opendata.aws/dataforgood-fb-forestsv2/) num raio de 5 m em torno de um ponto interno. Dos 650.669 segmentos classificados como árvore, 372.967 ultrapassaram 6 m e 127.301 tiveram altura positiva de até 6 m. Nos outros 150.401, o valor no CHMv2 foi zero.
 
 A distância horizontal é a menor distância entre o segmento e a linha aérea mais próxima. Quando há interseção, ela vale zero. O traçado vem da [BDGD da ANEEL](https://dadosabertos.aneel.gov.br/dataset/base-de-dados-geografica-da-distribuidora-bdgd), no cadastro da RGE de 31/12/2025.
+
+**Por que considerar a faixa lateral?** No [recorte 2238 de Lomba Grande](docs/arquivos/atlas.pdf#page=8), a linha cruza A, mas sua altura estimada de 6 m não supera o limite. B tem altura estimada de 16 m e fica a 1,89 m da linha. Dos dois, só B entra na triagem. O [slide 40 da defesa](docs/arquivos/defesa.pdf#page=46) compara os dois critérios.
 
 As [dez árvores medidas na Candangolândia (DF)](dados/campo.csv) ultrapassaram 6 m em campo. No mapa, nove passaram desse limite. O erro absoluto médio foi de 1,60 m, a raiz do erro quadrático médio foi de 1,99 m e o viés foi de +0,14 m. Essa amostra não permite estimar o erro nas quatro regiões gaúchas.
 

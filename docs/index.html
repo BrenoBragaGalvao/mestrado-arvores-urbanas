@@ -35,7 +35,7 @@
       <p class="aviso">Uma copa pode ocupar vários segmentos da imagem. Só a vistoria em campo confirma se os galhos tocam os cabos.</p>
       <div class="acoes">
         <a class="primary" href="#resultados">Explorar resultados <span aria-hidden="true">↓</span></a>
-        <a href="arquivos/defesa.pdf?v=9401742dd9">Defesa em PDF <span aria-hidden="true"><i class="seta" aria-hidden="true"></i></span></a>
+        <a href="arquivos/defesa.pdf?v=fa7fb10f86">Defesa em PDF <span aria-hidden="true"><i class="seta" aria-hidden="true"></i></span></a>
       </div>
       <div class="credito"><strong>Breno Braga Galvão</strong> · Mestrado em Informática<br>Orientação de Díbio Leandro Borges</div>
     </div>
@@ -88,7 +88,7 @@
           <p><a href="https://github.com/BrenoBragaGalvao/mestrado-arvores-urbanas/blob/main/dados/prioridades_integracao.csv">Os 49 segmentos dos mapas</a> · <a href="https://github.com/BrenoBragaGalvao/mestrado-arvores-urbanas/blob/main/dados/exemplos_integracao.csv">Destaques A e B</a></p>
         </details>
       </figcaption>
-      <noscript><a href="arquivos/atlas.pdf?v=c011eb7d3f">Ver todos os mapas no atlas</a></noscript>
+      <noscript><a href="arquivos/atlas.pdf?v=6b60657f21">Ver todos os mapas no atlas</a></noscript>
     </figure>
   </section>
   <section class="escuro" id="resultados" aria-labelledby="regional">
@@ -122,6 +122,7 @@
           </div>
         </div>
       </div>
+      <p id="exemplo-triagem">No <a href="arquivos/defesa.pdf?v=fa7fb10f86#page=46">recorte 2238 de Lomba Grande</a>, a linha cruza o segmento A, mas a altura estimada de 6&nbsp;m não supera o limite. B tem altura estimada de 16&nbsp;m e fica a 1,89&nbsp;m da linha. <strong>Dos dois, só B entra na triagem.</strong></p>
       <details class="expandir" id="porte">
         <summary>Consultar os valores por região</summary>
         <div class="rolagem" role="region" aria-label="Detalhamento da triagem" tabindex="0">
@@ -151,7 +152,7 @@
       </div>
       <div>
         <h3>O que isso muda para a vistoria?</h3>
-        <p>Nos cinco recortes auditados, o modelo classificou 272 segmentos como árvore. Desses, 56 atenderam aos critérios de altura e distância. A revisão visual sinalizou <strong>33 dos 56</strong> por possível confusão com vias, sombras ou bordas. Os outros 23 também precisam de verificação em campo.</p>
+        <p>Nos cinco recortes auditados, 272 segmentos receberam a classificação de árvore. Desses, 56 atenderam aos critérios de altura e distância. A revisão visual sinalizou <strong>33 dos 56</strong> por possível confusão com vias, sombras ou bordas. Os outros 23 também precisam de verificação em campo.</p>
         <p>Esses alertas não permitem estimar a taxa de erro nas quatro regiões. As 10.885 indicações da triagem automática permanecem no levantamento.</p>
         <p><a href="arquivos/auditoria.pdf?v=00fb99f64c">Ver os segmentos na auditoria em PDF</a> · <a href="https://github.com/BrenoBragaGalvao/mestrado-arvores-urbanas/blob/main/dados/auditoria_mapas.csv">Consultar a tabela</a></p>
       </div>
@@ -173,7 +174,7 @@
       </div>
       <div>
         <h3>Árvore ou gramínea?</h3>
-        <p>O Extra Trees classificou <strong>650.669 segmentos como árvore</strong> e 215.844 como gramínea. Para distinguir as classes, o modelo usou o brilho, a densidade de bordas no infravermelho próximo e o NDVI.</p>
+        <p>Com o Extra Trees, classifiquei <strong>650.669 segmentos como árvore</strong> e 215.844 como gramínea. Para distinguir as classes, usei o brilho, a densidade de bordas no infravermelho próximo e o NDVI.</p>
         <figure class="passos">
           <div>
             <img loading="lazy" src="figuras/recorte84_rgb.png" width="256" height="256" alt="Imagem Jilin-1 do recorte 84 com vias, telhados e vegetação.">
@@ -181,7 +182,7 @@
             <img loading="lazy" src="figuras/recorte84_final.png" width="256" height="256" alt="Verde escuro indica árvore e verde claro indica gramínea.">
             <span>Imagem</span><span>Filtro</span><span>Classes</span>
           </div>
-          <figcaption>Área 1, recorte 84. Dos 191 segmentos, 115 passaram pelo filtro. O modelo classificou 70 como árvore (verde escuro) e 45 como gramínea (verde claro).</figcaption>
+          <figcaption>Área 1, recorte 84. Dos 191 segmentos, 115 passaram pelo filtro. Destes, 70 receberam a classificação de árvore (verde escuro) e 45, de gramínea (verde claro).</figcaption>
         </figure>
       </div>
     </div>
@@ -222,7 +223,7 @@
         </div>
         <div id="teste">
           <h3>Teste nas outras três regiões</h3>
-          <p>Sem novo treino, o Extra Trees com NDVI acertou <strong>412 dos 443 segmentos</strong> em 147 recortes. A acurácia global foi de <strong>93,00%</strong>.</p>
+          <p>Ao aplicar o Extra Trees com NDVI sem novo treino, obtive <strong>412 acertos em 443 segmentos</strong> de 147 recortes. A acurácia global foi de <strong>93,00%</strong>.</p>
           <p>Parte das referências, incluindo todas as do teste externo, veio da interpretação visual de imagens RGB com apoio de IA. O autor definiu os rótulos finais. A avaliação mede a concordância com esses rótulos, que não passaram por verificação independente em campo.</p>
           <figure>
             <figcaption>F1-macro do Extra Trees com NDVI</figcaption>
@@ -234,12 +235,12 @@
               <li><span>Externo conjunto</span><i style="--l:88.96%"></i><b>0,8896</b></li>
             </ul>
           </figure>
-          <p class="nota">Em Cristo Rei, o modelo classificou quatro das nove referências de gramínea como árvore.</p>
+          <p class="nota">Em Cristo Rei, quatro das nove referências de gramínea receberam a classificação de árvore.</p>
         </div>
       </div>
       <details class="expandir" id="modelos">
         <summary>Comparar os oito classificadores</summary>
-        <p>O Extra Trees e a SVM RBF empataram com 412 acertos. Em relação à SVM, o Extra Trees acertou dois segmentos a mais de gramínea e dois a menos de árvore. O F1-macro do Extra Trees foi de <strong>0,8896</strong> e o da SVM, de <strong>0,8877</strong>.</p>
+        <p>Obtive 412 acertos tanto com o Extra Trees quanto com a SVM RBF. Com o Extra Trees, foram dois acertos a mais em gramíneas e dois a menos em árvores. O F1-macro do Extra Trees foi de <strong>0,8896</strong> e o da SVM, de <strong>0,8877</strong>.</p>
         <p class="nota" id="teste-externo">Teste com NDVI nas três regiões externas, com 356 segmentos de árvore e 87 de gramínea.<span> Deslize a tabela para ver as demais colunas.</span></p>
         <div class="rolagem" role="region" aria-labelledby="teste-externo" tabindex="0">
           <table aria-labelledby="teste-externo">
@@ -264,7 +265,7 @@
             </tbody>
           </table>
         </div>
-        <p>Na validação, o Extra Trees obteve a maior média de F1-macro entre as versões com e sem NDVI. A versão escolhida para gerar os mapas usa NDVI e 150 árvores de decisão.</p>
+        <p>Na validação, a maior média de F1-macro entre as versões com e sem NDVI foi a do Extra Trees. A versão escolhida para gerar os mapas usa NDVI e 150 árvores de decisão.</p>
         <p class="nota" id="validacao-modelos">F1-macro na validação da Área 1.</p>
         <div class="rolagem" role="region" aria-labelledby="validacao-modelos" tabindex="0">
           <table aria-labelledby="validacao-modelos">
@@ -312,7 +313,7 @@
       <details class="expandir">
         <summary>Ver a distribuição do porte e a análise alométrica</summary>
         <p>Dos 650.669 segmentos arbóreos, 372.967 ultrapassaram 6&nbsp;m e 127.301 apresentaram altura positiva até 6&nbsp;m. Os outros 150.401 registraram zero no CHMv2 e ficaram sem estimativa de porte.</p>
-        <p>Para o ponto 37 da Área 1, as 11 famílias de equações alométricas estimaram alturas entre 6,152&nbsp;m e 6,225&nbsp;m. O CHMv2 registrou 22&nbsp;m no ponto e 28&nbsp;m no raio de 5&nbsp;m. Uma medição no local permitiria avaliar essas estimativas.</p>
+        <p>Para o ponto 37 da Área 1, as 11 famílias de equações alométricas estimaram alturas entre 6,152&nbsp;m e 6,225&nbsp;m. No CHMv2, os valores foram de 22&nbsp;m no ponto e 28&nbsp;m no raio de 5&nbsp;m. Uma medição no local permitiria avaliar essas estimativas.</p>
       </details>
     </div>
   </section>
@@ -325,12 +326,12 @@
     </div>
     <div>
       <ul class="arquivos">
-        <li><a href="arquivos/defesa.pdf?v=9401742dd9">Apresentação da defesa <span>PDF <i class="seta" aria-hidden="true"></i></span></a></li>
-        <li><a href="arquivos/dissertacao.pdf?v=e2c3445b66">Dissertação <span>PDF <i class="seta" aria-hidden="true"></i></span></a></li>
-        <li><a href="arquivos/artigo.pdf?v=61c2af2ba6">Artigo <span>PDF <i class="seta" aria-hidden="true"></i></span></a></li>
-        <li><a href="arquivos/atlas.pdf?v=c011eb7d3f">Atlas das quatro regiões <span>PDF <i class="seta" aria-hidden="true"></i></span></a></li>
+        <li><a href="arquivos/defesa.pdf?v=fa7fb10f86">Apresentação da defesa <span>PDF <i class="seta" aria-hidden="true"></i></span></a></li>
+        <li><a href="arquivos/dissertacao.pdf?v=ff89afa1c1">Dissertação <span>PDF <i class="seta" aria-hidden="true"></i></span></a></li>
+        <li><a href="arquivos/artigo.pdf?v=0670dd123a">Artigo <span>PDF <i class="seta" aria-hidden="true"></i></span></a></li>
+        <li><a href="arquivos/atlas.pdf?v=6b60657f21">Atlas das quatro regiões <span>PDF <i class="seta" aria-hidden="true"></i></span></a></li>
         <li><a href="arquivos/auditoria.pdf?v=00fb99f64c">Auditoria dos cinco recortes <span>PDF <i class="seta" aria-hidden="true"></i></span></a></li>
-        <li><a href="arquivos/roteiro.pdf?v=27d45b6723">Roteiro da defesa <span>PDF <i class="seta" aria-hidden="true"></i></span></a></li>
+        <li><a href="arquivos/roteiro.pdf?v=f514db929f">Roteiro da defesa <span>PDF <i class="seta" aria-hidden="true"></i></span></a></li>
         <li><a href="https://github.com/BrenoBragaGalvao/mestrado-arvores-urbanas/tree/main/dados">Tabelas da pesquisa <span>GitHub <i class="seta" aria-hidden="true"></i></span></a></li>
       </ul>
       <p class="nota"><a href="#uso-de-ia">Consultar a declaração de uso de IA ↓</a></p>
