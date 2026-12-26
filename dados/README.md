@@ -1,6 +1,6 @@
 # Dados da defesa
 
-Os 11 arquivos CSV usam codificação UTF-8, vírgula para separar as colunas e ponto decimal. A numeração dos slides segue o rodapé da [defesa](../docs/arquivos/defesa.pdf) e exclui as páginas de transição do índice.
+Os 11 arquivos CSV desta pasta usam codificação UTF-8, vírgula para separar as colunas e ponto decimal. A [defesa](../docs/arquivos/defesa.pdf) tem 50 slides numerados, sete retornos ao índice e uma declaração final de IA. As indicações de slide seguem o rodapé. Os links apontam para as páginas correspondentes do PDF.
 
 ## Regiões e amostragem
 
@@ -59,6 +59,24 @@ Para reproduzir o **slide 21**, selecione `j = 1` (com NDVI) e `grupo = X` (443 
 
 A revocação macro equivale à acurácia balanceada. Se o modelo não prevê nenhum segmento de uma classe, a precisão dessa classe vale zero. Para reproduzir essa convenção, defina `zero_division=0` em `precision_score`.
 
+## TGDM e comparação com o TGDI
+
+O [TGDM nos slides 39 a 44](../docs/arquivos/defesa.pdf#page=45) ocupa as páginas 45 a 50 do PDF. O *Tree–Grass Discrimination Method* (Método de Diferenciação entre Árvores e Gramíneas) combina Quickshift, filtro de vegetação e Extra Trees com brilho, bordas no infravermelho próximo e NDVI. Em [classificacao.csv](classificacao.csv), selecione `k = ET`, `j = 1` e `grupo = X` para o teste externo do TGDM.
+
+O [código e modelo](../analise/tgdm/) também estão no [pacote TGDM.zip](../docs/arquivos/TGDM.zip). Os arquivos a seguir permitem conferir o modelo treinado nos 365 segmentos da Área 1.
+
+| Arquivo | Conteúdo |
+| --- | --- |
+| [entrada_443.csv](../analise/tgdm/entrada_443.csv) | `id` e os cinco atributos pré-calculados por segmento. O filtro usa `ndvi`, `nir_g` e `exg`. O classificador usa `brilho`, `bordas` e `ndvi`. |
+| [extra_trees.json](../analise/tgdm/extra_trees.json) | Corte de NDVI, ordem dos atributos, parâmetros e estrutura das 150 árvores de decisão. |
+| [resultado_443.csv](../analise/tgdm/resultado_443.csv) | `id`, região, recorte, segmento, classe de referência (`classe_ref`), escore (`tgdm`) e classe prevista (`classe`). |
+
+O escore é a média das proporções ponderadas da classe árvore nas folhas alcançadas. Valores superiores a 0,50 indicam `arvore`. Os demais indicam `graminea`, inclusive no empate. Um segmento rejeitado pelo filtro recebe `excluido` e escore vazio. Use o escore completo antes de arredondar. Para reproduzir o [slide 43](../docs/arquivos/defesa.pdf#page=49), selecione `0.40 < tgdm <= 0.60`. Entre os 58 segmentos dessa faixa, 18 têm `classe != classe_ref`.
+
+No teste externo, 412 dos 443 segmentos coincidiram com a referência (93,00% de acurácia global e F1-macro de 0,8896). A [comparação com Qian et al. (2020)](../docs/arquivos/defesa.pdf#page=41) distingue a adaptação da segmentação multirresolução do teste nos mesmos segmentos Quickshift. Nesse segundo teste, o TGDI calculado com a banda pancromática acertou 192 segmentos com o limiar original de 380 e 345 com o limiar de 486,29 ajustado no treino. Esses controles e os ensaios espaciais ficam fora das 96 avaliações de `classificacao.csv`.
+
+Nos ensaios espaciais, o filtro e os modelos foram reajustados apenas nos locais de treino. O F1-macro médio foi de 0,8082 para o TGDM e 0,6702 para o TGDI local ao reservar uma região, e de 0,7863 e 0,6771 ao reservar um município. Cada média atribui o mesmo peso aos destinos. O TGDM superou o TGDI local nas quatro regiões, nos três municípios e em 8 dos 12 pares com treino em uma região e teste em outra. Essas divisões compartilham referências da mesma aquisição e medem a classificação entre os segmentos que passaram pelo filtro.
+
 ## Porte e rede elétrica
 
 [recortes.csv](recortes.csv) registra as contagens por recorte. [triagem.csv](triagem.csv) reúne as contagens por região e o total geral. Ao somar as quatro regiões, exclua a linha `total`.
@@ -79,7 +97,7 @@ A distância horizontal é a menor distância entre o segmento e a linha aérea 
 
 ## Segmentos para vistoria nos slides 29 a 32
 
-[prioridades_integracao.csv](prioridades_integracao.csv) registra **todos os 49 segmentos selecionados para vistoria** nos quatro recortes da defesa. Cada linha identifica um segmento pelo par `tile` e `sid`. Todos passaram pelo filtro espectral, receberam a classe árvore do Extra Trees com NDVI e apresentaram altura estimada acima de 6 m (`h5`). A coluna `classe_mapa` distingue as duas situações representadas nas figuras.
+[prioridades_integracao.csv](prioridades_integracao.csv) registra **todos os 49 segmentos selecionados para vistoria** nos quatro recortes da defesa. Cada linha identifica um segmento pelo par `tile` e `sid`. Todos passaram pelo filtro espectral, receberam a classe árvore do TGDM e apresentaram altura estimada acima de 6 m (`h5`). A coluna `classe_mapa` distingue as duas situações representadas nas figuras.
 
 * **1 · Interseção em planta** (vermelho). A projeção da linha aérea toca ou cruza o polígono do segmento (`d_m = 0`).
 * **2 · Proximidade lateral** (laranja). A menor distância horizontal entre o polígono e a linha é positiva e de até 3 m (`0 < d_m ≤ 3`).
@@ -115,7 +133,7 @@ As figuras mostram a rede e os postes do cadastro da distribuidora. As distânci
 
 Os recortes 871, 2345 e 4252 aparecem tanto na auditoria quanto nos mapas dos slides 29 a 32. Na Área 1, a auditoria usou o recorte 107 e o slide 29 mostra o 99. A auditoria também incluiu o recorte 4705 de Cristo Rei. Para comparar os arquivos, use o par `tile` e `sid`. A coluna `letra` guarda os exemplos da auditoria original, cuja seleção difere da que aparece nos slides.
 
-O [exemplo da conclusão](../defesa/triagem2238.pdf) usa o recorte 2238 de Lomba Grande, fora dessa amostra de auditoria. A corresponde ao segmento 135 (6 m, interseção) e B ao segmento 116 (16 m, distância horizontal de 1,89 m). A altura é o máximo do CHMv2 num raio de 5 m. Dos dois, apenas B supera 6 m e fica a até 3 m da rede. No recorte completo, 12 segmentos selecionados interceptam a linha e cinco ficam na faixa lateral.
+O [exemplo da conclusão](../defesa/triagem2238.pdf), no [slide 49, página 55](../docs/arquivos/defesa.pdf#page=55), usa o recorte 2238 de Lomba Grande, fora dessa amostra de auditoria. A corresponde ao segmento 135 (6 m, interseção) e B ao segmento 116 (16 m, distância horizontal de 1,89 m). A altura é o máximo do CHMv2 num raio de 5 m. Dos dois, apenas B supera 6 m e fica a até 3 m da rede. No recorte completo, 12 segmentos selecionados interceptam a linha e cinco ficam na faixa lateral.
 
 | Coluna | Leitura |
 | --- | --- |
@@ -146,9 +164,13 @@ Na raiz do repositório, com Python 3.12 em ambiente virtual, execute
 
 ```sh
 python -m pip install -r analise/requirements.txt
+python analise/tgdm/verificar.py
+python analise/tgdm/reproduzir.py --dados dados
 python analise/verificar.py
 python analise/auditar_mapas.py
 ```
+
+O [teste do TGDM](../analise/tgdm/verificar.py) confere os 443 escores e classes, os limites do filtro e o desempate. A [reprodução do treino](../analise/tgdm/reproduzir.py) usa `referencias.csv` e `parametros.csv` e compara os escores do modelo reajustado aos do modelo fixo nos 1.082 segmentos elegíveis.
 
 O programa [verificar.py](../analise/verificar.py) recalcula os cortes, treina os oito classificadores com o scikit-learn 1.8.0, compara as matrizes e as métricas, verifica as alturas e soma as contagens por região. Os arquivos CSV contêm os atributos extraídos das imagens e as previsões dos modelos alométricos já ajustados. As imagens Jilin-1 completas e as geometrias originais permanecem no acervo da pesquisa.
 
