@@ -1,0 +1,692 @@
+\documentclass{quali}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[provide=*,english,brazilian]{babel}
+\usepackage[left=3cm,top=3cm,right=2.4cm,bottom=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,tabularx,booktabs,adjustbox,array,placeins,float}
+\usepackage{setspace,indentfirst}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks,unicode]{hyperref}
+\providecommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\mapa}[4]{%
+\begin{figure}[!htbp]\centering
+\includegraphics[width=#2\linewidth,height=.41\textheight,keepaspectratio]{#1.png}
+\caption[#3]{#4}\label{fig:#1}\end{figure}}
+
+\newcommand{\TGDM}{\operatorname{TGDM}}
+\setlength{\abovecaptionskip}{6pt}
+\setlength{\belowcaptionskip}{4pt}
+
+
+
+\urlstyle{same}
+\graphicspath{{fig/}}
+\newcommand{\titulo}{Identificação de Árvores Urbanas e Análise Exploratória de Porte e Proximidade com a Rede Elétrica}
+\author{Breno Braga Galvão}
+\title{\titulo}
+\orientador{\prof \dr Díbio Leandro Borges}{CIC/UnB}
+\hypersetup{pdftitle={\titulo},pdfauthor={Breno Braga Galvão},pdfsubject={Dissertação de Mestrado em Informática, Universidade de Brasília}}
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\textfloatsep}{14pt plus 2pt minus 3pt}
+\setlength{\intextsep}{13pt plus 2pt minus 3pt}
+\setcounter{tocdepth}{2}
+\renewcommand{\topfraction}{.88}
+\renewcommand{\bottomfraction}{.8}
+\renewcommand{\textfraction}{.10}
+\renewcommand{\floatpagefraction}{.7}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\hyphenpenalty=10000
+
+\newenvironment{quadro}[3]{%
+ \begin{table}[!htbp]\centering
+ \caption{#2}\label{tab:#1}\small\singlespacing
+ \setlength{\tabcolsep}{4.2pt}\renewcommand{\arraystretch}{1.18}
+ \begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}#3@{}}\toprule
+}{\bottomrule\end{tabular}\end{adjustbox}\end{table}}
+\newcommand{\capitulo}[2]{\FloatBarrier\clearpage\section{#1}\label{sec:#2}}
+\begin{document}
+\pagenumbering{roman}
+\begin{paginatitulo}\begin{center}
+\logo\par\medskip
+{\large Universidade de Brasília\\
+Instituto de Ciências Exatas\\
+Departamento de Ciência da Computação\\
+Programa de Pós-Graduação em Informática\par}\vfill
+{\large Breno Braga Galvão\par}\vspace{1.3cm}
+{\LARGE\bfseries \titulo\par}\vfill
+{\large Dissertação de Mestrado em Informática\par}\vspace{1cm}
+\textbf{Orientador}\par
+Prof. Dr. Díbio Leandro Borges (CIC/UnB)\par\bigskip
+\textbf{Banca examinadora}\par
+Prof. Dr. Fabrízzio Alphonsus Alves de Melo Nunes Soares (INF/UFG)\\
+Prof. Dr. Flávio Barros Vidal (CIC/UnB)\par\vfill
+Brasília, 2026
+\end{center}\end{paginatitulo}
+\begin{paginatitulo}
+\section*{Resumo}
+
+Como escolher onde vistoriar a vegetação próxima à rede elétrica quando a imagem de satélite mostra apenas a posição em planta? Estudei 5.698 recortes Jilin-1 de quatro regiões do Rio Grande do Sul. Propus o \emph{Tree--Grass Discrimination Method} (TGDM) para separar árvores de gramíneas. O método seleciona segmentos de vegetação e emprega o Extra Trees para combinar brilho, densidade de bordas no infravermelho próximo e índice de vegetação por diferença normalizada (NDVI). Dos 1.082 segmentos rotulados, usei 365 para treino, 86 para validação, 188 para teste interno e 443 para teste externo. Conferi visualmente todos os rótulos do teste externo nas imagens RGB e mantive as classes sugeridas com auxílio de inteligência artificial. O Extra Trees com NDVI obteve o maior F1-macro médio na validação, 0,8883. Nas três regiões externas reunidas, o TGDM alcançou 91,50\% de acurácia média e F1-macro médio de 0,8610 em 100 execuções. A SVM RBF obteve o maior F1-macro externo, 0,8877. Nos mesmos 443 segmentos, o TGDM superou em 13,62 pontos percentuais a acurácia do TGDI com limiar de 486,29. Para os 650.669 segmentos classificados como árvore, consultei o máximo do CHMv2 em um raio de 5\,m. Em dez árvores do Distrito Federal, o erro absoluto médio foi de 1,60\,m. A precisão dessa estimativa ainda requer verificação em campo no Rio Grande do Sul. Dos 372.967 segmentos com altura estimada acima de 6\,m, 11.664 ficaram a até 3\,m da linha aérea. Destes, 7.374 interceptaram a linha no mapa e 4.290 estavam na faixa lateral. A faixa lateral reuniu 36,8\% das indicações de vistoria. Confirmar a distância efetiva entre a copa e os cabos exige inspeção em campo.
+
+\medskip\raggedright\noindent\textbf{Palavras-chave} \quad arborização urbana, sensoriamento remoto, classificação supervisionada, altura da copa, distribuição de energia.
+\end{paginatitulo}
+\begin{paginatitulo}\begin{otherlanguage}{english}
+\section*{Abstract}
+
+How can satellite imagery guide inspections of vegetation near overhead power lines when the map shows only horizontal distances? I examined 5,698 Jilin-1 image tiles across four areas in Rio Grande do Sul, Brazil. I proposed the Tree--Grass Discrimination Method (TGDM) to distinguish tree segments from grass segments. The method selects vegetation candidates and uses Extra Trees to combine brightness, near-infrared edge density and the normalized difference vegetation index (NDVI). Of 1,082 labeled segments, I used 365 for training, 86 for validation, 188 for internal testing and 443 for external testing. I visually checked all external test labels against the RGB images and retained the classes suggested with the aid of artificial intelligence. Extra Trees with NDVI achieved the highest mean validation macro-F1 of 0.8883. Across the three external areas combined, TGDM achieved a mean accuracy of 91.50\% and a mean macro-F1 of 0.8610 over 100 runs. The SVM with a radial basis function kernel achieved the highest external macro-F1 of 0.8877. On the same 443 segments, TGDM outperformed the Tree--Grass Differentiation Index (TGDI) with a threshold of 486.29 by 13.62 percentage points in accuracy. For each of the 650,669 segments classified as trees, I obtained the maximum CHMv2 canopy height within a 5\,m radius. The mean absolute error for ten trees in the Federal District was 1.60\,m. Height accuracy in Rio Grande do Sul still requires field verification. Of 372,967 segments with estimated heights above 6\,m, 11,664 lay within 3\,m of a mapped line. Of these, 7,374 intersected the line and 4,290 lay alongside it. The latter group accounted for 36.8\% of inspection priorities. Field inspections are necessary to establish actual clearance between tree crowns and conductors.
+
+\medskip\raggedright\noindent\textbf{Keywords} \quad urban trees, remote sensing, supervised classification, canopy height, power distribution.
+\end{otherlanguage}\end{paginatitulo}
+\begingroup\small\setstretch{0.99}\sumario\clearpage
+\figuras\clearpage
+\tabelas\clearpage
+\endgroup
+\pagenumbering{arabic}\onehalfspacing
+\section{Introdução}
+\label{sec:intro}
+\subsection{Onde a vegetação merece vistoria?}
+
+No recorte 2.238 de Lomba Grande, em Novo Hamburgo, o traçado da rede elétrica cruza o segmento A da Figura~\ref{fig:criterios}. Sua altura estimada é igual ou inferior a 6\,m. O segmento B tem altura estimada de 16\,m e fica a 1,89\,m da linha. Uma busca restrita às interseções selecionaria A. Ao exigir altura superior a 6\,m e admitir uma distância horizontal de até 3\,m, apenas B atende à regra.
+
+\mapa{criterios}{1}{Duas regras de seleção no recorte 2.238 de Lomba Grande}{No recorte 2.238 de Lomba Grande, o segmento A, em azul à esquerda, cruza a linha. O segmento B, em amarelo à direita, atende aos limites de altura e distância. Elaboração do autor com dados Jilin-1, CHMv2 e BDGD (ANEEL/RGE, 2025).}
+
+O exemplo mostra por que a posição de uma copa na imagem, por si só, não resolve a escolha dos locais de vistoria. Uma copa sobreposta à rede pode estar distante do cabo. Outra pode ficar fora do traçado e ainda assim merecer atenção pelo porte e pela proximidade. A arborização oferece sombra, e percorrer cada rua exige tempo. A questão prática é onde concentrar a conferência em campo.
+
+Nesta pesquisa, a unidade de triagem é o segmento da imagem. Uma equipe precisa reconhecer os limites de cada copa, agrupar os segmentos da mesma árvore e conferir a distância real entre a vegetação e os condutores. Até essa visita, a indicação no mapa expressa uma prioridade de observação. O contato físico permanece por verificar.
+
+\subsection{Pergunta de pesquisa e objetivos}
+
+A seleção depende primeiro de distinguir uma árvore de uma gramínea. Se um modelo aprende essa diferença em uma região, em que medida consegue reconhecê-la em outras, sem novo treinamento? Investiguei essa pergunta em quatro regiões do Rio Grande do Sul. Em seguida, examinei como a altura estimada e a inclusão de uma faixa lateral mudam o conjunto de segmentos selecionados junto à rede.
+
+O objetivo geral é identificar segmentos arbóreos em imagens de satélite e avaliar, de forma exploratória, seu porte e sua proximidade com a rede elétrica aérea. Para isso, defini três objetivos específicos.
+
+\begin{enumerate}
+\item Distinguir árvores de gramíneas com o \emph{Tree--Grass Discrimination Method} (TGDM), selecionar o classificador na área de origem e avaliar a transferência geográfica do modelo.
+\item Estimar a altura dos segmentos classificados como árvore com o CHMv2 e examinar, em dez árvores medidas em campo, a diferença entre consultar o ponto de referência e o maior valor em sua vizinhança.
+\item Medir a menor distância horizontal à rede aérea e distinguir as indicações por interseção das que decorrem da proximidade lateral.
+\end{enumerate}
+
+\subsection{Recorte territorial e unidades de análise}
+
+As quatro regiões distribuem-se por três municípios. A Área~1 e Sagrada Família ficam em Caxias do Sul. Lomba Grande pertence a Novo Hamburgo e Cristo Rei, a São Leopoldo. A Área~1 fornece as observações de treino e validação, além de uma faixa de teste interno. Sagrada Família permite avaliar outra região do mesmo município. As outras duas regiões estendem o teste a municípios distintos.
+
+\mapa{regioes}{1}{Exemplos de recortes das quatro regiões do Rio Grande do Sul}{Exemplos de recortes Jilin-1 das quatro regiões. Cada quadro abrange $128\times128$\,m. As barras representam 32\,m. Acervo da pesquisa \citep{galvao2026}.}
+
+Há três contagens distintas no trabalho. Um recorte corresponde a uma porção da imagem com dimensões fixas. Dentro dele, o Quickshift delimita segmentos. Uma parte dos segmentos recebe rótulos de referência e permite avaliar acertos e erros. A aplicação do modelo abrange também os recortes sem referência. Por isso, a quantidade de segmentos mapeados e o tamanho da amostra de teste respondem a perguntas diferentes.
+
+\subsection{Contribuição e organização do trabalho}
+
+A primeira contribuição consiste em combinar brilho, textura e NDVI no Extra Trees para separar as duas classes de vegetação. A segunda é associar essa classificação à altura do CHMv2 e à distância horizontal à rede, mantendo separadas as indicações por interseção e pela faixa lateral. Essa separação permite informar quanto da seleção depende da inclusão de segmentos que não tocam a linha no mapa.
+
+A Seção~\ref{sec:revisao} situa as decisões no contexto dos trabalhos relacionados. A Seção~\ref{sec:fundamentos} define as medidas e os critérios usados no estudo. A Seção~\ref{sec:met} apresenta as imagens, os rótulos e a divisão espacial. As Seções~\ref{sec:class} e~\ref{sec:alt} tratam, respectivamente, da identificação da vegetação e da estimativa de altura. A Seção~\ref{sec:rede} reúne os resultados de porte e distância. A Seção~\ref{sec:con} discute o alcance das conclusões e as verificações necessárias em campo.
+\capitulo{Revisão bibliográfica}{revisao}
+
+\subsection{Distinção entre árvores e gramíneas}
+
+A diferença entre selecionar vegetação e reconhecer a classe de um segmento orienta a revisão. O Quickshift, de Vedaldi e Soatto \citeyearpar{vedaldi2008}, delimita as unidades sobre as quais são medidos os atributos. O NDVI associa os sinais do vermelho e do infravermelho próximo \citep{tucker1979}. O excesso de verde (ExG) caracteriza a predominância do verde em relação ao vermelho e ao azul \citep{woebbecke1995}. Esses sinais participam da seleção de candidatos, que antecede a distinção entre árvores e gramíneas.
+
+A quantização por mínimos quadrados \citep{lloyd1982} e a silhueta \citep{rousseeuw1987} integram a bibliografia sobre agrupamentos. Na seleção adotada aqui, cada segmento é avaliado diretamente pelos três critérios espectrais da Seção~\ref{sec:fundamentos}.
+
+Para distinguir as duas classes, \citet{qian2020} propuseram o \emph{Tree--Grass Differentiation Index} (TGDI). O índice reúne informação espectral e textura em uma fórmula fixa. Na aplicação em Pequim, o brilho corresponde à média de cinco bandas do GeoEye-1 e as bordas são detectadas com o operador de Canny na banda pancromática. A comparação entre a aplicação direta de um limiar e a inclusão do índice em uma máquina de vetores de suporte (SVM) oferece duas maneiras de examinar o papel do TGDI.
+
+Em Pequim, a SVM alcançou 84,0\% de acurácia sem o índice e 88,0\% com ele. O TGDI com limiar de 380 atingiu 90,5\%. Esses resultados dizem respeito ao sensor e às imagens do estudo de origem. A escala de brilho do Jilin-1 difere da do GeoEye-1. Consequentemente, comparei a aplicação do limiar original e sua recalibração com os dados de treino do Rio Grande do Sul.
+
+No método proposto, usei o Extra Trees, de \citet{et2006}, para aprender com os exemplos rotulados a combinar brilho, textura e NDVI. A distinção entre as duas abordagens envolve tanto a forma de combinar atributos quanto as informações disponíveis para a decisão. Para examinar o papel do NDVI na classificação, mantive o filtro de vegetação e comparei versões do Extra Trees com e sem esse atributo.
+
+\subsection{Validação espacial e transferência geográfica}
+
+Quando uma copa aparece em recortes vizinhos, atribuir esses recortes a etapas diferentes pode colocar partes da mesma copa no treino e na avaliação. A preocupação com a separação espacial, discutida por \citet{roberts2017} e \citet{ploton2020}, motiva o uso de faixas distintas na Área~1.
+
+A separação espacial permite formular duas perguntas. A primeira é qual configuração funciona melhor na validação, ainda dentro da região de origem. A segunda é como o modelo escolhido se comporta em outros locais. A primeira orienta a escolha do classificador. A segunda permite avaliar a transferência dessa escolha. Reportar o desempenho dos demais classificadores nas regiões externas torna visível quanto a ordem dos métodos muda entre as duas situações.
+
+\subsection{Altura do dossel}
+
+O CHMv2 apresentado por \citet{brandt2026chmv2} estima a altura da copa acima do solo. No teste com o SatLidar v2, os autores compararam o mapa a alturas obtidas por levantamento a laser aerotransportado (LiDAR) e observaram erro absoluto médio de 3,0\,m. A referência para a conferência desta pesquisa é outra. As alturas correspondem a dez árvores medidas na Candangolândia, no Distrito Federal.
+
+A posição do topo de uma copa pode diferir do ponto que representa a árvore ou o segmento. Essa diferença motivou a consulta do máximo do mapa no entorno do ponto. Para comparar os dois modos de consulta, mantive as mesmas dez árvores e a mesma referência de campo. A análise de onze famílias de equações alométricas ocupa um papel complementar nessa discussão.
+
+\subsection{Vegetação próxima à rede elétrica}
+
+\citet{rod2026} selecionaram as copas que interceptavam a rede no mapa e as ordenaram segundo o porte relativo e o nível de tensão. A interseção em planta também integra a proposta deste trabalho. Além desse grupo, considerei segmentos situados ao lado da linha aérea, dentro de uma faixa de até 3\,m. A altura estimada deve superar 6\,m nos dois grupos.
+
+O recorte 611 da Área~1 ilustra a questão. Os dois segmentos em destaque nesse recorte têm altura estimada de 12\,m. A linha cruza um deles e passa a 1,94\,m do outro. A altura, isoladamente, não distingue os dois casos. A distância horizontal identifica por qual motivo cada um entra na triagem.
+
+\clearpage
+\subsection{Síntese das decisões metodológicas}
+
+A Tabela~\ref{tab:estudos} relaciona cada decisão à comparação que ela permite conduzir. A classificação dispõe de rótulos nas quatro regiões. A estimativa de altura tem uma conferência de campo em outra unidade da federação. A distância calculada na imagem orienta a vistoria. Cada uma dessas etapas possui, portanto, um alcance próprio.
+
+\begin{table}[!htbp]\centering\small\singlespacing
+\caption{Relação entre os trabalhos de referência e as comparações do estudo.}\label{tab:estudos}
+\renewcommand{\arraystretch}{1.32}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.30\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Trabalho & Aspecto de interesse & Decisão nesta pesquisa\\\midrule
+\citet{qian2020} & Separação por brilho e textura & Comparar o TGDI ao Extra Trees com e sem NDVI.\\
+\citet{roberts2017} & Validação espacial & Separar as faixas e avaliar o modelo em outras regiões.\\
+\citet{brandt2026chmv2} & Altura acima do solo & Comparar a leitura no ponto à maior altura no raio de 5\,m.\\
+\citet{rod2026} & Sobreposição de copas à rede & Quantificar a contribuição da faixa lateral.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+\capitulo{Fundamentação teórica}{fundamentos}
+
+\subsection{Do pixel ao segmento}
+
+Cada pixel da imagem Jilin-1 representa 0,5\,m de lado no terreno. O recorte reúne $256\times256$ pixels e define uma unidade de trabalho. O Quickshift delimita segmentos dentro dessa unidade. É sobre os pixels de cada segmento que o método calcula médias, proporções e a densidade de bordas. A decisão de classe vale para o segmento inteiro.
+
+A Figura~\ref{fig:segmentacao} ilustra essa passagem em Lomba Grande. No recorte 3.379, o Quickshift delimitou 203 segmentos. O filtro excluiu 33 e reteve 170 candidatos. O classificador atribuiu a classe árvore a 55 candidatos e a classe gramínea aos outros 115. O conjunto analisado pelo classificador resulta, portanto, da seleção anterior.
+
+\mapa{segmentacao}{1}{Da imagem ao mapa de classes no recorte 3.379}{Recorte 3.379 de Lomba Grande. Da esquerda para a direita, imagem Jilin-1, limites do Quickshift, seleção dos candidatos e classificação. O azul identifica árvore e o verde-claro, gramínea. Acervo da pesquisa.}
+
+\subsection{Critérios espectrais e atributos do classificador}
+
+O NDVI compara o infravermelho próximo (NIR) ao vermelho. O filtro considera sua média no segmento, além de duas proporções. A primeira conta os pixels em que o sinal do NIR supera o do canal verde. A segunda conta os pixels em que o verde supera a média do vermelho e do azul, isto é, aqueles com excesso de verde positivo.
+
+Denotando por $s$ o conjunto de pixels de um segmento e por $|s|$ o número de pixels, a condição de seleção usada na pesquisa pode ser escrita como
+\begin{equation}\label{eq:filtro}
+\overline{\mathrm{NDVI}}_s\geq 0{,}2778,\qquad
+\frac{|\{i\in s:\mathrm{NIR}_i>G_i\}|}{|s|}\geq 0{,}80,\qquad
+\frac{|\{i\in s:\mathrm{ExG}_i>0\}|}{|s|}\geq 0{,}50,
+\end{equation}
+em que $G_i$ é o sinal do canal verde no pixel $i$. O segmento precisa atender simultaneamente às três condições. O limiar sobre a média do NDVI e as condições de predominância por pixel representam aspectos distintos do sinal observado.
+
+Na classificação, o brilho $\overline V_s$ é a média do canal V do sistema HSV. A textura $D_{\mathrm{NIR},s}$ corresponde à fração de pixels de borda após a aplicação do detector de Canny à banda do infravermelho próximo. O terceiro atributo é o NDVI médio. O filtro verifica se a média atinge o valor mínimo. Entre os candidatos aprovados, o classificador usa o valor da média de cada um.
+
+\mapa{atributos}{.68}{Brilho, bordas e NDVI no recorte 84}{Três representações do recorte 84 da Área~1. O brilho aparece à esquerda, as bordas no NIR ao centro e o NDVI à direita. Elaboração do autor com imagem Jilin-1.}
+
+\subsection{Escore do TGDM}
+
+Cada uma das 150 árvores de decisão do Extra Trees atribui à classe árvore um valor $p_t$ entre zero e um. A média desses valores define o escore do candidato $s$,
+\begin{equation}\label{eq:tgdm}
+\TGDM(s)=\frac{1}{150}\sum_{t=1}^{150}
+p_t\!\left(\overline V_s,\,D_{\mathrm{NIR},s},\,\overline{\mathrm{NDVI}}_s\right).
+\end{equation}
+A palavra árvore tem aqui dois usos. Uma árvore de decisão participa do cálculo. A classe árvore é um dos dois resultados de interesse. O escore expressa o apoio do modelo a essa classe. Ele não mede a fração da superfície coberta por uma copa.
+
+A regra de decisão atribui a classe árvore aos escores maiores que 0,50 e a classe gramínea aos valores menores ou iguais a 0,50. O limiar atua depois que as 150 estimativas foram reunidas. O exemplo numérico da Seção~\ref{sec:escores} permite acompanhar essa passagem dos atributos à classe final.
+
+\subsection{Acurácia e F1-macro}
+
+A acurácia global expressa a proporção de segmentos em que a previsão coincide com a referência. Cada acerto pesa igualmente no total. O F1-macro reúne os resultados das duas classes com pesos iguais,
+\begin{equation}\label{eq:fmacro}
+F1_{\mathrm{macro}}=\frac{F1_{\text{árvore}}+F1_{\text{gramínea}}}{2}.
+\end{equation}
+A diferença importa quando as quantidades de árvores e gramíneas são desiguais. Em Cristo Rei, por exemplo, há 122 referências de árvore e nove de gramínea. As nove gramíneas têm participação reduzida na acurácia global, enquanto o F1 da classe gramínea responde por metade do F1-macro.
+
+O cálculo também distingue a reunião de regiões da média entre execuções. Para avaliar as três regiões em conjunto, usa-se o conjunto externo de 443 segmentos. Para cada execução, calcula-se primeiro o F1-macro. Em seguida, toma-se a média dos valores das execuções. Já as células de uma matriz de confusão média indicam quantidades médias de previsões em cada combinação de classe observada e prevista.
+
+\subsection{Altura e geometria da rede}
+
+O porte e a proximidade envolvem grandezas diferentes. A altura $H$ expressa a estimativa da copa acima do solo. A distância $d$ mede a menor separação horizontal entre o polígono do segmento e a linha aérea cadastrada. Quando a linha toca ou cruza o polígono, essa distância é nula. Quando passa ao lado, $d$ é positiva.
+
+O raio de 5\,m define a vizinhança consultada no mapa de altura. A faixa lateral de 3\,m define a proximidade de interesse no mapa da rede. A referência da primeira medida é um ponto interno ao segmento. A segunda usa o polígono. Distinguir essas duas geometrias é necessário para interpretar uma indicação de vistoria.
+\capitulo{Materiais e métodos}{met}
+
+\subsection{Desenho do estudo}
+
+Recebi seis ortoimagens Jilin-1 já processadas. O conjunto incluía uma imagem RGB e uma multiespectral para cada uma das três regiões de origem (Sagrada Família, Lomba Grande e Cristo Rei). As duas imagens da Área~1 correspondem ao recorte das ortoimagens de Sagrada Família pelo polígono que delimita a Área~1.
+
+A sequência da Figura~\ref{fig:etapas} mostra como um recorte dá origem a uma indicação de vistoria. No recorte 285 da Área~1, a classificação separou 44 segmentos arbóreos e 45 de gramínea. A consulta ao mapa de altura e a comparação com o traçado da rede levaram à seleção de dois segmentos, um por interseção e outro por proximidade lateral.
+
+\mapa{etapas}{1}{Etapas da triagem no recorte 285}{Da imagem à indicação de vistoria no recorte 285 da Área~1. O resultado reúne a classificação da vegetação, a altura estimada e a posição da rede aérea. Elaboração do autor com dados Jilin-1, CHMv2 e cadastro da RGE.}
+
+As imagens e os rótulos definidos pelo autor permitem avaliar o TGDM. Os valores do CHMv2 fornecem a altura estimada. A conferência com o aplicativo HeightCzech utilizou dez árvores do Distrito Federal. O traçado da rede aérea provém do cadastro da BDGD da RGE, com posição em 31 de dezembro de 2025 \citep{bdgd}. A elaboração dos mapas de integração utilizou o sistema SIRGAS 2000 / UTM 22S.
+
+\subsection{Grade de recortes sem sobreposição}
+
+Dividi as imagens em recortes não sobrepostos de $256\times256$ pixels. À resolução de 0,5\,m por pixel, cada lado do recorte mede 128\,m, perfazendo 16.384\,m$^2$. A Tabela~\ref{tab:grade} apresenta o total por região. As dimensões físicas permanecem as mesmas em todas elas.
+
+\begin{quadro}{grade}{Cobertura das quatro áreas de estudo. Áreas arredondadas a duas casas decimais.}{llrr}
+Região & Município & Recortes & Área (km$^2$)\\\midrule
+Área 1 & Caxias do Sul & 675 & 11,06\\
+Sagrada Família & Caxias do Sul & 816 & 13,37\\
+Lomba Grande & Novo Hamburgo & 2.686 & 44,01\\
+Cristo Rei & São Leopoldo & 1.521 & 24,92\\\midrule
+Total & & 5.698 & 93,36\\
+\end{quadro}
+
+O recorte central da Figura~\ref{fig:grade} faz parte de um conjunto de nove vizinhos. O entorno mostra por que a ausência de sobreposição entre recortes não elimina a possibilidade de observar partes de uma mesma copa em mais de uma unidade.
+
+\mapa{grade}{.80}{Nove recortes vizinhos e detalhe do recorte central}{Grade de recortes Jilin-1 da Área~1. O detalhe à direita corresponde à linha 10 e à coluna 16 da grade. As barras de escala têm 128\,m e 32\,m, respectivamente. Acervo da pesquisa.}
+
+\FloatBarrier
+\subsection{Separação espacial na Área 1}
+
+Reservei 52 dos 675 recortes da Área~1 para separar espacialmente o treino, a validação e o teste interno. Cada uma das duas faixas de separação ocupa 26 recortes e tem largura de 128\,m. Nos 623 recortes restantes, o treino ocupa 442 (70,95\%), a validação, 78 (12,52\%), e o teste interno, 103 (16,53\%).
+
+\begin{figure}[!htbp]
+\centering
+\begin{minipage}[c]{.43\linewidth}\centering
+\includegraphics[width=\linewidth]{particoes.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{.52\linewidth}\small\singlespacing
+\textbf{Treino.} A faixa verde fornece os exemplos para calcular o corte de NDVI e ajustar os classificadores.\par\medskip
+\textbf{Validação.} A faixa azul permite comparar as configurações e selecionar o modelo.\par\medskip
+\textbf{Teste interno.} A faixa laranja constitui a primeira avaliação em dados separados das duas etapas anteriores.
+\end{minipage}
+\caption[Divisão espacial da Área 1]{Divisão da Área~1. Os pontos indicam recortes com referência e as duas faixas cinza separam as partições. Elaboração do autor.}\label{fig:particoes}
+\end{figure}
+
+A Figura~\ref{fig:particoes} mostra a distribuição das etapas. Cada recorte segue a finalidade atribuída à faixa em que se encontra. Os 52 recortes intermediários separam os conjuntos da avaliação. A aplicação do método para obter o mapa da Área~1 abrange os 675 recortes.
+
+\subsection{Segmentos rotulados e transferência geográfica}
+
+Defini os rótulos finais de 1.082 segmentos, dos quais 741 correspondem a árvore e 341 a gramínea \citep{galvao2026}. A Tabela~\ref{tab:referencias} relaciona as contagens de recortes e segmentos. Parte dos 412 recortes com referência contém mais de um segmento rotulado.
+
+\begin{quadro}{referencias}{Partições dos dados e distribuição dos rótulos. A coluna com referência conta recortes. As três últimas colunas contam segmentos.}{llrrrrr}
+Região & Uso & Recortes & Com ref. & Árvore & Gramínea & Total\\\midrule
+Área 1 & Treino & 442 & 167 & 187 & 178 & 365\\
+Área 1 & Validação & 78 & 37 & 67 & 19 & 86\\
+Área 1 & Teste interno & 103 & 61 & 131 & 57 & 188\\
+Área 1 & Separação & 52 & --- & --- & --- & ---\\\midrule
+Sagrada Família & Teste externo & 816 & 50 & 120 & 22 & 142\\
+Lomba Grande & Teste externo & 2.686 & 50 & 114 & 56 & 170\\
+Cristo Rei & Teste externo & 1.521 & 47 & 122 & 9 & 131\\\midrule
+Total &&5.698&412&741&341&1.082\\
+\end{quadro}
+
+A Área~1 reúne 639 segmentos rotulados. Nas imagens RGB das três regiões externas, conferi visualmente os 443 segmentos distribuídos em 147 recortes. Para cada segmento, mantive o rótulo sugerido com auxílio de inteligência artificial (árvore ou gramínea). Na base de dados, \texttt{IA\_RGB} identifica a origem dessas sugestões. Apliquei o modelo da Área~1 aos 5.023 recortes válidos das três regiões, sem novo ajuste, e avaliei o desempenho nos 443 segmentos conferidos.
+
+\mapa{rotulos}{.94}{Distribuição dos segmentos de referência}{Posição dos segmentos rotulados nas quatro regiões, com as classes árvore e gramínea. Barras de 1\,km e norte para cima. Acervo da pesquisa.}
+
+\subsection{Ordem das decisões experimentais}
+
+O procedimento separa a obtenção de um limiar no treino, sua avaliação na validação e a avaliação final do classificador. Para formar os limites de NDVI, ordenei os valores de 316 segmentos de vegetação do treino da Área~1. O conjunto de treino da classificação contém 365 segmentos rotulados. Os dois números correspondem a operações distintas.
+
+Para comparar os percentis, usei o Extra Trees com NDVI na validação da Área~1, com a semente 42 e os critérios de NIR e ExG mantidos. Depois, comparei oito classificadores em duas versões de atributos, com a mesma divisão espacial e o mesmo filtro. O critério de escolha foi o F1-macro médio de 100 execuções por configuração na validação.
+
+Em cada execução, treinei o modelo com os 365 segmentos da Área~1. A validação utilizou 86 segmentos. O teste interno foi reservado à avaliação em uma faixa própria, com 188 referências. Para avaliar a transferência geográfica, mantive o modelo fixo nas três regiões externas. A comparação com o TGDI usou as mesmas referências externas e reservou o ajuste do limiar ao conjunto de treino da Área~1.
+
+Para calcular o TGDI, consultei quatro cenas Jilin-1 de nível L1. De cada cena, extraí os atributos da banda pancromática e das quatro bandas multiespectrais. O \href{https://github.com/BrenoBragaGalvao/mestrado-arvores-urbanas/blob/main/codigos/INSUMOS.md}{\emph{inventário dos 18 arquivos externos no GitHub}} informa os nomes, as fontes e as condições de acesso para repetir o processamento do RS. São seis ortoimagens, cinco arquivos do limite da Área~1, quatro cenas L1, dois rasters do CHMv2 e o arquivo ZIP da BDGD da RGE. A empresa forneceu o limite da Área~1 em caráter privado. A reprodução a partir dos pixels requer acesso autorizado a esse limite e às imagens comerciais. As tabelas públicas permitem recalcular as métricas de classificação.
+\addtocontents{toc}{\protect\newpage}
+\capitulo{Proposta 1 — Identificação da vegetação pelo TGDM}{class}
+
+\subsection{Como o filtro seleciona os candidatos}
+
+O recorte 84 da Área~1 ilustra as duas etapas do TGDM (Figura~\ref{fig:selecao84}). O filtro removeu 76 dos 191 segmentos delimitados pelo Quickshift. O Extra Trees recebeu 115 candidatos e classificou 70 como árvore e 45 como gramínea.
+
+\mapa{selecao84}{1}{Filtro e classificação no recorte 84}{Seleção dos candidatos e classificação pelo Extra Trees no recorte 84 da Área~1. Elaboração do autor com imagem Jilin-1.}
+
+O telhado B da Figura~\ref{fig:telhado} evidencia o papel das três condições da Equação~\eqref{eq:filtro}. Em 738 dos 904 pixels desse segmento, o sinal do NIR supera o verde. A fração de 81,6\% satisfaz o mínimo de 80\%. O excesso de verde também é positivo em todos os pixels. O NDVI médio, porém, vale 0,0033, abaixo de 0,2778. O filtro exclui B. No segmento A, os 452 pixels atendem aos critérios de NIR e ExG, e o NDVI médio atinge 0,6016.
+
+\begin{figure}[!htbp]\centering
+\begin{minipage}{.37\linewidth}\includegraphics[width=\linewidth]{telhado.png}\end{minipage}\hfill
+\begin{minipage}{.60\linewidth}\centering\small\singlespacing
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}lrr@{}}\toprule
+Critério & A & B\\\midrule
+Pixels & 452 & 904\\
+NIR acima do verde & 100\% & 81,6\%\\
+ExG positivo & 100\% & 100\%\\
+NDVI médio & 0,6016 & 0,0033\\\midrule
+Seleção & Incluído & Excluído\\\bottomrule
+\end{tabular}
+\end{minipage}
+\caption[Vegetação e telhado no recorte 84]{Segmentos de vegetação (A) e telhado (B) no recorte 84. Os dois atendem às condições de NIR e ExG. Só A alcança o NDVI mínimo. Imagem Jilin-1 da Área~1.}\label{fig:telhado}
+\end{figure}
+
+\subsection{Definição dos limites espectrais}
+
+Os seis percentis examinados correspondem a limites de NDVI crescentes, conforme a Tabela~\ref{tab:percentis}. A escolha do percentil de 1,5\% decorre do maior F1-macro observado na comparação da validação. O limite de 0,2778, calculado uma vez no treino, foi mantido nas quatro regiões.
+
+\begin{quadro}{percentis}{Limiares calculados no treino da Área 1 e resultados da validação com 86 referências e semente 42.}{lrrrrrr}
+Percentil & 1\% & \textbf{1,5\%} & 2,5\% & 3\% & 5\% & 10\%\\\midrule
+NDVI mínimo & 0,2702 & \textbf{0,2778} & 0,2904 & 0,3060 & 0,3644 & 0,4263\\
+Acertos & 79 & \textbf{80} & 79 & 78 & 72 & 63\\
+F1-macro & 0,8879 & \textbf{0,9055} & 0,8879 & 0,8740 & 0,8290 & 0,8008\\
+\end{quadro}
+
+Com o percentil de 1,5\%, a execução de comparação obteve 80 acertos nos 86 segmentos de validação e F1-macro de 0,9055. Tanto o percentil de 1\% quanto o de 2,5\% resultaram em 79 acertos e F1-macro de 0,8879. Com 3\%, foram 78 acertos e F1-macro de 0,8740. Esses valores descrevem a comparação dos limites com a semente 42. A seleção do classificador utiliza a média de várias execuções, reportada a seguir.
+
+Com o modelo fixo, exigir que o NIR superasse o verde em 70\%, 80\% ou 90\% dos pixels levou aos mesmos 80 acertos na validação. O limite escolhido exige predominância em oito de cada dez pixels e admite duas exceções. No recorte 529, por exemplo, 417 de 512 pixels satisfazem o critério, uma proporção de 81,4\%. O segmento passa a 80\% e fica de fora a 90\%.
+
+Para o ExG, o mínimo de 50\% exige que os pixels com excesso de verde positivo representem pelo menos metade do segmento. Reduzir a exigência para 40\% admitiria 32 segmentos adicionais sem ganho de F1-macro. Elevar o limite a 60\% reduziu o total para 79 acertos. No recorte 506, 64 dos 125 pixels de uma referência de árvore apresentaram ExG positivo. A proporção de 51,2\% mostra como a exigência de 60\% retiraria essa referência.
+
+\subsection{Seleção entre oito classificadores}
+
+A Tabela~\ref{tab:validacao} compara as configurações sem alterar o filtro de vegetação. Na coluna sem NDVI, o classificador recebe brilho e densidade de bordas. Na coluna com NDVI, recebe também a média do índice em cada candidato. Assim, retirar o NDVI do classificador preserva sua função na seleção dos candidatos.
+
+\begin{quadro}{validacao}{F1-macro médio em 100 execuções por configuração nos 86 segmentos da validação da Área 1. Os destaques indicam o maior valor de cada coluna.}{lrr}
+Classificador & Sem NDVI & Com NDVI\\\midrule
+Extra Trees & 0,8474 & \textbf{0,8883}\\
+HistGradientBoosting & 0,8295 & 0,8697\\
+Bayes gaussiano & 0,8516 & 0,8390\\
+SVM RBF & \textbf{0,8605} & 0,8106\\
+KNN & 0,8097 & 0,8345\\
+Random Forest & 0,8447 & 0,8259\\
+Regressão logística & 0,8345 & 0,7417\\
+Dummy (maioria) & 0,4379 & 0,4379\\
+\end{quadro}
+
+Sem NDVI, a SVM com núcleo de função de base radial (SVM RBF) alcançou o maior F1-macro médio. Ao incluir o índice, o Extra Trees liderou a comparação. A mudança de atributos tem efeitos distintos entre os classificadores. Na SVM RBF, por exemplo, o F1-macro médio caiu de 0,8605 para 0,8106. No Extra Trees, subiu de 0,8474 para 0,8883. Com base no resultado de validação, adotei o Extra Trees com NDVI no TGDM.
+
+\subsection{Transferência para as três regiões externas}
+
+Na avaliação dos 443 segmentos externos com NDVI, a SVM RBF liderou em acurácia, precisão macro e F1-macro. A regressão logística teve a maior revocação macro. O Extra Trees alcançou acurácia de 0,9150 e F1-macro de 0,8610 (Tabela~\ref{tab:externo}). A classificação relativa dos métodos, portanto, mudou em relação à validação.
+
+\begin{quadro}{externo}{Teste conjunto nas três regiões externas com NDVI. Médias de 100 execuções por classificador nos mesmos 443 segmentos.}{lrrrr}
+Classificador & Acurácia & Precisão macro & Revocação macro & F1-macro\\\midrule
+SVM RBF &\textbf{0,9300}&\textbf{0,8930}&0,8826&\textbf{0,8877}\\
+Regressão logística &0,9029&0,8341&\textbf{0,9092}&0,8626\\
+TGDM (Extra Trees) &0,9150&0,8734&0,8503&0,8610\\
+KNN &0,9007&0,8311&0,9078&0,8599\\
+Bayes gaussiano &0,9029&0,8439&0,8528&0,8482\\
+HistGradientBoosting &0,9052&0,8581&0,8324&0,8443\\
+Random Forest &0,9068&0,8670&0,8256&0,8437\\
+Dummy (maioria) &0,8036&0,4018&0,5000&0,4456\\
+\end{quadro}
+
+Mantive a escolha feita na Área~1 para que os dados externos conservassem sua função de teste. Substituir o classificador em razão do resultado externo faria as três regiões participarem da própria decisão que deveriam avaliar. A liderança externa da SVM RBF e a escolha do Extra Trees na validação dizem respeito a conjuntos e finalidades diferentes.
+
+\subsection{Distribuição dos erros por região}
+
+A Tabela~\ref{tab:confusao} decompõe as médias do TGDM por região e classe de referência. Em cada par de colunas, o título superior indica o rótulo atribuído pelo autor. A coluna interna indica a previsão. Por exemplo, a segunda coluna numérica conta gramíneas classificadas como árvore.
+
+\begin{quadro}{confusao}{Matrizes de confusão médias do TGDM em 100 execuções. G indica gramínea e A indica árvore. As células expressam segmentos por execução.}{lrrrrr}
+&\multicolumn{2}{c}{Referência G}&\multicolumn{2}{c}{Referência A}&\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Conjunto & Prev. G & Prev. A & Prev. G & Prev. A & F1-macro\\\midrule
+Área 1 (validação)&17,52&1,48&5,63&61,37&0,8883\\
+Sagrada Família&17,14&4,86&8,86&111,14&0,8281\\
+Lomba Grande&42,25&13,75&0,19&113,81&0,9002\\
+Cristo Rei&5,32&3,68&6,32&115,68&0,7369\\
+\end{quadro}
+
+Lomba Grande apresentou o maior F1-macro entre as regiões externas. Dos 114 segmentos arbóreos de referência, o TGDM reconheceu, em média, 113,81 por execução, ou 99,83\%. Na direção inversa, classificou como árvore 13,75 das 56 gramíneas. Essas duas contagens mostram a assimetria entre os tipos de erro.
+
+Em Sagrada Família, o método classificou, em média, 8,86 árvores como gramínea e 4,86 gramíneas como árvore. Em Cristo Rei, a leitura das médias depende especialmente do tamanho de cada classe. O classificador reconheceu 115,68 das 122 árvores e 5,32 das nove gramíneas. O F1-macro de 0,7369 nessa região foi o menor entre os três testes externos. O resultado conjunto de 0,8610 deve ser lido junto com essa variação.
+
+\subsection{Do escore à revisão de segmentos}\label{sec:escores}
+
+No segmento 82 do recorte 3.924 de Lomba Grande, o brilho médio foi 0,0086, a densidade de bordas no NIR foi 0,0309 e o NDVI médio foi 0,6591. As três primeiras árvores de decisão atribuíram à classe árvore os valores 0,8839, 0,7406 e 0,7041. A soma das 150 estimativas foi aproximadamente 106,9473. Aplicando a Equação~\eqref{eq:tgdm}, obtém-se
+\[
+\TGDM(s)\approx\frac{106{,}9473}{150}\approx 0{,}713.
+\]
+Como o valor supera 0,50, o modelo indica árvore. No mesmo recorte, o segmento 48 obteve 0,148 e recebeu a classe gramínea. Em ambos os casos, a previsão coincide com o rótulo que conferi na imagem. A aplicação da regra de corte reproduziu as 443 previsões do Extra Trees na execução com a semente 42. Essa correspondência verifica a regra de decisão, enquanto a comparação com os rótulos permite avaliar os acertos.
+
+\mapa{erros}{1}{Frequência de erros por faixa do escore do TGDM}{Distribuição de 443 segmentos externos por faixa de escore. A linha tracejada marca 0,50 e a região destacada reúne 58 segmentos. As barras distinguem acertos e erros. Elaboração do autor.}
+
+Na distribuição da Figura~\ref{fig:erros}, o intervalo $0{,}40<\TGDM(s)\leq0{,}60$ contém 58 dos 443 segmentos, ou 13,1\% do total. Nessa faixa ocorreram 18 dos 31 erros, equivalentes a 58,1\% dos erros observados. As duas porcentagens têm denominadores diferentes. A primeira quantifica o volume de revisão visual. A segunda expressa a parcela de erros que a revisão dessa faixa alcançaria nesse conjunto. São contagens da distribuição exibida, distintas das médias de 100 execuções.
+
+\subsection{Comparação entre TGDI e TGDM no Rio Grande do Sul}
+
+O TGDI emprega uma fórmula baseada em brilho e textura e não possui máximo universal. O TGDM fornece um escore entre zero e um. Os valores dos respectivos limiares, portanto, não estão na mesma escala. No estudo de Pequim, valores abaixo de 380 indicam árvore e valores acima de 380 indicam gramínea. No Rio Grande do Sul, o limiar 486,29 maximizou o F1-macro do TGDI nos 365 segmentos de treino da Área~1. Na versão recalibrada, um valor inferior a 486,29 indica árvore e um valor igual ou superior indica gramínea.
+
+\begin{quadro}{tgdi}{Comparação nas imagens Jilin-1, com 86 referências na validação e 443 no teste externo. Os resultados do Extra Trees são médias de 100 execuções.}{lrrrr}
+&\multicolumn{2}{c}{Validação}&\multicolumn{2}{c}{Teste externo}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Método & Acurácia & F1-macro & Acurácia & F1-macro\\\midrule
+SVM sem TGDI &76,74\%&0,7032&77,43\%&0,6598\\
+SVM com TGDI &67,44\%&0,6221&77,43\%&0,6570\\
+TGDI por limiar (380) &36,05\%&0,3562&43,34\%&0,4315\\
+TGDI por limiar (486,29) &70,93\%&0,6124&77,88\%&0,6858\\
+Extra Trees sem NDVI &88,38\%&0,8474&89,33\%&0,8341\\
+TGDM (Extra Trees com NDVI) &91,73\%&0,8883&91,50\%&0,8610\\
+\end{quadro}
+
+Na adaptação dos métodos de \citet{qian2020}, acrescentar o TGDI à SVM reduziu os acertos de 66 para 58 na validação (Tabela~\ref{tab:tgdi}). No teste externo, as duas versões acertaram 343 dos 443 segmentos. A igualdade de acurácia ocorreu junto com uma pequena diferença de F1-macro. Essa comparação da SVM com e sem TGDI é distinta da avaliação dos oito classificadores com NDVI da Tabela~\ref{tab:externo}.
+
+No teste externo, recalibrar o corte elevou a acurácia do TGDI de 43,34\% para 77,88\%. O Extra Trees com brilho e textura atingiu 89,33\%, ganho de 11,45 pontos percentuais. Acrescentar o NDVI elevou a média a 91,50\%, mais 2,17 pontos percentuais. A diferença para o TGDI recalibrado somou 13,62 pontos percentuais.
+
+\subsection{Validação cruzada por recorte}
+
+Para avaliar o desempenho em novos recortes das mesmas regiões, distribuí os 5.698 recortes em dez grupos, com a semente 42. Estratifiquei o sorteio por região e pela presença de rótulos. Os segmentos de um recorte permaneceram juntos. Em cada rodada, usei oito grupos para treino, um para validação e um para teste. Cada grupo serviu de teste uma vez. Com dez grupos, cerca de 80\% dos recortes ficaram no treino. Com cinco grupos e a mesma reserva de dois grupos, seriam 60\%. A escolha de dez grupos tem como referência \citet{kohavi1995}.
+
+Parti de 1.091 segmentos em 413 recortes rotulados, antes do filtro que selecionou 1.082 segmentos em 412 recortes na análise original. Recalculei o limiar de NDVI nos dados de treino de cada rodada e contei as 11 rejeições no teste como erros. A Tabela~\ref{tab:cvrecortes} apresenta a média das dez rodadas com o mesmo peso para cada uma.
+
+\begin{quadro}{cvrecortes}{Validação cruzada nas quatro regiões. Cada rodada avaliou de 98 a 119 segmentos.}{lrr}
+Método & Acurácia & F1-macro\\\midrule
+TGDI com limiar de 380 & 45,32\% & 0,4385\\
+TGDI com limiar ajustado no treino & 76,13\% & 0,7359\\
+SVM sem TGDI & 80,87\% & 0,7811\\
+SVM com TGDI & 81,55\% & 0,7864\\
+SVM com NDVI & 87,03\% & 0,8446\\
+Extra Trees sem NDVI & 81,88\% & 0,8025\\
+TGDM (Extra Trees com NDVI) & 85,91\% & 0,8447\\
+\end{quadro}
+
+O TGDM superou o TGDI ajustado nas dez rodadas. A diferença média foi de 9,78 pontos percentuais de acurácia. O desvio padrão do TGDM foi de 2,58 pontos percentuais. A SVM com NDVI teve a maior acurácia, com F1-macro próximo ao do TGDM. No Extra Trees, incluir o NDVI elevou a acurácia em 4,03 pontos percentuais.
+
+\FloatBarrier
+Ao reunir as previsões de teste dos mesmos 443 segmentos externos, o TGDM acertou 405 (91,42\%, F1-macro de 0,8717). Foram 128 acertos em 142 em Sagrada Família, 159 em 170 em Lomba Grande e 118 em 131 em Cristo Rei. A Área~1 acrescentou 533 acertos em 648 segmentos. Na validação cruzada, outros recortes das regiões avaliadas participaram do treino. No teste geográfico, treinei apenas na Área~1 e obtive 91,50\% de acurácia média e F1-macro de 0,8610 em 100 execuções.
+
+\subsection{Resultado da classificação nas quatro regiões}
+
+Nas quatro áreas de estudo, o Quickshift delimitou 1.179.357 segmentos. O filtro reteve 866.513, equivalentes a 73,47\% do total. Entre os candidatos, 650.669 receberam a classe árvore (75,09\%) e 215.844 receberam a classe gramínea (24,91\%). A Tabela~\ref{tab:classe} detalha a passagem entre essas contagens.
+
+\begin{quadro}{classe}{Classificação nos 5.698 recortes. A taxa de seleção é a razão entre candidatos e segmentos delimitados pelo Quickshift.}{lrrrrr}
+Região & Segmentos & Candidatos & Seleção & Árvore & Gramínea\\\midrule
+Área 1&123.603&40.821&33,03\%&33.583&7.238\\
+Sagrada Família&166.315&107.043&64,36\%&89.667&17.376\\
+Lomba Grande&580.982&521.701&89,80\%&352.927&168.774\\
+Cristo Rei&308.457&196.948&63,85\%&174.492&22.456\\\midrule
+Total&1.179.357&866.513&73,47\%&650.669&215.844\\
+\end{quadro}
+
+A taxa de seleção conta os segmentos retidos pelo filtro e não mede a área coberta por vegetação.
+\capitulo{Proposta 2 — Estimativa de altura}{alt}
+
+\subsection{Consulta ao mapa de altura das copas}
+
+A Figura~\ref{fig:porte} mostra como a classificação orienta a consulta ao CHMv2. No recorte 84, apenas os segmentos atribuídos à classe árvore seguem para a estimativa de altura. Nas quatro regiões, essa decisão reservou a consulta aos 650.669 segmentos arbóreos e deixou de fora os 215.844 segmentos de gramínea.
+
+\mapa{porte}{1}{Seleção da classe árvore para a estimativa de altura}{Recorte 84 da Área~1. À esquerda, imagem Jilin-1. Ao centro, as duas classes atribuídas pelo TGDM. À direita, os segmentos que seguem para a etapa de altura. Acervo da pesquisa.}
+
+O CHMv2 da Meta representa a altura da copa acima do solo com resolução de cerca de 1\,m \citep{brandt2026chmv2}. Adotei um ponto interno a cada segmento. Como o topo da copa pode estar deslocado em relação a esse ponto, busquei o maior valor do mapa no raio de 5\,m. Para um ponto $a_s$ do segmento $s$, a operação corresponde a
+\begin{equation}\label{eq:altura}
+H(s)=\max_{\|x-a_s\|\leq 5\,\mathrm{m}}\,\mathrm{CHMv2}(x),
+\end{equation}
+em que $x$ identifica as posições consultadas no mapa. A operação mantém o recorte Jilin-1 com suas dimensões originais.
+
+\subsection{O efeito do raio de busca no caso CAN-07}
+
+A árvore CAN-07, na Candangolândia, mediu 9,50\,m em campo. O CHMv2 indicou 6,00\,m no ponto de referência A e 10,00\,m em B, a 3,63\,m de A. Como B pertence à vizinhança de 5\,m e corresponde ao maior valor nela encontrado, a estimativa usada na comparação passou a 10,00\,m.
+
+\begin{figure}[!htbp]\centering
+\begin{minipage}{.42\linewidth}\includegraphics[width=\linewidth]{can07.png}\end{minipage}\hfill
+\begin{minipage}{.55\linewidth}\centering\small\singlespacing
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lrr@{}}\toprule
+Consulta & Altura & Erro absoluto\\\midrule
+A, no ponto & 6,00\,m & 3,50\,m\\
+B, máximo & 10,00\,m & 0,50\,m\\\bottomrule
+\end{tabular}
+\end{minipage}
+\caption[Leitura no ponto e no raio de 5 m para a CAN-07]{Árvore CAN-07 na Candangolândia. O círculo tracejado delimita o raio de 5\,m. A altura medida em campo foi de 9,50\,m. Imagem de Esri, Vantor e Earthstar Geographics.}\label{fig:can07}
+\end{figure}
+
+A Figura~\ref{fig:can07} mostra a consequência para uma regra que exige altura acima de 6\,m. No ponto, a estimativa fica exatamente no limite e o segmento não avança. Com a busca na vizinhança, o valor supera o limite. A comparação se refere ao critério de altura. A seleção para vistoria ainda depende da posição da rede.
+
+\subsection{Conferência com dez árvores do Distrito Federal}
+
+Medi dez árvores na Candangolândia com o aplicativo HeightCzech. Para cada árvore, comparei a medição em campo ao máximo local. A Figura~\ref{fig:campo} permite observar tanto o sentido quanto a magnitude das diferenças. Na CAN-03, por exemplo, o campo indicou 15,50\,m e o mapa indicou 15,00\,m. Na CAN-08, o campo indicou 10,20\,m e o mapa indicou 6,00\,m.
+
+\mapa{campo}{.90}{Alturas medidas em campo e estimadas pelo CHMv2}{Medições de dez árvores da Candangolândia e máximo do CHMv2 no raio de 5\,m. Os pares de pontos referem-se à mesma árvore. Elaboração do autor com medições de campo e CHMv2.}
+
+A Tabela~\ref{tab:errosalt} distingue os três indicadores de erro. O erro absoluto médio (MAE) mede a magnitude média da diferença. A raiz do erro quadrático médio (RMSE) dá mais peso às diferenças grandes, como os 4,20\,m da CAN-08. O viés conserva o sinal da diferença entre mapa e campo.
+
+\begin{quadro}{errosalt}{Indicadores de altura nas dez árvores da Candangolândia.}{lrr}
+Indicador & Consulta no ponto & Máximo em 5\,m\\\midrule
+Erro absoluto médio & 2,06\,m & 1,60\,m\\
+Raiz do erro quadrático médio & --- & 1,99\,m\\
+Viés médio & --- & $+0{,}14$\,m\\
+\end{quadro}
+
+O MAE passou de 2,06\,m no ponto para 1,60\,m com o máximo no raio de 5\,m. Para a consulta no ponto, a comparação limita-se ao MAE. O viés de $+0{,}14$\,m do máximo indica uma superestimativa média de 14\,cm. O pequeno valor do viés convive com diferenças individuais maiores, pois desvios positivos e negativos se compensam na média com sinal.
+
+A comparação entre modos de consulta é válida para as mesmas dez árvores. Os 3,0\,m relatados por \citet{brandt2026chmv2} no SatLidar v2 correspondem a outra amostra e a outra referência de altura. A precisão do CHMv2 nas áreas do Rio Grande do Sul permanece por verificar em campo.
+
+\subsection{Análise complementar de onze famílias alométricas}
+
+O ponto 37 da Área~1 apresenta um caso extremo de divergência entre as estimativas alométricas e o CHMv2. A Tabela~\ref{tab:alometria} apresenta os resultados para esse ponto. As onze estimativas vão de 6,152\,m para o modelo cúbico a 6,225\,m para o potencial. O CHMv2 indica 22\,m no ponto e 28\,m no raio de 5\,m.
+
+\begin{quadro}{alometria}{Estimativas de altura para o ponto 37 da Área 1.}{lr}
+Família ou modo de consulta & Altura estimada\\\midrule
+Linear & 6,221\,m\\
+Logarítmico & 6,220\,m\\
+Inverso & 6,201\,m\\
+Quadrático & 6,197\,m\\
+Cúbico & 6,152\,m\\
+Potencial & 6,225\,m\\
+Composto & 6,222\,m\\
+Curva S & 6,204\,m\\
+Logístico & 6,221\,m\\
+Crescimento & 6,222\,m\\
+Exponencial & 6,222\,m\\\midrule
+CHMv2 no ponto & 22\,m\\
+CHMv2 no raio de 5\,m (máximo) & 28\,m\\
+\end{quadro}
+
+Nesse caso, a proximidade entre as estimativas das famílias contrasta com a distância em relação às duas leituras do mapa. A comparação entre estimativas não determina a altura real da árvore. A alometria permaneceu como análise complementar. O máximo do CHMv2 em 5\,m foi a medida usada na triagem.
+
+\subsection{Distribuição do porte nas quatro regiões}
+
+Separei os segmentos arbóreos em três grupos conforme a leitura do CHMv2 (Tabela~\ref{tab:porte}). O primeiro reúne os 150.401 segmentos (23,11\%) com valor zero. Segundo a \href{https://source.coop/tge-labs/meta-chm-v2}{documentação técnica do CHMv2}, essa leitura pode decorrer de uma copa não detectada ou da ausência de dados. Mantive o porte desses segmentos indeterminado. A leitura, por si só, não permite distinguir as duas possibilidades.
+
+\begin{quadro}{porte}{Distribuição das alturas estimadas. A última coluna expressa a proporção acima de 6 m entre os segmentos arbóreos de cada região.}{lrrrrr}
+Região & Arbóreos & Zero & $0<H\leq6$\,m & $H>6$\,m & Proporção\\\midrule
+Área 1 &33.583&9.416&11.430&12.737&37,93\%\\
+Sagrada Família &89.667&13.541&14.992&61.134&68,18\%\\
+Lomba Grande &352.927&111.431&77.348&164.148&46,51\%\\
+Cristo Rei &174.492&16.013&23.531&134.948&77,34\%\\\midrule
+Total &650.669&150.401&127.301&372.967&57,32\%\\
+\end{quadro}
+
+O segundo grupo contém 127.301 segmentos com altura positiva de até 6\,m (19,56\%). O terceiro reúne os 372.967 segmentos acima de 6\,m (57,32\%) que seguiram para a análise de proximidade. Lomba Grande apresentou a maior quantidade nesse grupo, 164.148. Cristo Rei apresentou a maior proporção entre os segmentos arbóreos da própria região, 77,34\%.
+\capitulo{Integração entre porte e proximidade com a rede elétrica}{rede}
+
+\subsection{Distância horizontal e regra de prioridade}
+
+Para cada segmento arbóreo com altura estimada superior a 6\,m, medi a menor distância horizontal entre o polígono e a linha aérea. Denotando essa distância em metros por $d(s)$ e a altura em metros por $H(s)$, a triagem exploratória seleciona dois grupos disjuntos,
+\begin{align}
+\mathcal I &= \{s\mid H(s)>6,\ d(s)=0\},\label{eq:inter}\\
+\mathcal L &= \{s\mid H(s)>6,\ 0<d(s)\leq 3\}.\label{eq:lateral}
+\end{align}
+Em $\mathcal I$, a linha toca ou cruza o segmento no mapa. Em $\mathcal L$, a linha passa ao lado. A separação entre os grupos evita contar a mesma indicação como interseção e como proximidade lateral. Um segmento com 6\,m de altura estimada fica fora da seleção, mesmo em interseção. Uma distância de exatamente 3\,m satisfaz o critério lateral quando a altura supera 6\,m.
+
+No recorte 107 da Área~1, o segmento A mede 7\,m segundo o mapa de altura e intercepta a linha em planta. O segmento B tem altura estimada de 8\,m e distância horizontal de 1,49\,m. Ambos atendem ao critério de altura. A distância define o grupo de cada um.
+
+\subsection{Conferência dos mapas das quatro regiões}
+
+As Figuras~\ref{fig:mapa1} a~\ref{fig:mapa4} apresentam um exemplo por região. Em cada figura, a imagem à esquerda permite observar o entorno da vegetação e a da direita mostra os segmentos selecionados. O vermelho identifica a interseção e o laranja, a faixa lateral. Os marcadores A e B permitem conferir as alturas e distâncias dos exemplos.
+
+\clearpage\noindent\textbf{Área 1.} O recorte 99 tem 14 segmentos selecionados, dos quais 12 interceptam a linha e dois estão ao lado. O segmento A tem altura estimada de 7\,m e distância nula. B tem 18\,m e fica a 2,22\,m da linha. À esquerda de B, a linha também cruza um segmento com altura estimada de 14\,m. Assim, a inspeção de um mesmo trecho pode reunir os dois tipos de indicação.
+
+\mapa{mapa1}{1}{Área 1, recorte 99}{Área~1, recorte 99. O segmento mais alto entre A e B está na faixa lateral. Dados Jilin-1, CHMv2 e BDGD da RGE.}
+
+\noindent\textbf{Sagrada Família.} Dos 15 segmentos prioritários do recorte 871, dez estão em interseção e cinco na faixa lateral. A tem altura estimada de 8\,m e intercepta a linha. B tem 7\,m e fica a 1,71\,m dela. Sombras ou trechos de rua dificultam a identificação da copa em sete dos 15 segmentos. O mapa indica onde conferir visualmente os limites da vegetação.
+
+\mapa{mapa2}{1}{Sagrada Família, recorte 871}{Sagrada Família, recorte 871. O trecho reúne indicações dos dois grupos e áreas em que a copa é de difícil identificação visual. Dados Jilin-1, CHMv2 e BDGD da RGE.}
+
+\clearpage
+\noindent\textbf{Lomba Grande.} O recorte 2.345 apresenta três interseções e duas indicações laterais. A linha cruza o segmento A, de 10\,m de altura estimada. O segmento B tem 11\,m e dista 0,47\,m da linha. Mesmo com uma separação horizontal pequena, B pertence à faixa lateral porque a linha não toca o polígono no mapa.
+
+\mapa{mapa3}{1}{Lomba Grande, recorte 2.345}{Lomba Grande, recorte 2.345. A linha cruza A e passa a 0,47\,m de B. Dados Jilin-1, CHMv2 e BDGD da RGE.}
+
+\noindent\textbf{Cristo Rei.} O recorte 4.252 contém 15 indicações, dez por interseção e cinco pela faixa lateral. O segmento A, com altura estimada de 12\,m, está em interseção. O segmento B tem 10\,m de altura estimada e fica a 1,60\,m do traçado. Este exemplo mostra que a ordem entre as alturas de A e B pode se inverter sem alterar o grupo de proximidade a que cada um pertence.
+
+\mapa{mapa4}{1}{Cristo Rei, recorte 4.252}{Cristo Rei, recorte 4.252. Ambos os segmentos destacados superam o limite de altura e apenas A intercepta o traçado. Dados Jilin-1, CHMv2 e BDGD da RGE.}
+
+\clearpage
+\subsection{Contribuição da faixa lateral em Lomba Grande}
+
+Para observar a distribuição das indicações entre recortes vizinhos, reuni os recortes 2.236 a 2.239 e 2.289 a 2.292 de Lomba Grande. O mosaico da Figura~\ref{fig:mosaico} cobre $512\times256$\,m e inclui o recorte 2.238 discutido na introdução.
+
+\mapa{mosaico}{1}{Mosaico de oito recortes de Lomba Grande}{Mosaico de Lomba Grande. Os polígonos vermelhos e laranja atendem aos limites de porte e distância. O contorno azul-claro destaca segmentos próximos à rede com altura de 1 a 6\,m. Dados Jilin-1, CHMv2 e BDGD (ANEEL/RGE, 2025).}
+
+Nesse trecho, 24 segmentos acima de 6\,m interceptam o traçado e 13 estão na faixa lateral. Restringir a seleção às interseções deixaria de fora 13 dos 37 prioritários, ou 35,1\%. Outros 31 segmentos estão a até 3\,m da linha, mas têm altura estimada de 1 a 6\,m e ficam fora da triagem. A leitura conjunta das três cores permite distinguir a razão de inclusão ou exclusão de cada grupo.
+
+\clearpage\subsection{Prioridades absolutas e relativas}
+
+Nas quatro regiões, 11.664 dos 372.967 segmentos com altura estimada acima de 6\,m atenderam à condição de distância, correspondendo a 3,13\%. O total é a soma de 7.374 interseções e 4.290 indicações laterais. A Tabela~\ref{tab:prioridades} apresenta os resultados por região.
+
+\begin{quadro}{prioridades}{Segmentos prioritários e proporção entre os segmentos acima de 6 m em cada região.}{lrrrrr}
+Região & Acima de 6\,m & Interseção & Lateral & Prioritários & Proporção\\\midrule
+Cristo Rei&134.948&2.818&1.651&4.469&3,31\%\\
+Lomba Grande&164.148&2.042&1.277&3.319&2,02\%\\
+Sagrada Família&61.134&1.320&780&2.100&3,44\%\\
+Área 1&12.737&1.194&582&1.776&13,94\%\\\midrule
+Total&372.967&7.374&4.290&11.664&3,13\%\\
+\end{quadro}
+
+Cristo Rei apresenta a maior quantidade de indicações, 4.469, entre 134.948 segmentos acima de 6\,m. A Área~1 registra 1.776 entre 12.737 e apresenta a maior proporção, 13,94\%. A primeira leitura identifica onde há mais indicações para examinar. A segunda mostra em que região uma parcela maior dos segmentos acima do limite de altura se encontra junto à rede.
+
+A participação da faixa lateral entre os prioritários das quatro regiões é de 36,8\% (4.290 de 11.664). O resultado de 35,1\% da Figura~\ref{fig:mosaico} tem como denominador apenas os 37 segmentos prioritários do trecho de Lomba Grande. Ambos mostram a contribuição lateral em suas respectivas escalas.
+\capitulo{Discussão e conclusões}{con}
+
+\subsection{O que se manteve fora da área de treino?}
+
+A pergunta sobre transferência geográfica exige considerar o desempenho do modelo escolhido e como ele varia entre os locais. Em 100 execuções, o TGDM alcançou F1-macro médio de 0,8883 na validação da Área~1 e de 0,8610 no teste conjunto de Sagrada Família, Lomba Grande e Cristo Rei. Em cada execução, os exemplos de treino vieram da Área~1. A aplicação nas outras regiões dispensou novo ajuste.
+
+O resultado conjunto não descreve igualmente as três regiões. O F1-macro médio de Lomba Grande, 0,9002, superou o valor da validação, enquanto Sagrada Família e Cristo Rei apresentaram 0,8281 e 0,7369. A Tabela~\ref{tab:confusao} permite examinar os erros que acompanham essas diferenças. Em Cristo Rei, por exemplo, os acertos na classe árvore devem ser interpretados junto aos resultados nas nove referências de gramínea. A apresentação das matrizes preserva essa informação, que se perde quando a comparação se limita à acurácia global.
+
+A SVM RBF alcançou o maior F1-macro externo com NDVI, 0,8877. Na validação, a mesma configuração havia alcançado 0,8106. Escolher a SVM depois de observar o teste externo mudaria o papel desse teste. Por isso, o resultado que caracteriza a transferência do método proposto é o do Extra Trees com NDVI, selecionado na validação.
+
+\subsection{Como interpretar a comparação com o TGDI?}
+
+O ganho de quatro pontos percentuais observado na SVM de \citet{qian2020} em Pequim não se repetiu na adaptação ao Rio Grande do Sul. O teste externo das duas versões da SVM teve a mesma contagem de acertos. Já na aplicação de um limiar ao índice, substituir 380 por 486,29 produziu resultados diferentes sobre as mesmas imagens. A mudança de escala de brilho entre os sensores motiva a recalibração usando os dados de treino.
+
+Para avaliar a contribuição do TGDM, o contraste relevante é o realizado com o TGDI recalibrado sobre as mesmas 443 referências. O Extra Trees com brilho e textura já apresentou acurácia média superior à do índice. O acréscimo do NDVI trouxe uma diferença adicional de 2,17 pontos percentuais. O índice pode ajudar a distinguir classes com brilho e textura semelhantes. A comparação quantifica o ganho médio observado para o Extra Trees nessa amostra, sem estabelecer que o ganho se repita com qualquer classificador.
+
+A distribuição dos escores oferece um uso complementar às métricas. Nos resultados da Figura~\ref{fig:erros}, revisar os 58 segmentos próximos ao corte permitiria examinar 18 dos 31 erros. A revisão sugerida mantém o limiar de classificação em 0,50. Um escore próximo ao corte expressa a posição da estimativa do classificador e não informa a fração de copa sobre a rede.
+
+\subsection{Da estimativa de altura à indicação de vistoria}
+
+A CAN-07 mostra como uma diferença de posição entre o ponto consultado e a maior altura pode alterar a passagem pelo limite de 6\,m. A CAN-08 mostra a limitação que permanece mesmo com a busca no raio de 5\,m. Sua altura de campo superava o limite, enquanto a leitura máxima do mapa ficou em 6\,m. Os exemplos esclarecem por que é necessário examinar o erro de cada caso junto com o erro médio.
+
+A aplicação nas quatro regiões preservou como indeterminado o porte de 150.401 segmentos com leitura zero. Uma copa não detectada e a ausência de dados são possibilidades para esse valor. A quantidade de segmentos em cada uma dessas situações permanece desconhecida. Para os segmentos acima de 6\,m, a comparação com os traçados da rede acrescentou o critério horizontal.
+
+O exemplo de Lomba Grande na Figura~\ref{fig:criterios} reúne as duas decisões. A interseção, isoladamente, favoreceria A. Ao considerar o porte de A e a posição lateral de B, a escolha passa a B. Ao longo das quatro regiões, a faixa lateral incorporou 4.290 indicações que uma seleção por interseção deixaria de fora.
+
+\subsection{Alcance e limites da triagem}
+
+As métricas do teste externo medem a concordância entre as previsões e os rótulos que conferi nas imagens. A revisão desses rótulos por outro avaliador e a validação em campo permanecem pendentes. A conferência de altura compara o mapa a medições em árvores individuais do Distrito Federal. A análise de proximidade compara polígonos e linhas na projeção horizontal. Cada etapa tem uma referência própria.
+
+Antes de intervir, a equipe precisa conferir os limites das copas, reunir os segmentos pertencentes a cada árvore e medir a distância real aos cabos. A verificação é especialmente importante onde sombras ou trechos de rua dificultam a leitura da imagem. As alturas estimadas nas quatro regiões também precisam de conferência em campo no Rio Grande do Sul. Os limites de 6\,m de altura e 3\,m de distância têm caráter exploratório.
+
+\clearpage\subsection{Conclusão}
+
+O TGDM distinguiu árvores de gramíneas em três regiões externas sem novo treinamento, com acurácia média de 91,50\% e F1-macro médio de 0,8610 nos 443 segmentos avaliados. A acurácia média superou em 13,62 pontos percentuais a do TGDI com limiar ajustado no Rio Grande do Sul. O desempenho variou entre as regiões e a SVM RBF liderou o F1-macro externo.
+
+A integração da classe prevista com a altura do CHMv2 e a distância horizontal à rede selecionou 11.664 segmentos para vistoria. Do total, 36,8\% ficam ao lado da linha sem tocá-la no mapa. A contribuição da faixa lateral consiste em tornar visíveis essas indicações junto às interseções. O passo seguinte em cada local é verificar quais segmentos pertencem à mesma árvore e qual é a distância entre sua copa e os condutores.
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{Referências}
+\begingroup\raggedright\bibliographystyle{plainnat}
+\bibliography{bibliografia_dissertacao}\endgroup
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{Declaração de uso de inteligência artificial}
+\begingroup
+\setstretch{1.35}
+\hyphenpenalty=10000\exhyphenpenalty=10000
+\section*{Declaração de uso de inteligência artificial}
+\noindent\small\emph{Declaração orientada pelas Portarias CNPq nº 2.664/2026 e nº 3.004/2026.}\par
+\normalsize\bigskip
+
+\begingroup
+\rightskip=0pt plus 3em\parfillskip=0pt plus .62\linewidth
+\noindent O ChatGPT (OpenAI) auxiliou na elaboração e na revisão do código em Python. Também contei com seu apoio na pesquisa bibliográfica, na redação e na revisão dos textos, na análise visual e na preparação das figuras. Conferi visualmente todos os segmentos do teste externo nas imagens RGB e mantive as classes sugeridas com auxílio de IA. O Codex (GPT-6) auxiliou na revisão deste material.\par
+\endgroup
+
+\bigskip
+\noindent Nenhuma ferramenta de IA é autora ou coautora.\par
+\noindent A responsabilidade pela originalidade, precisão e integridade do trabalho é minha.\par
+
+\vspace{1.2cm}
+
+\bigskip\noindent Local e data \enspace\hrulefill\par
+\bigskip\bigskip
+\begin{center}
+\rule{.72\linewidth}{.4pt}\\
+Breno Braga Galvão\\
+{\small Programa de Pós-Graduação em Informática, Universidade de Brasília}
+\end{center}
+\endgroup
+\end{document}

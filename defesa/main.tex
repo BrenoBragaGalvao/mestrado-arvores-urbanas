@@ -1,0 +1,2490 @@
+\documentclass[11pt,usepdftitle=false,aspectratio=169]{beamer}
+\mode<presentation>{\usetheme{Madrid}}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[provide=*,brazilian]{babel}
+\usepackage{graphicx,booktabs,array,amsmath,adjustbox}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\definecolor{floresta}{HTML}{087553}
+\definecolor{ocre}{HTML}{AE490F}
+\setbeamercolor{block title}{fg=white,bg=floresta}
+\setbeamercolor{block body}{bg=floresta!6,fg=black}
+\setbeamercolor{alerted text}{fg=ocre}
+\title[Árvores urbanas e rede elétrica]{Identificação de Árvores Urbanas e Análise Exploratória de Porte e Proximidade com a Rede Elétrica}
+\subtitle{Defesa de mestrado em Informática}
+\author[Breno Galvão]{Breno Braga Galvão\\[3pt]
+  {\small Orientador Prof. Dr. Díbio Leandro Borges}\\[9pt]
+  {\small\bfseries\color{floresta}Banca Examinadora}\\[2pt]
+  {\small Prof. Dr. Fabrízzio Alphonsus Alves de Melo Nunes Soares (INF/UFG)}\\[1pt]
+  {\small Prof. Dr. Flávio Barros Vidal (CIC/UnB)}}
+\institute[UnB]{Programa de Pós-Graduação em Informática\\Departamento de Ciência da Computação\\Universidade de Brasília}
+\date{2026}
+\hypersetup{pdfauthor={Breno Braga Galvão},pdftitle={Identificação de Árvores Urbanas e Análise Exploratória de Porte e Proximidade com a Rede Elétrica}}
+
+\newcommand{\fimLinha}{\par}
+% Navegação da defesa
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ardosia}{HTML}{213C58}
+\definecolor{folha}{HTML}{218244}
+\definecolor{ramo}{HTML}{C8570B}
+\definecolor{azulGuia}{HTML}{315884}
+\setbeamercolor{volta}{bg=structure.fg!80!black,fg=white}
+\newcommand{\secaoRodape}{Árvores urbanas e rede elétrica}
+\setbeamertemplate{footline}{%
+  \leavevmode\hbox{%
+    \begin{beamercolorbox}[wd=.248\paperwidth,ht=2.95ex,dp=1.23ex,center]{author in head/foot}Breno Braga Galvão \enspace | \enspace UnB\end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.503\paperwidth,ht=2.95ex,dp=1.23ex,center]{title in head/foot}\secaoRodape\end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.135\paperwidth,ht=2.95ex,dp=1.23ex,center]{volta}\hyperlink{\destinoIndice}{\textbf{Índice Geral}}\end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.114\paperwidth,ht=2.95ex,dp=1.23ex,center]{date in head/foot}\paginacaoDefesa\end{beamercolorbox}%
+  }%
+}
+
+% O rodapé volta ao índice com a seção atual destacada.
+\newcommand{\destinoIndice}{\ifnum\value{section}>1 indice-\arabic{section}\else indice\fi}
+\newcommand{\paginacaoDefesa}{\insertframenumber{} / \inserttotalframenumber}
+
+% A caixa inteira leva ao primeiro slide de conteúdo da respectiva seção.
+\newcommand{\entradaIndiceGeral}[4]{%
+  \begingroup
+  \ifnum\value{section}=#1\relax
+    \def\fundocaixa{floresta}\def\bordacaixa{floresta}%
+    \def\corNumero{white}\def\corTitulo{white}\def\corSubtitulo{white}%
+    \def\pesoTitulo{\bfseries}\def\pesoSubtitulo{\bfseries}%
+  \else
+    \def\fundocaixa{azulGuia!4}\def\bordacaixa{azulGuia!25}%
+    \def\corNumero{azulGuia}\def\corTitulo{ardosia}\def\corSubtitulo{black!76}%
+    \def\pesoTitulo{\mdseries}\def\pesoSubtitulo{\mdseries}%
+  \fi
+  \noindent\hyperlink{#4}{%
+    \fcolorbox{\bordacaixa}{\fundocaixa}{%
+      \parbox[c][1.09cm][c]{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+        \hspace{.05cm}\parbox[c]{.90cm}{\centering\color{\corNumero}\Large\bfseries #1}%
+        \hspace{.11cm}\parbox[c]{\dimexpr\linewidth-1.18cm\relax}{%
+          \raggedright{\color{\corTitulo}\pesoTitulo\strut #2}%
+          \if\relax\detokenize{#3}\relax\else\fimLinha\vspace{1pt}%
+             {\fontsize{9.3}{10.9}\selectfont\color{\corSubtitulo}\pesoSubtitulo
+              \ifnum#1=6\relax\begin{adjustbox}{max width=\linewidth}#3\end{adjustbox}\else#3\fi\fimLinha}%
+          \fi}%
+      }}}%
+  \fimLinha\vspace{.155cm}%
+  \endgroup
+}
+
+% Revisão R256. Base congelada em 674d90b5f7eb5599ec9dcbf12d5300d250000422.
+% Filtro interno dos resultados: exp=E2. Mapas e curvas são figuras, não páginas de slides.
+\definecolor{grama}{HTML}{AFCE50}
+\definecolor{cinza}{HTML}{D4DDE3}
+\definecolor{rosa}{HTML}{C02850}
+\definecolor{ouro}{HTML}{FFCB40}
+\newcommand{\tv}[1]{{\color{floresta}\bfseries #1}}
+\newcommand{\ta}[1]{{\color{azulGuia}\bfseries #1}}
+\newcommand{\toque}[1]{{\color{ocre}\bfseries #1}}
+\newcommand{\fonte}[1]{\par\medskip{\raggedright\scriptsize\color{ardosia}#1\par}}
+\newcommand{\fig}[2]{\par{\centering\includegraphics[width=\linewidth,height=#2\textheight,keepaspectratio]{r256/#1}\par}}
+\newcommand{\chave}[2]{{\color{#1}\rule{1.04ex}{1.04ex}}~#2}
+\newcommand{\destaque}[1]{\par\medskip\noindent\colorbox{floresta!8}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright\small\color{ardosia}#1}}\par}
+\newcommand{\assunto}[2]{\par\tv{#1}\par\smallskip #2\par\medskip}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{\textcolor{azulGuia}{#2}}}
+\newcommand{\barrafiltro}[1]{\begingroup\color{floresta}\rule{#1cm}{1.1ex}\color{cinza}\rule{\dimexpr 3cm-#1cm\relax}{1.1ex}\endgroup}
+\newcommand{\barraET}[1]{{\color{floresta}\rule{#1cm}{1.05ex}}}
+\newcommand{\legendaLocal}{\par\smallskip{\centering\footnotesize\chave{floresta}{Árvore}\quad\chave{grama}{Gramínea}\quad\chave{cinza}{Fora da seleção}\quad\chave{rosa}{Incerteza}\par}}
+\newcommand{\arealink}{https://github.com/BrenoBragaGalvao/mestrado-arvores-urbanas/tree/674d90b5f7eb5599ec9dcbf12d5300d250000422/r256}
+\tikzset{box/.style={draw=#1,rounded corners=3pt,line width=.65pt,fill=#1!5,inner sep=3pt,align=left,font=\fontsize{8.6}{10.1}\selectfont},seta/.style={-{Stealth[length=2mm]},line width=.9pt,draw=#1}}
+
+
+\newcommand{\graf}[2]{\par{\centering\includegraphics[width=\linewidth,height=#2\textheight,keepaspectratio]{fig/#1.pdf}\par}}
+\newcommand{\gradeIndice}{%
+  \setlength{\fboxsep}{3.1pt}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.486\linewidth}
+      \entradaIndiceGeral{01}{Introdução}{Onde a vegetação merece vistoria?}{sec-introducao}
+      \entradaIndiceGeral{02}{Revisão Bibliográfica}{Fundamentação do Método}{sec-revisao}
+      \entradaIndiceGeral{03}{Metodologia Geral}{Pipeline da Pesquisa}{sec-pipeline}
+      \entradaIndiceGeral{04}{Proposta 1}{TGDM — Identificação da Vegetação}{sec-proposta1}
+    \end{column}
+    \begin{column}{.486\linewidth}
+      \entradaIndiceGeral{05}{Proposta 2}{Estimativa de Altura}{sec-proposta2}
+      \entradaIndiceGeral{06}{Integração Final}{Porte e Proximidade com a Rede Elétrica}{sec-integracao}
+      \entradaIndiceGeral{07}{Conclusões}{}{sec-conclusoes}
+      \entradaIndiceGeral{08}{Referências Bibliográficas}{}{sec-referencias}
+    \end{column}
+  \end{columns}
+}
+
+% O primeiro índice é o slide 2. Os sete retornos não renumeram a defesa.
+\AtBeginSection[]{%
+  \begingroup
+  \renewcommand{\secaoRodape}{Árvores urbanas e rede elétrica}%
+  \ifnum\value{section}=1\relax
+    \begin{frame}[label=indice]{Índice Geral}
+      \gradeIndice
+    \end{frame}
+  \else
+    \renewcommand{\paginacaoDefesa}{Seção 0\arabic{section}}%
+    \begin{frame}[noframenumbering]{Índice Geral}
+      \hypertarget{indice-\arabic{section}}{}%
+      \gradeIndice
+    \end{frame}
+  \fi
+  \endgroup
+}
+
+\begin{document}
+
+\begingroup
+\setbeamertemplate{title page}{%
+  \centering
+  \usebeamertemplate{title}
+  \vskip 9pt
+  {\usebeamerfont{author}\insertauthor\par}
+  \vskip 10pt
+  {\usebeamerfont{institute}\insertinstitute\par}
+  \vskip 7pt
+  {\usebeamerfont{date}\insertdate\par}%
+}
+\begin{frame}\titlepage\end{frame}
+\endgroup
+
+\section{Introdução — Onde a vegetação merece vistoria?}
+\renewcommand{\secaoRodape}{01 \enspace Introdução}
+
+\begin{frame}[label=sec-introducao]{Introdução — Onde a vegetação merece vistoria?}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.52\textwidth}
+      \raggedright
+      \small A arborização oferece sombra. Vistoriar cada rua exige tempo, e uma copa sobreposta à rede na imagem pode estar longe do cabo. Só a visita confirma o contato.
+      \par\medskip
+      {\color{floresta}\bfseries Como selecionar os locais de vistoria?}
+      \begin{enumerate}\setlength{\itemsep}{4pt}
+        \item Distinguir árvores de gramíneas com o \textbf{TGDM} (\textit{Tree--Grass Discrimination Method}).
+        \item Estimar o porte da vegetação identificada.
+        \item Medir a distância em planta até a rede aérea.
+      \end{enumerate}
+    \end{column}
+    \begin{column}{.44\textwidth}\centering
+      \includegraphics[width=\linewidth,height=.58\textheight,keepaspectratio]{img/arvore_linha_transmisao_real.jpg}
+      \par\smallskip{\scriptsize Vegetação junto à rede aérea.\\Equatorial Energia Pará (2024).}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Introdução — Quatro regiões em três municípios do Rio Grande do Sul}
+\small\raggedright
+\fig{areas}{.45}
+\smallskip
+{\centering\textbf{Cada recorte}\quad \tv{256\,$\times$\,256 pixels}\enspace$=$\enspace\ta{128\,$\times$\,128 metros}\quad (0,5 m por pixel)\par}
+\medskip
+\begin{columns}[c,onlytextwidth]
+\column{0.48\linewidth}\raggedright
+\tv{Área 1 e Sagrada Família}\par
+Em Caxias do Sul, recortamos a Área 1 das imagens de Sagrada Família. Usamos a Área 1 para treino e outra parte para teste externo.
+\column{0.48\linewidth}\raggedright
+\ta{Lomba Grande e Cristo Rei}\par
+Os outros testes ficam em Novo Hamburgo e São Leopoldo, respectivamente.
+\end{columns}
+\fonte{Recebemos seis ortoimagens Jilin-1 prontas, três RGB e três multiespectrais. As barras indicam 32 m.}
+\end{frame}
+
+\begin{frame}{Introdução — 5.698 recortes sem sobreposição}
+\small\raggedright
+\begin{columns}[c,onlytextwidth]
+\column{0.46\linewidth}\centering
+\fig{grade}{.51}
+\smallskip\footnotesize À direita, o recorte central ampliado.
+\column{0.502\linewidth}\raggedright
+\tv{Uma grade para as quatro áreas}\par\smallskip
+$256\times256$ pixels a 0,5~m por pixel\par
+$128\times128$~m por recorte (16.384~m$^2$)\par\medskip
+{\renewcommand{\arraystretch}{1.21}\setlength{\tabcolsep}{0pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+\textbf{Região} & \textbf{Recortes} & \textbf{Área (km$^2$)}\\
+\midrule
+Área 1 & 675 & 11,06\\
+Sagrada Família & 816 & 13,37\\
+Lomba Grande & 2.686 & 44,01\\
+Cristo Rei & 1.521 & 24,92\\
+\midrule\tv{Total} & \tv{5.698} & \tv{93,36}\\\bottomrule\end{tabular*}\par}
+\end{columns}
+\begin{block}{Pergunta de pesquisa}
+O modelo da Área 1 distingue árvores de gramíneas em outras regiões sem novo treino?
+\end{block}
+\end{frame}
+
+\begin{frame}{Introdução — Transferência geográfica do modelo}
+\small
+\vspace*{-4pt}\begin{block}{Como avaliamos o modelo fora da Área 1?}
+Comparamos as previsões com os rótulos de \textbf{443 segmentos} em \textbf{147 recortes} externos.
+\end{block}
+\vspace{1pt}
+\centering
+\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={inner sep=0pt,text=ardosia},font=\small]
+\node[font=\small\bfseries,text=floresta] at (45,6) {Área 1};
+\node[font=\small\bfseries,text=azulGuia] at (274,6) {Teste em três regiões};
+\draw[floresta,thick] (2,14)--(88,14);
+\draw[azulGuia,thick] (144,14)--(404,14);
+\foreach \i/\x/\rotulo in {0/45/Treino e validação,1/184/Sagrada Família,2/274/Lomba Grande,3/364/Cristo Rei}{
+\node at (\x,46) {\includegraphics[viewport=3.5 39.4 327.2 363.1,clip,width=58bp]{fig/mapa\i.pdf}};
+\node[font=\small\bfseries] at (\x,82.5) {\rotulo};
+}
+\draw[floresta,line width=1.5bp,-{Stealth[length=6bp,width=5.2bp]}] (82,46)--(147,46);
+\node[font=\footnotesize\bfseries,text=floresta,align=center] at (114.5,33) {Modelo\\fixo};
+\node[font=\footnotesize,text=ardosia] at (45,95) {Teste interno};
+\node[font=\footnotesize,text=ardosia] at (274,95) {\resizebox{260bp}{!}{Aplicação em \textbf{100\%} dos \textbf{5.023} recortes válidos. Avaliação em \ta{147}.}};
+\end{tikzpicture}
+\par\smallskip
+{\fontsize{8.45}{10.2}\selectfont\color{ardosia}
+\setlength{\aboverulesep}{1.3pt}\setlength{\belowrulesep}{1.35pt}\renewcommand{\arraystretch}{1.07}\setlength{\tabcolsep}{2.3pt}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lcccc@{}}
+\toprule
+\textbf{Área 1} & \textbf{Recortes} & \textbf{\% do total} & \textbf{Recortes com referência} & \textbf{Segmentos rotulados pelo autor}\\
+\midrule
+\tv{Treino} & 442 & \tv{70,95\%} & 167 & 365\\
+\ta{Validação} & 78 & \ta{12,52\%} & 37 & 86\\
+\toque{Teste interno} & 103 & \toque{16,53\%} & 61 & 188\\
+\midrule
+\textbf{Total} & \textbf{623} & \textbf{100\%} & \textbf{265} & \textbf{639}\\
+\bottomrule
+\end{tabular*}\par}
+\end{frame}
+
+\begin{frame}{Introdução — Treino, validação e teste ocupam faixas distintas}
+\small\raggedright
+\begin{columns}[c,onlytextwidth]
+\column{0.395\linewidth}\raggedright
+{\centering
+\begin{tikzpicture}
+\node[inner sep=0pt,outer sep=0pt] (mapa) {\includegraphics[height=.63\textheight]{r256/part.pdf}};
+% Centros das linhas 19 e 23 da grade. Cada linha contém 26 recortes.
+\foreach \posicao in {.62454,.75701}{
+  \coordinate (faixa) at ($(mapa.north east)!\posicao!(mapa.south east)$);
+  \draw[ardosia,line width=.75pt,-{Stealth[length=4.4bp,width=4bp]}] ([xshift=8.5bp]faixa) -- ([xshift=-.9bp]faixa);
+  \node[anchor=west,inner sep=0pt,text=ardosia,font=\small\bfseries] at ([xshift=10bp]faixa) {26};
+}
+\end{tikzpicture}\par}
+\centering\footnotesize Área 1. Os pontos indicam recortes com referência.
+\column{0.56\linewidth}\raggedright
+
+\assunto{\chave{floresta}{Treino na Área 1 — 442 recortes}}{Cálculo do limite de NDVI e ajuste dos classificadores.}
+\assunto{\chave{azulGuia}{Validação na Área 1 — 78 recortes}}{Comparação de oito modelos pelo F1-macro médio de 100 execuções por configuração.}
+\toque{\chave{ocre}{Teste interno — 103 recortes}}\par\smallskip
+Primeira avaliação em uma faixa separada. Depois, aplicação do modelo fixo nas três regiões externas.
+\end{columns}
+\destaque{Dos \textbf{675 recortes} da Área 1, \tv{52} formam duas faixas cinza de \textbf{128~m} de largura, com 26 recortes cada.\\
+Os \tv{623 restantes} se distribuem entre treino, validação e teste interno.}
+\end{frame}
+
+\begin{frame}{Introdução — Por que testar longe dos dados de treino?}
+\small
+\begin{columns}[t,onlytextwidth]
+\column{.456\linewidth}\centering
+\strut\tv{Recortes vizinhos}\par\medskip
+\includegraphics[viewport=3.6 25.9 244.3 266.6,clip,width=110bp]{r256/grade.pdf}
+\par\smallskip
+A mesma copa pode aparecer\\em recortes vizinhos.
+\column{.521\linewidth}\centering
+\strut\ta{Separação espacial na Área 1}\par\medskip
+\resizebox{!}{110bp}{\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={inner sep=0pt,text=ardosia}]
+\path[use as bounding box] (0,0) rectangle (203,100);
+\node[anchor=west] at (1,50) {\includegraphics[viewport=3 25 238.5 270,clip,height=100bp]{r256/part.pdf}};
+\foreach \y/\cor/\txt in {33/floresta/Treino,76/azulGuia/Validação,92/ocre/Teste interno}{
+\draw[\cor,thick] (91,\y)--(110,\y);
+\fill[\cor] (91,\y) circle[radius=1.85bp];
+\node[anchor=west,font=\small\bfseries,text=\cor] at (114,\y) {\txt};
+}
+\end{tikzpicture}}\par\smallskip
+As faixas cinzas separam os conjuntos\\por pelo menos 128 m.
+\end{columns}
+\par\medskip
+{\scriptsize\color{ardosia}Roberts et al. (2017) e Ploton et al. (2020).\par}
+\end{frame}
+
+\begin{frame}{{\large Introdução — Base final de classificação · 1.082 segmentos rotulados pelo autor}}
+\small\raggedright
+\graf{referencias}{.250}
+{\centering\scriptsize\chave{floresta}{Árvore}\quad\chave{ocre}{Gramínea}\qquad Barras de 1 km. Norte para cima.\par}
+\smallskip
+\begin{columns}[c,onlytextwidth]
+\column{0.666\linewidth}\raggedright
+\footnotesize
+{\centering
+\setlength{\tabcolsep}{2.3pt}\renewcommand{\arraystretch}{1.10}
+\setlength{\aboverulesep}{1.6pt}\setlength{\belowrulesep}{1.6pt}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}llccrrr@{}}
+\toprule
+Região & Uso & \raisebox{-3.1pt}[11.6pt][4.1pt]{\scriptsize\shortstack{Recortes\\$128\times128$ m}} & \raisebox{-3.1pt}[11.6pt][4.1pt]{\scriptsize\shortstack{Recortes com\\referência}} & Árv. & Gram. & Total\\
+\midrule
+Área 1 & Treino & 442 & 167 & 187 & 178 & 365\\
+Área 1 & Validação & 78 & 37 & 67 & 19 & 86\\
+Área 1 & Teste & 103 & 61 & 131 & 57 & 188\\
+Área 1 & Separação & 52 & --- & --- & --- & ---\\
+\midrule
+Sagrada Família & Teste & 816 & \ta{50} & 120 & 22 & 142\\
+Lomba Grande & Teste & 2.686 & \ta{50} & 114 & 56 & 170\\
+Cristo Rei & Teste & 1.521 & \ta{47} & 122 & 9 & 131\\
+\midrule
+\tv{Total} & & \tv{5.698} & \tv{412} & \tv{741} & \tv{341} & \tv{1.082}\\
+\bottomrule
+\end{tabular}\end{adjustbox}\par}
+\column{0.316\linewidth}\raggedright
+\footnotesize
+\tv{Rotulagem nas quatro regiões}\par
+O autor definiu o rótulo final de cada segmento. Foram \textbf{741} de árvore e \textbf{341} de gramínea.
+\par\medskip
+\ta{Conferência visual}\par
+Dos \textbf{1.082} segmentos, \textbf{639} são da Área~1. O autor conferiu os \textbf{443 segmentos externos} nas imagens RGB e confirmou os rótulos sugeridos pela IA.
+\end{columns}
+\end{frame}
+
+\section{Revisão Bibliográfica — Fundamentação do Método}
+\renewcommand{\secaoRodape}{02 \enspace Revisão Bibliográfica}
+
+\begin{frame}[label=sec-revisao]{Revisão Bibliográfica — Fundamentação do Método}
+\small
+\begin{columns}[c,onlytextwidth]
+\column{.39\linewidth}\centering
+% Área 1, recorte 611. Janela de 56 m, coordenadas locais em metros.
+% Imagem Jilin-1, CHMv2 e rede aérea da BDGD (RGE, 2025).
+% Polígonos Quickshift com H > 6 m e distância horizontal à rede de até 3 m.
+\begingroup
+\definecolor{intersecaoMapa}{HTML}{FF263E}
+\definecolor{lateralMapa}{HTML}{FFC600}
+\definecolor{redeMapa}{HTML}{11263C}
+\begin{tikzpicture}[x=2.392857bp,y=2.392857bp,line cap=round,line join=round]
+\path[use as bounding box] (0,0) rectangle (56,56);
+\clip (0,0) rectangle (56,56);
+\node[anchor=south west,inner sep=0pt,outer sep=0pt] at (-31,-7) {\includegraphics[width=306.285714bp]{recorte611.png}};
+% Segmento 113, altura 12 m, distância 0.00000 m.
+\path[even odd rule,fill=intersecaoMapa,fill opacity=.48,draw=intersecaoMapa,line width=.57bp] (27.50000,34.00000) -- (27.50000,33.50000) -- (26.50000,33.50000) -- (26.50000,33.00000) -- (26.00000,33.00000) -- (26.00000,32.50000) -- (25.00000,32.50000) -- (25.00000,32.00000) -- (23.50000,32.00000) -- (23.50000,31.50000) -- (23.00000,31.50000) -- (23.00000,32.50000) -- (21.00000,32.50000) -- (21.00000,32.00000) -- (21.50000,32.00000) -- (21.50000,31.50000) -- (22.50000,31.50000) -- (22.50000,31.00000) -- (25.50000,31.00000) -- (25.50000,29.50000) -- (26.00000,29.50000) -- (26.00000,29.00000) -- (27.50000,29.00000) -- (27.50000,28.50000) -- (28.00000,28.50000) -- (28.00000,29.50000) -- (29.00000,29.50000) -- (29.00000,28.50000) -- (29.50000,28.50000) -- (29.50000,26.50000) -- (28.00000,26.50000) -- (28.00000,27.00000) -- (27.00000,27.00000) -- (27.00000,25.50000) -- (28.00000,25.50000) -- (28.00000,25.00000) -- (28.50000,25.00000) -- (28.50000,24.50000) -- (28.00000,24.50000) -- (28.00000,24.00000) -- (27.50000,24.00000) -- (27.50000,22.00000) -- (30.50000,22.00000) -- (30.50000,21.50000) -- (31.50000,21.50000) -- (31.50000,22.00000) -- (32.50000,22.00000) -- (32.50000,22.50000) -- (33.00000,22.50000) -- (33.00000,24.50000) -- (33.50000,24.50000) -- (33.50000,25.00000) -- (32.50000,25.00000) -- (32.50000,25.50000) -- (32.00000,25.50000) -- (32.00000,26.00000) -- (33.00000,26.00000) -- (33.00000,27.00000) -- (34.00000,27.00000) -- (34.00000,26.50000) -- (34.50000,26.50000) -- (34.50000,27.50000) -- (34.00000,27.50000) -- (34.00000,28.00000) -- (34.50000,28.00000) -- (34.50000,28.50000) -- (34.00000,28.50000) -- (34.00000,29.00000) -- (33.50000,29.00000) -- (33.50000,29.50000) -- (32.50000,29.50000) -- (32.50000,30.00000) -- (32.00000,30.00000) -- (32.00000,30.50000) -- (31.50000,30.50000) -- (31.50000,32.50000) -- (31.00000,32.50000) -- (31.00000,33.50000) -- (31.50000,33.50000) -- (31.50000,34.00000) -- (27.50000,34.00000) -- cycle;
+% Segmento 115, altura 12 m, distância 0.00000 m.
+\path[even odd rule,fill=intersecaoMapa,fill opacity=.48,draw=intersecaoMapa,line width=.57bp] (20.00000,32.00000) -- (20.00000,31.50000) -- (19.00000,31.50000) -- (19.00000,31.00000) -- (20.00000,31.00000) -- (20.00000,30.00000) -- (19.50000,30.00000) -- (19.50000,29.00000) -- (20.00000,29.00000) -- (20.00000,28.50000) -- (20.50000,28.50000) -- (20.50000,28.00000) -- (20.00000,28.00000) -- (20.00000,27.50000) -- (19.50000,27.50000) -- (19.50000,27.00000) -- (20.00000,27.00000) -- (20.00000,26.50000) -- (19.50000,26.50000) -- (19.50000,25.00000) -- (20.00000,25.00000) -- (20.00000,25.50000) -- (21.00000,25.50000) -- (21.00000,24.50000) -- (20.50000,24.50000) -- (20.50000,24.00000) -- (22.50000,24.00000) -- (22.50000,23.00000) -- (23.50000,23.00000) -- (23.50000,25.00000) -- (24.00000,25.00000) -- (24.00000,24.50000) -- (24.50000,24.50000) -- (24.50000,24.00000) -- (26.50000,24.00000) -- (26.50000,23.50000) -- (27.00000,23.50000) -- (27.00000,22.50000) -- (27.50000,22.50000) -- (27.50000,24.00000) -- (28.00000,24.00000) -- (28.00000,24.50000) -- (28.50000,24.50000) -- (28.50000,25.00000) -- (28.00000,25.00000) -- (28.00000,25.50000) -- (27.00000,25.50000) -- (27.00000,27.00000) -- (28.00000,27.00000) -- (28.00000,26.50000) -- (29.50000,26.50000) -- (29.50000,28.50000) -- (29.00000,28.50000) -- (29.00000,29.50000) -- (28.00000,29.50000) -- (28.00000,28.50000) -- (27.50000,28.50000) -- (27.50000,29.00000) -- (26.00000,29.00000) -- (26.00000,29.50000) -- (25.50000,29.50000) -- (25.50000,31.00000) -- (22.50000,31.00000) -- (22.50000,31.50000) -- (21.50000,31.50000) -- (21.50000,32.00000) -- (20.00000,32.00000) -- cycle;
+% Segmento 116, altura 11 m, distância 0.00000 m.
+\path[even odd rule,fill=intersecaoMapa,fill opacity=.48,draw=intersecaoMapa,line width=.57bp] (41.50000,32.50000) -- (41.50000,32.00000) -- (40.50000,32.00000) -- (40.50000,31.00000) -- (40.00000,31.00000) -- (40.00000,30.00000) -- (39.50000,30.00000) -- (39.50000,28.00000) -- (39.00000,28.00000) -- (39.00000,27.50000) -- (38.50000,27.50000) -- (38.50000,27.00000) -- (39.00000,27.00000) -- (39.00000,26.00000) -- (39.50000,26.00000) -- (39.50000,25.50000) -- (41.00000,25.50000) -- (41.00000,27.50000) -- (41.50000,27.50000) -- (41.50000,27.00000) -- (44.50000,27.00000) -- (44.50000,28.00000) -- (45.50000,28.00000) -- (45.50000,27.00000) -- (47.00000,27.00000) -- (47.00000,27.50000) -- (47.50000,27.50000) -- (47.50000,28.00000) -- (46.50000,28.00000) -- (46.50000,28.50000) -- (46.00000,28.50000) -- (46.00000,30.50000) -- (44.50000,30.50000) -- (44.50000,31.00000) -- (43.50000,31.00000) -- (43.50000,31.50000) -- (43.00000,31.50000) -- (43.00000,32.00000) -- (42.00000,32.00000) -- (42.00000,32.50000) -- (41.50000,32.50000) -- cycle;
+% Segmento 121, altura 7 m, distância 0.00000 m.
+\path[even odd rule,fill=intersecaoMapa,fill opacity=.48,draw=intersecaoMapa,line width=.57bp] (4.00000,30.50000) -- (4.00000,29.50000) -- (2.50000,29.50000) -- (2.50000,30.00000) -- (-1.00000,30.00000) -- (-1.00000,29.50000) -- (-1.50000,29.50000) -- (-1.50000,29.00000) -- (-1.00000,29.00000) -- (-1.00000,27.50000) -- (-1.50000,27.50000) -- (-1.50000,25.00000) -- (-2.50000,25.00000) -- (-2.50000,24.00000) -- (-2.00000,24.00000) -- (-2.00000,22.00000) -- (-2.50000,22.00000) -- (-2.50000,21.00000) -- (0.00000,21.00000) -- (0.00000,21.50000) -- (5.50000,21.50000) -- (5.50000,22.00000) -- (5.00000,22.00000) -- (5.00000,23.50000) -- (6.50000,23.50000) -- (6.50000,24.00000) -- (7.00000,24.00000) -- (7.00000,24.50000) -- (7.50000,24.50000) -- (7.50000,26.00000) -- (8.00000,26.00000) -- (8.00000,25.50000) -- (8.50000,25.50000) -- (8.50000,28.00000) -- (8.00000,28.00000) -- (8.00000,26.50000) -- (7.50000,26.50000) -- (7.50000,28.50000) -- (8.00000,28.50000) -- (8.00000,29.50000) -- (7.50000,29.50000) -- (7.50000,30.50000) -- (7.00000,30.50000) -- (7.00000,30.00000) -- (6.50000,30.00000) -- (6.50000,30.50000) -- (4.00000,30.50000) -- cycle;
+% Segmento 125, altura 12 m, distância 0.00000 m.
+\path[even odd rule,fill=intersecaoMapa,fill opacity=.48,draw=intersecaoMapa,line width=.57bp] (15.00000,33.00000) -- (15.00000,32.50000) -- (13.50000,32.50000) -- (13.50000,32.00000) -- (13.00000,32.00000) -- (13.00000,31.50000) -- (11.00000,31.50000) -- (11.00000,30.50000) -- (10.00000,30.50000) -- (10.00000,28.00000) -- (8.50000,28.00000) -- (8.50000,25.50000) -- (8.00000,25.50000) -- (8.00000,26.00000) -- (7.50000,26.00000) -- (7.50000,24.50000) -- (7.00000,24.50000) -- (7.00000,24.00000) -- (6.50000,24.00000) -- (6.50000,23.50000) -- (5.00000,23.50000) -- (5.00000,22.00000) -- (8.50000,22.00000) -- (8.50000,22.50000) -- (9.00000,22.50000) -- (9.00000,21.50000) -- (8.00000,21.50000) -- (8.00000,21.00000) -- (10.50000,21.00000) -- (10.50000,20.50000) -- (11.00000,20.50000) -- (11.00000,21.00000) -- (12.00000,21.00000) -- (12.00000,20.00000) -- (12.50000,20.00000) -- (12.50000,19.50000) -- (13.00000,19.50000) -- (13.00000,18.50000) -- (14.00000,18.50000) -- (14.00000,17.50000) -- (15.50000,17.50000) -- (15.50000,18.00000) -- (16.50000,18.00000) -- (16.50000,17.50000) -- (18.00000,17.50000) -- (18.00000,18.00000) -- (18.50000,18.00000) -- (18.50000,16.50000) -- (20.00000,16.50000) -- (20.00000,17.00000) -- (21.00000,17.00000) -- (21.00000,18.50000) -- (22.00000,18.50000) -- (22.00000,19.00000) -- (22.50000,19.00000) -- (22.50000,20.00000) -- (23.00000,20.00000) -- (23.00000,21.00000) -- (23.50000,21.00000) -- (23.50000,22.00000) -- (24.00000,22.00000) -- (24.00000,23.00000) -- (24.50000,23.00000) -- (24.50000,23.50000) -- (25.00000,23.50000) -- (25.00000,24.00000) -- (24.50000,24.00000) -- (24.50000,24.50000) -- (24.00000,24.50000) -- (24.00000,25.00000) -- (23.50000,25.00000) -- (23.50000,23.00000) -- (22.50000,23.00000) -- (22.50000,24.00000) -- (20.50000,24.00000) -- (20.50000,24.50000) -- (21.00000,24.50000) -- (21.00000,25.50000) -- (20.00000,25.50000) -- (20.00000,25.00000) -- (19.50000,25.00000) -- (19.50000,26.50000) -- (20.00000,26.50000) -- (20.00000,27.00000) -- (19.50000,27.00000) -- (19.50000,27.50000) -- (20.00000,27.50000) -- (20.00000,28.00000) -- (20.50000,28.00000) -- (20.50000,28.50000) -- (20.00000,28.50000) -- (20.00000,29.00000) -- (19.50000,29.00000) -- (19.50000,30.00000) -- (20.00000,30.00000) -- (20.00000,31.00000) -- (19.00000,31.00000) -- (19.00000,31.50000) -- (19.50000,31.50000) -- (19.50000,32.00000) -- (18.50000,32.00000) -- (18.50000,32.50000) -- (17.50000,32.50000) -- (17.50000,32.00000) -- (16.00000,32.00000) -- (16.00000,32.50000) -- (15.50000,32.50000) -- (15.50000,33.00000) -- (15.00000,33.00000) -- cycle;
+% Segmento 126, altura 12 m, distância 1.94491 m.
+\path[even odd rule,fill=lateralMapa,fill opacity=.48,draw=lateralMapa,line width=.57bp] (36.50000,29.00000) -- (36.50000,28.50000) -- (35.00000,28.50000) -- (35.00000,28.00000) -- (34.00000,28.00000) -- (34.00000,27.50000) -- (34.50000,27.50000) -- (34.50000,26.50000) -- (34.00000,26.50000) -- (34.00000,27.00000) -- (33.00000,27.00000) -- (33.00000,26.00000) -- (32.00000,26.00000) -- (32.00000,25.50000) -- (32.50000,25.50000) -- (32.50000,25.00000) -- (33.50000,25.00000) -- (33.50000,24.50000) -- (33.00000,24.50000) -- (33.00000,22.50000) -- (32.50000,22.50000) -- (32.50000,22.00000) -- (31.50000,22.00000) -- (31.50000,21.50000) -- (31.00000,21.50000) -- (31.00000,21.00000) -- (33.00000,21.00000) -- (33.00000,19.50000) -- (33.50000,19.50000) -- (33.50000,19.00000) -- (35.50000,19.00000) -- (35.50000,18.50000) -- (36.00000,18.50000) -- (36.00000,19.50000) -- (37.00000,19.50000) -- (37.00000,19.00000) -- (37.50000,19.00000) -- (37.50000,19.50000) -- (38.50000,19.50000) -- (38.50000,20.50000) -- (39.00000,20.50000) -- (39.00000,21.00000) -- (38.50000,21.00000) -- (38.50000,21.50000) -- (39.00000,21.50000) -- (39.00000,23.50000) -- (39.50000,23.50000) -- (39.50000,25.00000) -- (38.00000,25.00000) -- (38.00000,29.00000) -- (37.50000,29.00000) -- (37.50000,28.50000) -- (37.00000,28.50000) -- (37.00000,29.00000) -- (36.50000,29.00000) -- cycle;
+% Rede aérea e postes
+\draw[redeMapa,line width=1.4bp] (9.78043,29.57963) -- (0.00000,29.30555);
+\draw[redeMapa,line width=1.4bp] (52.56035,31.76961) -- (9.78043,29.57963);
+\draw[redeMapa,line width=1.4bp] (56.00000,32.11126) -- (52.56035,31.76961);
+\draw[white,line width=.60bp] (9.78043,29.57963) -- (0.00000,29.30555);
+\draw[white,line width=.60bp] (52.56035,31.76961) -- (9.78043,29.57963);
+\draw[white,line width=.60bp] (56.00000,32.11126) -- (52.56035,31.76961);
+\path[draw=white,fill=redeMapa,line width=.45bp] (9.78043,29.57963) circle[radius=1.25bp];
+\path[draw=white,fill=redeMapa,line width=.45bp] (52.56035,31.76961) circle[radius=1.25bp];
+\node[circle,draw=intersecaoMapa,text=white,fill=redeMapa,line width=.72bp,minimum size=11bp,inner sep=0pt,font=\fontsize{7.8}{8}\selectfont\bfseries] at (14.40000,24.30000) {A};
+\node[circle,draw=lateralMapa,text=white,fill=redeMapa,line width=.72bp,minimum size=11bp,inner sep=0pt,font=\fontsize{7.8}{8}\selectfont\bfseries] at (35.90000,23.20000) {B};
+% Escala gráfica de 10 m
+\draw[redeMapa,line width=1.95bp,line cap=butt] (2.5,3.1) -- (12.5,3.1);
+\draw[white,line width=1.02bp,line cap=butt] (2.5,3.1) -- (12.5,3.1);
+\node[anchor=west,inner sep=.8bp,fill=redeMapa,fill opacity=.84,text opacity=1,text=white,font=\fontsize{5.3}{6}\selectfont\bfseries] at (13.1,3.1) {10 m};
+\end{tikzpicture}
+\par\smallskip{\footnotesize\bfseries\color{ardosia}Área 1 \enspace $\cdot$ \enspace Recorte 611}
+\endgroup
+\column{.58\linewidth}\raggedright
+\tv{Onde há árvores?}\par
+O Quickshift delimita segmentos. Os índices NDVI e ExG e o infravermelho próximo (NIR) orientam a seleção. O Extra Trees classifica os candidatos.\par
+{\scriptsize\color{ardosia}Vedaldi e Soatto (2008) e Geurts et al. (2006).\par}
+\medskip
+\toque{Qual é o porte?}\par
+O CHMv2 estima a altura da copa acima do solo.\par
+{\scriptsize\color{ardosia}Brandt et al. (2026).\par}
+\medskip
+\ta{Onde passa a rede?}\par
+Sobrepomos o traçado da rede aos segmentos arbóreos.\par
+{\scriptsize\color{ardosia}Rodrigues et al. (2026).\par}
+\end{columns}
+\begingroup
+\definecolor{intersecaoMapa}{HTML}{FF263E}
+\definecolor{lateralMapa}{HTML}{FFC600}
+\par\vspace{3.6bp}
+{\centering\color{ardosia}\footnotesize
+\textcolor{intersecaoMapa}{\rule[.5bp]{10bp}{4.3bp}}\enspace $> 6$ m, cruza a rede\hspace{23bp}%
+\textcolor{lateralMapa}{\rule[.5bp]{10bp}{4.3bp}}\enspace $> 6$ m, até 3 m ao lado\par}
+\endgroup\vspace{-2bp}
+\begin{block}{O que muda entre A e B?}
+A altura estimada é de \textbf{12 m} nos dois casos. No mapa, a linha cruza \textbf{A} e passa a \textbf{1,94 m} de \textbf{B}.
+\end{block}
+\end{frame}
+
+\begin{frame}{Revisão Bibliográfica — Principais trabalhos relacionados}
+\small\raggedright
+\begingroup
+\setlength{\tabcolsep}{0pt}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabular*}{\linewidth}{@{}>{\raggedright\arraybackslash}m{.264\linewidth}@{\extracolsep{\fill}}>{\raggedright\arraybackslash}m{.327\linewidth}>{\raggedright\arraybackslash}m{.365\linewidth}@{}}
+\toprule
+\textbf{Referência} & \textbf{Contribuição do artigo} & \tv{Nesta pesquisa}\\
+\midrule
+\doi{10.1016/j.ufug.2020.126661}{\textbf{Qian et al. (2020)}} &
+O índice TGDI distingue árvores de gramíneas. &
+Usamos o Extra Trees com NDVI para separar as duas classes.\\
+\addlinespace[3.5bp]\cmidrule(lr){1-3}\addlinespace[3.5bp]
+\doi{10.1111/ecog.02881}{\textbf{Roberts et al. (2017)}} &
+Recomendam a validação espacial de modelos. &
+Mantivemos pelo menos 128~m entre treino, validação e teste.\\
+\addlinespace[3.5bp]\cmidrule(lr){1-3}\addlinespace[3.5bp]
+\doi{10.1038/s41597-026-07882-0}{\textbf{Brandt et al. (2026)}} &
+O CHMv2 estima a altura das copas. &
+Usamos a altura máxima do CHMv2 em um raio de 5~m.\\
+\addlinespace[3.5bp]\cmidrule(lr){1-3}\addlinespace[3.5bp]
+\doi{10.1016/j.epsr.2026.112931}{\textbf{Rodrigues et al. (2026)}} &
+Selecionam copas que cruzam a rede no mapa. &
+Incluímos também os segmentos na faixa lateral de até 3~m.\\
+\bottomrule
+\end{tabular*}\par
+\endgroup
+\begin{block}{Como integramos essas contribuições?}
+Combinamos a classificação da vegetação, a altura estimada e a distância à rede elétrica para indicar \textbf{quais segmentos vistoriar primeiro}.
+\end{block}
+\end{frame}
+
+\section{Metodologia Geral — Pipeline da Pesquisa}
+\renewcommand{\secaoRodape}{03 \enspace Metodologia Geral}
+
+\begin{frame}[label=sec-pipeline]{Metodologia Geral — Pipeline da Pesquisa}
+\small\raggedright
+\graf{pipeline}{.734}
+\smallskip
+\begingroup
+\centering\footnotesize
+% Recorte 285. As cores correspondem aos mapas das etapas 02 e 03.
+\definecolor{copaVerde}{HTML}{00664B}
+\definecolor{relvaVerde}{HTML}{B1D758}
+\definecolor{alturaAlta}{HTML}{B7490A}
+\definecolor{alturaBaixa}{HTML}{FFCB69}
+\definecolor{alturaZero}{HTML}{245C9E}
+\definecolor{foraArvore}{HTML}{EAE2F5}
+\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{.32bp}
+\setlength{\tabcolsep}{0pt}
+\begin{tabular*}{.93\linewidth}{@{\extracolsep{\fill}}lllll@{}}
+\textbf{\color{floresta}Vegetação} &
+\raisebox{-.34bp}{\fcolorbox{ardosia!55}{copaVerde}{\rule{0pt}{6.2bp}\hspace{10bp}}}\enspace Árvore (44) &
+\raisebox{-.34bp}{\fcolorbox{ardosia!55}{relvaVerde}{\rule{0pt}{6.2bp}\hspace{10bp}}}\enspace Gramínea (45) & & \\[1.8bp]
+\textbf{\color{ocre}Altura (CHMv2)} &
+\raisebox{-.34bp}{\fcolorbox{ardosia!55}{alturaAlta}{\rule{0pt}{6.2bp}\hspace{10bp}}}\enspace Acima de 6 m &
+\raisebox{-.34bp}{\fcolorbox{ardosia!55}{alturaBaixa}{\rule{0pt}{6.2bp}\hspace{10bp}}}\enspace Acima de 0 até 6 m &
+\raisebox{-.34bp}{\fcolorbox{ardosia!55}{alturaZero}{\rule{0pt}{6.2bp}\hspace{10bp}}}\enspace 0 m &
+\raisebox{-.34bp}{\fcolorbox{ardosia!55}{foraArvore}{\rule{0pt}{6.2bp}\hspace{10bp}}}\enspace Gramíneas e demais áreas
+\end{tabular*}\par
+\endgroup
+\end{frame}
+
+\begin{frame}{Metodologia Geral — Pipeline das duas propostas}
+\centering
+\makebox[\linewidth][c]{\resizebox{.969\paperwidth}{!}{\input{fig/pipeline_propostas.tex}}}
+\end{frame}
+
+\section{Proposta 1 — Identificação da Vegetação}
+\renewcommand{\secaoRodape}{04 \enspace Proposta 1 — Identificação da Vegetação}
+
+\begin{frame}[label=sec-proposta1]{Proposta 1 — Como funciona o TGDM?\hspace{36bp}\raisebox{.76bp}{\fontsize{10.89}{12}\selectfont\itshape Tree--Grass Discrimination Method}\hspace{2bp}}
+\small\centering
+\definecolor{azulFiltro}{HTML}{345980}
+\begin{tikzpicture}[x=1bp,y=-1bp,
+  every node/.style={inner sep=0pt,outer sep=0pt,text=ardosia,anchor=base},
+  titulo/.style={font=\fontsize{12}{14}\selectfont\bfseries,anchor=base west},
+  seta/.style={line width=1.25bp,-{Stealth[length=5.6bp]}},
+  campo/.style={font=\small\bfseries,anchor=base west},
+  valor/.style={font=\small,anchor=base west,text=black},
+  total/.style={font=\fontsize{10.6}{12}\selectfont}]
+\path[use as bounding box] (0,-1.532) rectangle (431.7,203.298);
+% Área 1, recorte 84. Os três painéis mantêm os mesmos segmentos.
+\node[anchor=center] at (50,30.5) {\includegraphics[trim=0bp 0bp 924bp 0bp,clip,width=58bp]{tgdm84.pdf}};
+\node[anchor=center] at (210,30.5) {\includegraphics[trim=462bp 0bp 462bp 0bp,clip,width=58bp]{tgdm84.pdf}};
+\node[anchor=center] at (365,30.5) {\includegraphics[trim=924bp 0bp 0bp 0bp,clip,width=58bp]{tgdm84.pdf}};
+\draw[seta,azulFiltro] (87,30.5)--(173,30.5);
+\draw[seta,floresta] (247,30.5)--(328,30.5);
+\node[text=azulFiltro,font=\small\bfseries] at (130,24) {Filtro de vegetação};
+\node at (130,45) {76 excluídos};
+\node[text=floresta,font=\small\bfseries] at (287.5,24) {Extra Trees};
+\node at (287.5,45) {Árvore ou gramínea?};
+\node[total] at (50,72) {\textbf{191} segmentos};
+\node[total] at (210,72) {\textbf{115} candidatos};
+\node[font=\small] at (363,72) {\textcolor{floresta}{\rule{5.5bp}{5.5bp}}\hspace{2bp}\textbf{70} de árvore\hspace{5bp}\textcolor{grama}{\rule{5.5bp}{5.5bp}}\hspace{2bp}\textbf{45} de gramínea};
+% Comparação entre as duas etapas.
+\draw[azulFiltro,line width=.55bp,rounded corners=4bp] (0,78.5) rectangle (211.7,148.5);
+\draw[floresta,line width=.55bp,rounded corners=4bp] (220,78.5) rectangle (431.7,148.5);
+\node[titulo,text=azulFiltro] at (6,92) {1. Seleção};
+\node[titulo,text=floresta] at (226,92) {2. Classificação};
+\node[anchor=base east,font=\footnotesize] at (205.7,92) {Três critérios obrigatórios};
+\node[anchor=base east,font=\footnotesize] at (425.7,92) {Três atributos por candidato};
+\draw[azulFiltro,line width=.54bp] (6,97)--(205.7,97);
+\draw[floresta,line width=.54bp] (226,97)--(425.7,97);
+\node[campo] at (6,111) {NDVI médio};
+\node[valor] at (73.3,111) {Mínimo de \textbf{0,2778}};
+\node[campo] at (6,126.5) {NIR > verde};
+\node[valor] at (73.3,126.5) {Em pelo menos \textbf{80\%} dos pixels};
+\node[campo] at (6,142) {ExG > 0};
+\node[valor] at (73.3,142) {Em pelo menos \textbf{50\%} dos pixels};
+\node[campo] at (226,111) {NDVI};
+\node[valor] at (268.2,111) {Média do segmento};
+\node[campo] at (226,126.5) {Brilho};
+\node[valor] at (268.2,126.5) {Média do canal V do HSV};
+\node[campo] at (226,142) {Textura};
+\node[valor] at (268.2,142) {Densidade de bordas no NIR (Canny)};
+% Papel do NDVI no filtro e na classificação.
+\begin{scope}
+  \clip[rounded corners=4bp] (0,154) rectangle (431.7,190);
+  \fill[floresta] (0,154) rectangle (431.7,171);
+  \fill[floresta!6] (0,171) rectangle (431.7,190);
+\end{scope}
+\node[anchor=base west,font=\fontsize{11.4}{13}\selectfont,text=white] at (5,166.25) {Por que o NDVI aparece nas duas etapas?};
+\node[anchor=base west] at (5,183.8) {\textcolor{azulFiltro}{\textbf{O filtro}} exige um NDVI mínimo. \textcolor{floresta}{\textbf{O Extra Trees}} usa o NDVI médio de cada candidato.};
+\node[anchor=base west,font=\scriptsize] at (0,201) {Área 1, recorte 84.};
+\node[font=\scriptsize] at (188,201) {Tucker (1979) -- uso do \textbf{NDVI}};
+\node[anchor=base east,font=\scriptsize] at (431.7,201) {Woebbecke et al. (1995) -- uso do \textbf{ExG}};
+\end{tikzpicture}
+\end{frame}
+
+% Indicadores do TGDM apenas nos quadros de seleção e classificação.
+\begingroup
+\definecolor{azulSelecao}{HTML}{345980}
+\definecolor{fundoInativo}{HTML}{E9EFF3}
+\definecolor{textoInativo}{HTML}{516373}
+% Argumentos: fundo e texto da seleção, fundo e texto da classificação.
+\newcommand{\etapasTGDM}[4]{%
+  \AddToHookNext{shipout/foreground}{%
+    \begingroup
+    \normalfont\sffamily\fontsize{10bp}{11bp}\selectfont
+    \put(344.98bp,-27.568bp){\color{white}\rule{108.563bp}{27.569bp}}%
+    \put(345.54bp,-13.508bp){\color{#1}\rule{108.003bp}{13.509bp}}%
+    \put(345.54bp,-27.568bp){\color{#3}\rule{108.003bp}{13.509bp}}%
+    \put(352.29bp,-9.48bp){\color{#2}\scalebox{.91}{Etapa~1}}%
+    \put(388.94bp,-9.48bp){\color{#2}\scalebox{.97}{\bfseries Seleção}}%
+    \put(352.29bp,-23.54bp){\color{#4}\scalebox{.91}{Etapa~2}}%
+    \put(388.94bp,-23.54bp){\color{#4}\scalebox{.97}{\bfseries Classificação}}%
+    \endgroup
+  }%
+}
+\newcommand{\etapaSelecao}{\etapasTGDM{azulSelecao}{white}{fundoInativo}{textoInativo}}
+\newcommand{\ambasEtapas}{\etapasTGDM{azulSelecao}{white}{floresta}{white}}
+\newcommand{\etapaClassificacao}{\etapasTGDM{fundoInativo}{textoInativo}{floresta}{white}}
+% O título usa apenas a largura à esquerda das duas etapas do TGDM.
+\addtobeamertemplate{frametitle}{%
+  \let\tituloOriginalTGDM\insertframetitle
+  \def\insertframetitle{%
+    \raisebox{.8bp}{\adjustbox{max width=328bp}{%
+      \fontsize{13.1}{15}\selectfont Proposta 1 — \tituloOriginalTGDM}}%
+  }%
+}{}
+
+\etapaSelecao
+    \begin{frame}{Por que só a vegetação passa pelo filtro?}
+\small\centering
+\begin{tikzpicture}[x=1bp,y=-1bp,line join=round,line cap=round,
+  every node/.style={text=ardosia,inner sep=0pt},
+  letra/.style={circle,inner sep=0pt,minimum size=13.5bp,text=white,font=\small\bfseries},
+  legenda/.style={font=\footnotesize,anchor=west}]
+\path[use as bounding box] (0,0) rectangle (429,154);
+% Recorte 84. A e B seguem os contornos originais do Quickshift (117 e 32).
+% Mesmo painel RGB do slide 14. A moldura delimita o recorte 84, com 12 pixels de entorno por lado.
+\node at (71,71) {\includegraphics[trim=0bp 0bp 924bp 0bp,clip,width=142bp]{tgdm84.pdf}};
+\begin{scope}[shift={(6.085714bp,-6.085714bp)},x=.507142857bp,y=-.507142857bp]
+\path[draw=white,line width=2.0bp,preaction={draw=black!48,line width=2.5bp}] (39,149)--(39,157)--(35,157)--(35,160)--(31,160)--(31,163)--(30,163)--(30,164)--(32,164)--(32,167)--(33,167)--(33,169)--(34,169)--(34,170)--(33,170)--(33,177)--(38,177)--(38,176)--(40,176)--(40,180)--(41,180)--(41,182)--(47,182)--(47,181)--(53,181)--(53,180)--(52,180)--(52,178)--(53,178)--(53,176)--(52,176)--(52,177)--(51,177)--(51,175)--(50,175)--(50,174)--(51,174)--(51,173)--(52,173)--(52,172)--(53,172)--(53,169)--(54,169)--(54,166)--(53,166)--(53,165)--(52,165)--(52,164)--(51,164)--(51,161)--(46,161)--(46,156)--(44,156)--(44,153)--(43,153)--(43,152)--(42,152)--(42,149)--cycle;
+\path[draw=white,line width=2.0bp,preaction={draw=black!48,line width=2.5bp}] (58,30)--(58,31)--(57,31)--(57,32)--(56,32)--(56,34)--(55,34)--(55,37)--(54,37)--(54,39)--(53,39)--(53,44)--(52,44)--(52,45)--(51,45)--(51,50)--(50,50)--(50,52)--(49,52)--(49,55)--(48,55)--(48,57)--(47,57)--(47,59)--(61,59)--(61,58)--(62,58)--(62,57)--(63,57)--(63,56)--(66,56)--(66,88)--(67,88)--(67,85)--(68,85)--(68,83)--(69,83)--(69,80)--(70,80)--(70,77)--(71,77)--(71,75)--(72,75)--(72,71)--(73,71)--(73,69)--(74,69)--(74,66)--(75,66)--(75,63)--(76,63)--(76,59)--(77,59)--(77,56)--(79,56)--(79,54)--(80,54)--(80,51)--(81,51)--(81,52)--(82,52)--(82,49)--(83,49)--(83,52)--(84,52)--(84,48)--(83,48)--(83,44)--(82,44)--(82,46)--(81,46)--(81,41)--(79,41)--(79,39)--(78,39)--(78,38)--(76,38)--(76,37)--(74,37)--(74,36)--(75,36)--(75,34)--(73,34)--(73,33)--(71,33)--(71,34)--(70,34)--(70,33)--(65,33)--(65,32)--(67,32)--(67,31)--(65,31)--(65,30)--(62,30)--(62,31)--(61,31)--(61,30)--cycle;
+\path[draw=floresta,fill=floresta,fill opacity=.22,line width=1.04bp] (39,149)--(39,157)--(35,157)--(35,160)--(31,160)--(31,163)--(30,163)--(30,164)--(32,164)--(32,167)--(33,167)--(33,169)--(34,169)--(34,170)--(33,170)--(33,177)--(38,177)--(38,176)--(40,176)--(40,180)--(41,180)--(41,182)--(47,182)--(47,181)--(53,181)--(53,180)--(52,180)--(52,178)--(53,178)--(53,176)--(52,176)--(52,177)--(51,177)--(51,175)--(50,175)--(50,174)--(51,174)--(51,173)--(52,173)--(52,172)--(53,172)--(53,169)--(54,169)--(54,166)--(53,166)--(53,165)--(52,165)--(52,164)--(51,164)--(51,161)--(46,161)--(46,156)--(44,156)--(44,153)--(43,153)--(43,152)--(42,152)--(42,149)--cycle;
+\path[draw=ocre,fill=ocre,fill opacity=.18,line width=1.04bp] (58,30)--(58,31)--(57,31)--(57,32)--(56,32)--(56,34)--(55,34)--(55,37)--(54,37)--(54,39)--(53,39)--(53,44)--(52,44)--(52,45)--(51,45)--(51,50)--(50,50)--(50,52)--(49,52)--(49,55)--(48,55)--(48,57)--(47,57)--(47,59)--(61,59)--(61,58)--(62,58)--(62,57)--(63,57)--(63,56)--(66,56)--(66,88)--(67,88)--(67,85)--(68,85)--(68,83)--(69,83)--(69,80)--(70,80)--(70,77)--(71,77)--(71,75)--(72,75)--(72,71)--(73,71)--(73,69)--(74,69)--(74,66)--(75,66)--(75,63)--(76,63)--(76,59)--(77,59)--(77,56)--(79,56)--(79,54)--(80,54)--(80,51)--(81,51)--(81,52)--(82,52)--(82,49)--(83,49)--(83,52)--(84,52)--(84,48)--(83,48)--(83,44)--(82,44)--(82,46)--(81,46)--(81,41)--(79,41)--(79,39)--(78,39)--(78,38)--(76,38)--(76,37)--(74,37)--(74,36)--(75,36)--(75,34)--(73,34)--(73,33)--(71,33)--(71,34)--(70,34)--(70,33)--(65,33)--(65,32)--(67,32)--(67,31)--(65,31)--(65,30)--(62,30)--(62,31)--(61,31)--(61,30)--cycle;
+\draw[white,line width=1.1bp,preaction={draw=black!60,line width=1.7bp}] (54,165)--(106,165) (84,51)--(136,51);
+\node[letra,draw=white,line width=.85bp,fill=floresta] at (106,165) {A};
+\node[letra,draw=white,line width=.85bp,fill=ocre] at (136,51) {B};
+\end{scope}
+\node[font=\footnotesize\bfseries] at (71,150) {Área 1\enspace$\cdot$\enspace Recorte 84};
+% As duas contagens usam os pixels dos segmentos 32 (B) e 117 (A).
+% As proporções do NIR usam como denominador o total da respectiva coluna.
+\node[anchor=north west] at (156,0) {%
+\begingroup
+\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1.12}%
+\setlength{\aboverulesep}{1.7pt}\setlength{\belowrulesep}{1.7pt}%
+\begin{tabular*}{272bp}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+{\footnotesize\bfseries Critério} & \textcolor{ocre}{{\footnotesize\bfseries B -- Telhado}} & \textcolor{floresta}{{\footnotesize\bfseries A -- Vegetação}} & {\footnotesize\bfseries Mínimo} \\
+\midrule
+Total de pixels & 904 & 452 & --- \\
+Pixels com NIR $>$ verde & 738 & 452 & --- \\
+NIR $>$ verde (\% dos pixels) & \textbf{81,6\%} & \textbf{100\%} & 80\% \\
+ExG positivo (\% dos pixels) & 100\% & 100\% & 50\% \\
+\textbf{NDVI médio} & \textcolor{ocre}{\textbf{0,0033}} & \textcolor{floresta}{\textbf{0,6016}} & \textbf{0,2778} \\
+\bottomrule
+\end{tabular*}%
+\endgroup};
+% Uma só escala e o mesmo limiar para os dois segmentos.
+\begin{scope}[shift={(156,0)}]
+\node[anchor=west,font=\small\bfseries] at (0,102) {NDVI médio};
+\node[font=\footnotesize] at (69,102) {0};
+\node[font=\footnotesize] at (210,102) {1};
+\node[font=\footnotesize] at ({69+141*.2778},102) {Mínimo \textbf{0,2778}};
+\foreach \letra/\objeto/\cor/\nd/\passa/\dy in
+ {B/Telhado/ocre/.0033/Fica de fora/120,A/Vegetação/floresta/.6016/Segue/142}{
+\node[letra,fill=\cor] at (7,\dy) {\letra};
+\node[anchor=west,font=\small\bfseries,text=\cor] at (18,\dy) {\objeto};
+\fill[cinza!65] (69,{\dy-3}) rectangle (210,{\dy+3});
+\fill[\cor] (69,{\dy-3}) rectangle ({69+141*\nd},{\dy+3});
+\filldraw[fill=\cor,draw=white,line width=.8bp] ({69+141*\nd},\dy) circle[radius=3.8bp];
+\node[anchor=east,font=\small\bfseries,text=\cor] at (272,\dy) {\passa};
+}
+\draw[ardosia,line width=1.05bp,preaction={draw=white,line width=2bp}] ({69+141*.2778},110)--({69+141*.2778},149);
+\end{scope}
+\end{tikzpicture}\par
+\begin{block}{Apenas o segmento identificado como candidato a vegetação segue para o Extra Trees.}
+\raisebox{.5pt}[7.36497pt][1.94443pt]{\resizebox{.99\linewidth}{!}{O telhado atende aos critérios de NIR e ExG, mas apresenta NDVI médio de \textbf{0,0033}, inferior ao mínimo de \textbf{0,2778}.}}
+\end{block}
+\end{frame}
+
+\etapaSelecao
+\begin{frame}{Por que o filtro combina NDVI, NIR e ExG?}
+\centering\vspace{-1.8bp}
+\definecolor{verdePixel}{HTML}{14D89A}
+\begin{tikzpicture}[x=1bp,y=-1bp,inner sep=0pt,
+ criterio/.style={font=\small\bfseries,text=ardosia},
+ limite/.style={font=\normalsize\bfseries,text=azulGuia},
+ pergunta/.style={anchor=west,font=\normalsize\bfseries,text=floresta},
+ explicacao/.style={anchor=north west,font=\fontsize{9.55}{10.95}\selectfont,text width=188bp,align=left}]
+\path[use as bounding box] (0,0) rectangle (428,158);
+\foreach \y in {52,105}{\draw[cinza,line width=.65bp] (0,\y)--(428,\y);}
+\draw[cinza,line width=.65bp] (93,2)--(93,48) (93,57)--(93,100) (93,110)--(93,154);
+\node[criterio] at (43,9) {NDVI médio};
+\node[limite] at (43,24) {$\geq$ 0,2778};
+\fill[cinza] (4,35) rectangle (82,38);
+\fill[floresta] (53.8342,35) rectangle (82,38);
+\draw[ardosia,line width=1bp] (53.8342,32.5)--(53.8342,40.5);
+\foreach \x/\v in {4/{-1},43/0,82/1}{\node[font=\scriptsize,text=ardosia] at (\x,44) {$\v$};}
+\foreach \desloc/\qtd/\pct in {53/8/80,106/5/50}{
+ \begin{scope}[shift={(0,\desloc)}]
+ \node[limite] at (43,25) {$\geq$ \pct\% dos pixels};
+ \foreach \j in {1,...,10}{
+   \ifnum\j>\qtd\relax\def\cor{cinza}\else\def\cor{floresta}\fi
+   \fill[\cor] ({4+7.9*(\j-1)},35) rectangle ++(6.7,7);}
+ \end{scope}}
+\node[criterio] at (43,63) {NIR $>$ verde};
+\node[criterio] at (43,116) {ExG $>$ 0};
+\node[pergunta] at (101,7) {Há sinal de vegetação?};
+\node[explicacao] at (101,16) {O NDVI compara o NIR ao vermelho. O corte de \textbf{0,2778} (percentil de \textbf{1,5\%}) teve o maior F1-macro na validação.};
+\node[pergunta] at (101,60) {O sinal predomina no segmento?};
+\node[explicacao] at (101,69) {Para evitar sinais isolados, o infravermelho próximo (NIR) deve superar o verde em pelo menos \textbf{8 de cada 10 pixels}.};
+\node[pergunta] at (101,113) {Uma mancha verde basta?};
+\node[explicacao] at (101,122) {O excesso de verde (ExG) deve ocorrer em pelo menos \textbf{metade dos pixels}. Neles, o verde supera a média do vermelho e do azul.};
+% Área 1, recorte 84, segmento 117 do Quickshift. ndvi = 0.60158824.
+\begin{scope}
+\clip (297,2) rectangle (359,36);
+\begin{scope}[shift={(292.72000,-120.44000)},x=0.84bp,y=-0.84bp]
+\node at (128,128) {\includegraphics[width=215.0400bp]{fig/recorte84_rgb.png}};
+\draw[white,line width=.75bp,line join=round,preaction={draw=black!75,line width=1.36bp}] (39,149)--(39,157)--(35,157)--(35,160)--(31,160)--(31,163)--(30,163)--(30,164)--(32,164)--(32,167)--(33,167)--(33,169)--(34,169)--(34,170)--(33,170)--(33,177)--(38,177)--(38,176)--(40,176)--(40,180)--(41,180)--(41,182)--(47,182)--(47,181)--(53,181)--(53,180)--(52,180)--(52,178)--(53,178)--(53,176)--(52,176)--(52,177)--(51,177)--(51,175)--(50,175)--(50,174)--(51,174)--(51,173)--(52,173)--(52,172)--(53,172)--(53,169)--(54,169)--(54,166)--(53,166)--(53,165)--(52,165)--(52,164)--(51,164)--(51,161)--(46,161)--(46,156)--(44,156)--(44,153)--(43,153)--(43,152)--(42,152)--(42,149)--cycle;
+\end{scope}
+\end{scope}
+\node[font=\small\bfseries,text=floresta] at (333,42.4) {0,6016};
+\draw[floresta,line cap=round,line join=round,line width=1.45bp] (305,42.6)--(307,44.7)--(311,40.3);
+% Área 1, recorte 84, segmento 32 do Quickshift. ndvi = 0.00330442.
+\begin{scope}
+\clip (365,2) rectangle (427,36);
+\begin{scope}[shift={(362.92250,-10.79500)},x=0.505bp,y=-0.505bp]
+\node at (128,128) {\includegraphics[width=129.2800bp]{fig/recorte84_rgb.png}};
+\draw[white,line width=.75bp,line join=round,preaction={draw=black!75,line width=1.36bp}] (58,30)--(58,31)--(57,31)--(57,32)--(56,32)--(56,34)--(55,34)--(55,37)--(54,37)--(54,39)--(53,39)--(53,44)--(52,44)--(52,45)--(51,45)--(51,50)--(50,50)--(50,52)--(49,52)--(49,55)--(48,55)--(48,57)--(47,57)--(47,59)--(61,59)--(61,58)--(62,58)--(62,57)--(63,57)--(63,56)--(66,56)--(66,88)--(67,88)--(67,85)--(68,85)--(68,83)--(69,83)--(69,80)--(70,80)--(70,77)--(71,77)--(71,75)--(72,75)--(72,71)--(73,71)--(73,69)--(74,69)--(74,66)--(75,66)--(75,63)--(76,63)--(76,59)--(77,59)--(77,56)--(79,56)--(79,54)--(80,54)--(80,51)--(81,51)--(81,52)--(82,52)--(82,49)--(83,49)--(83,52)--(84,52)--(84,48)--(83,48)--(83,44)--(82,44)--(82,46)--(81,46)--(81,41)--(79,41)--(79,39)--(78,39)--(78,38)--(76,38)--(76,37)--(74,37)--(74,36)--(75,36)--(75,34)--(73,34)--(73,33)--(71,33)--(71,34)--(70,34)--(70,33)--(65,33)--(65,32)--(67,32)--(67,31)--(65,31)--(65,30)--(62,30)--(62,31)--(61,31)--(61,30)--cycle;
+\end{scope}
+\end{scope}
+\node[font=\small\bfseries,text=ocre] at (401,42.4) {0,0033};
+\draw[ocre,line cap=round,line width=1.35bp] (373.8,40.3)--(378.2,44.7) (373.8,44.7)--(378.2,40.3);
+% Área 1, recorte 84, segmento 32 do Quickshift. nir_g = 0.81637168.
+\begin{scope}
+\clip (297,55) rectangle (359,89);
+\begin{scope}[shift={(294.92250,42.20500)},x=0.505bp,y=-0.505bp]
+\node at (128,128) {\includegraphics[width=129.2800bp]{fig/recorte84_rgb.png}};
+\path[fill=ardosia,fill opacity=.45] (58,30)--(58,31)--(57,31)--(57,32)--(56,32)--(56,34)--(55,34)--(55,37)--(54,37)--(54,39)--(53,39)--(53,44)--(52,44)--(52,45)--(51,45)--(51,50)--(50,50)--(50,52)--(49,52)--(49,55)--(48,55)--(48,57)--(47,57)--(47,59)--(61,59)--(61,58)--(62,58)--(62,57)--(63,57)--(63,56)--(66,56)--(66,88)--(67,88)--(67,85)--(68,85)--(68,83)--(69,83)--(69,80)--(70,80)--(70,77)--(71,77)--(71,75)--(72,75)--(72,71)--(73,71)--(73,69)--(74,69)--(74,66)--(75,66)--(75,63)--(76,63)--(76,59)--(77,59)--(77,56)--(79,56)--(79,54)--(80,54)--(80,51)--(81,51)--(81,52)--(82,52)--(82,49)--(83,49)--(83,52)--(84,52)--(84,48)--(83,48)--(83,44)--(82,44)--(82,46)--(81,46)--(81,41)--(79,41)--(79,39)--(78,39)--(78,38)--(76,38)--(76,37)--(74,37)--(74,36)--(75,36)--(75,34)--(73,34)--(73,33)--(71,33)--(71,34)--(70,34)--(70,33)--(65,33)--(65,32)--(67,32)--(67,31)--(65,31)--(65,30)--(62,30)--(62,31)--(61,31)--(61,30)--cycle;
+\path[fill=verdePixel,fill opacity=.81] (58,30) rectangle (61,31)
+(62,30) rectangle (65,31)
+(57,31) rectangle (67,32)
+(56,32) rectangle (65,33)
+(56,33) rectangle (70,34)
+(71,33) rectangle (73,34)
+(55,34) rectangle (75,36)
+(55,36) rectangle (74,37)
+(54,37) rectangle (76,38)
+(54,38) rectangle (78,39)
+(53,39) rectangle (79,41)
+(53,41) rectangle (81,42)
+(53,42) rectangle (59,43)
+(61,42) rectangle (81,43)
+(53,43) rectangle (58,44)
+(63,43) rectangle (64,44)
+(69,43) rectangle (81,44)
+(52,44) rectangle (58,45)
+(71,44) rectangle (81,45)
+(82,44) rectangle (83,46)
+(51,45) rectangle (58,50)
+(72,45) rectangle (81,46)
+(72,46) rectangle (83,47)
+(71,47) rectangle (83,48)
+(71,48) rectangle (84,49)
+(71,49) rectangle (82,50)
+(83,49) rectangle (84,52)
+(50,50) rectangle (58,52)
+(69,50) rectangle (82,51)
+(67,51) rectangle (80,53)
+(81,51) rectangle (82,52)
+(49,52) rectangle (57,55)
+(66,53) rectangle (80,54)
+(66,54) rectangle (79,56)
+(48,55) rectangle (57,57)
+(66,56) rectangle (77,59)
+(47,57) rectangle (56,59)
+(66,59) rectangle (76,63)
+(66,63) rectangle (75,66)
+(66,66) rectangle (74,69)
+(66,69) rectangle (73,71)
+(66,71) rectangle (72,75)
+(66,75) rectangle (71,77)
+(66,77) rectangle (70,80)
+(66,80) rectangle (69,83)
+(66,83) rectangle (68,85)
+(66,85) rectangle (67,88);
+\draw[white,line width=.75bp,line join=round,preaction={draw=black!75,line width=1.36bp}] (58,30)--(58,31)--(57,31)--(57,32)--(56,32)--(56,34)--(55,34)--(55,37)--(54,37)--(54,39)--(53,39)--(53,44)--(52,44)--(52,45)--(51,45)--(51,50)--(50,50)--(50,52)--(49,52)--(49,55)--(48,55)--(48,57)--(47,57)--(47,59)--(61,59)--(61,58)--(62,58)--(62,57)--(63,57)--(63,56)--(66,56)--(66,88)--(67,88)--(67,85)--(68,85)--(68,83)--(69,83)--(69,80)--(70,80)--(70,77)--(71,77)--(71,75)--(72,75)--(72,71)--(73,71)--(73,69)--(74,69)--(74,66)--(75,66)--(75,63)--(76,63)--(76,59)--(77,59)--(77,56)--(79,56)--(79,54)--(80,54)--(80,51)--(81,51)--(81,52)--(82,52)--(82,49)--(83,49)--(83,52)--(84,52)--(84,48)--(83,48)--(83,44)--(82,44)--(82,46)--(81,46)--(81,41)--(79,41)--(79,39)--(78,39)--(78,38)--(76,38)--(76,37)--(74,37)--(74,36)--(75,36)--(75,34)--(73,34)--(73,33)--(71,33)--(71,34)--(70,34)--(70,33)--(65,33)--(65,32)--(67,32)--(67,31)--(65,31)--(65,30)--(62,30)--(62,31)--(61,31)--(61,30)--cycle;
+\end{scope}
+\end{scope}
+\node[font=\small\bfseries,text=floresta] at (333,95.4) {81,6\%};
+\draw[floresta,line cap=round,line join=round,line width=1.45bp] (306,95.6)--(308,97.7)--(312,93.3);
+% Área 1, recorte 84, segmento 40 do Quickshift. nir_g = 0.70566038.
+\begin{scope}
+\clip (365,55) rectangle (427,89);
+\begin{scope}[shift={(346.60500,7.92000)},x=0.89bp,y=-0.89bp]
+\node at (128,128) {\includegraphics[width=227.8400bp]{fig/recorte84_rgb.png}};
+\path[fill=ardosia,fill opacity=.45] (63,56)--(63,57)--(62,57)--(62,58)--(61,58)--(61,59)--(47,59)--(47,61)--(46,61)--(46,65)--(45,65)--(45,66)--(57,66)--(57,67)--(58,67)--(58,66)--(59,66)--(59,67)--(60,67)--(60,68)--(61,68)--(61,88)--(66,88)--(66,56)--cycle;
+\path[fill=verdePixel,fill opacity=.81] (65,57) rectangle (66,63)
+(47,59) rectangle (56,61)
+(46,61) rectangle (56,63)
+(46,63) rectangle (55,65)
+(64,63) rectangle (66,66)
+(45,65) rectangle (55,66)
+(63,66) rectangle (66,67)
+(60,67) rectangle (66,68)
+(61,68) rectangle (66,88);
+\draw[white,line width=.75bp,line join=round,preaction={draw=black!75,line width=1.36bp}] (63,56)--(63,57)--(62,57)--(62,58)--(61,58)--(61,59)--(47,59)--(47,61)--(46,61)--(46,65)--(45,65)--(45,66)--(57,66)--(57,67)--(58,67)--(58,66)--(59,66)--(59,67)--(60,67)--(60,68)--(61,68)--(61,88)--(66,88)--(66,56)--cycle;
+\end{scope}
+\end{scope}
+\node[font=\small\bfseries,text=ocre] at (401,95.4) {70,6\%};
+\draw[ocre,line cap=round,line width=1.35bp] (374.8,93.3)--(379.2,97.7) (374.8,97.7)--(379.2,93.3);
+% Área 1, recorte 84, segmento 27 do Quickshift. exg = 0.57876712.
+\begin{scope}
+\clip (297,108) rectangle (359,142);
+\begin{scope}[shift={(101.08000,67.96000)},x=1.24bp,y=-1.24bp]
+\node at (128,128) {\includegraphics[width=317.4400bp]{fig/recorte84_rgb.png}};
+\path[fill=ardosia,fill opacity=.45] (175,37)--(175,38)--(172,38)--(172,39)--(173,39)--(173,41)--(172,41)--(172,44)--(170,44)--(170,47)--(169,47)--(169,48)--(171,48)--(171,47)--(174,47)--(174,48)--(176,48)--(176,50)--(179,50)--(179,48)--(180,48)--(180,49)--(181,49)--(181,50)--(180,50)--(180,52)--(181,52)--(181,54)--(182,54)--(182,53)--(183,53)--(183,51)--(184,51)--(184,54)--(187,54)--(187,53)--(188,53)--(188,55)--(192,55)--(192,53)--(195,53)--(195,51)--(196,51)--(196,48)--(197,48)--(197,47)--(196,47)--(196,45)--(197,45)--(197,43)--(195,43)--(195,44)--(193,44)--(193,43)--(192,43)--(192,42)--(191,42)--(191,41)--(187,41)--(187,40)--(184,40)--(184,39)--(179,39)--(179,38)--(177,38)--(177,37)--cycle;
+\path[fill=verdePixel,fill opacity=.81] (175,37) rectangle (177,38)
+(172,38) rectangle (179,39)
+(173,39) rectangle (184,40)
+(173,40) rectangle (187,41)
+(172,41) rectangle (189,43)
+(172,43) rectangle (188,44)
+(170,44) rectangle (187,46)
+(170,46) rectangle (186,47)
+(169,47) rectangle (171,48)
+(174,47) rectangle (186,48)
+(176,48) rectangle (179,50)
+(180,48) rectangle (184,49)
+(181,49) rectangle (184,50)
+(180,50) rectangle (183,52)
+(181,52) rectangle (183,53);
+\draw[white,line width=.75bp,line join=round,preaction={draw=black!75,line width=1.36bp}] (175,37)--(175,38)--(172,38)--(172,39)--(173,39)--(173,41)--(172,41)--(172,44)--(170,44)--(170,47)--(169,47)--(169,48)--(171,48)--(171,47)--(174,47)--(174,48)--(176,48)--(176,50)--(179,50)--(179,48)--(180,48)--(180,49)--(181,49)--(181,50)--(180,50)--(180,52)--(181,52)--(181,54)--(182,54)--(182,53)--(183,53)--(183,51)--(184,51)--(184,54)--(187,54)--(187,53)--(188,53)--(188,55)--(192,55)--(192,53)--(195,53)--(195,51)--(196,51)--(196,48)--(197,48)--(197,47)--(196,47)--(196,45)--(197,45)--(197,43)--(195,43)--(195,44)--(193,44)--(193,43)--(192,43)--(192,42)--(191,42)--(191,41)--(187,41)--(187,40)--(184,40)--(184,39)--(179,39)--(179,38)--(177,38)--(177,37)--cycle;
+\end{scope}
+\end{scope}
+\node[font=\small\bfseries,text=floresta] at (333,148.4) {57,9\%};
+\draw[floresta,line cap=round,line join=round,line width=1.45bp] (306,148.6)--(308,150.7)--(312,146.3);
+% Área 1, recorte 84, segmento 57 do Quickshift. exg = 0.43787879.
+\begin{scope}
+\clip (365,108) rectangle (427,142);
+\begin{scope}[shift={(340.32000,82.08000)},x=0.58bp,y=-0.58bp]
+\node at (128,128) {\includegraphics[width=148.4800bp]{fig/recorte84_rgb.png}};
+\path[fill=ardosia,fill opacity=.45] (67,85)--(67,88)--(68,88)--(68,85)--cycle (82,49)--(82,52)--(81,52)--(81,51)--(80,51)--(80,54)--(79,54)--(79,56)--(77,56)--(77,59)--(76,59)--(76,63)--(75,63)--(75,66)--(74,66)--(74,69)--(73,69)--(73,71)--(72,71)--(72,75)--(71,75)--(71,77)--(70,77)--(70,80)--(69,80)--(69,83)--(68,83)--(68,85)--(69,85)--(69,90)--(75,90)--(75,92)--(76,92)--(76,91)--(78,91)--(78,93)--(77,93)--(77,94)--(78,94)--(78,95)--(79,95)--(79,96)--(81,96)--(81,97)--(89,97)--(89,96)--(94,96)--(94,95)--(95,95)--(95,93)--(96,93)--(96,96)--(97,96)--(97,98)--(98,98)--(98,97)--(99,97)--(99,98)--(108,98)--(108,97)--(116,97)--(116,99)--(119,99)--(119,98)--(120,98)--(120,97)--(119,97)--(119,96)--(120,96)--(120,95)--(121,95)--(121,94)--(122,94)--(122,92)--(124,92)--(124,88)--(125,88)--(125,84)--(124,84)--(124,81)--(123,81)--(123,83)--(122,83)--(122,78)--(120,78)--(120,75)--(116,75)--(116,77)--(115,77)--(115,76)--(114,76)--(114,77)--(113,77)--(113,75)--(112,75)--(112,77)--(108,77)--(108,76)--(105,76)--(105,75)--(102,75)--(102,73)--(99,73)--(99,74)--(96,74)--(96,73)--(95,73)--(95,71)--(94,71)--(94,70)--(92,70)--(92,71)--(91,71)--(91,73)--(90,73)--(90,72)--(82,72)--(82,65)--(81,65)--(81,64)--(80,64)--(80,63)--(82,63)--(82,60)--(87,60)--(87,59)--(83,59)--(83,58)--(82,58)--(82,55)--(83,55)--(83,49)--cycle;
+\path[fill=verdePixel,fill opacity=.81] (82,49) rectangle (83,52)
+(80,51) rectangle (81,52)
+(80,52) rectangle (83,54)
+(79,54) rectangle (83,55)
+(79,55) rectangle (82,56)
+(77,56) rectangle (82,58)
+(77,58) rectangle (83,59)
+(76,59) rectangle (86,60)
+(76,60) rectangle (82,63)
+(75,63) rectangle (80,64)
+(75,64) rectangle (81,65)
+(75,65) rectangle (82,66)
+(74,66) rectangle (82,68)
+(74,68) rectangle (81,69)
+(73,69) rectangle (81,70)
+(73,70) rectangle (80,71)
+(72,71) rectangle (79,73)
+(72,73) rectangle (78,74)
+(72,74) rectangle (77,75)
+(71,75) rectangle (76,77)
+(70,77) rectangle (76,78)
+(70,78) rectangle (77,80)
+(121,78) rectangle (122,81)
+(69,80) rectangle (78,81)
+(69,81) rectangle (79,82)
+(120,81) rectangle (122,83)
+(123,81) rectangle (124,83)
+(69,82) rectangle (80,83)
+(68,83) rectangle (81,84)
+(120,83) rectangle (124,84)
+(68,84) rectangle (82,85)
+(119,84) rectangle (125,86)
+(67,85) rectangle (68,88)
+(69,85) rectangle (82,86)
+(69,86) rectangle (83,87)
+(118,86) rectangle (125,87)
+(69,87) rectangle (84,88)
+(117,87) rectangle (125,88)
+(69,88) rectangle (86,89)
+(117,88) rectangle (124,89)
+(69,89) rectangle (87,90)
+(115,89) rectangle (124,90)
+(75,90) rectangle (88,91)
+(114,90) rectangle (124,91)
+(75,91) rectangle (76,92)
+(78,91) rectangle (89,92)
+(113,91) rectangle (124,92)
+(78,92) rectangle (91,93)
+(111,92) rectangle (122,93)
+(77,93) rectangle (92,94)
+(109,93) rectangle (122,94)
+(78,94) rectangle (94,95)
+(107,94) rectangle (121,95)
+(79,95) rectangle (94,96)
+(96,95) rectangle (98,96)
+(99,95) rectangle (120,96)
+(81,96) rectangle (89,97)
+(97,96) rectangle (119,97)
+(97,97) rectangle (98,98)
+(99,97) rectangle (108,98)
+(116,97) rectangle (120,98)
+(116,98) rectangle (119,99);
+\draw[white,line width=.75bp,line join=round,preaction={draw=black!75,line width=1.36bp}] (67,85)--(67,88)--(68,88)--(68,85)--cycle (82,49)--(82,52)--(81,52)--(81,51)--(80,51)--(80,54)--(79,54)--(79,56)--(77,56)--(77,59)--(76,59)--(76,63)--(75,63)--(75,66)--(74,66)--(74,69)--(73,69)--(73,71)--(72,71)--(72,75)--(71,75)--(71,77)--(70,77)--(70,80)--(69,80)--(69,83)--(68,83)--(68,85)--(69,85)--(69,90)--(75,90)--(75,92)--(76,92)--(76,91)--(78,91)--(78,93)--(77,93)--(77,94)--(78,94)--(78,95)--(79,95)--(79,96)--(81,96)--(81,97)--(89,97)--(89,96)--(94,96)--(94,95)--(95,95)--(95,93)--(96,93)--(96,96)--(97,96)--(97,98)--(98,98)--(98,97)--(99,97)--(99,98)--(108,98)--(108,97)--(116,97)--(116,99)--(119,99)--(119,98)--(120,98)--(120,97)--(119,97)--(119,96)--(120,96)--(120,95)--(121,95)--(121,94)--(122,94)--(122,92)--(124,92)--(124,88)--(125,88)--(125,84)--(124,84)--(124,81)--(123,81)--(123,83)--(122,83)--(122,78)--(120,78)--(120,75)--(116,75)--(116,77)--(115,77)--(115,76)--(114,76)--(114,77)--(113,77)--(113,75)--(112,75)--(112,77)--(108,77)--(108,76)--(105,76)--(105,75)--(102,75)--(102,73)--(99,73)--(99,74)--(96,74)--(96,73)--(95,73)--(95,71)--(94,71)--(94,70)--(92,70)--(92,71)--(91,71)--(91,73)--(90,73)--(90,72)--(82,72)--(82,65)--(81,65)--(81,64)--(80,64)--(80,63)--(82,63)--(82,60)--(87,60)--(87,59)--(83,59)--(83,58)--(82,58)--(82,55)--(83,55)--(83,49)--cycle;
+\end{scope}
+\end{scope}
+\node[font=\small\bfseries,text=ocre] at (401,148.4) {43,8\%};
+\draw[ocre,line cap=round,line width=1.35bp] (374.8,146.3)--(379.2,150.7) (374.8,150.7)--(379.2,146.3);
+
+\end{tikzpicture}\par\vspace{-1.4bp}
+{\scriptsize\color{ardosia}Jilin-1, Área 1, recorte 84\qquad\textcolor{verdePixel!85!black}{\rule{7bp}{6bp}}\enspace Nas duas últimas linhas, o verde marca os pixels que atendem ao critério.\par}
+\begin{block}{O segmento precisa atender aos três critérios}
+\small O telhado B do slide 15 passou em NIR (\textbf{81,6\%}) e ExG (\textbf{100\%}), mas falhou no NDVI (\textbf{0,0033}).
+\end{block}
+\end{frame}
+
+% NDVI de 316 segmentos de treino. Posição do percentil adotado = 1 + 315 x 0,015 = 5,725.
+% O cálculo usa 0,27775748527724714 antes do arredondamento para o slide.
+\etapaSelecao
+\begin{frame}{Por que escolhemos o percentil de 1,5\% para o NDVI?}
+\small\raggedright
+Ordenamos os valores de NDVI de \textbf{316 segmentos de vegetação} do treino da Área 1. Quanto maior o percentil, maior o NDVI mínimo exigido pelo filtro.
+\par\medskip
+{\centering
+\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{0pt}
+\begin{tabular*}{.94\linewidth}{@{}l@{\extracolsep{\fill}}rrr@{}}
+\toprule
+\textbf{Percentil} & \textbf{NDVI mínimo} & \textbf{Acertos em 86} & \textbf{F1-macro}\\
+\midrule
+1\% & 0,2702 & 79 & 0,8879\\
+\tv{1,5\% (adotado)} & \tv{0,2778} & \tv{80} & \tv{0,9055}\\
+2,5\% & 0,2904 & 79 & 0,8879\\
+3\% & 0,3060 & 78 & 0,8740\\
+5\% & 0,3644 & 72 & 0,8290\\
+10\% & 0,4263 & 63 & 0,8008\\
+\bottomrule
+\end{tabular*}\par}
+\smallskip
+{\centering\footnotesize\color{ardosia}Extra Trees com NDVI na Área 1 (semente 42). Mantivemos os critérios de NIR e ExG.\par}
+\begin{block}{O mesmo limite nas quatro regiões}
+Entre os seis percentis testados, \textbf{1,5\%} teve o maior F1-macro na validação. Esse percentil corresponde a um \textbf{NDVI mínimo de 0,2778}, calculado uma única vez no treino.
+\end{block}
+\end{frame}
+
+% Análise de sensibilidade posterior. Área 1, 86 referências de validação.
+% Extra Trees fixo. NDVI >= 0,27775748527724714. Os dois cortes já estavam definidos.
+% NIR 70/80/90% x ExG 40/50%: 80/86, F1-macro 0,9055. Com ExG 60%: 79/86, F1-macro 0,9014.
+% Imagens Jilin-1 da Área 1, 256 x 256 pixels originais. Cada quadrado no detalhe é um pixel do segmento destacado.
+% Recorte 529, segmento 7: exemplo de candidato sem rótulo de validação. 417/512 em NIR > G.
+% Recorte 506, segmento 16: referência de árvore. 64/125 em 2G > R+B.
+\etapaSelecao
+\begin{frame}{Por que 80\% para o NIR e 50\% para o ExG?}
+\small\centering
+\begin{tikzpicture}[x=1bp,y=-1bp,inner sep=0pt,
+ titulo/.style={anchor=west,font=\fontsize{11.6}{13}\selectfont\bfseries},
+ corpo/.style={anchor=north west,text width=291bp,align=left,font=\small},
+ exemplo/.style={anchor=west,font=\fontsize{9.45}{10.6}\selectfont},
+ rotulo/.style={font=\fontsize{6.65}{7.8}\selectfont,text=ardosia},
+ limite/.style={draw=yellow!75!orange,line width=.68bp,line join=round,fill=yellow!70!orange,fill opacity=.17,preaction={draw=black!95,line width=1.25bp}},
+ guia/.style={draw=ardosia!80,line width=.55bp,preaction={draw=white,line width=1.15bp}}]
+\path[use as bounding box] (0,0) rectangle (429,146);
+\begin{scope}[shift={(0,0)}]
+\node at (34.2,34.2) {\includegraphics[width=68.4bp]{fig/nir529.png}};
+\begin{scope}[x=.2671875bp,y=-.2671875bp]
+\path[limite] (219,0)--(219,1)--(218,1)--(218,2)--(217,2)--(217,3)--(218,3)--(218,4)--(219,4)--(219,5)--(222,5)--(222,6)--(224,6)--(224,7)--(225,7)--(225,8)--(226,8)--(226,12)--(228,12)--(228,13)--(231,13)--(231,12)--(234,12)--(234,13)--(237,13)--(237,14)--(238,14)--(238,15)--(239,15)--(239,16)--(240,16)--(240,18)--(241,18)--(241,17)--(244,17)--(244,16)--(245,16)--(245,18)--(250,18)--(250,17)--(251,17)--(251,19)--(252,19)--(252,20)--(253,20)--(253,19)--(254,19)--(254,17)--(255,17)--(255,16)--(256,16)--(256,0)--cycle;
+\end{scope}
+\draw[guia] (68.5,3.6)--(71,3.6)--(75.5,11.3);
+
+\node[rotulo] at (100.8,63.7) {Jilin-1~$\cdot$~Recorte 529};
+% Pixels que atendem ao critério em azul e demais pixels em cinza.
+\begin{scope}[shift={(75.255,10.8)},x=1.31bp,y=-1.31bp]
+\path[fill=ardosia!23,draw=white,line width=0.0825bp]
+ (15,0) rectangle + (1,1) (16,0) rectangle + (1,1) (17,0) rectangle + (1,1) (18,0) rectangle + (1,1) (19,0) rectangle + (1,1) (20,0) rectangle + (1,1)
+ (21,0) rectangle + (1,1) (22,0) rectangle + (1,1) (23,0) rectangle + (1,1) (24,0) rectangle + (1,1) (25,0) rectangle + (1,1) (26,0) rectangle + (1,1)
+ (27,0) rectangle + (1,1) (28,0) rectangle + (1,1) (29,0) rectangle + (1,1) (30,0) rectangle + (1,1) (31,0) rectangle + (1,1) (32,0) rectangle + (1,1)
+ (33,0) rectangle + (1,1) (34,0) rectangle + (1,1) (35,0) rectangle + (1,1) (36,0) rectangle + (1,1) (37,0) rectangle + (1,1) (38,0) rectangle + (1,1)
+ (17,1) rectangle + (1,1) (18,1) rectangle + (1,1) (19,1) rectangle + (1,1) (20,1) rectangle + (1,1) (21,1) rectangle + (1,1) (22,1) rectangle + (1,1)
+ (23,1) rectangle + (1,1) (24,1) rectangle + (1,1) (25,1) rectangle + (1,1) (26,1) rectangle + (1,1) (27,1) rectangle + (1,1) (28,1) rectangle + (1,1)
+ (29,1) rectangle + (1,1) (30,1) rectangle + (1,1) (31,1) rectangle + (1,1) (32,1) rectangle + (1,1) (33,1) rectangle + (1,1) (34,1) rectangle + (1,1)
+ (35,1) rectangle + (1,1) (36,1) rectangle + (1,1) (37,1) rectangle + (1,1) (38,1) rectangle + (1,1) (20,2) rectangle + (1,1) (21,2) rectangle + (1,1)
+ (22,2) rectangle + (1,1) (23,2) rectangle + (1,1) (24,2) rectangle + (1,1) (25,2) rectangle + (1,1) (26,2) rectangle + (1,1) (27,2) rectangle + (1,1)
+ (28,2) rectangle + (1,1) (29,2) rectangle + (1,1) (30,2) rectangle + (1,1) (31,2) rectangle + (1,1) (32,2) rectangle + (1,1) (33,2) rectangle + (1,1)
+ (34,2) rectangle + (1,1) (35,2) rectangle + (1,1) (36,2) rectangle + (1,1) (37,2) rectangle + (1,1) (38,2) rectangle + (1,1) (25,3) rectangle + (1,1)
+ (26,3) rectangle + (1,1) (27,3) rectangle + (1,1) (28,3) rectangle + (1,1) (29,3) rectangle + (1,1) (30,3) rectangle + (1,1) (31,3) rectangle + (1,1)
+ (32,3) rectangle + (1,1) (33,3) rectangle + (1,1) (34,3) rectangle + (1,1) (35,3) rectangle + (1,1) (36,3) rectangle + (1,1) (37,3) rectangle + (1,1)
+ (38,3) rectangle + (1,1) (29,4) rectangle + (1,1) (30,4) rectangle + (1,1) (31,4) rectangle + (1,1) (32,4) rectangle + (1,1) (33,4) rectangle + (1,1)
+ (34,4) rectangle + (1,1) (35,4) rectangle + (1,1) (36,4) rectangle + (1,1) (37,4) rectangle + (1,1) (38,4) rectangle + (1,1) (33,5) rectangle + (1,1)
+ (34,5) rectangle + (1,1) (35,5) rectangle + (1,1) (36,5) rectangle + (1,1) (37,5) rectangle + (1,1) (38,5) rectangle + (1,1);
+\path[fill=azulGuia,draw=white,line width=0.0825bp]
+ (2,0) rectangle + (1,1) (3,0) rectangle + (1,1) (4,0) rectangle + (1,1) (5,0) rectangle + (1,1) (6,0) rectangle + (1,1) (7,0) rectangle + (1,1)
+ (8,0) rectangle + (1,1) (9,0) rectangle + (1,1) (10,0) rectangle + (1,1) (11,0) rectangle + (1,1) (12,0) rectangle + (1,1) (13,0) rectangle + (1,1)
+ (14,0) rectangle + (1,1) (1,1) rectangle + (1,1) (2,1) rectangle + (1,1) (3,1) rectangle + (1,1) (4,1) rectangle + (1,1) (5,1) rectangle + (1,1)
+ (6,1) rectangle + (1,1) (7,1) rectangle + (1,1) (8,1) rectangle + (1,1) (9,1) rectangle + (1,1) (10,1) rectangle + (1,1) (11,1) rectangle + (1,1)
+ (12,1) rectangle + (1,1) (13,1) rectangle + (1,1) (14,1) rectangle + (1,1) (15,1) rectangle + (1,1) (16,1) rectangle + (1,1) (0,2) rectangle + (1,1)
+ (1,2) rectangle + (1,1) (2,2) rectangle + (1,1) (3,2) rectangle + (1,1) (4,2) rectangle + (1,1) (5,2) rectangle + (1,1) (6,2) rectangle + (1,1)
+ (7,2) rectangle + (1,1) (8,2) rectangle + (1,1) (9,2) rectangle + (1,1) (10,2) rectangle + (1,1) (11,2) rectangle + (1,1) (12,2) rectangle + (1,1)
+ (13,2) rectangle + (1,1) (14,2) rectangle + (1,1) (15,2) rectangle + (1,1) (16,2) rectangle + (1,1) (17,2) rectangle + (1,1) (18,2) rectangle + (1,1)
+ (19,2) rectangle + (1,1) (1,3) rectangle + (1,1) (2,3) rectangle + (1,1) (3,3) rectangle + (1,1) (4,3) rectangle + (1,1) (5,3) rectangle + (1,1)
+ (6,3) rectangle + (1,1) (7,3) rectangle + (1,1) (8,3) rectangle + (1,1) (9,3) rectangle + (1,1) (10,3) rectangle + (1,1) (11,3) rectangle + (1,1)
+ (12,3) rectangle + (1,1) (13,3) rectangle + (1,1) (14,3) rectangle + (1,1) (15,3) rectangle + (1,1) (16,3) rectangle + (1,1) (17,3) rectangle + (1,1)
+ (18,3) rectangle + (1,1) (19,3) rectangle + (1,1) (20,3) rectangle + (1,1) (21,3) rectangle + (1,1) (22,3) rectangle + (1,1) (23,3) rectangle + (1,1)
+ (24,3) rectangle + (1,1) (2,4) rectangle + (1,1) (3,4) rectangle + (1,1) (4,4) rectangle + (1,1) (5,4) rectangle + (1,1) (6,4) rectangle + (1,1)
+ (7,4) rectangle + (1,1) (8,4) rectangle + (1,1) (9,4) rectangle + (1,1) (10,4) rectangle + (1,1) (11,4) rectangle + (1,1) (12,4) rectangle + (1,1)
+ (13,4) rectangle + (1,1) (14,4) rectangle + (1,1) (15,4) rectangle + (1,1) (16,4) rectangle + (1,1) (17,4) rectangle + (1,1) (18,4) rectangle + (1,1)
+ (19,4) rectangle + (1,1) (20,4) rectangle + (1,1) (21,4) rectangle + (1,1) (22,4) rectangle + (1,1) (23,4) rectangle + (1,1) (24,4) rectangle + (1,1)
+ (25,4) rectangle + (1,1) (26,4) rectangle + (1,1) (27,4) rectangle + (1,1) (28,4) rectangle + (1,1) (5,5) rectangle + (1,1) (6,5) rectangle + (1,1)
+ (7,5) rectangle + (1,1) (8,5) rectangle + (1,1) (9,5) rectangle + (1,1) (10,5) rectangle + (1,1) (11,5) rectangle + (1,1) (12,5) rectangle + (1,1)
+ (13,5) rectangle + (1,1) (14,5) rectangle + (1,1) (15,5) rectangle + (1,1) (16,5) rectangle + (1,1) (17,5) rectangle + (1,1) (18,5) rectangle + (1,1)
+ (19,5) rectangle + (1,1) (20,5) rectangle + (1,1) (21,5) rectangle + (1,1) (22,5) rectangle + (1,1) (23,5) rectangle + (1,1) (24,5) rectangle + (1,1)
+ (25,5) rectangle + (1,1) (26,5) rectangle + (1,1) (27,5) rectangle + (1,1) (28,5) rectangle + (1,1) (29,5) rectangle + (1,1) (30,5) rectangle + (1,1)
+ (31,5) rectangle + (1,1) (32,5) rectangle + (1,1) (7,6) rectangle + (1,1) (8,6) rectangle + (1,1) (9,6) rectangle + (1,1) (10,6) rectangle + (1,1)
+ (11,6) rectangle + (1,1) (12,6) rectangle + (1,1) (13,6) rectangle + (1,1) (14,6) rectangle + (1,1) (15,6) rectangle + (1,1) (16,6) rectangle + (1,1)
+ (17,6) rectangle + (1,1) (18,6) rectangle + (1,1) (19,6) rectangle + (1,1) (20,6) rectangle + (1,1) (21,6) rectangle + (1,1) (22,6) rectangle + (1,1)
+ (23,6) rectangle + (1,1) (24,6) rectangle + (1,1) (25,6) rectangle + (1,1) (26,6) rectangle + (1,1) (27,6) rectangle + (1,1) (28,6) rectangle + (1,1)
+ (29,6) rectangle + (1,1) (30,6) rectangle + (1,1) (31,6) rectangle + (1,1) (32,6) rectangle + (1,1) (33,6) rectangle + (1,1) (34,6) rectangle + (1,1)
+ (35,6) rectangle + (1,1) (36,6) rectangle + (1,1) (37,6) rectangle + (1,1) (38,6) rectangle + (1,1) (8,7) rectangle + (1,1) (9,7) rectangle + (1,1)
+ (10,7) rectangle + (1,1) (11,7) rectangle + (1,1) (12,7) rectangle + (1,1) (13,7) rectangle + (1,1) (14,7) rectangle + (1,1) (15,7) rectangle + (1,1)
+ (16,7) rectangle + (1,1) (17,7) rectangle + (1,1) (18,7) rectangle + (1,1) (19,7) rectangle + (1,1) (20,7) rectangle + (1,1) (21,7) rectangle + (1,1)
+ (22,7) rectangle + (1,1) (23,7) rectangle + (1,1) (24,7) rectangle + (1,1) (25,7) rectangle + (1,1) (26,7) rectangle + (1,1) (27,7) rectangle + (1,1)
+ (28,7) rectangle + (1,1) (29,7) rectangle + (1,1) (30,7) rectangle + (1,1) (31,7) rectangle + (1,1) (32,7) rectangle + (1,1) (33,7) rectangle + (1,1)
+ (34,7) rectangle + (1,1) (35,7) rectangle + (1,1) (36,7) rectangle + (1,1) (37,7) rectangle + (1,1) (38,7) rectangle + (1,1) (9,8) rectangle + (1,1)
+ (10,8) rectangle + (1,1) (11,8) rectangle + (1,1) (12,8) rectangle + (1,1) (13,8) rectangle + (1,1) (14,8) rectangle + (1,1) (15,8) rectangle + (1,1)
+ (16,8) rectangle + (1,1) (17,8) rectangle + (1,1) (18,8) rectangle + (1,1) (19,8) rectangle + (1,1) (20,8) rectangle + (1,1) (21,8) rectangle + (1,1)
+ (22,8) rectangle + (1,1) (23,8) rectangle + (1,1) (24,8) rectangle + (1,1) (25,8) rectangle + (1,1) (26,8) rectangle + (1,1) (27,8) rectangle + (1,1)
+ (28,8) rectangle + (1,1) (29,8) rectangle + (1,1) (30,8) rectangle + (1,1) (31,8) rectangle + (1,1) (32,8) rectangle + (1,1) (33,8) rectangle + (1,1)
+ (34,8) rectangle + (1,1) (35,8) rectangle + (1,1) (36,8) rectangle + (1,1) (37,8) rectangle + (1,1) (38,8) rectangle + (1,1) (9,9) rectangle + (1,1)
+ (10,9) rectangle + (1,1) (11,9) rectangle + (1,1) (12,9) rectangle + (1,1) (13,9) rectangle + (1,1) (14,9) rectangle + (1,1) (15,9) rectangle + (1,1)
+ (16,9) rectangle + (1,1) (17,9) rectangle + (1,1) (18,9) rectangle + (1,1) (19,9) rectangle + (1,1) (20,9) rectangle + (1,1) (21,9) rectangle + (1,1)
+ (22,9) rectangle + (1,1) (23,9) rectangle + (1,1) (24,9) rectangle + (1,1) (25,9) rectangle + (1,1) (26,9) rectangle + (1,1) (27,9) rectangle + (1,1)
+ (28,9) rectangle + (1,1) (29,9) rectangle + (1,1) (30,9) rectangle + (1,1) (31,9) rectangle + (1,1) (32,9) rectangle + (1,1) (33,9) rectangle + (1,1)
+ (34,9) rectangle + (1,1) (35,9) rectangle + (1,1) (36,9) rectangle + (1,1) (37,9) rectangle + (1,1) (38,9) rectangle + (1,1) (9,10) rectangle + (1,1)
+ (10,10) rectangle + (1,1) (11,10) rectangle + (1,1) (12,10) rectangle + (1,1) (13,10) rectangle + (1,1) (14,10) rectangle + (1,1) (15,10) rectangle + (1,1)
+ (16,10) rectangle + (1,1) (17,10) rectangle + (1,1) (18,10) rectangle + (1,1) (19,10) rectangle + (1,1) (20,10) rectangle + (1,1) (21,10) rectangle + (1,1)
+ (22,10) rectangle + (1,1) (23,10) rectangle + (1,1) (24,10) rectangle + (1,1) (25,10) rectangle + (1,1) (26,10) rectangle + (1,1) (27,10) rectangle + (1,1)
+ (28,10) rectangle + (1,1) (29,10) rectangle + (1,1) (30,10) rectangle + (1,1) (31,10) rectangle + (1,1) (32,10) rectangle + (1,1) (33,10) rectangle + (1,1)
+ (34,10) rectangle + (1,1) (35,10) rectangle + (1,1) (36,10) rectangle + (1,1) (37,10) rectangle + (1,1) (38,10) rectangle + (1,1) (9,11) rectangle + (1,1)
+ (10,11) rectangle + (1,1) (11,11) rectangle + (1,1) (12,11) rectangle + (1,1) (13,11) rectangle + (1,1) (14,11) rectangle + (1,1) (15,11) rectangle + (1,1)
+ (16,11) rectangle + (1,1) (17,11) rectangle + (1,1) (18,11) rectangle + (1,1) (19,11) rectangle + (1,1) (20,11) rectangle + (1,1) (21,11) rectangle + (1,1)
+ (22,11) rectangle + (1,1) (23,11) rectangle + (1,1) (24,11) rectangle + (1,1) (25,11) rectangle + (1,1) (26,11) rectangle + (1,1) (27,11) rectangle + (1,1)
+ (28,11) rectangle + (1,1) (29,11) rectangle + (1,1) (30,11) rectangle + (1,1) (31,11) rectangle + (1,1) (32,11) rectangle + (1,1) (33,11) rectangle + (1,1)
+ (34,11) rectangle + (1,1) (35,11) rectangle + (1,1) (36,11) rectangle + (1,1) (37,11) rectangle + (1,1) (38,11) rectangle + (1,1) (11,12) rectangle + (1,1)
+ (12,12) rectangle + (1,1) (13,12) rectangle + (1,1) (17,12) rectangle + (1,1) (18,12) rectangle + (1,1) (19,12) rectangle + (1,1) (20,12) rectangle + (1,1)
+ (21,12) rectangle + (1,1) (22,12) rectangle + (1,1) (23,12) rectangle + (1,1) (24,12) rectangle + (1,1) (25,12) rectangle + (1,1) (26,12) rectangle + (1,1)
+ (27,12) rectangle + (1,1) (28,12) rectangle + (1,1) (29,12) rectangle + (1,1) (30,12) rectangle + (1,1) (31,12) rectangle + (1,1) (32,12) rectangle + (1,1)
+ (33,12) rectangle + (1,1) (34,12) rectangle + (1,1) (35,12) rectangle + (1,1) (36,12) rectangle + (1,1) (37,12) rectangle + (1,1) (38,12) rectangle + (1,1)
+ (20,13) rectangle + (1,1) (21,13) rectangle + (1,1) (22,13) rectangle + (1,1) (23,13) rectangle + (1,1) (24,13) rectangle + (1,1) (25,13) rectangle + (1,1)
+ (26,13) rectangle + (1,1) (27,13) rectangle + (1,1) (28,13) rectangle + (1,1) (29,13) rectangle + (1,1) (30,13) rectangle + (1,1) (31,13) rectangle + (1,1)
+ (32,13) rectangle + (1,1) (33,13) rectangle + (1,1) (34,13) rectangle + (1,1) (35,13) rectangle + (1,1) (36,13) rectangle + (1,1) (37,13) rectangle + (1,1)
+ (38,13) rectangle + (1,1) (21,14) rectangle + (1,1) (22,14) rectangle + (1,1) (23,14) rectangle + (1,1) (24,14) rectangle + (1,1) (25,14) rectangle + (1,1)
+ (26,14) rectangle + (1,1) (27,14) rectangle + (1,1) (28,14) rectangle + (1,1) (29,14) rectangle + (1,1) (30,14) rectangle + (1,1) (31,14) rectangle + (1,1)
+ (32,14) rectangle + (1,1) (33,14) rectangle + (1,1) (34,14) rectangle + (1,1) (35,14) rectangle + (1,1) (36,14) rectangle + (1,1) (37,14) rectangle + (1,1)
+ (38,14) rectangle + (1,1) (22,15) rectangle + (1,1) (23,15) rectangle + (1,1) (24,15) rectangle + (1,1) (25,15) rectangle + (1,1) (26,15) rectangle + (1,1)
+ (27,15) rectangle + (1,1) (28,15) rectangle + (1,1) (29,15) rectangle + (1,1) (30,15) rectangle + (1,1) (31,15) rectangle + (1,1) (32,15) rectangle + (1,1)
+ (33,15) rectangle + (1,1) (34,15) rectangle + (1,1) (35,15) rectangle + (1,1) (36,15) rectangle + (1,1) (37,15) rectangle + (1,1) (38,15) rectangle + (1,1)
+ (23,16) rectangle + (1,1) (24,16) rectangle + (1,1) (25,16) rectangle + (1,1) (26,16) rectangle + (1,1) (28,16) rectangle + (1,1) (29,16) rectangle + (1,1)
+ (30,16) rectangle + (1,1) (31,16) rectangle + (1,1) (32,16) rectangle + (1,1) (33,16) rectangle + (1,1) (34,16) rectangle + (1,1) (35,16) rectangle + (1,1)
+ (36,16) rectangle + (1,1) (37,16) rectangle + (1,1) (23,17) rectangle + (1,1) (28,17) rectangle + (1,1) (29,17) rectangle + (1,1) (30,17) rectangle + (1,1)
+ (31,17) rectangle + (1,1) (32,17) rectangle + (1,1) (34,17) rectangle + (1,1) (35,17) rectangle + (1,1) (36,17) rectangle + (1,1) (34,18) rectangle + (1,1)
+ (35,18) rectangle + (1,1) (36,18) rectangle + (1,1) (35,19) rectangle + (1,1);
+\end{scope}
+\node[font=\fontsize{11.6}{13}\selectfont\bfseries,text=azulGuia] at (100.8,52.4) {81,4\%};
+\end{scope}
+\begin{scope}[shift={(0,77.6)}]
+\node at (34.2,34.2) {\includegraphics[width=68.4bp]{fig/exg506.png}};
+\begin{scope}[x=.2671875bp,y=-.2671875bp]
+\path[limite] (192,17)--(192,19)--(191,19)--(191,21)--(192,21)--(192,30)--(191,30)--(191,33)--(193,33)--(193,32)--(195,32)--(195,28)--(196,28)--(196,30)--(198,30)--(198,31)--(199,31)--(199,30)--(200,30)--(200,26)--(201,26)--(201,27)--(202,27)--(202,29)--(203,29)--(203,20)--(202,20)--(202,23)--(201,23)--(201,21)--(199,21)--(199,18)--(198,18)--(198,19)--(197,19)--(197,18)--(196,18)--(196,17)--cycle;
+\end{scope}
+\draw[guia] (54.35,7.3)--(73,7.3)--(86.4,10.7);
+
+\node[rotulo] at (100.8,63.7) {Jilin-1~$\cdot$~Recorte 506};
+% Pixels que atendem ao critério em verde e demais pixels em cinza.
+\begin{scope}[shift={(87.06,5.58)},x=2.29bp,y=-2.29bp]
+\path[fill=ardosia!23,draw=white,line width=0.1443bp]
+ (5,1) rectangle + (1,1) (7,1) rectangle + (1,1) (5,2) rectangle + (1,1) (6,2) rectangle + (1,1) (7,2) rectangle + (1,1) (5,3) rectangle + (1,1)
+ (6,3) rectangle + (1,1) (7,3) rectangle + (1,1) (11,3) rectangle + (1,1) (5,4) rectangle + (1,1) (6,4) rectangle + (1,1) (7,4) rectangle + (1,1)
+ (8,4) rectangle + (1,1) (9,4) rectangle + (1,1) (11,4) rectangle + (1,1) (5,5) rectangle + (1,1) (6,5) rectangle + (1,1) (7,5) rectangle + (1,1)
+ (8,5) rectangle + (1,1) (9,5) rectangle + (1,1) (11,5) rectangle + (1,1) (5,6) rectangle + (1,1) (6,6) rectangle + (1,1) (7,6) rectangle + (1,1)
+ (8,6) rectangle + (1,1) (9,6) rectangle + (1,1) (10,6) rectangle + (1,1) (11,6) rectangle + (1,1) (5,7) rectangle + (1,1) (6,7) rectangle + (1,1)
+ (7,7) rectangle + (1,1) (8,7) rectangle + (1,1) (9,7) rectangle + (1,1) (10,7) rectangle + (1,1) (11,7) rectangle + (1,1) (5,8) rectangle + (1,1)
+ (6,8) rectangle + (1,1) (7,8) rectangle + (1,1) (8,8) rectangle + (1,1) (9,8) rectangle + (1,1) (10,8) rectangle + (1,1) (11,8) rectangle + (1,1)
+ (5,9) rectangle + (1,1) (6,9) rectangle + (1,1) (7,9) rectangle + (1,1) (8,9) rectangle + (1,1) (10,9) rectangle + (1,1) (11,9) rectangle + (1,1)
+ (5,10) rectangle + (1,1) (6,10) rectangle + (1,1) (7,10) rectangle + (1,1) (8,10) rectangle + (1,1) (11,10) rectangle + (1,1) (6,11) rectangle + (1,1)
+ (7,11) rectangle + (1,1) (8,11) rectangle + (1,1) (11,11) rectangle + (1,1) (6,12) rectangle + (1,1) (7,12) rectangle + (1,1) (8,12) rectangle + (1,1)
+ (7,13) rectangle + (1,1);
+\path[fill=floresta,draw=white,line width=0.1443bp]
+ (1,0) rectangle + (1,1) (2,0) rectangle + (1,1) (3,0) rectangle + (1,1) (4,0) rectangle + (1,1) (1,1) rectangle + (1,1) (2,1) rectangle + (1,1)
+ (3,1) rectangle + (1,1) (4,1) rectangle + (1,1) (0,2) rectangle + (1,1) (1,2) rectangle + (1,1) (2,2) rectangle + (1,1) (3,2) rectangle + (1,1)
+ (4,2) rectangle + (1,1) (0,3) rectangle + (1,1) (1,3) rectangle + (1,1) (2,3) rectangle + (1,1) (3,3) rectangle + (1,1) (4,3) rectangle + (1,1)
+ (1,4) rectangle + (1,1) (2,4) rectangle + (1,1) (3,4) rectangle + (1,1) (4,4) rectangle + (1,1) (1,5) rectangle + (1,1) (2,5) rectangle + (1,1)
+ (3,5) rectangle + (1,1) (4,5) rectangle + (1,1) (1,6) rectangle + (1,1) (2,6) rectangle + (1,1) (3,6) rectangle + (1,1) (4,6) rectangle + (1,1)
+ (1,7) rectangle + (1,1) (2,7) rectangle + (1,1) (3,7) rectangle + (1,1) (4,7) rectangle + (1,1) (1,8) rectangle + (1,1) (2,8) rectangle + (1,1)
+ (3,8) rectangle + (1,1) (4,8) rectangle + (1,1) (1,9) rectangle + (1,1) (2,9) rectangle + (1,1) (3,9) rectangle + (1,1) (4,9) rectangle + (1,1)
+ (1,10) rectangle + (1,1) (2,10) rectangle + (1,1) (3,10) rectangle + (1,1) (4,10) rectangle + (1,1) (1,11) rectangle + (1,1) (2,11) rectangle + (1,1)
+ (3,11) rectangle + (1,1) (5,11) rectangle + (1,1) (1,12) rectangle + (1,1) (2,12) rectangle + (1,1) (3,12) rectangle + (1,1) (5,12) rectangle + (1,1)
+ (0,13) rectangle + (1,1) (1,13) rectangle + (1,1) (2,13) rectangle + (1,1) (3,13) rectangle + (1,1) (0,14) rectangle + (1,1) (1,14) rectangle + (1,1)
+ (2,14) rectangle + (1,1) (3,14) rectangle + (1,1) (0,15) rectangle + (1,1) (1,15) rectangle + (1,1);
+\end{scope}
+\node[font=\fontsize{11.6}{13}\selectfont\bfseries,text=floresta] at (100.8,52.4) {51,2\%};
+\end{scope}
+\draw[cinza,line width=.65bp] (135,73)--(428,73);
+\node[titulo,text=azulGuia] at (135,7) {NIR $>$ verde em pelo menos 80\% dos pixels};
+\node[corpo,font=\fontsize{9.45}{11.7}\selectfont] at (135,20) {Exigimos um sinal dominante, com margem para variações.\\ Em 10 pixels, aceitamos \textbf{2 exceções}, contra 3 a 70\% e 1 a 90\%.};
+\node[exemplo,text=azulGuia] at (135,56) {\textbf{417 de 512 pixels.} O segmento passa com 80\% e não com 90\%.};
+\node[titulo,text=floresta] at (135,84.6) {ExG $>$ 0 em pelo menos 50\% dos pixels};
+\node[corpo,font=\fontsize{9.45}{11.7}\selectfont] at (135,97.6) {Exigimos que os pixels com excesso de verde não sejam minoria.\\ A 40\%, passariam \textbf{32 segmentos a mais}, sem ganho de F1-macro.};
+\node[exemplo,text=floresta] at (135,133.6) {\textbf{64 de 125 pixels.} Com 60\%, perderíamos esta referência de árvore.};
+\end{tikzpicture}\par
+\begin{block}{Teste dos limites em 86 segmentos da Área 1 com o modelo fixo}
+Mantivemos \textbf{80\% para o NIR} porque 70\% e 90\% também resultaram em \textbf{80 acertos}.\\
+Mantivemos \textbf{50\% para o ExG} porque 40\% não trouxe ganho e 60\% reduziu os acertos para \textbf{79}.
+\end{block}
+\end{frame}
+
+\ambasEtapas
+\begin{frame}{Do recorte original à classificação pelo TGDM}
+\small\centering
+% O fundo mostra o entorno. A moldura delimita os 256 x 256 pixels analisados.
+% O quarto quadro mostra os 170 segmentos conforme a classificação original do TGDM.
+\definecolor{copaRev}{HTML}{0099F5}
+\definecolor{candRev}{HTML}{0BA875}
+\definecolor{limiteRev}{HTML}{EFCA41}
+\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={text=ardosia,inner sep=0pt},
+  etapa/.style={font=\footnotesize\bfseries}, dado/.style={font=\footnotesize\bfseries},
+  apoio/.style={font=\footnotesize}]
+\path[use as bounding box] (0,0) rectangle (429,148);
+\node at (214.5,65){\includegraphics[width=429bp]{tgdm3379.pdf}};
+\node[etapa] at (51,5) {1\enspace Imagem de satélite};
+\node[etapa] at (160,5) {2\enspace Segmentos Quickshift};
+\node[etapa,text=floresta] at (269,5) {3\enspace Candidatos};
+\node[etapa,text=floresta] at (378,5) {4\enspace Árvore ou gramínea};
+\node[dado] at (51,125) {Lomba Grande, RS};
+\node[apoio] at (51,138) {Jilin-1, recorte 3379};
+\node[dado] at (160,125) {\chave{limiteRev}{203 segmentos}};
+\node[apoio] at (160,138) {128 m $\times$ 128 m};
+\node[dado] at (269,125) {\chave{candRev}{170 candidatos}};
+\node[apoio] at (269,138) {\chave{cinza}{33 excluídos}};
+\node[dado] at (378,125) {\chave{copaRev}{Árvore}};
+\node[apoio] at (378,138) {\chave{grama}{Gramínea}};
+\end{tikzpicture}\par
+\begin{block}{O que o azul indica no mapa?}
+O TGDM classificou \textbf{55 segmentos como árvore} (azul) e \textbf{115 como gramínea} (verde-claro).
+\end{block}
+\end{frame}
+
+\etapaClassificacao
+\begin{frame}{F1-macro na validação da Área 1}
+\small\raggedright
+\vspace{-3bp}\begin{block}{100 execuções por configuração}
+Mantivemos a divisão espacial fixa, com \textbf{365 segmentos de treino} e \textbf{86 de validação}.\\
+O filtro de vegetação é o mesmo nas duas versões. O F1-macro dá peso igual a árvores e gramíneas.
+\end{block}
+\vspace{1bp}
+\begin{columns}[c,onlytextwidth]
+\column{0.626\linewidth}\centering
+{\footnotesize\color{ardosia}\textbf{F1-macro médio}\par}
+\vspace{2bp}
+{\renewcommand{\arraystretch}{1.10}\setlength{\tabcolsep}{0pt}\fontsize{8.9}{10.35}\selectfont
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}cc@{}}
+\toprule
+\textbf{Classificador} & \textbf{Sem NDVI} & \textbf{Com NDVI}\\
+\midrule
+Extra Trees & 0,8474 & \tv{0,8883}\\
+HistGradientBoosting & 0,8295 & 0,8697\\
+Bayes gaussiano & 0,8516 & 0,8390\\
+SVM RBF & \tv{0,8605} & 0,8106\\
+KNN & 0,8097 & 0,8345\\
+Random Forest & 0,8447 & 0,8259\\
+Regressão logística & 0,8345 & 0,7417\\
+Dummy (maioria) & 0,4379 & 0,4379\\
+\bottomrule
+\end{tabular*}\par}
+\column{0.349\linewidth}\raggedright
+\tv{Como o TGDM classifica?}\par\smallskip
+{\footnotesize Para cada segmento, o Extra Trees\\
+combina brilho médio, densidade\\
+de bordas no NIR e NDVI médio.\par}
+\par\vspace{2bp}
+{\color{floresta!73!ardosia}\hrule height .58bp}
+\vspace{3.9bp}
+{\centering\setlength{\tabcolsep}{0pt}\scriptsize\color{ardosia}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccc@{}}
+\textbf{Brilho (HSV)} & \textbf{Canny (NIR)} & \textbf{NDVI}\\[1.2bp]
+\includegraphics[width=.316\linewidth]{fig/brilho84.png} &
+\includegraphics[width=.316\linewidth]{fig/canny84.png} &
+\includegraphics[width=.316\linewidth]{fig/ndvi84.png}\\[.6bp]
+\multicolumn{3}{c}{Área 1 \enspace$\cdot$\enspace Recorte 84}
+\end{tabular*}\par}
+\end{columns}
+\destaque{Os melhores resultados foram da \textbf{SVM RBF} sem NDVI e do \textbf{Extra Trees} com NDVI.}
+\end{frame}
+
+\etapaClassificacao
+\begin{frame}{Teste externo com NDVI nas três regiões}
+\small\raggedright
+{\centering\tv{Médias de 100 execuções por classificador}\par\smallskip
+Avaliamos os oito classificadores nos mesmos \textbf{443 segmentos externos}.\par}
+\medskip
+{\centering\footnotesize\renewcommand{\arraystretch}{1.19}\setlength{\tabcolsep}{0pt}
+\begin{tabular*}{.99\linewidth}{@{}l@{\extracolsep{\fill}}rrrr@{}}
+\toprule
+\textbf{Classificador} & \textbf{Acurácia global} & \textbf{Precisão macro} & \textbf{Revocação macro} & \textbf{F1-macro}\\
+\midrule
+SVM RBF & \tv{0,9300} & \tv{0,8930} & 0,8826 & \tv{0,8877}\\
+Regressão logística & 0,9029 & 0,8341 & \tv{0,9092} & 0,8626\\
+TGDM (Extra Trees) & 0,9150 & 0,8734 & 0,8503 & 0,8610\\
+KNN & 0,9007 & 0,8311 & 0,9078 & 0,8599\\
+Bayes gaussiano & 0,9029 & 0,8439 & 0,8528 & 0,8482\\
+HistGradientBoosting & 0,9052 & 0,8581 & 0,8324 & 0,8443\\
+Random Forest & 0,9068 & 0,8670 & 0,8256 & 0,8437\\
+Dummy (maioria) & 0,8036 & 0,4018 & 0,5000 & 0,4456\\
+\bottomrule
+\end{tabular*}\par}
+\destaque{A \textbf{SVM RBF} obteve as maiores médias de acurácia, precisão e F1-macro. A \textbf{regressão logística} teve a maior revocação macro.}
+\end{frame}
+
+\etapaClassificacao
+\begin{frame}{Por que mantivemos o Extra Trees no TGDM?}
+\raggedright
+Na Área 1, avaliamos \textbf{8 classificadores} com e sem NDVI. O \textbf{Extra Trees com NDVI} obteve o maior F1-macro médio na validação.
+\par\medskip
+{\centering
+\tv{F1-macro médio com NDVI em 100 execuções por classificador}\par
+\smallskip
+{\renewcommand{\arraystretch}{1.24}\setlength{\tabcolsep}{0pt}\small
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}lrr@{}}
+\toprule
+\textbf{Etapa} & \textbf{Finalidade} & \textbf{Extra Trees} & \textbf{SVM RBF}\\
+\midrule
+Validação (86 segmentos) & Escolher o classificador & \tv{0,8883} & 0,8106\\
+Teste externo (443 segmentos) & Avaliar a transferência & 0,8610 & \tv{0,8877}\\
+\bottomrule
+\end{tabular*}\par}}
+\medskip
+\begin{block}{Independência do teste externo}
+A \textbf{SVM RBF} liderou no teste externo. Mantivemos o \textbf{Extra Trees} para que os resultados das três regiões externas não influenciassem a escolha do classificador.
+\end{block}
+\end{frame}
+
+\etapaClassificacao
+\begin{frame}{TGDM · F1-macro médio em 100 execuções}
+\centering
+\begin{tikzpicture}[x=1bp,y=1bp,inner sep=0pt,
+  rotulo/.style={font=\fontsize{10.2}{11.3}\selectfont\bfseries,text=ardosia,align=center},
+  grupo/.style={font=\fontsize{11}{12}\selectfont\bfseries},
+  valor/.style={font=\fontsize{11.9}{13.1}\selectfont\bfseries}]
+\node[grupo,text=azulGuia] at (58,162) {\strut Validação};
+\node[grupo,text=floresta] at (265,162) {\strut Teste externo};
+\draw[azulGuia,line width=.65bp] (24,152)--(92,152);
+\draw[floresta,line width=.65bp] (106,152)--(424,152);
+\foreach \y/\tick in {0/{0},35/{0,25},70/{0,50},105/{0,75},140/{1,00}} {
+  \draw[cinza,line width=.45bp] (20,\y)--(424,\y);
+  \node[anchor=east,text=ardosia!78,font=\fontsize{8.4}{9}\selectfont] at (15,\y) {\tick};
+}
+\draw[cinza,dashed,line width=.6bp] (99,-26)--(99,143);
+\draw[cinza,dashed,line width=.6bp] (345,-26)--(345,143);
+\foreach \x/\score/\legend/\city/\shade in {
+58/0.8883/{0,8883}/{Área 1\\86 segmentos}/azulGuia,
+145/0.8281/{0,8281}/{Sagrada\\Família}/floresta,
+224/0.9002/{0,9002}/{Lomba\\Grande}/floresta,
+303/0.7369/{0,7369}/{Cristo Rei}/floresta,
+385/0.8610/{0,8610}/{Três regiões\\reunidas}/floresta!70!ardosia} {
+  \fill[\shade] (\x-24,0) rectangle (\x+24,{140*\score});
+  \node[valor,text=white] at (\x,{140*\score-12}) {\legend};
+  \node[rotulo,anchor=north] at (\x,-6) {\strut\city};
+}
+\end{tikzpicture}
+\end{frame}
+
+\etapaClassificacao
+\begin{frame}{Que erros o TGDM cometeu em cada região?}
+\small\centering
+\tv{Matrizes de confusão médias das 100 execuções}\par\smallskip
+{\footnotesize As linhas indicam a classe de referência e as colunas, a previsão. \textbf{G} = gramínea e \textbf{A} = árvore.\par}
+\medskip
+\begin{tikzpicture}[x=1bp,y=1bp,inner sep=0pt,font=\footnotesize]
+\foreach \pos/\nome/\gg/\ga/\ag/\aa/\fm in {
+0/{Área 1 (validação)}/{17,52}/{1,48}/{5,63}/{61,37}/{0,8883},
+108/{Sagrada Família}/{17,14}/{4,86}/{8,86}/{111,14}/{0,8281},
+216/{Lomba Grande}/{42,25}/{13,75}/{0,19}/{113,81}/{0,9002},
+324/{Cristo Rei}/{5,32}/{3,68}/{6,32}/{115,68}/{0,7369}}{
+\begin{scope}[shift={(\pos,0)}]
+\node[text=ardosia,font=\footnotesize\bfseries] at (51,95) {\nome};
+\node at (32,79) {G}; \node at (78,79) {A};
+\node at (3,59) {G}; \node at (3,32) {A};
+\foreach \xx/\yy/\valor/\fundo/\tinta in {32/59/\gg/floresta!15/floresta,78/59/\ga/ocre!9/ocre,32/32/\ag/ocre!9/ocre,78/32/\aa/floresta!15/floresta}{
+\fill[\fundo] (\xx-22,\yy-12.7) rectangle (\xx+22,\yy+12.7);
+\node[text=\tinta,font=\small\bfseries] at (\xx,\yy) {\valor};}
+\node[text=ardosia] at (54,7) {F1-macro \textbf{\fm}};
+\end{scope}}
+\end{tikzpicture}\par
+{\scriptsize\color{ardosia}Cada célula mostra a quantidade média de segmentos por execução. Calculamos o F1-macro antes de tirar a média.\par}
+\destaque{\textbf{Lomba Grande} teve o \textbf{maior F1-macro externo (0,9002)}. Dos 114 segmentos de árvore, o TGDM acertou, em média, \textbf{113,81 (99,83\%)} e classificou \textbf{apenas 0,19 como gramínea}.}
+\end{frame}
+
+\ambasEtapas
+\begin{frame}{Resultado final da identificação da vegetação}
+\small\raggedright
+Cada candidato tem NDVI de pelo menos \textbf{0,2778} e atende aos critérios de NIR e ExG. O Extra Trees classifica cada candidato como árvore ou gramínea.
+\par\vspace{5bp}
+{\centering\normalsize
+\renewcommand{\arraystretch}{1.18}\setlength{\tabcolsep}{0pt}
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+\textbf{Região} & \raisebox{-5bp}{\shortstack[r]{\textbf{Recortes}\\[1.2pt]\footnotesize ($128\times128$ m)}} & \textbf{Segmentos} & \raisebox{-5bp}{\shortstack[r]{\textbf{Candidatos}\\[1.2pt]\footnotesize (\% dos segmentos)}} & \textbf{Árvore} & \textbf{Gramínea}\\
+\midrule
+Área 1 & 675 & 123.603 & 40.821\,{\small (33,03\%)} & 33.583 & 7.238\\
+Sagrada Família & 816 & 166.315 & 107.043\,{\small (64,36\%)} & 89.667 & 17.376\\
+Lomba Grande & 2.686 & 580.982 & 521.701\,{\small (89,80\%)} & 352.927 & 168.774\\
+Cristo Rei & 1.521 & 308.457 & 196.948\,{\small (63,85\%)} & 174.492 & 22.456\\
+\midrule
+\tv{Total} & \tv{5.698} & \tv{1.179.357} & \tv{866.513\,{\small (73,47\%)}} & \tv{650.669} & \tv{215.844}\\
+\bottomrule
+\end{tabular*}\par}
+\vspace{2bp}
+\begin{block}{Árvores e gramíneas nas quatro regiões}
+Dos \textbf{866.513 segmentos de vegetação selecionados}, o TGDM classificou\\
+\textbf{650.669 como árvore (75,09\%)} e \textbf{215.844 como gramínea (24,91\%)}.
+\end{block}
+\end{frame}
+\endgroup
+
+\section{Proposta 2 — Estimativa de Altura}
+\renewcommand{\secaoRodape}{05 \enspace Proposta 2 — Estimativa de Altura}
+
+\begin{frame}[label=sec-proposta2]{Proposta 2 — Quais segmentos entram na estimativa de altura?}
+\centering\small
+\begin{tikzpicture}[x=1bp,y=-1bp,
+  every node/.style={inner sep=0pt,outer sep=0pt,anchor=base,text=ardosia},
+  topo/.style={font=\normalsize\bfseries},
+  seta/.style={line width=1.35bp,-{Stealth[length=5.5bp]}}]
+\path[use as bounding box] (0,0) rectangle (431.7,152);
+\node[topo] at (59,10) {Imagem de satélite};
+\node[topo] at (215.85,10) {Classificação pelo TGDM};
+\node[topo,text=floresta] at (372.7,10) {Segmentos selecionados};
+\node[anchor=center] at (59,74) {\includegraphics[trim=0bp 0bp 924bp 0bp,clip,width=116bp]{tgdm84.pdf}};
+\node[anchor=center] at (215.85,74) {\includegraphics[trim=924bp 0bp 0bp 0bp,clip,width=116bp]{tgdm84.pdf}};
+\node[anchor=center] at (372.7,74) {\includegraphics[trim=0bp 0bp 924bp 0bp,clip,width=116bp]{tgdm84.pdf}};
+% Mesmo recorte e mesma grade de 256 por 256. Só a classe árvore fica em destaque.
+\node[anchor=center] at (372.7,74) {\includegraphics[width=106.057bp]{arvores_recorte84.pdf}};
+\draw[seta,ardosia] (122,74)--(152.85,74);
+\draw[seta,floresta] (278.85,74)--(309.7,74);
+\node at (59,145) {Área 1 $\cdot$ Recorte 84};
+\node at (215.85,145) {\textcolor{floresta}{\rule{6bp}{6bp}}\,Árvore\hspace{9bp}\textcolor{grama}{\rule{6bp}{6bp}}\,Gramínea};
+\node[font=\small\bfseries,text=floresta] at (372.7,145) {Apenas a classe árvore};
+\end{tikzpicture}\par
+\begin{block}{Estimativa de altura com o CHMv2 nas quatro regiões}
+Estimamos a altura da copa apenas nos \textbf{650.669 segmentos classificados como árvore}.\\
+Os \textbf{215.844 segmentos de gramínea} ficaram fora dessa etapa.
+\end{block}
+\end{frame}
+
+\begin{frame}{Proposta 2 — Estimativa de Altura com o CHMv2 no raio de 5 metros}
+\small
+\begin{columns}[c,onlytextwidth]
+\column{.44\linewidth}\centering
+\begin{tikzpicture}[x=.345cm,y=.345cm,font=\footnotesize]
+  \path[fill=azulGuia!4] (-5.5,-5.5) rectangle (5.5,5.5);
+  \def\copa{(-4.5,.5)--(-3.5,2.5)--(-1.5,3.5)--(.5,3.5)--(1.5,4.5)--(3.5,4.5)--(4.5,2.5)--(3.5,.5)--(4.5,-.5)--(3.5,-2.5)--(1.5,-3.5)--(-.5,-3.5)--(-1.5,-4.5)--(-3.5,-3.5)--(-3.5,-1.5)--cycle}
+  \fill[floresta!16] \copa;
+  \foreach \i in {-5.5,-4.5,...,5.5}{\draw[azulGuia!26,very thin] (\i,-5.5)--(\i,5.5) (-5.5,\i)--(5.5,\i);}
+  \draw[floresta,line width=.8pt,line join=round] \copa;
+  \draw[azulGuia,line width=.85pt,dashed] (0,0) circle[radius=5];
+  \draw[ardosia,line width=.85pt,-{Stealth[length=4pt]}] (0,0)--(5,0) node[pos=.53,above=1pt,fill=white,inner sep=1.2pt] {\textbf{5 m}};
+  \fill[ardosia] (0,0) circle[radius=2pt];
+  \filldraw[fill=ramo,draw=ocre] (1.5,1.5) rectangle (2.5,2.5);
+  \draw[ocre,semithick] (2,2.1)--(3.6,5.95)--(4.95,5.95) node[above,anchor=south east,inner sep=1pt] {\toque{Maior altura}};
+  \draw[ardosia,semithick] (0,0)--(-2,-5.95)--(-4.95,-5.95) node[below,anchor=north west,inner sep=1pt] {\textbf{Ponto interno}};
+\end{tikzpicture}\par
+{\scriptsize\color{ardosia}Vista em planta do segmento arbóreo.\par}
+\vspace{5bp}
+{\scriptsize\color{ardosia}Esquema ilustrativo. O recorte Jilin-1 continua com\\[1.5pt]$256\times256$ pixels ($128\times128$ m).\par}
+\column{.54\linewidth}\raggedright
+\begin{block}{Mapa de altura CHMv2}
+O CHMv2, da Meta, estima a altura da copa\\
+acima do solo com resolução de cerca de 1 m.
+\end{block}
+\par\vspace{3.5bp}{\color{azulGuia!42}\hrule height .55bp}\vspace{6bp}
+\tv{Como estimamos a altura do segmento?}\par\smallskip
+A partir de um ponto interno do segmento, buscamos o \textbf{maior valor do CHMv2} em um \textbf{raio de 5 m}.
+\par\vspace{6bp}{\color{azulGuia!42}\hrule height .55bp}\vspace{6bp}
+\toque{Por que um raio de 5~m?}\par\smallskip
+O raio busca compensar possíveis deslocamentos entre as imagens e a posição do topo da copa.
+\end{columns}
+\par\vspace{6bp}{\color{azulGuia!55}\hrule height .6bp}\vspace{5bp}
+{\raggedright\small\color{ardosia}\textbf{Brandt et al. (2026)} apresentam o CHMv2, o mapa de altura das copas usado neste estudo.\par}
+\end{frame}
+
+\begin{frame}{Proposta 2 — Medições de campo na Candangolândia (DF)}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.453\textwidth}
+      \raggedright
+      {\large\bfseries\color{ocre}Como comparar a estimativa do mapa com a altura medida?}\par\medskip
+      Medimos dez árvores com o aplicativo HeightCzech para conferir as estimativas do CHMv2.
+      \par\medskip
+      \textbf{Exemplo da árvore CAN-03}\par\smallskip
+      \begin{tabular}{@{}lr@{}}
+        \toprule
+        Medição de campo & 15,50 m\\
+        Máximo do CHMv2 em 5 m & 15,00 m\\\bottomrule
+      \end{tabular}
+      \par\medskip
+      {\small O máximo em 5 m ficou \textbf{0,50 m abaixo} da altura medida.}
+    \end{column}
+    \begin{column}{.527\textwidth}\centering
+      % O mapa localiza a CAN-03. A imagem à direita é ilustrativa.
+      \begin{minipage}[t]{.485\linewidth}\centering
+        \vspace{0pt}
+        \includegraphics[width=\linewidth]{img/mapa_can03.png}
+      \end{minipage}\hfill%
+      \begin{minipage}[t]{.485\linewidth}\centering
+        \vspace{0pt}
+        \includegraphics[height=1.2312\linewidth]{can03_ilustracao.png}
+      \end{minipage}
+      \par\smallskip{\scriptsize\makebox[.485\linewidth][c]{Localização da CAN-03.}\hfill\makebox[.485\linewidth][c]{CAN-03 \enspace$\cdot$\enspace Ilustração}\par}
+      \par\smallskip{\fontsize{6.2}{7.2}\selectfont\color{ardosia}Esri World Imagery, Vantor, Earthstar Geographics e comunidade GIS.\par}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{{\large Proposta 2 — CHMv2 e medições de dez árvores na Candangolândia (DF)}}
+\small\raggedright
+\begin{columns}[c,onlytextwidth]
+\column{.605\linewidth}\centering
+\makebox[0pt][l]{\includegraphics[width=\linewidth]{r256/campo.png}}%
+\begin{tikzpicture}[x=\linewidth,y=.555556\linewidth,baseline=0pt,inner sep=0pt,outer sep=0pt,
+  altura/.style={font=\fontsize{7.8}{8.3}\selectfont\bfseries,fill=white,inner xsep=.65bp,inner ysep=.47bp}]
+\definecolor{campoAzul}{HTML}{193950}
+\path[use as bounding box] (0,0) rectangle (1,0);
+% Alturas em metros. Círculos: medição em campo. Quadrados: máximo do CHMv2 em 5 m.
+\begin{scope}[overlay]
+% CAN-01
+\node[altura,text=campoAzul,yshift=7.05bp] at (0.1166915,0.4980000) {13,0};
+\node[altura,text=floresta,yshift=-7.05bp] at (0.1364871,0.4740000) {12};
+% CAN-02
+\node[altura,text=campoAzul,yshift=7.05bp] at (0.2066716,0.7284000) {22,6};
+\node[altura,text=floresta,yshift=-7.05bp] at (0.2264673,0.7140000) {22};
+% CAN-03
+\node[altura,text=campoAzul,yshift=7.05bp] at (0.2966518,0.5580000) {15,5};
+\node[altura,text=floresta,yshift=-7.05bp] at (0.3164474,0.5460000) {15};
+% CAN-04
+\node[altura,text=campoAzul,yshift=7.05bp] at (0.3866319,0.4020000) {9,0};
+\node[altura,text=floresta,yshift=-7.05bp] at (0.4064276,0.3780000) {8};
+% CAN-05
+\node[altura,text=campoAzul,yshift=-7.05bp] at (0.4766121,0.5292000) {14,3};
+\node[altura,text=floresta,yshift=7.05bp] at (0.4964077,0.5460000) {15};
+% CAN-06
+\node[altura,text=campoAzul,yshift=-7.05bp] at (0.5665923,0.4860000) {12,5};
+\node[altura,text=floresta,yshift=7.05bp] at (0.5863879,0.5460000) {15};
+% CAN-07
+\node[altura,text=campoAzul,yshift=-7.05bp] at (0.6565724,0.4140000) {9,5};
+\node[altura,text=floresta,yshift=7.05bp] at (0.6763681,0.4260000) {10};
+% CAN-08
+\node[altura,text=campoAzul,yshift=7.05bp] at (0.7465526,0.4308000) {10,2};
+\node[altura,text=floresta,yshift=-7.05bp] at (0.7663482,0.3300000) {6};
+% CAN-09
+\node[altura,text=campoAzul,yshift=-7.05bp] at (0.8365327,0.3660000) {7,5};
+\node[altura,text=floresta,yshift=7.05bp] at (0.8563284,0.4260000) {10};
+% CAN-10
+\node[altura,text=campoAzul,yshift=-7.05bp] at (0.9265129,0.3420000) {6,5};
+\node[altura,text=floresta,yshift=7.05bp] at (0.9463085,0.4020000) {9};
+\end{scope}
+\end{tikzpicture}
+\column{.36\linewidth}\raggedright
+\begin{tikzpicture}[x=1bp,y=-1bp,
+  every node/.style={anchor=base west,inner sep=0pt,outer sep=0pt,text=black},
+  cab/.style={font=\fontsize{9.2}{11}\selectfont\bfseries,text=ardosia},
+  ind/.style={font=\fontsize{11.3}{13}\selectfont\bfseries},
+  nome/.style={font=\fontsize{9.2}{11}\selectfont\bfseries,text=ardosia},
+  exp/.style={font=\fontsize{9}{10.4}\selectfont}]
+\path[use as bounding box] (0,0) rectangle (155,143);
+\node[cab] at (0,8.3) {Indicador};
+\node[cab,anchor=base east] at (155,8.3) {Resultado};
+\draw[azulGuia!72,line width=.62bp] (0,12)--(155,12);
+\draw[azulGuia!38,line width=.52bp] (0,56)--(155,56) (0,100)--(155,100);
+\node[ind,text=floresta] at (0,23) {MAE};
+\node[ind,text=floresta,anchor=base east] at (155,23) {1,60 m};
+\node[nome] at (0,33) {Erro absoluto médio};
+\node[exp] at (0,43) {Diferença média entre mapa e campo,};
+\node[exp] at (0,52) {sem considerar o sinal.};
+\node[ind,text=azulGuia] at (0,67) {RMSE};
+\node[ind,text=azulGuia,anchor=base east] at (155,67) {1,99 m};
+\node[nome] at (0,77) {Raiz do erro quadrático médio};
+\node[exp] at (0,87) {Dá mais peso aos erros grandes,};
+\node[exp] at (0,96) {como o de 4,20 m na árvore 08.};
+\node[ind,text=ocre] at (0,111) {Viés};
+\node[ind,text=ocre,anchor=base east] at (155,111) {+0,14 m};
+\node[nome] at (0,121) {Erro médio com sinal};
+\node[exp] at (0,131) {Em média, o mapa superestimou};
+\node[exp] at (0,140) {a altura em 14 cm.};
+\end{tikzpicture}
+\end{columns}
+\begin{block}{Qual é o alcance desta conferência?}
+As dez medições descrevem o erro observado no DF. A precisão no Rio Grande do Sul ainda precisa ser verificada em campo.
+\end{block}
+\end{frame}
+
+\begin{frame}{{\large Proposta 2 — Análise complementar · 11 famílias de equações alométricas}}
+\centering
+\begin{minipage}{.84\linewidth}
+\raggedright
+\tv{Caso extremo}\hfill{\small\color{ardosia}Área 1 \enspace$\cdot$\enspace Ponto 37}\par
+\smallskip
+% Ajustes V3 em blocos de 250 m. ID 37 da Área 1, no ensaio de 257 pontos.
+% Dentre os 178 segmentos sem contato com a borda, este apresentou a maior
+% distância mínima entre as 11 previsões e as duas leituras do CHMv2.
+% Fonte dos valores: v3_11_familias_meta_257_previsoes.csv, colunas raio5_250m_*.
+% Cada equação estima o máximo do CHMv2 no raio de 5 m fora do treino.
+{\fontsize{10}{11}\selectfont
+\setlength{\tabcolsep}{0pt}%
+\renewcommand{\arraystretch}{1.09}%
+\setlength{\aboverulesep}{1.7pt}\setlength{\belowrulesep}{1.7pt}%
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}c@{}}
+\toprule
+\textbf{Modelo} & \textbf{Altura estimada}\\
+\midrule
+Linear & 6,221~m\\
+\noalign{\color{azulGuia!21}\hrule height .22pt}%
+Logarítmico & 6,220~m\\
+\noalign{\color{azulGuia!21}\hrule height .22pt}%
+Inverso & 6,201~m\\
+\noalign{\color{azulGuia!21}\hrule height .22pt}%
+Quadrático & 6,197~m\\
+\noalign{\color{azulGuia!21}\hrule height .22pt}%
+Cúbico & 6,152~m\\
+\noalign{\color{azulGuia!21}\hrule height .22pt}%
+Potencial & 6,225~m\\
+\noalign{\color{azulGuia!21}\hrule height .22pt}%
+Composto & 6,222~m\\
+\noalign{\color{azulGuia!21}\hrule height .22pt}%
+Curva S & 6,204~m\\
+\noalign{\color{azulGuia!21}\hrule height .22pt}%
+Logístico & 6,221~m\\
+\noalign{\color{azulGuia!21}\hrule height .22pt}%
+Crescimento & 6,222~m\\
+\noalign{\color{azulGuia!21}\hrule height .22pt}%
+Exponencial & 6,222~m\\
+\midrule
+\ta{CHMv2 no ponto} & \ta{22~m}\\
+\noalign{\color{azulGuia!21}\hrule height .22pt}%
+\tv{CHMv2 no raio de 5~m (máximo)} & \tv{28~m}\\
+\bottomrule
+\end{tabular*}\par}
+\end{minipage}
+\end{frame}
+
+% Contagens por região conferidas em dados/recortes.csv e dados/triagem.csv.
+\begin{frame}{Proposta 2 — Resultado final da estimativa de altura}
+\small\raggedright
+Para cada segmento arbóreo, usamos o \textbf{maior valor do CHMv2 em um raio de 5 m}.
+\par\vspace{3bp}
+{\centering\fontsize{9.7}{11}\selectfont
+\renewcommand{\arraystretch}{1.02}\setlength{\tabcolsep}{0pt}\setlength{\aboverulesep}{1.65bp}\setlength{\belowrulesep}{1.65bp}
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule\noalign{\vskip .9bp}
+\textbf{Região} & \raisebox{-5bp}{\shortstack[r]{\textbf{Recortes}\\[1.2pt]\footnotesize ($128\times128$ m)}} & \raisebox{-5bp}{\shortstack[r]{\textbf{Segmentos}\\[1.2pt]\textbf{arbóreos}}} & \raisebox{-5bp}{\shortstack[r]{\textbf{0 m}\\[1.2pt]\footnotesize no CHMv2}} & \raisebox{-5bp}{\shortstack[r]{\textbf{Acima de 0}\\[1.2pt]\textbf{até 6 m}}} & \raisebox{-5bp}{\shortstack[r]{\textbf{Acima de 6 m}\\[1.2pt]\footnotesize (\% dos arbóreos)}}\\
+\midrule
+Área 1 & 675 & 33.583 & 9.416 & 11.430 & 12.737\,{\fontsize{9.5}{10}\selectfont (37,93\%)}\\
+Sagrada Família & 816 & 89.667 & 13.541 & 14.992 & 61.134\,{\fontsize{9.5}{10}\selectfont (68,18\%)}\\
+Lomba Grande & 2.686 & 352.927 & 111.431 & 77.348 & 164.148\,{\fontsize{9.5}{10}\selectfont (46,51\%)}\\
+Cristo Rei & 1.521 & 174.492 & 16.013 & 23.531 & 134.948\,{\fontsize{9.5}{10}\selectfont (77,34\%)}\\
+\midrule
+\tv{Total} & \tv{5.698} & \tv{650.669} & \tv{150.401} & \tv{127.301} & \tv{372.967\,{\fontsize{9.5}{10}\selectfont (57,32\%)}}\\
+\bottomrule
+\end{tabular*}\par}
+\setbeamerfont{block title}{size=\fontsize{10.6}{11.2}\selectfont}
+\setbeamerfont{block body}{size=\fontsize{9.5}{10.65}\selectfont}
+\vspace{2bp}
+\begin{block}{Como interpretamos os resultados da estimativa de altura?}
+\raggedright
+\vspace{2bp}
+\noindent\begin{minipage}[c]{.222\linewidth}
+\tv{Altura igual a 0 m}\\[1.5bp]\textbf{150.401 (23,11\%)}
+\end{minipage}\hfill
+\begin{minipage}[c]{.763\linewidth}
+\raggedright
+Segundo a \href{https://source.coop/tge-labs/meta-chm-v2}{documentação técnica do CHMv2}, o zero pode indicar\\uma \href{https://doi.org/10.1038/s41597-026-07882-0}{copa não detectada} ou falta de dados. O \textbf{porte ficou indeterminado}.
+\end{minipage}\par
+\vspace{5bp}{\color{floresta!28}\hrule height .4bp}\vspace{5bp}
+\noindent\begin{minipage}[c]{.222\linewidth}
+\tv{Altura acima de 6 m}\\[1.5bp]\textbf{372.967 (57,32\%)}
+\end{minipage}\hfill
+\begin{minipage}[c]{.763\linewidth}
+\raggedright
+Esses segmentos seguiram para a \textbf{análise de proximidade} com a rede elétrica.
+\end{minipage}\par
+\end{block}
+\end{frame}
+
+\section{Integração Final — Porte e Proximidade com a Rede Elétrica}
+\renewcommand{\secaoRodape}{06 \enspace Integração Final — Porte e Proximidade}
+
+% Esquemas em planta, sem escala. Medidas dos casos A e B no recorte 107 da Área 1.
+\begingroup
+\definecolor{ruaPlano}{HTML}{CBD4DC}
+\definecolor{folhaPlano}{HTML}{5EAA62}
+\definecolor{verdePlano}{HTML}{126241}
+\definecolor{claroPlano}{HTML}{A7CF62}
+\definecolor{linhaPlano}{HTML}{16355C}
+\definecolor{contornoPlano}{HTML}{FFBF00}
+\definecolor{cruzaPlano}{HTML}{EC3155}
+\newcommand{\plantaRede}[4]{%
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[x=1bp,y=1bp,font=\sffamily\footnotesize,inner sep=1.5bp,line cap=round,line join=round]
+\path[use as bounding box] (0,0) rectangle (206,94);
+\clip (0,0) rectangle (206,94);
+% Gramado, passeio e via vistos de cima.
+\fill[claroPlano!14!white] (0,0) rectangle (148,94);
+\foreach \x in {4,25,...,132}{
+  \foreach \y in {5,23,...,93}{
+   \draw[verdePlano!17,line width=.42bp] (\x,\y)--++(-.8,1.7) (\x,\y)--++(1.6,1.2);
+   \draw[verdePlano!14,line width=.42bp] (\x+9,\y+10)--++(-1,1.4) (\x+9,\y+10)--++(1,1.6);
+  }}
+\fill[black!7] (122,0) rectangle (151,94);
+\foreach \y in {0,17,...,94} \draw[black!18,line width=.35bp] (122,\y)--(151,\y);
+\draw[black!18,line width=.55bp] (122,0)--(122,94);
+\fill[ruaPlano] (151,0) rectangle (206,94);
+\draw[white,line width=2bp] (150,0)--(150,94);
+\draw[ardosia!40,line width=.65bp] (151.5,0)--(151.5,94);
+\draw[white,line width=1.25bp] (157,0)--(157,94);
+\draw[white,line width=1.6bp,dash pattern=on 10bp off 9bp] (198,0)--(198,94);
+% Contorno do segmento e textura da copa.
+\begin{scope}[shift={(#1,47)}]
+\def\areaCopa{(-39,-4)--(-36,13)--(-26,25)--(-13,31)--(-4,38)--(12,36)--(18,30)--(28,28)--(37,17)--(39,5)--(39,-6)--(33,-17)--(25,-25)--(13,-27)--(6,-35)--(-10,-37)--(-23,-30)--(-26,-23)--(-34,-20)--cycle}
+\path[fill=verdePlano,opacity=.14,shift={(3,-3)}] \areaCopa;
+\fill[verdePlano!90!black] \areaCopa;
+\begin{scope}
+\clip \areaCopa;
+\foreach \x/\y/\r/\c in {-24/18/19/72,3/25/17/65,20/15/17/54,27/-3/14/34,14/-16/17/45,-5/-25/13/43,-23/-15/16/56,-30/2/14/62,-9/4/17/42,6/5/16/30}{
+  \begin{scope}[shift={(\x,\y)},scale=\r/12]
+   \fill[verdePlano!\c!folhaPlano] (0,0) circle[radius=12];
+   \foreach \a in {0,60,...,300}{
+     \fill[folhaPlano!\c!verdePlano] (\a:8) circle[radius=4.4];
+   }
+   \fill[folhaPlano!\c!verdePlano] (-1,1) circle[radius=8.7];
+   \fill[claroPlano!38!folhaPlano] (-4,6) circle[radius=4.2] (-7,2) circle[radius=3.7] (0,7) circle[radius=3.3];
+   \fill[claroPlano!73!folhaPlano] (-6,7) circle[radius=1.7] (-8,4) circle[radius=1.1] (-2,9) circle[radius=1.25];
+  \end{scope}
+}
+\end{scope}
+\draw[white,line width=3.1bp] \areaCopa;
+\draw[#3,line width=1.95bp] \areaCopa;
+\fill[verdePlano!78!black,opacity=.91] (-4,0) circle[radius=18bp];
+\node[white,font=\scriptsize] at (-4,5.7){Altura};
+\node[white,font=\bfseries\large] at (-4,-5.8){#2 m};
+\end{scope}
+% A linha de referência tem a mesma posição nas duas plantas.
+\draw[white,line width=3.9bp] (139,0)--(139,94);
+\draw[linhaPlano,line width=1.65bp] (139,0)--(139,94);
+\foreach \y in {8,86}\filldraw[draw=white,fill=linhaPlano,line width=1bp] (139,\y) circle[radius=3.3bp];
+\draw[linhaPlano,line width=.6bp] (139,80)--(151,80);
+\node[anchor=west,fill=white,text=linhaPlano,font=\scriptsize\bfseries] at (151,80) {Linha aérea};
+\filldraw[fill=linhaPlano,draw=white,line width=2.4bp] (12,82) circle[radius=7.5bp];
+\draw[#3,line width=1.4bp] (12,82) circle[radius=7.5bp];
+\node[font=\small\bfseries,text=white] at (12,82){\ifnum#4=1 A\else B\fi};
+\ifnum#4=1
+  \filldraw[draw=white,fill=cruzaPlano,line width=1bp] (139,47) circle[radius=3.1bp];
+  \draw[rosa,line width=1bp] (142,47)--(159,47);
+  \node[fill=white,text=rosa,font=\bfseries\small,inner sep=2.2bp] at (172,47) {0 m};
+\else
+  \draw[ardosia,line width=.9bp,{Stealth[length=3.7bp,width=4bp]}-{Stealth[length=3.7bp,width=4bp]}] (#1+39,47)--(139,47);
+  \node[fill=white,text=ocre,font=\bfseries\small,inner sep=2.0bp] at (116,56) {1,49 m};
+\fi
+\end{tikzpicture}}}
+\begin{frame}[label=sec-integracao]{{\large Integração Final — Porte e Proximidade com a Rede Elétrica}}
+\small\centering
+Medimos a \textbf{menor distância horizontal} $d$ entre o segmento arbóreo e a linha aérea.\par\medskip
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.483\textwidth}\centering
+{\color{rosa}\bfseries Interseção em planta \quad $\boldsymbol{d=0}$ m}\par\smallskip
+\plantaRede{116}{7}{cruzaPlano}{1}
+\par\smallskip{\footnotesize A linha toca ou cruza o segmento.\par}
+\end{column}
+\begin{column}{.483\textwidth}\centering
+{\color{ocre}\bfseries Proximidade lateral \quad $\boldsymbol{0<d\leq3}$ m}\par\smallskip
+\plantaRede{54}{8}{contornoPlano}{2}
+\par\smallskip{\footnotesize A linha passa ao lado, sem tocar o segmento.\par}
+\end{column}
+\end{columns}
+\raggedright
+\begin{block}{Quando priorizar a vistoria?}
+\textbf{Altura acima de 6 m} e \textbf{distância de até 3 m}. Só a vistoria confirma se há contato com os cabos.
+\end{block}
+{\scriptsize\color{ardosia}Área 1, recorte 107. Esquemas sem escala. Limites exploratórios. Rede aérea da BDGD (ANEEL/RGE, 31/12/2025).\par}
+\end{frame}
+\endgroup
+
+\begin{frame}{{\large Integração Final — Área 1 · Porte e Proximidade com a Rede Elétrica}}
+\small\raggedright
+\graf{prioridades0}{.735}\par\smallskip{\centering\footnotesize À esquerda de B, a linha também cruza um segmento com altura estimada de 14 m.\par}
+\end{frame}
+
+\begin{frame}{{\large Integração Final — Sagrada Família · Porte e Proximidade com a Rede Elétrica}}
+\small\raggedright
+\graf{prioridades1}{.735}\par\smallskip{\centering\footnotesize Em 7 dos 15 segmentos, sombras ou trechos de rua dificultam a identificação da copa.\par}
+\end{frame}
+
+\begin{frame}{{\large Integração Final — Lomba Grande · Porte e Proximidade com a Rede Elétrica}}
+\small\raggedright
+\graf{prioridades2}{.735}\par\smallskip{\centering\footnotesize B é 1 m mais alto que A e fica a 0,47 m da linha. A linha cruza o segmento A.\par}
+\end{frame}
+
+\begin{frame}{{\large Integração Final — Cristo Rei · Porte e Proximidade com a Rede Elétrica}}
+\small\raggedright
+\graf{prioridades3}{.735}\par\smallskip{\centering\footnotesize A linha cruza o segmento A. O segmento B entra na seleção por estar a 1,60 m da linha.\par}
+\end{frame}
+
+\begin{frame}{Integração Final — 11.664 segmentos são prioritários para vistoria}
+\raggedright
+Dos 372.967 segmentos com \textbf{mais de 6~m} de altura, \tv{3,13\%} ficam a \textbf{até 3~m da rede}.
+\par\bigskip
+\centering
+\definecolor{intersecaoMapa}{HTML}{FF3661}
+\definecolor{lateralMapa}{HTML}{FFB800}
+\begin{tikzpicture}[x=1bp,y=1bp,inner sep=0pt,
+ cab/.style={font=\small\bfseries,text=ardosia,align=center},
+ sub/.style={font=\footnotesize,text=ardosia},
+ dado/.style={font=\normalsize,anchor=east},
+ qtd/.style={font=\normalsize\bfseries,anchor=east,text=floresta},
+ total/.style={font=\normalsize\bfseries,anchor=east,text=floresta}]
+\node[cab,anchor=west] at (1,136) {Região};
+\node[cab] at (102,142) {Recortes};
+\node[sub] at (102,130) {$128\times128$ m};
+\node[cab] at (162,142) {\textcolor{intersecaoMapa}{\rule[.6bp]{6bp}{6bp}}~Interseção};
+\node[sub] at (162,130) {$d = 0$ m};
+\node[cab] at (227,142) {\textcolor{lateralMapa}{\rule[.6bp]{6bp}{6bp}}~Lateral};
+\node[sub] at (227,130) {$0 < d \leq 3$ m};
+\node[cab] at (299,136) {Prioritários};
+\node[cab,font=\fontsize{8.65}{9.6}\selectfont\bfseries] at (385,136) {\% de prioritários\\entre os segmentos\\acima de 6~m};
+\draw[ardosia!78,line width=.55bp] (0,120)--(424,120);
+\foreach \y/\regiao/\cortes/\inter/\lat/\pri/\iNum/\pNum/\pct in {
+108/{Cristo Rei}/{1.521}/{2.818}/{1.651}/{4.469}/2818/4469/{3,31},
+84/{Lomba Grande}/{2.686}/{2.042}/{1.277}/{3.319}/2042/3319/{2,02},
+60/{Sagrada Família}/{816}/{1.320}/{780}/{2.100}/1320/2100/{3,44},
+36/{Área 1}/{675}/{1.194}/{582}/{1.776}/1194/1776/{13,94}}{
+ \node[dado,anchor=west] at (1,\y) {\regiao};
+ \node[dado] at (113,\y) {\cortes};
+ \node[dado] at (173,\y) {\inter};
+ \node[dado] at (238,\y) {\lat};
+ \fill[intersecaoMapa] (259,\y-4.35) rectangle ({259+(\iNum/4469)*46},\y+4.35);
+ \fill[lateralMapa] ({259+(\iNum/4469)*46},\y-4.35) rectangle ({259+(\pNum/4469)*46},\y+4.35);
+ \node[qtd] at (336,\y) {\pri};
+ \ifnum\pNum=1776
+ \node[dado,font=\normalsize\bfseries,text=azulGuia] at (401,\y) {\pct\%};
+ \else
+ \node[dado,text=ardosia] at (401,\y) {\pct\%};
+ \fi
+}
+\draw[ardosia!65,line width=.55bp] (0,24)--(424,24);
+\node[total,anchor=west] at (1,12) {Total};
+\node[total] at (113,12) {5.698};
+\node[total] at (173,12) {7.374};
+\node[total] at (238,12) {4.290};
+\node[total] at (336,12) {11.664};
+\node[total] at (401,12) {3,13\%};
+\draw[ardosia!78,line width=.55bp] (0,0)--(424,0);
+\end{tikzpicture}\par\smallskip
+\destaque{\textbf{Cristo Rei} tem mais segmentos prioritários. A \textbf{Área 1} tem a maior proporção.}
+\end{frame}
+
+\section{Conclusões}\renewcommand{\secaoRodape}{07 \enspace Conclusões}
+
+\begin{frame}[label=sec-conclusoes]{Conclusões — O que se manteve fora da Área 1?}
+\small\raggedright
+{\large\tv{F1-macro médio do TGDM em 100 execuções}}\par
+\medskip
+\begingroup\centering
+\begin{tikzpicture}[x=1bp,y=1bp,inner sep=0pt,
+  nome/.style={anchor=west,font=\normalsize\bfseries,text=ardosia},
+  escala/.style={anchor=north,font=\footnotesize,text=ardosia!90},
+  dado/.style={anchor=east,font=\large\bfseries}]
+\path[use as bounding box] (0,-12) rectangle (428,66);
+\foreach \x/\n in {138/{0},195.5/{0,25},253/{0,50},310.5/{0,75},368/{1,00}} {
+ \draw[cinza, line width=.45bp] (\x,1)--(\x,62);
+ \node[escala] at (\x,-2) {\n};}
+\foreach \y/\score/\valor/\grupo/\cor in {
+48/0.8883/{0,8883}/{Validação na Área 1}/azulGuia,
+16/0.8610/{0,8610}/{Teste externo conjunto}/floresta}{
+\node[nome] at (0,\y) {\grupo};
+\fill[\cor] (138,\y-7) rectangle ({138+230*\score},\y+7);
+\node[dado,text=\cor] at (427,\y) {\valor};}
+\end{tikzpicture}\par
+\endgroup
+\medskip
+{\color{ardosia}Em cada execução, treinamos o modelo em \textbf{365 segmentos} da Área 1 e o avaliamos em \textbf{86 segmentos de validação} e \textbf{443 segmentos externos}, sem novo ajuste.\par}
+\medskip
+\begin{block}{Transferência geográfica}
+Com NDVI, o \textbf{Extra Trees} liderou a validação da Área 1. Nas três regiões externas reunidas, a \textbf{SVM RBF} obteve o maior F1-macro médio (\textbf{0,8877}).
+\end{block}
+\end{frame}
+
+\begin{frame}{Conclusões — O que diferencia o TGDM do TGDI?}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.456\linewidth}
+{\large\strut\ta{TGDI} {\color{azulGuia}de} \doi{10.1016/j.ufug.2020.126661}{Qian et al. (2020)}\par}
+\vspace{2pt}{\color{azulGuia}\hrule height .85pt}\vspace{4pt}
+\raggedright
+\textbf{Fórmula fixa com dois componentes}\par
+\vspace{12pt}
+\ta{Brilho}\par
+Média das cinco bandas do GeoEye-1.\par
+\vspace{10pt}
+\ta{Bordas de Canny}\par
+Detecção na banda pancromática.\par
+\end{column}
+\begin{column}{.51\linewidth}
+{\large\strut\tv{TGDM} {\color{floresta}proposto neste estudo}\par}
+\vspace{2pt}{\color{floresta}\hrule height .85pt}\vspace{4pt}
+\textbf{Extra Trees com três atributos}\par
+\vspace{4pt}
+{\centering\setlength{\tabcolsep}{0pt}\fontsize{8.3}{10}\selectfont\color{ardosia}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccc@{}}
+\makebox[.32\linewidth]{\textbf{Brilho (V do HSV)}} & \makebox[.32\linewidth]{\textbf{Canny (NIR)}} & \makebox[.32\linewidth]{\tv{NDVI}}\\[1pt]
+\includegraphics[height=59pt]{fig/brilho84.png} &
+\includegraphics[height=59pt]{fig/canny84.png} &
+\includegraphics[height=59pt]{fig/ndvi84.png}\\
+\multicolumn{3}{c}{Área 1 \enspace$\cdot$\enspace Recorte 84}
+\end{tabular*}\par}
+\end{column}
+\end{columns}
+\vspace{1pt}
+\begin{block}{Contribuição original do TGDM (\textit{Tree--Grass Discrimination Method})}
+\centering
+Para separar árvores de gramíneas, usamos o NDVI como terceiro atributo do Extra Trees.\par
+\vspace{3pt}
+{\Large\color{ardosia}\bfseries 89,33\%\enspace$\longrightarrow$\enspace\tv{91,50\%}\qquad\tv{+2,17 pontos percentuais}\par}
+\vspace{3pt}
+{\small Acurácia média em 100 execuções nos 443 segmentos externos, com o mesmo filtro de vegetação.\par}
+\end{block}
+\end{frame}
+
+% Qian et al. (2020), resumo, métodos 1 a 3 e Fig. 1. Resultados próprios dos slides 19 e 21.
+\begin{frame}{Conclusões — Como os resultados se comparam aos do TGDI?}
+\small\raggedright
+O \textbf{TGDI} (\textit{Tree-Grass Differentiation Index}) combina informação espectral e textura para distinguir árvores de gramíneas.
+\par\bigskip
+{\normalsize\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1.22}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}lr@{}}
+\toprule
+\textbf{Estudo} & \textbf{Método} & \textbf{Acurácia global}\\
+\midrule
+\doi{10.1016/j.ufug.2020.126661}{\textbf{Qian et al. (2020)}} & SVM sem TGDI & 84,0\%\\
+{\small\color{ardosia}Pequim, China} & SVM com TGDI & 88,0\%\\
+& TGDI por limiar (380) & 90,5\%\\
+\midrule
+\tv{Este estudo (RS)} & TGDM (média de 100 execuções) & \tv{91,50\%}\\
+\bottomrule
+\end{tabular*}\par}
+\medskip
+\begin{block}{O que a comparação permite concluir?}
+Em Pequim, o TGDI elevou a acurácia do método supervisionado em \textbf{4 pontos percentuais}. Para comparar os métodos no RS, testamos ambos nas mesmas imagens Jilin-1.
+\end{block}
+\end{frame}
+
+% Início da comparação adicional com Qian et al. (2020).
+\begingroup
+\begin{frame}{Conclusões — O ganho do TGDI em Pequim se repetiu no RS?}
+\small\raggedright
+Adaptamos os métodos de \doi{10.1016/j.ufug.2020.126661}{Qian et al. (2020)} às imagens Jilin-1 do RS. Na Área 1, usamos \textbf{365 segmentos no treino} e \textbf{86 na validação}. Para o Extra Trees, calculamos as médias de 100 execuções.
+\par\vspace{4pt}
+{\centering\small\renewcommand{\arraystretch}{1.00}\setlength{\tabcolsep}{0pt}\setlength{\aboverulesep}{1.75bp}\setlength{\belowrulesep}{2.6bp}
+\begin{tabular}{@{}l*{5}{>{\centering\arraybackslash}m{.146\linewidth}}@{}}
+\toprule
+\makebox[.268\linewidth][l]{} & \textbf{Pequim} & \multicolumn{2}{c}{\ta{Validação na Área 1}} & \multicolumn{2}{c}{\tv{Três regiões externas}}\\
+\cmidrule(lr){2-2}\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+\textbf{Método} & Acurácia & Acurácia & F1-macro & Acurácia & F1-macro\\
+\midrule
+SVM sem TGDI & 84,00\% & 76,74\% & 0,7032 & 77,43\% & 0,6598\\
+SVM com TGDI & 88,00\% & 67,44\% & 0,6221 & 77,43\% & 0,6570\\
+TGDI por limiar (380) & \tv{90,50\%} & 36,05\% & 0,3562 & 43,34\% & 0,4315\\
+TGDI por limiar (\textbf{486,29}) & — & 70,93\% & 0,6124 & 77,88\% & 0,6858\\
+\midrule
+Extra Trees sem NDVI & — & 88,38\% & 0,8474 & 89,33\% & 0,8341\\
+Extra Trees com NDVI & — & \tv{91,73\%} & \tv{0,8883} & \tv{91,50\%} & \tv{0,8610}\\
+\bottomrule
+\end{tabular}\par}
+\vspace{3pt}
+{\footnotesize\color{ardosia}O teste externo reúne \textbf{443 segmentos} de Sagrada Família, Lomba Grande e Cristo Rei. A acurácia é a proporção de acertos. O F1-macro dá o mesmo peso ao F1 de árvores e ao de gramíneas.\par}
+\destaque{O TGDI aumentou a acurácia da SVM em Pequim, mas reduziu os acertos de \textbf{66 para 58} na validação da Área 1. No teste externo, as duas versões da SVM acertaram \textbf{343 dos 443 segmentos}.}
+\end{frame}
+
+\endgroup
+% Fim da comparação adicional com Qian et al. (2020).
+
+% TGDM, método proposto. Os ensaios por região, município e par são complementares.
+\begingroup
+\newcommand{\notatg}[1]{\par\smallskip{\scriptsize\color{ardosia}\raggedright #1\par}}
+\begin{frame}{Conclusões — Como distinguir árvores de gramíneas?}
+\fontsize{10.5}{12}\selectfont\centering
+\definecolor{azulIndice}{HTML}{345980}
+\begingroup
+\setlength{\tabcolsep}{0pt}
+\setlength{\aboverulesep}{3.4bp}
+\setlength{\belowrulesep}{3.5bp}
+\renewcommand{\arraystretch}{1.045}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}m{.225\linewidth}*{2}{>{\centering\arraybackslash}m{.231\linewidth}}>{\centering\arraybackslash}m{.303\linewidth}@{}}
+\toprule
+\raisebox{-5bp}{\normalsize\textcolor{ardosia}{\textbf{Característica}}} &
+\multicolumn{2}{c}{\fontsize{12.4}{14}\selectfont\textcolor{azulIndice}{\textbf{TGDI por limiar}}} &
+{\fontsize{12.4}{14}\selectfont\tv{TGDM}} \\[.8bp]
+& \multicolumn{2}{c}{\textcolor{ardosia}{Qian et al. (2020) e ajuste no RS}} & \textcolor{ardosia}{Este estudo, RS} \\
+\midrule
+\textcolor{ardosia}{\textbf{Método}} & \multicolumn{2}{c}{Fórmula matemática} & Extra Trees \\[4.2bp]
+\textcolor{ardosia}{\textbf{Atributos}} & \multicolumn{2}{c}{Brilho e textura} & Brilho, textura e NDVI \\[4.2bp]
+\textcolor{ardosia}{\textbf{Faixa de valores}} & \multicolumn{2}{c}{\textcolor{azulIndice}{\textbf{Sem máximo universal}}} & \tv{0 a 1} \\[1.3bp]
+\midrule
+\textcolor{ardosia}{\textbf{Limiar de decisão}} & \textcolor{azulIndice}{\textbf{380} em Pequim} & \textcolor{azulIndice}{\textbf{486,29} no RS} & \tv{0,50} \\[4.2bp]
+\textcolor{ardosia}{\textbf{Árvore}} & Abaixo de 380 & Abaixo de 486,29 & Acima de 0,50 \\[4.2bp]
+\textcolor{ardosia}{\textbf{Gramínea}} & Acima de 380 & 486,29 ou mais & Até 0,50 \\
+\bottomrule
+\end{tabular}\par
+\endgroup
+\vspace{3bp}
+\setbeamerfont{block title}{size=\fontsize{11.4}{13}\selectfont}
+\setbeamerfont{block body}{size=\fontsize{10}{11.8}\selectfont}
+\begin{block}{Por que recalibramos o limiar do TGDI no RS?}
+\raggedright
+O TGDI usa o brilho da imagem, cuja escala difere entre o GeoEye-1 (Pequim) e o Jilin-1 (RS).\\[1.2bp]
+Nos \textbf{365 segmentos de treino} da Área 1, o limiar de \textbf{486,29} obteve o maior \textbf{F1-macro}.
+\end{block}
+\end{frame}
+
+\begin{frame}{Conclusões — Como calculamos o escore de cada segmento?}
+\centering
+{\fontsize{12}{13}\selectfont
+$\displaystyle
+\textcolor{floresta}{\textbf{TGDM}(s)}
+= \frac{1}{150}\sum_{t=1}^{150}
+\textcolor{floresta}{p_t}\!\left(
+\textcolor{azulGuia}{\overline V_s,\ D_{\mathrm{NIR},s},\ \overline{\mathrm{NDVI}}_s}
+\right)$\par}
+\vspace{5bp}
+{\small Para o segmento $s$, cada árvore de decisão $t$ atribui à classe \textbf{árvore} um valor $\textcolor{floresta}{p_t}$ entre \textbf{0 e 1}.\par}
+\vspace{4bp}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.474\linewidth}
+\strut\ta{1. Atributos do segmento 82}\par
+\vspace{2.4bp}{\color{azulGuia}\hrule height .6bp}\vspace{4bp}
+\small\setlength{\tabcolsep}{0pt}
+\renewcommand{\arraystretch}{1.39}
+\begin{tabular*}{\linewidth}{@{}l@{\hspace{6bp}}l@{\extracolsep{\fill}}r@{}}
+$\textcolor{azulGuia}{\overline V_s}$ & Brilho médio & 0,0086 \\
+$\textcolor{azulGuia}{D_{\mathrm{NIR},s}}$ & Densidade de bordas no NIR & 0,0309 \\
+$\textcolor{azulGuia}{\overline{\mathrm{NDVI}}_s}$ & NDVI médio & 0,6591
+\end{tabular*}
+\end{column}
+\begin{column}{.485\linewidth}
+\strut\tv{2. Estimativas do Extra Trees}\par
+\vspace{2.4bp}{\color{floresta}\hrule height .6bp}\vspace{4bp}
+\centering
+\begin{tikzpicture}[x=1bp,y=.87bp]
+\foreach \xx/\idx/\val in {0/1/{0,8839},65/2/{0,7406},130/3/{0,7041}}{
+\begin{scope}[shift={(\xx,0)}]
+\node[ardosia,font=\small,inner sep=0pt] at (0,0) {Árvore \idx};
+\draw[floresta!80!ardosia,line width=.84bp] (-13,-23) -- (0,-13) -- (13,-23)
+ (-20,-34) -- (-13,-23) -- (-6,-34) (6,-34) -- (13,-23) -- (20,-34);
+\foreach \px/\py in {0/-13,-13/-23,13/-23} \fill[floresta] (\px,\py) circle (2.45bp);
+\foreach \px in {-20,-6,6,20} \draw[floresta,fill=floresta!14,line width=.75bp] (\px,-34) circle (2.2bp);
+\node[ardosia,font=\bfseries,inner sep=0pt] at (0,-49) {\val};
+\end{scope}
+}
+\node[ardosia,font=\Large,inner sep=0pt] at (169,-25) {$\cdots$};
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\vspace{2bp}
+\setbeamerfont{block title}{size=\fontsize{11.4}{13}\selectfont}
+\begin{block}{3. O escore é a média das 150 estimativas\hfill{\small Lomba Grande $\cdot$ Recorte 3924}}
+\centering
+\vspace{1.6bp}
+{\large $\mathsf{TGDM} = \dfrac{\text{Soma das estimativas}}{150} \;\approx\; \dfrac{106{,}9473}{150} \;\approx\;$ \tv{0,713} \enspace $\longrightarrow$\enspace \tv{Árvore}}
+\par\vspace{1.3bp}
+\end{block}
+\end{frame}
+
+\begin{frame}{Conclusões — Como o escore define a classe de cada segmento?}
+\small\raggedright
+O escore é a média das estimativas das \textbf{150 árvores de decisão} do Extra Trees. Ele indica o apoio do modelo à classe árvore e não mede a área coberta pela copa.
+\par\medskip
+{\centering\begin{adjustbox}{width=.95\linewidth}
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=0pt,font=\small,text=ardosia}]
+\fill[grama!48] (0,0) rectangle (200,8);
+\fill[floresta!85] (200,0) rectangle (400,8);
+\draw[ardosia,thick] (200,-2)--(200,13);
+\foreach \x/\valor in {0/{0},200/{0,50},400/{1}}{\node[below] at (\x,-3){\valor};}
+\node[font=\small\bfseries] at (100,18){Gramínea};
+\node[font=\small\bfseries,text=floresta] at (336,18){Árvore};
+\foreach \x/\valor in {59.116/{0,148},285.193/{0,713}}{
+\draw[ardosia!60] (\x,8)--(\x,27);
+\filldraw[fill=ardosia,draw=white,thick] (\x,4) circle (3.6bp);
+\node[above] at (\x,29){\valor};}
+\end{tikzpicture}\end{adjustbox}\par}
+\par\medskip
+{\centering\begin{minipage}{.95\linewidth}
+\ta{Dois exemplos de acerto}\hfill{\small\color{ardosia}Lomba Grande $\cdot$ Recorte 3924}
+\end{minipage}\par}
+\smallskip
+{\centering\small\renewcommand{\arraystretch}{1.28}
+\begin{tabular*}{.95\linewidth}{@{}l@{\extracolsep{\fill}}rlll@{}}
+\toprule
+\textbf{Segmento} & \textbf{Escore} & \textbf{TGDM} & \textbf{Classificação manual} & \textbf{Resultado}\\\midrule
+48 & 0,148 & Gramínea & Gramínea & \tv{Acerto}\\
+82 & 0,713 & Árvore & Árvore & \tv{Acerto}\\\bottomrule
+\end{tabular*}\par}
+\destaque{Até \textbf{0,50}, o TGDM indica \textbf{gramínea}. Acima de \textbf{0,50}, indica \tv{árvore}.\\Essa regra reproduziu as \textbf{443 previsões} do Extra Trees na execução com a semente 42.}
+\end{frame}
+
+\begin{frame}{Conclusões — Em que faixa do escore se concentram os erros?}
+\centering
+\begin{adjustbox}{width=.98\linewidth}
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=0pt,font=\footnotesize,text=ardosia}]
+\fill[ouro!18] (126,0) rectangle (180,114);
+\foreach \yy in {0,40,80,120}{
+ \draw[cinza] (18,{.78*\yy})--(288,{.78*\yy});
+ \node[anchor=east] at (14,{.78*\yy}){\yy};}
+\foreach \j/\n/\e in {0/9/0,1/33/0,2/13/2,3/15/7,4/18/7,5/40/11,6/54/3,7/69/1,8/68/0,9/124/0}{
+ \fill[floresta] ({22+27*\j},0) rectangle ({41+27*\j},{.78*(\n-\e)});
+ \fill[ramo] ({22+27*\j},{.78*(\n-\e)}) rectangle ({41+27*\j},{.78*\n});
+ \node[above] at ({31.5+27*\j},{.78*\n+3}){\n};}
+\draw[dashed,ardosia] (153,0)--(153,110);
+\foreach \j/\v in {0/{0},1/{0,1},2/{0,2},3/{0,3},4/{0,4},5/{0,5},6/{0,6},7/{0,7},8/{0,8},9/{0,9},10/{1}}{\node at ({18+27*\j},-9){\v};}
+\node[anchor=west,font=\footnotesize\bfseries] at (16,118){Segmentos};
+\node at (153,-23){Escore do TGDM};
+\node[anchor=west,font=\small\bfseries] at (308,114){Teste externo};
+\node[anchor=west] at (308,100){443 segmentos};
+\draw[cinza,line width=.55bp] (308,90)--(416,90);
+\node[anchor=west] at (308,78){\chave{floresta}{Acertos}\quad\chave{ramo}{Erros}};
+\draw[dashed,ardosia] (308,64)--(321,64);
+\node[anchor=west] at (325,64){Limiar de 0,50};
+\draw[cinza,line width=.55bp] (308,53)--(416,53);
+\node[anchor=west,font=\small\bfseries] at (308,40){Faixa destacada};
+\node[anchor=west,font=\small] at (308,24){\(0{,}40 < \text{escore} \leq 0{,}60\)};
+\node[anchor=west,font=\small] at (308,6){58 segmentos};
+\node[anchor=west,text=ramo,font=\normalsize\bfseries] at (308,-12){18 dos 31 erros};
+\end{tikzpicture}
+\end{adjustbox}\par
+\vspace{1.5bp}
+\setbeamerfont{block title}{size=\fontsize{11.6}{13}\selectfont}
+\setbeamerfont{block body}{size=\fontsize{10.3}{12}\selectfont}
+\begin{block}{\textbf{58,1\% dos erros} ocorreram perto do limiar de 0,50}
+\raggedright
+A revisão visual pode começar nessa faixa, que reúne \textbf{58 dos 443 segmentos} (\textbf{13,1\% do total}).
+\end{block}
+\end{frame}
+
+\begin{frame}{Conclusões — O TGDM superou o TGDI?}
+\raggedright
+Ajustamos os métodos na \textbf{Área 1}. No teste externo, comparamos os resultados nos mesmos \textbf{443 segmentos} de Sagrada Família, Lomba Grande e Cristo Rei.
+\par\vspace{7bp}
+{\centering
+\renewcommand{\arraystretch}{1.27}
+\begin{tabular*}{.98\linewidth}{@{}l@{\extracolsep{\fill}}ccc@{}}
+\toprule
+\raisebox{5.2pt}{\textbf{Indicador}} &
+\shortstack{\ta{TGDI}\\[1.1pt]{\small Limiar de 486,29}} &
+\shortstack{\textbf{Extra Trees}\\[1.1pt]{\small Sem NDVI}} &
+\shortstack{\tv{TGDM}\\[1.1pt]{\small Extra Trees com NDVI}}\\
+\midrule
+Acurácia & {\color{azulGuia}77,88\%} & 89,33\% & \tv{91,50\%}\\
+F1-macro & {\color{azulGuia}0,6858} & 0,8341 & \tv{0,8610}\\
+\bottomrule
+\end{tabular*}\par}
+\vspace{3bp}
+{\footnotesize\color{ardosia}Os resultados do Extra Trees com e sem NDVI são médias de 100 execuções.\par}
+\vspace{1bp}
+\setbeamerfont{block title}{size=\fontsize{11.5}{13}\selectfont}
+\setbeamerfont{block body}{size=\fontsize{10.3}{12}\selectfont}
+\begin{block}{Sim. A acurácia do TGDM superou a do TGDI em \textbf{13,62 pontos percentuais}.}
+\raggedright
+\begin{minipage}[c]{.19\linewidth}\centering\ta{\large +11,45}\par{\scriptsize\color{ardosia}pontos percentuais\par}\end{minipage}\hfill
+\begin{minipage}[c]{.785\linewidth}\raggedright
+\textbf{Sem NDVI}, o Extra Trees aprendeu a combinar brilho e textura. Acertou \textbf{89,33\%} dos casos, contra \textbf{77,88\%} do TGDI.
+\end{minipage}\par
+\vspace{4bp}{\color{ardosia!35}\hrule height .42pt}\vspace{4bp}
+\begin{minipage}[c]{.19\linewidth}\centering\tv{\large +2,17}\par{\scriptsize\color{ardosia}pontos percentuais\par}\end{minipage}\hfill
+\begin{minipage}[c]{.785\linewidth}\raggedright
+\textbf{Com o NDVI}, a acurácia chegou a \tv{91,50\%}. O índice pode ajudar a distinguir árvores de gramíneas com brilho e textura semelhantes.
+\end{minipage}
+\end{block}
+\end{frame}
+\endgroup
+
+% Validação cruzada por recorte. Fonte: resultados/recortes.csv e rodadas.csv.
+\begingroup
+\setbeamerfont{block title}{size=\fontsize{11.7}{13.6}\selectfont}
+\setbeamerfont{block body}{size=\fontsize{10.35}{12.2}\selectfont}
+\begin{frame}{Validação cruzada — Como dividimos os recortes?}
+\raggedright
+{\fontsize{10.8}{13.2}\selectfont Sorteamos os \textbf{5.698 recortes} em \textbf{10 grupos}, cada um com amostras das quatro regiões.\par}
+\vspace{2.3pt}
+{\color{ardosia}\small Avaliamos \textbf{1.091 segmentos} de \textbf{413 recortes rotulados}.\par}
+\vspace{8pt}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.509\linewidth}
+\centering
+\begin{tikzpicture}[x=16.8pt,y=-8.75pt,every node/.style={inner sep=0pt,text=ardosia,font=\fontsize{9.4}{10.5}\selectfont}]
+\node[font=\small\bfseries] at (5.5,-1.54) {Grupo de recortes};
+\node[font=\small\bfseries,rotate=90] at (-.96,5.5) {Rodada};
+\foreach \i in {1,...,10}{
+ \node at (\i,0) {\i};
+ \node at (0,\i) {\i};
+ \pgfmathtruncatemacro{\jval}{mod(\i,10)+1}
+ \foreach \j in {1,...,10}{
+ \def\cCV{floresta!26}
+ \ifnum\i=\j\relax\def\cCV{ocre}\fi
+ \ifnum\jval=\j\relax\def\cCV{azulGuia}\fi
+ \fill[\cCV] (\j-.465,\i-.445) rectangle (\j+.465,\i+.445);
+ }
+}
+\end{tikzpicture}\par
+\end{column}
+\begin{column}{.428\linewidth}
+\raggedright
+{\large\tv{Em cada rodada}\par}
+\vspace{5pt}
+{\fontsize{11.7}{14}\selectfont
+\chave{floresta!26}{\textbf{8 grupos} para treino}\par\vspace{4.1pt}
+\chave{azulGuia}{\textbf{1 grupo} para validação}\par\vspace{4.1pt}
+\chave{ocre}{\textbf{1 grupo} para teste}\par}
+\vspace{8pt}
+{\normalsize\color{ardosia}Testamos cada grupo \textbf{uma vez}.\par}
+\end{column}
+\end{columns}
+\vspace{3pt}
+\begin{block}{Por que 10 grupos?}
+\raggedright
+Com 10 grupos, usamos cerca de \textbf{80\% dos recortes no treino}. Com 5, seriam \textbf{60\%}.
+\end{block}
+\vspace{1.2pt}
+{\footnotesize\color{ardosia}Validação cruzada estratificada (\textit{10-fold}) \enspace$\cdot$\enspace \href{https://ijcai.org/proceedings/1995/0147.pdf}{\ta{Kohavi (1995)}}\par}
+\end{frame}
+
+% Acurácias calculadas por rodada em resultados/metricas.csv, por_treino, teste.
+\newcommand{\ParCV}[5]{%
+ \draw[ardosia!38,line width=1.2pt] (#1,#2) -- (#1,#3);
+ \fill[floresta] (#1,#2) circle [radius=2.85pt];
+ \fill[azulGuia] (#1-.075,#3-.57) rectangle (#1+.075,#3+.57);
+ \node[anchor=south,yshift=4.0pt,fill=white,inner xsep=1.1pt,font=\fontsize{9.4}{10}\selectfont\bfseries,text=floresta] at (#1,#2) {#4};
+ \node[anchor=north,yshift=-4.0pt,fill=white,inner xsep=1.1pt,font=\fontsize{9.4}{10}\selectfont\bfseries,text=azulGuia] at (#1,#3) {#5};
+ \node[anchor=north,yshift=-3.2pt] at (#1,70) {#1};%
+}
+\begin{frame}{Validação cruzada — O TGDM manteve a vantagem sobre o TGDI?}
+\raggedright
+{\small\color{ardosia}\textbf{Acurácia no teste (\%)}\hfill
+{\color{floresta}$\bullet$}~\tv{TGDM}\qquad\chave{azulGuia}{\ta{TGDI com limiar ajustado no treino}}\par}
+\vspace{4pt}
+{\centering
+\begin{tikzpicture}[x=37.7pt,y=4.57pt,every node/.style={inner sep=0pt,text=ardosia,font=\fontsize{9.2}{10.4}\selectfont}]
+\foreach \y in {70,75,...,90}{
+ \draw[ardosia!18,line width=.38pt] (.50,\y) -- (10.5,\y);
+ \node[anchor=east,xshift=-5pt] at (.5,\y) {\y};
+}
+\ParCV{1}{80.000000}{75.000000}{80,0}{75,0}
+\ParCV{2}{84.482759}{75.000000}{84,5}{75,0}
+\ParCV{3}{87.850467}{75.700935}{87,9}{75,7}
+\ParCV{4}{87.962963}{73.148148}{88,0}{73,1}
+\ParCV{5}{83.636364}{77.272727}{83,6}{77,3}
+\ParCV{6}{86.915888}{77.570093}{86,9}{77,6}
+\ParCV{7}{85.714286}{74.489796}{85,7}{74,5}
+\ParCV{8}{86.725664}{77.876106}{86,7}{77,9}
+\ParCV{9}{88.235294}{76.470588}{88,2}{76,5}
+\ParCV{10}{87.610619}{78.761062}{87,6}{78,8}
+\node[anchor=north,yshift=-15.1pt,font=\fontsize{9.3}{10.5}\selectfont\bfseries] at (5.5,70) {Rodada de teste};
+\end{tikzpicture}\par}
+\vspace{2.8pt}
+{\footnotesize\color{ardosia}Avaliamos de 98 a 119 segmentos por rodada. Contamos as \textbf{11 rejeições} do filtro como erros.\par}
+\begin{block}{O TGDM teve maior acurácia nas dez rodadas}
+\raggedright
+O TGDM atingiu \textbf{85,91\%} de acurácia média e o TGDI, \textbf{76,13\%}. A diferença foi de \textbf{9,78 pontos percentuais}. O desvio padrão do TGDM foi de 2,58 pontos percentuais.
+\end{block}
+\end{frame}
+
+% Resultados anteriores nos slides 21, 41 e 46. Validação cruzada em resultados/resumo.csv.
+\begin{frame}{Validação cruzada — Como os métodos se comparam?}
+\raggedright
+{\centering\fontsize{9.7}{11.2}\selectfont\renewcommand{\arraystretch}{1.08}
+\setlength{\tabcolsep}{0pt}
+\setlength{\aboverulesep}{1.8pt}\setlength{\belowrulesep}{2.2pt}
+\begin{tabular}{@{}l*{4}{>{\centering\arraybackslash}m{.154\linewidth}}@{}}
+\toprule
+\makebox[.382\linewidth][l]{} & \multicolumn{2}{c}{\ta{Teste externo}} & \multicolumn{2}{c}{\tv{Validação cruzada}}\\[-.6pt]
+ & \multicolumn{2}{c}{\fontsize{8.6}{10}\selectfont\color{ardosia}443 segmentos de 3 regiões} & \multicolumn{2}{c}{\fontsize{8.6}{10}\selectfont\color{ardosia}1.091 segmentos de 4 regiões}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+\textbf{Método} & Acurácia & F1-macro & Acurácia & F1-macro\\
+\midrule
+TGDI com limiar de 380 & 43,34\% & 0,4315 & 45,32\% & 0,4385\\
+\ta{TGDI com limiar ajustado} & \ta{77,88\%} & \ta{0,6858} & \ta{76,13\%} & \ta{0,7359}\\
+SVM sem TGDI & 77,43\% & 0,6598 & 80,87\% & 0,7811\\
+SVM com TGDI & 77,43\% & 0,6570 & 81,55\% & 0,7864\\
+\midrule
+SVM com NDVI & \textbf{93,00\%} & \textbf{0,8877} & \textbf{87,03\%} & 0,8446\\
+Extra Trees sem NDVI & 89,33\% & 0,8341 & 81,88\% & 0,8025\\
+\tv{TGDM (Extra Trees com NDVI)} & \tv{91,50\%} & \tv{0,8610} & \tv{85,91\%} & \tv{0,8447}\\
+\bottomrule
+\end{tabular}\par}
+\vspace{2pt}
+\begin{block}{A SVM com NDVI teve a maior acurácia nos dois testes}
+\raggedright
+Na validação cruzada, a SVM com NDVI e o TGDM tiveram F1-macro quase idêntico. O NDVI elevou a acurácia média do Extra Trees em \textbf{4,03 pontos percentuais}.
+\end{block}
+\end{frame}
+
+% Subconjunto idêntico de 443 referências. Predições reunidas, não média das rodadas.
+\begin{frame}{Validação cruzada — E nos mesmos 443 segmentos do teste externo?}
+\raggedright
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.475\linewidth}
+\raggedright
+{\large\ta{Teste externo original}\par}
+\vspace{3pt}{\color{azulGuia}\hrule height .8pt}\vspace{4.5pt}
+{\Large\ta{91,50\%}\enspace{\normalsize\color{ardosia}F1-macro \textbf{0,8610}}\par}
+\vspace{3.5pt}
+{\small Treinamos o TGDM só na Área~1. Os valores são médias de \textbf{100 execuções}.\par}
+\end{column}
+\begin{column}{.495\linewidth}
+\raggedright
+{\large\tv{Validação cruzada (10 rodadas)}\par}
+\vspace{3pt}{\color{floresta}\hrule height .8pt}\vspace{4.5pt}
+{\Large\tv{91,42\%}\enspace{\normalsize\color{ardosia}F1-macro \textbf{0,8717}}\par}
+\vspace{3.5pt}
+{\small O TGDM acertou \textbf{405 de 443}. O treino incluiu outros recortes dessas mesmas regiões.\par}
+\end{column}
+\end{columns}
+\vspace{7pt}
+{\small\ta{Resultados por região ao reunir as previsões de teste das dez rodadas}\par}
+\vspace{2.5pt}
+{\centering\fontsize{9.6}{11.1}\selectfont\renewcommand{\arraystretch}{1.02}\setlength{\aboverulesep}{1.8pt}\setlength{\belowrulesep}{2pt}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrrr@{}}
+\toprule
+\textbf{Região} & \textbf{Recortes} & \textbf{Acertos} & \textbf{Acurácia} & \textbf{F1-macro}\\
+\midrule
+Sagrada Família & 50 & 128 de 142 & 90,14\% & 0,8399\\
+Lomba Grande & 50 & 159 de 170 & 93,53\% & 0,9257\\
+Cristo Rei & 47 & 118 de 131 & 90,08\% & 0,7126\\
+\midrule
+\ta{Área 1} & 266 & 533 de 648 & \ta{82,25\%} & 0,8271\\
+\bottomrule
+\end{tabular*}\par}
+\begin{block}{Por que a média das dez rodadas foi de 85,91\%?}
+\raggedright
+Incluímos os \textbf{648 segmentos da Área~1} e demos o mesmo peso a cada rodada.
+\end{block}
+\end{frame}
+\endgroup
+
+\begin{frame}{Conclusões — Por que usar um raio de 5 metros no CHMv2?}
+\raggedright
+O topo da copa pode não coincidir com o ponto de referência. Para compensar esse deslocamento, buscamos a \textbf{maior altura} em um \textbf{raio de 5 m} ao redor do ponto.
+\par\vspace{6bp}
+{\centering
+\begin{adjustbox}{width=.99\linewidth}
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=0pt,text=ardosia,font=\small}]
+\begin{scope}[shift={(72,-52)}]
+\begin{scope}
+\clip (-62,-56) rectangle (62,56);
+\node at (0,4) {\includegraphics[width=124bp,height=104bp]{can07.png}};
+\fill[black,opacity=.12,even odd rule] (-62,-48) rectangle (62,56) (7,9) circle (24bp);
+\draw[black,opacity=.52,line width=1.8bp] (7,9) circle (24bp);
+\draw[white,dash pattern=on 2.7bp off 1.65bp,line width=1.12bp] (7,9) circle (24bp);
+\draw[white,line width=1.02bp,-{Stealth[length=3.7bp,width=3.7bp]}] (7,9)--(31,9);
+\node[text=white,font=\fontsize{8.4}{10}\selectfont\bfseries,fill=ardosia,rounded corners=1.5bp,inner xsep=1.6bp,inner ysep=1.1bp] at (18.35,15.7) {5 m};
+\draw[white,line width=.8bp] (7,9)--(18.3584,-4.228);
+\draw[white,line width=.92bp] (7,9)--(-21,38)--(-21,43);
+\draw[white,line width=.92bp] (18.3584,-4.228)--(35,-23)--(35,-33);
+\filldraw[azulGuia,draw=white,line width=.93bp] (7,9) circle (2.95bp);
+\begin{scope}[shift={(18.3584,-4.228)},rotate=.81]
+\draw[fill=orange!92!red,draw=white,line width=.8bp] (-2.76,-2.743) rectangle (2.76,2.743);
+\end{scope}
+\node[anchor=west,text=white,font=\fontsize{8.7}{10}\selectfont\bfseries,fill=azulGuia,rounded corners=1.7bp,inner xsep=3bp,inner ysep=2.1bp] at (-58,44) {A\enspace Ponto de referência};
+\node[anchor=east,text=white,font=\fontsize{8.7}{10}\selectfont\bfseries,fill=ocre,rounded corners=1.7bp,inner xsep=3bp,inner ysep=2.1bp] at (58,-35) {B\enspace Maior altura};
+\fill[ardosia!94!black] (-62,-56) rectangle (62,-48);
+\node[font=\fontsize{5.9}{7}\selectfont,text=white] at (0,-52) {Esri, Vantor e Earthstar Geographics};
+\end{scope}
+\draw[ardosia!28,line width=.45bp] (-62,-56) rectangle (62,56);
+\end{scope}
+\node[anchor=west,font=\normalsize\bfseries] at (151,-3) {Árvore CAN-07};
+\node[anchor=east,font=\small] at (425,-3) {Candangolândia (DF)};
+\draw[ardosia!60,line width=.46bp] (151,-12)--(425,-12);
+\node[anchor=west,font=\normalsize] at (151,-24) {Altura medida em campo};
+\node[anchor=east,font=\large\bfseries] at (425,-24) {9,50 m};
+\node[anchor=west,font=\small\bfseries] at (151,-43) {Consulta ao CHMv2};
+\node[anchor=east,font=\small\bfseries] at (341,-43) {Altura};
+\node[anchor=east,font=\small\bfseries] at (425,-43) {Erro absoluto};
+\draw[ardosia!68,line width=.46bp] (151,-50)--(425,-50);
+\foreach \yy/\cc/\id/\metodo/\val/\erro in {-61/azulGuia/A/{No ponto}/{6,00 m}/{3,50 m},-80/ocre/B/{Máximo no raio de 5 m}/{10,00 m}/{0,50 m}}{
+\fill[\cc] (158,\yy) circle (6.3bp);
+\node[text=white,font=\small\bfseries] at (158,\yy) {\id};
+\node[anchor=west,text=\cc,font=\small\bfseries] at (169,\yy) {\metodo};
+\node[anchor=east,text=\cc,font=\normalsize\bfseries] at (341,\yy) {\val};
+\node[anchor=east,font=\normalsize] at (425,\yy) {\erro};}
+\draw[ardosia!45,line width=.46bp] (151,-90)--(425,-90);
+\node[anchor=west] at (151,-102) {O CHMv2 indicou \textbf{10 m} de altura em B, a \textbf{3,63 m} de A.};
+\end{tikzpicture}\end{adjustbox}\par}
+\vspace{1bp}
+\setbeamerfont{block title}{size=\fontsize{11.4}{13}\selectfont}
+\setbeamerfont{block body}{size=\fontsize{10.2}{12}\selectfont}
+\begin{block}{Como aplicamos o raio de 5 m nas imagens Jilin-1 do RS?}
+\raggedright
+Buscamos o maior valor do CHMv2 para cada um dos \textbf{650.669 segmentos arbóreos}. Para os \tv{372.967 (57,32\%)} com altura estimada \textbf{acima de 6 m}, calculamos a distância até a rede elétrica.
+\end{block}
+\vspace{-0.564bp}
+\end{frame}
+
+% Brandt et al. (2026), Tabela 2. Resultados próprios dos slides 22 a 24.
+\begin{frame}{Conclusões — Como interpretar o erro do CHMv2?}
+\raggedright
+{\large\bfseries\color{ardosia}Erro absoluto médio da altura da copa\par}
+\bigskip
+\begin{columns}[t,onlytextwidth]
+\column{.47\linewidth}\raggedright
+{\normalsize\bfseries\doi{10.1038/s41597-026-07882-0}{Brandt et al. (2026)}\par}
+\medskip
+{\fontsize{24}{28}\selectfont\bfseries\color{azulGuia}3,0~m\par}
+\medskip
+\ta{Teste no SatLidar v2}\par\smallskip
+{\small Os autores compararam o CHMv2 com alturas de copa obtidas por levantamento a laser aerotransportado (LiDAR).\par}
+\column{.49\linewidth}\raggedright
+{\normalsize\tv{Este estudo}\par}
+\medskip
+{\fontsize{24}{28}\selectfont\bfseries\color{floresta}1,60~m\par}
+\medskip
+\tv{Candangolândia (DF)}\par\smallskip
+{\small Comparamos o máximo do CHMv2 em um raio de 5~m com a altura de dez árvores medidas em campo.\par}
+\end{columns}
+\bigskip
+\begin{block}{O que mudou nas mesmas dez árvores do DF?}
+\small O erro absoluto médio passou de \textbf{2,06~m} no ponto para \textbf{1,60~m} com o máximo em 5~m. Os \textbf{3,0~m} do artigo vêm de outra amostra, com outra referência de altura.
+\end{block}
+\end{frame}
+
+% Rodrigues et al. (2026), seções 3.5 a 3.7. Proporções calculadas com os segmentos do slide 31.
+\begin{frame}{Conclusões — O que muda ao incluir a faixa lateral?}
+\small\raggedright
+\begin{columns}[t,onlytextwidth]
+\column{.48\linewidth}\raggedright
+{\normalsize\bfseries\doi{10.1016/j.epsr.2026.112931}{Rodrigues et al. (2026)}\par}
+\smallskip
+Os autores selecionaram as copas que interceptavam a rede no mapa e as ordenaram por porte relativo e nível de tensão.
+\column{.48\linewidth}\raggedright
+{\normalsize\tv{Este estudo}\par}
+\smallskip
+Incluímos os segmentos com altura estimada acima de 6~m e distância horizontal de até 3~m da linha.
+\end{columns}
+\par\bigskip
+{\normalsize\bfseries\color{ardosia}11.664 segmentos prioritários nas quatro regiões\par}
+\medskip
+\begingroup\setlength{\fboxsep}{0pt}
+\definecolor{corInter}{HTML}{FF3661}
+\definecolor{corLat}{HTML}{FFB800}
+\noindent\colorbox{corInter}{\parbox[c][24bp][c]{.63220\linewidth}{\centering\bfseries\color{black}\normalsize 7.374 em interseção}}\colorbox{corLat}{\parbox[c][24bp][c]{.36780\linewidth}{\centering\bfseries\color{black}\normalsize 4.290 na faixa lateral}}\par
+\endgroup
+\par\smallskip
+{\footnotesize\color{ardosia}Interseção em planta ($d=0$) \hfill Faixa lateral ($0<d\leq 3$ m)\par}
+\bigskip
+\begin{block}{O que uma busca restrita às interseções deixaria de fora?}
+Nas quatro regiões, \textbf{36,8\% dos segmentos prioritários} estão na faixa lateral. A vistoria em campo permite verificar a distância real entre a copa e os cabos.
+\end{block}
+\end{frame}
+
+\begin{frame}{Conclusões — Onde começar a vistoria?}
+\small\raggedright
+\begin{columns}[t,onlytextwidth]
+\column{.475\linewidth}
+{\large\tv{Cristo Rei tem o maior total}\par}
+\smallskip
+{\small\color{ardosia}Segmentos prioritários para vistoria\par}
+\medskip
+\begingroup
+\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1.30}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}} l l r @{}}
+\tv{Cristo Rei}&\textcolor{floresta}{\rule{92.000bp}{6.8bp}}&\tv{4.469}\\
+Lomba Grande&\textcolor{floresta!37}{\rule{68.326bp}{6.8bp}}&3.319\\
+Sagrada Família&\textcolor{floresta!37}{\rule{43.231bp}{6.8bp}}&2.100\\
+Área 1&\textcolor{floresta!37}{\rule{36.561bp}{6.8bp}}&1.776
+\end{tabular*}
+\endgroup
+\column{.49\linewidth}
+{\large\ta{A Área 1 tem a maior proporção}\par}
+\smallskip
+{\small\color{ardosia}Prioritários entre os segmentos acima de 6~m\par}
+\medskip
+\begingroup
+\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1.30}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}} l l r @{}}
+Cristo Rei&\textcolor{azulGuia!38}{\rule{21.850bp}{6.8bp}}&3,31\%\\
+Lomba Grande&\textcolor{azulGuia!38}{\rule{13.341bp}{6.8bp}}&2,02\%\\
+Sagrada Família&\textcolor{azulGuia!38}{\rule{22.665bp}{6.8bp}}&3,44\%\\
+\ta{Área 1}&\textcolor{azulGuia}{\rule{92.000bp}{6.8bp}}&\ta{13,94\%}
+\end{tabular*}
+\endgroup
+\end{columns}
+\par\bigskip
+\medskip
+\begin{block}{O que verificar em campo antes de intervir?}
+A equipe deve conferir os limites das copas, agrupar os segmentos de cada árvore e medir a distância real entre cada copa e os cabos.
+\end{block}
+\end{frame}
+
+% Caso ilustrativo da base da pesquisa em Lomba Grande, recorte 2238, dois segmentos.
+% Sistema de referência SIRGAS 2000 / UTM 22 S. A = sid 135. B = sid 116.
+% As duas vistas usam a mesma janela da imagem Jilin-1 e os mesmos polígonos.
+\begin{frame}{Conclusões — Qual é a contribuição original da pesquisa?}
+\small\raggedright
+O \textbf{TGDM} atingiu \textbf{91,50\% de acurácia média} em 100 execuções nos 443 segmentos externos. Para priorizar a vistoria, combinamos a classificação com a altura do CHMv2 e a distância horizontal à rede.
+\par\medskip
+\begingroup
+
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.481\linewidth}
+\centering
+{\normalsize\strut\ta{Apenas interseção}}\par\smallskip
+\includegraphics[page=1,width=\linewidth]{triagem2238.pdf}\par\smallskip
+\scalebox{0.94}[1]{\textbf{A} cruza a linha e tem altura igual ou inferior a \textbf{6~m}.}
+\end{column}
+\begin{column}{.481\linewidth}
+\centering
+{\normalsize\strut\tv{Altura e distância}}\par\smallskip
+\includegraphics[page=2,width=\linewidth]{triagem2238.pdf}\par\smallskip
+\textbf{B} tem \textbf{16~m} e fica a \textbf{1,89~m} da linha.
+\end{column}
+\end{columns}
+\endgroup
+\par\medskip
+\destaque{Dos dois, \textbf{só B entra na triagem}. A altura supera 6~m e a distância à rede é de até 3~m.}
+\par\smallskip
+{\scriptsize\centering\color{ardosia}Lomba Grande, recorte 2238. Jilin-1, CHMv2 e rede aérea da BDGD (ANEEL/RGE, 2025).\par}
+\end{frame}
+
+\begin{frame}{Conclusões — Onde priorizar a vistoria em Lomba Grande?}
+\raggedright
+\textbf{Oito recortes vizinhos} de $256\times256$ pixels cobrem uma área de \textbf{512~m $\times$ 256~m}.
+\par\vspace{2bp}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.686\linewidth}
+\includegraphics[width=\linewidth]{mosaico2238.pdf}\par
+\vspace{1bp}
+{\scriptsize\color{ardosia}Jilin-1, CHMv2 e BDGD (ANEEL/RGE, 2025).\hfill Recortes 2236--2239 e 2289--2292.\par}
+\end{column}
+\begin{column}{.292\linewidth}
+\begin{adjustbox}{width=\linewidth}
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=0pt,anchor=west,text=ardosia,font=\small}]
+\definecolor{carmim}{HTML}{FD2F43}
+\definecolor{ambar}{HTML}{FF9F00}
+\definecolor{azulclaro}{HTML}{90E9FF}
+\path[use as bounding box] (0,-156) rectangle (126,0);
+\node[font=\normalsize\bfseries] at (0,-6) {Altura acima de 6 m};
+\draw[ardosia!45,line width=.45bp] (0,-15)--(126,-15);
+\fill[carmim,rounded corners=1bp] (0,-30) rectangle (9,-21);
+\node[font=\small\bfseries] at (14,-25.5) {24 em interseção};
+\node[font=\fontsize{9}{11}\selectfont] at (14,-38) {A linha toca ou cruza};
+\node[font=\fontsize{9}{11}\selectfont] at (14,-48) {o segmento no mapa.};
+\fill[ambar,rounded corners=1bp] (0,-67) rectangle (9,-58);
+\node[font=\small\bfseries] at (14,-62.5) {13 na faixa lateral};
+\node[font=\fontsize{9}{11}\selectfont] at (14,-75) {Até 3 m da linha,};
+\node[font=\fontsize{9}{11}\selectfont] at (14,-85) {sem tocá-la.};
+\node[font=\normalsize\bfseries] at (0,-101) {Altura de 1 a 6 m};
+\draw[ardosia!45,line width=.45bp] (0,-109)--(126,-109);
+\draw[draw=ardosia,fill=azulclaro,line width=.6bp,rounded corners=1bp] (0,-124) rectangle (9,-115);
+\node[font=\small\bfseries] at (14,-119.5) {31 fora da triagem};
+\node[font=\fontsize{9}{11}\selectfont] at (14,-132) {Até 3 m da rede.};
+\draw[ardosia!35,line width=.4bp] (0,-141)--(126,-141);
+\draw[ardosia,line width=2.4bp] (0,-151)--(14,-151);
+\draw[white,line width=.9bp] (0,-151)--(14,-151);
+\draw[white,fill=ardosia,line width=.55bp] (7,-151) circle (2.5bp);
+\node[font=\fontsize{9.5}{11}\selectfont] at (20,-151) {Poste e linha aérea};
+\end{tikzpicture}\end{adjustbox}
+\end{column}
+\end{columns}
+\par\vspace{0bp}
+\destaque{Sem a faixa lateral, \textbf{13 dos 37 segmentos prioritários (35,1\%)} ficariam de fora.}
+\end{frame}
+
+\section{Referências Bibliográficas}\renewcommand{\secaoRodape}{08 \enspace Referências Bibliográficas}
+
+\begin{frame}[label=sec-referencias]{Referências Bibliográficas — Estudos e fontes de dados}
+\small\raggedright
+\begin{columns}[c,onlytextwidth]
+\column{0.48\linewidth}\raggedright
+
+\footnotesize
+\tv{Segmentação e classificação}\par\smallskip
+\doi{10.1007/978-3-540-88693-8_52}{Vedaldi e Soatto (2008). Quick Shift.}\par
+\doi{10.1007/s10994-006-6226-1}{Geurts et al. (2006). Extra Trees.}\par
+\doi{10.1016/j.ufug.2020.126661}{Qian et al. (2020). TGDI para árvores e gramíneas.}\par
+\doi{10.1111/ecog.02881}{Roberts et al. (2017). Validação espacial.}
+\par\medskip
+\tv{Agrupamentos e índices}\par\smallskip
+\doi{10.1109/TIT.1982.1056489}{Lloyd (1982). Quantização por mínimos quadrados.}\par
+\doi{10.1016/0377-0427(87)90125-7}{Rousseeuw (1987). Silhueta.}\par
+\doi{10.1016/0034-4257(79)90013-0}{Tucker (1979). Vermelho e NIR.}\par
+\doi{10.13031/2013.27838}{Woebbecke et al. (1995). Índices de cor.}
+
+\column{0.48\linewidth}\raggedright
+
+\footnotesize
+\tv{Altura e infraestrutura}\par\smallskip
+\doi{10.1038/s41597-026-07882-0}{Brandt et al. (2026). CHMv2.}\par
+\doi{10.1016/j.epsr.2026.112931}{Rodrigues et al. (2026). Rede elétrica.}
+\par\medskip
+\tv{Dados da pesquisa}\par\smallskip
+ANEEL/RGE (2025). Cadastro da BDGD.\par
+Galvão (2026). Seis ortoimagens Jilin-1 prontas, quatro cenas L1 para o TGDI, rótulos e medições no DF. O limite da Área 1 exige autorização.
+
+\end{columns}
+\bigskip\centering
+\href{https://github.com/BrenoBragaGalvao/mestrado-arvores-urbanas/blob/main/dissertacao/bibliografia_dissertacao.bib}{\beamergotobutton{Bibliografia}}\qquad\href{https://github.com/BrenoBragaGalvao/mestrado-arvores-urbanas/blob/main/codigos/INSUMOS.md}{\beamergotobutton{18 arquivos de origem e links de acesso}}
+\end{frame}
+
+% Nota de transparência após as referências, fora da numeração da exposição.
+\begingroup
+\renewcommand{\secaoRodape}{Integridade na pesquisa}
+\renewcommand{\paginacaoDefesa}{Declaração}
+\begin{frame}[noframenumbering]{Declaração de uso de inteligência artificial}
+\raggedright
+{\small\color{ardosia}Portarias CNPq nº 2.664/2026 e nº 3.004/2026\par}
+\bigskip
+\tv{Apoio à programação}\par\smallskip
+O ChatGPT (OpenAI) auxiliou na elaboração e na revisão do código em Python.
+\par\bigskip
+\tv{Apoio à pesquisa e à redação}\par\smallskip
+Também contei com seu apoio na pesquisa bibliográfica, na redação e na revisão dos textos, na análise visual e na preparação das figuras.\par
+O Codex (GPT-6) auxiliou na revisão deste material.
+\par\bigskip
+\destaque{\vspace{.55ex}Nenhuma ferramenta de IA é autora ou coautora.\par\smallskip
+A responsabilidade pela originalidade, precisão e integridade do trabalho é minha.\par\vspace{.55ex}}
+\end{frame}
+\endgroup
+
+\end{document}

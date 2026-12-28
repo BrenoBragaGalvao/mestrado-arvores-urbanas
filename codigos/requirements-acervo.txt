@@ -1,0 +1,4 @@
+# Etapas numéricas com as imagens, bases espaciais e controles externos.
+-r requirements.txt
+-r segmentacao/requirements.txt
+-r medias/pan/requirements.txt

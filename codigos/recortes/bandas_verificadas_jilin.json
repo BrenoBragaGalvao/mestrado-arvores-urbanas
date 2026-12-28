@@ -1,0 +1,42 @@
+{
+  "area1_caxias": {
+    "confirmada": true,
+    "arquivo_multiespectral_sha256": "7ea21cf98989b2257a58764e8a23e06e2ab3776eb79d27fb738b938131f221db",
+    "ordem_R_G_B_NIR": [
+      3,
+      2,
+      1,
+      4
+    ]
+  },
+  "sagrada_familia_caxias": {
+    "confirmada": true,
+    "arquivo_multiespectral_sha256": "eb6aae4302f090680039886d8e35621d755167a6bee78becaf189acc87f54574",
+    "ordem_R_G_B_NIR": [
+      3,
+      2,
+      1,
+      4
+    ]
+  },
+  "lomba_grande_novo_hamburgo": {
+    "confirmada": true,
+    "arquivo_multiespectral_sha256": "88cd29b308d34e1aecfdcbdcff637aaad3f99605900fdae045f2f1d0658fbe3e",
+    "ordem_R_G_B_NIR": [
+      3,
+      2,
+      1,
+      4
+    ]
+  },
+  "cristo_rei_sao_leopoldo": {
+    "confirmada": true,
+    "arquivo_multiespectral_sha256": "98d7da64c30b3d865fe2254de3d7a001928145789d68c865fa5336a6c78ab0f3",
+    "ordem_R_G_B_NIR": [
+      3,
+      2,
+      1,
+      4
+    ]
+  }
+}

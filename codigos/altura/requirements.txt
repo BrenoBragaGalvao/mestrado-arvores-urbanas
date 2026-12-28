@@ -1,0 +1,4 @@
+# Dependências para incluir a conferência com os pacotes originais.
+-r ../requirements.txt
+rasterio==1.5.2
+pyproj==3.8.0
