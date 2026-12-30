@@ -65,6 +65,8 @@ python codigos/mapas/individuais.py ../saidas --novos --lato "$LATO" --python-gd
 python codigos/mapas/mosaico.py ../saidas ../mosaico.pdf --novos --fonte "$FONTE" --python-gdal "$PYTHON_GDAL"
 ```
 
+Para conferir os três mosaicos dos slides 58 e 59 sem imagens, execute `python codigos/recortes_vistoria.py`. A [tabela por trecho](README.md#mosaicos-dos-slides-58-e-59) identifica os recortes. Para gerar os dois [mosaicos do slide 59](mapas/mosaicos59.py) com as imagens e a rede, siga o [guia de mapas](mapas/README.md).
+
 Para incluir a localização da CAN-03, remova `--sem-mapa-df` e disponibilize o pacote de campo. Os mapas refeitos são gravados separadamente. A apresentação original permanece intacta.
 
 ## Limites de reprodução

@@ -1,6 +1,6 @@
 # Rede aérea e triagem de campo
 
-Nos slides 32 a 37, 53 a 55 e 58, a triagem exige altura estimada **acima de 6 m** e distância horizontal **de até 3 m** da linha aérea. Um toque ou cruzamento no mapa é uma interseção. Uma distância positiva de até 3 m define a faixa lateral. O resultado é de **11.664 segmentos prioritários**, dos quais 7.374 estão em interseção e 4.290 na faixa lateral.
+Nos slides 32 a 37, 53 a 55, 58 e 59, a triagem exige altura estimada **acima de 6 m** e distância horizontal **de até 3 m** da linha aérea. Um toque ou cruzamento no mapa é uma interseção. Uma distância positiva de até 3 m define a faixa lateral. O resultado é de **11.664 segmentos prioritários**, dos quais 7.374 estão em interseção e 4.290 na faixa lateral.
 
 Execute os comandos na raiz do projeto, em um ambiente virtual com Python 3.12.
 
@@ -9,9 +9,12 @@ Execute os comandos na raiz do projeto, em um ambiente virtual com Python 3.12.
 ```sh
 python -m pip install -r codigos/requirements.txt
 python codigos/rge/auditar.py
+python codigos/recortes_vistoria.py
 ```
 
-O programa confronta [recortes.csv](../../dados/recortes.csv) e [triagem.csv](../../dados/triagem.csv) com os [controles de rede](../../dados/rge). Recalcula o efeito das linhas aéreas rurais a partir das distâncias armazenadas. A marca `inf` identifica distâncias fora do alcance de busca.
+O primeiro programa confronta [recortes.csv](../../dados/recortes.csv) e [triagem.csv](../../dados/triagem.csv) com os [controles de rede](../../dados/rge). Recalcula o efeito das linhas aéreas rurais a partir das distâncias armazenadas. A marca `inf` identifica distâncias fora do alcance de busca.
+
+O segundo programa soma as contagens regionais e confere separadamente os [três mosaicos dos slides 58 e 59](../README.md#mosaicos-dos-slides-58-e-59).
 
 ## 2. Conferir a base pública da RGE
 

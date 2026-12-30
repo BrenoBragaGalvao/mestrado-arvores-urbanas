@@ -15,7 +15,7 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
 
-# Ordem do PDF de 59 slides. Cada retorno ao índice ocupa 2 segundos.
+# Ordem do PDF de 60 slides. Cada retorno ao índice ocupa 2 segundos.
 # Cada tupla contém o número, os segundos de ensaio, o assunto e a fala.
 blocos = [
 ("Onde começar a vistoria?", "Ao apresentar os mapas, diferencie recorte, segmento e árvore. A unidade classificada é o segmento.", [
@@ -150,23 +150,25 @@ blocos = [
 (54,18,"Onde começar a vistoria?",
 "Cristo Rei teve o maior número de indicações, 4.469. Já na Área 1, a proporção foi a maior. Ali, 13,94% dos segmentos acima de seis metros ficaram perto da rede."),
 ]),
-("Conclusões e encerramento", "No mosaico, 13 dos 37 segmentos prioritários estão na faixa lateral. A decisão de intervir depende da verificação em campo.", [
+("Conclusões e encerramento", "Os mosaicos mostram trechos de cada região. As contagens fazem parte dos 11.664 segmentos prioritários. Só a vistoria confirma se é preciso intervir.", [
 (0,2,"Índice geral · 08 Conclusões",""),
-(55,24,"O que a pesquisa propõe?",
-"Propus o TGDM para distinguir árvores de gramíneas e combinei a classificação com a altura e a distância à rede. Aqui, a linha cruza A, mas só B entra na triagem. Ele tem 16 metros e fica a 1,89 metro da linha."),
-(56,23,"O que os testes mostraram?",
-"O TGDM superou o TGDI ajustado nas dez rodadas. A SVM com NDVI teve a maior acurácia nos dois testes. Para a vistoria, o principal resultado foi que mais de um terço dos segmentos prioritários entrou pela proximidade lateral."),
-(57,21,"Quais são os limites do estudo?",
-"Em Cristo Rei, havia apenas nove referências de gramínea. Conferi as alturas em dez árvores do Distrito Federal e ainda falta fazer essa medição no Rio Grande do Sul. O mapa mostra apenas a distância horizontal até a rede."),
-(58,27,"Quais são os próximos passos?",
-"Dos 37 segmentos prioritários deste mosaico, 24 cruzam a linha e 13 estão na faixa lateral. Quero medir alturas e distâncias aos cabos no RS, ampliar a amostra de gramíneas e testar uma região por vez, treinando nas outras três."),
+(55,20,"O que a pesquisa propõe?",
+"Combinei a classificação do TGDM com a altura e a distância à rede. A linha cruza A, mas só B entra na triagem. Ele tem 16 metros de altura e fica a 1,89 metro da linha."),
+(56,20,"O que os testes mostraram?",
+"O TGDM superou o TGDI ajustado nas dez rodadas. A SVM com NDVI teve a maior acurácia média nos dois testes. A faixa lateral respondeu por mais de um terço das prioridades de vistoria."),
+(57,18,"Quais são os limites do estudo?",
+"Em Cristo Rei, só nove segmentos de referência eram de gramínea. Conferi as alturas em dez árvores do DF. Ainda faltam medições no RS, inclusive da distância real entre as copas e os cabos."),
+(58,19,"Quais são os próximos passos?",
+"Neste trecho de Lomba Grande, há 24 interseções e 13 casos laterais. Quero conferir a triagem em campo, ampliar a amostra de gramíneas e treinar em três regiões para testar na quarta."),
+(59,18,"Onde priorizar as vistorias?",
+"Cada mapa reúne 12 recortes. No trecho de Cristo Rei, identifiquei 81 segmentos prioritários, 30 deles por proximidade. No de Sagrada Família, foram 34, dos quais 12 entram por proximidade. São os segmentos em laranja."),
 (0,2,"Índice geral · 09 Referências Bibliográficas",""),
-(59,13,"Estudos e fontes de dados",
+(60,13,"Estudos e fontes de dados",
 "O inventário indica onde obter os 18 arquivos de origem e quais exigem autorização. Agradeço à banca e fico à disposição para perguntas."),
 ]),
 ]
 
-# A página 68 contém esta declaração, sem número de slide.
+# A página 69 contém esta declaração, sem número de slide.
 declaracao = [
     ("Apoio à programação", "O ChatGPT (OpenAI) auxiliou na elaboração e na revisão do código em Python."),
     ("Apoio à pesquisa e à redação", "Também contei com seu apoio na pesquisa bibliográfica, na redação e na revisão dos textos, na análise visual e na preparação das figuras."),
@@ -191,7 +193,7 @@ def horario(segundos):
 
 def criar(destino):
     rows = [row for _, _, lista in blocos for row in lista]
-    if [row[0] for row in rows if row[0]] != list(range(1, 60)):
+    if [row[0] for row in rows if row[0]] != list(range(1, 61)):
         raise ValueError("A numeração dos slides não corresponde à defesa.")
     if sum(row[1] for row in rows) != 1200 or sum(row[0] == 0 for row in rows) != 8:
         raise ValueError("Verifique o total de 20 minutos e os oito retornos ao índice.")
@@ -203,7 +205,7 @@ def criar(destino):
     arquivo = Canvas(str(destino), pagesize=A4, pageCompression=1, invariant=1)
     arquivo.setTitle("Árvores urbanas e rede elétrica | Roteiro de defesa em 20 minutos")
     arquivo.setAuthor("Breno Braga Galvão")
-    arquivo.setSubject("59 slides, oito retornos ao índice e declaração de uso de IA")
+    arquivo.setSubject("60 slides, oito retornos ao índice e declaração de uso de IA")
     arquivo.setCreator("Roteiro para ensaio da defesa de mestrado em Informática")
 
     def texto(x, y, frase, tam=10, cor=ESCURO, negrito=False, direita=False):
@@ -242,7 +244,7 @@ def criar(destino):
     inicio = 0
     for ordem, (titulo, dica, lista) in enumerate(blocos, 1):
         fim = inicio + sum(tempo for _, tempo, _, _ in lista)
-        pagina(ordem, titulo, "Ensaio de 20 minutos   /   59 slides   /   O horário indica o início de cada fala.",
+        pagina(ordem, titulo, "Ensaio de 20 minutos   /   60 slides   /   O horário indica o início de cada fala.",
                horario(inicio)+"  –  "+horario(fim))
         barra(MARGEM, 114, LIVRE, 3, LINHA)
         barra(MARGEM + LIVRE*inicio/1200, 114, LIVRE*(fim-inicio)/1200, 3, VERDE)

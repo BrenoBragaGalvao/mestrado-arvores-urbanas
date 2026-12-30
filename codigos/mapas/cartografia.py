@@ -9,17 +9,22 @@ from reportlab.pdfgen.canvas import Canvas
 
 pdfmetrics.registerFont(TTFont("sans", sys.argv[1]))
 g = json.load(open("geom.json"))
-p = Canvas("mosaico2238.pdf", pagesize=(1024, 512), pageCompression=1)
-p.setTitle("Lomba Grande (RS) • Recortes 2236–2239 e 2289–2292")
+# O slide 58 tem duas linhas de recortes e o 59 tem três por mosaico.
+config = json.loads(sys.argv[2]) if len(sys.argv) > 2 else None
+altura = 768 if config else 512
+arquivo = config["pdf"] if config else "mosaico2238.pdf"
+p = Canvas(arquivo, pagesize=(1024, altura), pageCompression=1)
+p.setTitle(config["titulo"] if config else "Lomba Grande (RS) • Recortes 2236–2239 e 2289–2292")
 p.setSubject(
-    "Jilin-1, CHMv2 e rede aérea BDGD (RGE, 2025). SIRGAS 2000 / UTM 22S. Oito recortes de 256 por 256 pixels."
+    "Jilin-1, CHMv2 e rede aérea BDGD (RGE, 2025). SIRGAS 2000 / UTM 22S. "
+    + (config["descricao"] if config else "Oito recortes de 256 por 256 pixels.")
 )
 p.setAuthor("Breno Braga Galvão")
-p.drawImage("basecarto.png", 0, 0, 1024, 512)
+p.drawImage("basecarto.png", 0, 0, 1024, altura)
 
 
 def xy(a, b, *other):
-    return ((a - g["left"]) * 2, 512 + (b - g["top"]) * 2)
+    return ((a - g["left"]) * 2, altura + (b - g["top"]) * 2)
 
 
 def fill(c, alpha=1):
@@ -45,11 +50,14 @@ def path(pts, close=False, pa=None):
 
 blue = "#0B2044"
 p.saveState()
-stroke("#ffffff", 1.65, 0.58)
-p.setDash(7, 6)
-for x in [256, 512, 768]:
-    p.line(x, 0, x, 512)
-p.line(0, 256, 1024, 256)
+estilos = [("#061d31", 2.6, 0.39), ("#ffffff", 1.55, 0.82)] if config else [("#ffffff", 1.65, 0.58)]
+for cor, espessura, opacidade in estilos:
+    stroke(cor, espessura, opacidade)
+    p.setDash(7, 6)
+    for x in range(256, 1024, 256):
+        p.line(x, 0, x, altura)
+    for y in range(256, altura, 256):
+        p.line(0, y, 1024, y)
 p.restoreState()
 p.setLineJoin(1)
 p.setLineCap(1)
@@ -84,7 +92,8 @@ for op in [0, 1]:
                 fill("#FF1B34" if cat == 1 else "#FF9700", 0.77)
             p.drawPath(q, stroke=1, fill=1, fillMode=0)
 print(cats)
-assert cats == {1: 24, 2: 13, 3: 31}
+esperado = config["contagens"] if config else [24, 13, 31]
+assert cats == dict(enumerate(esperado, start=1))
 for c, w in [(blue, 6.4), ("#FFFFFF", 3)]:
     stroke(c, w)
     for lines in g["lines"]:
@@ -102,6 +111,10 @@ def plate(x, y, w, h):
     fill("#ffffff")
 
 
+if config:
+    # A rede passa à esquerda nas duas janelas do slide 59.
+    p.saveState()
+    p.translate(783, 0)
 plate(16, 14, 209, 34)
 stroke("#ffffff", 3)
 p.line(30, 30, 158, 30)
@@ -109,6 +122,10 @@ p.line(30, 24, 30, 36)
 p.line(158, 24, 158, 36)
 p.setFont("sans", 19)
 p.drawString(167, 23.7, "64 m")
+if config:
+    p.restoreState()
+    p.saveState()
+    p.translate(0, altura - 512)
 plate(965, 437, 40, 60)
 p.setFont("sans", 19)
 p.drawCentredString(985, 444, "N")
@@ -119,5 +136,7 @@ arrow.lineTo(985, 469)
 arrow.lineTo(996, 463)
 arrow.close()
 p.drawPath(arrow, fill=1, stroke=0)
+if config:
+    p.restoreState()
 p.showPage()
 p.save()

@@ -58,7 +58,7 @@ def selecionar(dados):
 
 
 def classificar(dados, sel):
-    """Calcula o TGDM apenas nos oito recortes e nos controles do teste externo."""
+    """Calcula o TGDM nos recortes selecionados e nos controles do teste externo."""
     prev = pd.read_csv(MODELO / "resultado_443.csv")
     matriz = pq.ParquetFile(dados / "out/segmentos.parquet")
     blocos = []
@@ -100,7 +100,9 @@ def classificar(dados, sel):
         flush=True,
     )
     arv = d[d.arv & d.tile.isin(sel.tile)].copy()
-    assert len(arv) == 873
+    oficiais = pd.read_csv(RAIZ / "dados/recortes.csv").set_index("tile")
+    totais = arv.groupby("tile").size().reindex(sel.tile, fill_value=0)
+    np.testing.assert_array_equal(totais, oficiais.loc[sel.tile, "a"])
     return arv
 
 
@@ -186,6 +188,7 @@ def executar():
         cli.error("Informe um novo arquivo PDF fora do repositório.")
     sel = selecionar(args.dados)
     arv = classificar(args.dados, sel)
+    assert len(arv) == 873
     conferir_2238(arv)
     with TemporaryDirectory() as pasta:
         tmp = Path(pasta)

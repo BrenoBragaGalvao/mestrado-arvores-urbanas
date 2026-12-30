@@ -80,7 +80,7 @@ Rodrigues \emph{et al.}~\cite{rodrigues} selecionaram copas que interceptavam a 
 
 Recebemos seis ortoimagens Jilin-1 prontas, um par RGB e multiespectral de Sagrada Família (Caxias do Sul), outro de Lomba Grande (Novo Hamburgo) e outro de Cristo Rei (São Leopoldo). Do primeiro, recortamos a Área~1 (Fig.~\ref{fig:cenas}). Os 5.698 recortes sem sobreposição cobrem 93,36\,km$^2$. Cada um tem $256\times256$ pixels de 0,5\,m e 16.384\,m$^2$.
 
-O primeiro autor definiu os rótulos de 1.082 segmentos em 412 recortes~\cite{galvao} (Tabela~\ref{tab:amostra}). Uma copa pode abranger vários segmentos, que devem ser agrupados em campo.
+O filtro fixo reteve 1.082 segmentos em 412 recortes rotulados pelo primeiro autor~\cite{galvao} (Tabela~\ref{tab:amostra}). A vistoria deve agrupar os segmentos de cada copa.
 
 \begin{table}[!t]
 \quadrodados
@@ -276,7 +276,7 @@ Sem NDVI, o Extra Trees atingiu 89,33\% de acurácia média externa, 11,45 ponto
 
 Na \href{https://ijcai.org/proceedings/1995/0147.pdf}{validação cruzada}, sorteamos os 5.698 recortes em dez grupos por região e presença de rótulos. Mantivemos juntos os segmentos de cada recorte. Em cada rodada, usamos oito grupos para treino, um para validação e um para teste. Cada grupo serviu de teste uma vez. Ajustamos os limiares de NDVI e TGDI só no treino. O limiar médio do TGDI foi 490,48.
 
-Avaliamos 1.091 segmentos de 413 recortes rotulados. Contamos as 11 rejeições do filtro no teste como erros. O TGDM atingiu 85,91\% de acurácia média (desvio padrão de 2,58 pontos percentuais) e F1-macro de 0,8447. Superou o TGDI ajustado (76,13\% e 0,7359) nas dez rodadas, por 9,78 pontos percentuais em média. A SVM com NDVI liderou em acurácia (87,03\%). Seu F1-macro foi de 0,8446.
+Partimos dos 1.091 segmentos de 413 recortes rotulados. Contamos as 11 rejeições do filtro no teste como erros. O TGDM atingiu 85,91\% de acurácia média (desvio padrão de 2,58 pontos percentuais) e F1-macro de 0,8447. Superou o TGDI ajustado (76,13\% e 0,7359) nas dez rodadas, por 9,78 pontos percentuais em média. A SVM com NDVI liderou em acurácia (87,03\%). Seu F1-macro foi de 0,8446.
 
 Nos mesmos 443 segmentos do teste externo, o TGDM acertou 405 (91,42\%, F1-macro de 0,8717). Desta vez, outros recortes dessas regiões participaram do treino.
 
@@ -340,7 +340,7 @@ Total & 372.967 & 7.374 & 4.290 & 11.664 & 3,13\%\\
 
 \subsection{Segmentos prioritários para vistoria}
 
-A triagem identificou 11.664 segmentos prioritários, ou 3,13\% dos que superaram 6\,m (Tabela~\ref{tab:prioridades}). Em 7.374 casos a linha toca ou cruza o segmento. Os outros 4.290 correspondem a 36,8\% das indicações e ficam a até 3\,m da rede sem interceptá-la.
+Dos segmentos acima de 6\,m, 11.664 são prioritários (3,13\%, Tabela~\ref{tab:prioridades}). A linha toca ou cruza 7.374 deles. Os outros 4.290 (36,8\%) ficam a até 3\,m da rede sem interceptá-la.
 
 \begin{figure}[!t]
 \centering
@@ -349,14 +349,28 @@ A triagem identificou 11.664 segmentos prioritários, ou 3,13\% dos que superara
 \label{fig:triagem}
 \end{figure}
 
-A Fig.~\ref{fig:triagem} retoma o exemplo da introdução. No mesmo trecho de Lomba Grande, oito recortes contíguos cobrem $512\times256$\,m (Fig.~\ref{fig:mosaico}). São 24 segmentos prioritários por interseção e 13 por proximidade lateral. Nesse mosaico, a faixa lateral corresponde a 13 dos 37 prioritários (35,1\%). Outros 31 segmentos a até 3\,m da linha têm altura entre 1 e 6\,m e ficam fora da triagem.
+Em Lomba Grande (Figs.~\ref{fig:triagem} e~\ref{fig:mosaico}), os recortes 2236--2239 e 2289--2292 cobrem $512\times256$\,m. Dos 37 prioritários, 24 interceptam a rede e 13 ficam na faixa lateral (35,1\%). Outros 31, a até 3\,m da rede, têm de 1 a 6\,m de altura e ficam fora da triagem.
 
-\begin{figure}[!t]
+Nos dois mosaicos de 12 recortes ($512\times384$\,m cada), Cristo Rei soma 81 prioritários (51 por interseção e 30 por proximidade) e Sagrada Família, 34 (22 e 12). A Tabela~\ref{tab:prioridades} já inclui os três trechos.
+
+% Cristo Rei: 5214--5217, 5253--5256 e 5292--5295. Sagrada Família: 855--858, 895--898 e 935--938.
+\begin{figure*}[!t]
 \centering
+\begin{minipage}[t]{.414\linewidth}
+\centering\footnotesize\textbf{Lomba Grande, Novo Hamburgo}\par\smallskip
 \includegraphics[width=\linewidth]{mosaico.png}
-\caption{Recortes 2236--2239 e 2289--2292 de Lomba Grande. O vermelho indica interseções e o laranja, casos laterais, ambos com altura acima de 6\,m. O azul-claro marca segmentos entre 1 e 6\,m. Os pontos e as linhas representam postes e rede aérea. Fontes Jilin-1, CHMv2 e BDGD~\cite{galvao,brandt,bdgd}.}
+\end{minipage}\hfill
+\begin{minipage}[t]{.276\linewidth}
+\centering\footnotesize\textbf{Cristo Rei, São Leopoldo}\par\smallskip
+\includegraphics[width=\linewidth]{Cristo_Rei_5214.pdf}
+\end{minipage}\hfill
+\begin{minipage}[t]{.276\linewidth}
+\centering\footnotesize\textbf{Sagrada Família, Caxias do Sul}\par\smallskip
+\includegraphics[width=\linewidth]{Sagrada_Familia_855.pdf}
+\end{minipage}
+\caption{Acima de 6\,m, o vermelho indica interseção em planta e o laranja, proximidade lateral de até 3\,m. O azul-claro indica alturas de 1 a 6\,m, fora da triagem. Pontos e linhas representam postes e rede aérea. Fontes Jilin-1, CHMv2 e BDGD~\cite{galvao,brandt,bdgd}.}
 \label{fig:mosaico}
-\end{figure}
+\end{figure*}
 
 \section{Discussão}
 
@@ -377,17 +391,17 @@ A CAN-08 ilustra uma consequência do erro de altura. Com estimativa de 6\,m, fi
 
 \subsection{Da indicação no mapa à vistoria}
 
-Cristo Rei concentra o maior número de segmentos prioritários (4.469). A Área~1 tem a maior proporção entre os segmentos acima de 6\,m (13,94\%). A interpretação visual exige cautela. No recorte 871 de Sagrada Família, sombras ou trechos de rua dificultaram reconhecer a copa em sete dos 15 casos.
+Cristo Rei tem mais prioritários (4.469) e a Área~1, a maior proporção entre os segmentos acima de 6\,m (13,94\%). No recorte 871 de Sagrada Família, sombras ou ruas dificultaram reconhecer a copa em sete dos 15 casos.
 
-O recorte 99 da Área~1 ilustra o que muda com a faixa lateral. A linha cruza 12 dos 14 segmentos prioritários. Um dos dois casos adicionais tem altura de 18\,m e fica a 2,22\,m da linha. No recorte 4252 de Cristo Rei, cinco dos 15 segmentos prioritários ficam ao lado da rede, inclusive um de 10\,m de altura a 1,60\,m da linha.
+No recorte 99 da Área~1, a linha cruza 12 dos 14 prioritários. Um dos dois laterais tem 18\,m de altura e fica a 2,22\,m da linha. No recorte 4252 de Cristo Rei, cinco dos 15 prioritários são laterais, inclusive um de 10\,m a 1,60\,m da linha.
 
-A equipe de vistoria deve conferir os limites das copas, agrupar os segmentos de cada árvore e medir a distância real aos cabos. Mesmo quando a distância em planta é nula, a confirmação de contato depende dessa avaliação.
+Mesmo com distância nula em planta, confirmar o contato exige vistoria. A equipe deve conferir os limites das copas, agrupar os segmentos de cada árvore e medir a distância aos cabos.
 
 \section{Conclusões}
 
 Com treino na Área~1, o TGDM atingiu 91,50\% de acurácia média e F1-macro de 0,8610 nos 443 segmentos externos, superando o TGDI ajustado em 13,62 pontos percentuais. A SVM RBF com NDVI liderou em F1-macro externo. Na validação cruzada, o TGDM superou o TGDI ajustado nas dez rodadas, com médias de 85,91\% e 76,13\% de acurácia, respectivamente.
 
-Identificamos 11.664 segmentos prioritários com base na classe, na altura e na distância à rede. Considerar apenas interseções excluiria 36,8\% das indicações de vistoria.
+Restringir a triagem às interseções excluiria 36,8\% dos 11.664 segmentos prioritários para vistoria.
 
 \section*{Dados e código}
 O \href{https://github.com/BrenoBragaGalvao/mestrado-arvores-urbanas}{GitHub} reúne o código e as \href{https://github.com/BrenoBragaGalvao/mestrado-arvores-urbanas/blob/main/codigos/INSUMOS.md}{fontes dos 18 arquivos}~\cite{galvao,brandt,bdgd}. São seis ortoimagens, cinco arquivos do limite da Área~1, quatro cenas L1, dois rasters CHMv2 e o ZIP da BDGD/RGE. O limite da Área~1 e as imagens exigem autorização.

@@ -67,11 +67,16 @@ def main():
                 compress_type=zipfile.ZIP_DEFLATED,
             )
     html = DOCS / "index.html"
-    html.write_text(
-        re.sub(
-            r"arquivos/([A-Za-z]+\.(?:pdf|zip))(?:\?v=\w+)?", versao, html.read_text()
-        )
-    )
+    pagina = re.sub(r"arquivos/([A-Za-z]+\.(?:pdf|zip))(?:\?v=\w+)?", versao, html.read_text())
+
+    def imagem(m):
+        digest = hashlib.sha256((DOCS / m[1]).read_bytes()).hexdigest()
+        return f"{m[1]}?v={digest[:10]}"
+
+    html.write_text(re.sub(
+        r"(figuras/(?:integracao-\d+|cristo-rei-5214|sagrada-familia-855)\.jpg)(?:\?v=\w+)?",
+        imagem, pagina,
+    ))
 
 
 if __name__ == "__main__":

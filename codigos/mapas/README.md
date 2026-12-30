@@ -1,4 +1,4 @@
-# Mapas de integração e mosaico de Lomba Grande
+# Mapas de integração e mosaicos de vistoria
 
 ## O que foi recuperado
 
@@ -8,6 +8,7 @@
 | 37 | A rotina de triagem de [verificar.py](../verificar.py) confere as somas dos 5.698 recortes. Foram 7.374 interseções e 4.290 casos laterais, totalizando 11.664 prioridades. |
 | 55 | No recorte 2238, A corresponde ao segmento 135, com 6 m e distância zero. B corresponde ao 116, com 16 m e distância de 1,89 m. Entre os dois, apenas B passa pela triagem. |
 | 58 | O gerador recuperado reproduziu [mosaico2238.pdf](https://github.com/BrenoBragaGalvao/mestrado-arvores-urbanas/blob/main/defesa/mosaico2238.pdf). A sequência de comandos da página e os 524.288 pixels renderizados em 1.024 × 512 coincidiram com a figura da defesa. |
+| 59 | Conferimos as distâncias de 1.965 segmentos arbóreos em Cristo Rei e 2.032 em Sagrada Família. Os dois mapas reproduziram os comandos vetoriais e os pixels da defesa a 72, 144 e 288 dpi. |
 
 A geração dos cinco mapas individuais a partir dos recortes privados reproduziu **byte por byte** os quatro arquivos `prioridades0.pdf` a `prioridades3.pdf` e as duas páginas de [triagem2238.pdf](https://github.com/BrenoBragaGalvao/mestrado-arvores-urbanas/blob/main/defesa/triagem2238.pdf). A base espacial já contém os atributos e as alturas estimadas.
 
@@ -44,6 +45,23 @@ Para gerar as figuras, disponibilize `gdalbuildvrt` e `gdal_translate` no PATH. 
 Execute com as verificações do Python habilitadas. O programa usa uma pasta temporária e só grava um novo PDF fora do repositório após validar a figura. A data e os identificadores do PDF podem variar.
 
 O script lê os recortes 2236–2239 e 2289–2292, calcula os escores com o [modelo fixo](../tgdm/README.md) e testa os 443 controles externos. Nas oito imagens, a poligonização confirmou as áreas e as relações de proximidade de 873 segmentos arbóreos com a rede. Até 3 m da rede, o desenho distingue 24 interseções e 13 casos laterais com altura acima de 6 m, além de 31 segmentos de 1 a 6 m fora da triagem. A camada usada é `auditoria_rge/resultados/redes/lomba_grande_novo_hamburgo.gpkg` de `Experimentos_R256.zip`.
+
+### Mosaicos de Cristo Rei e Sagrada Família no slide 59
+
+Para verificar as quantidades sem abrir imagens, execute `python codigos/recortes_vistoria.py`. A rotina confere a região e a posição de cada recorte na grade antes de somar as duas categorias de vistoria.
+
+| Trecho | Recortes por linha | Interseção | Faixa lateral até 3 m | Prioritários | De 1 a 6 m, fora da triagem |
+|---|---|---:|---:|---:|---:|
+| Cristo Rei, São Leopoldo | 5214–5217, 5253–5256, 5292–5295 | 51 | 30 | 81 | 12 |
+| Sagrada Família, Caxias do Sul | 855–858, 895–898, 935–938 | 22 | 12 | 34 | 79 |
+
+As duas primeiras categorias exigem altura estimada acima de 6 m. Os totais locais fazem parte da soma regional. Cada mosaico reúne 12 recortes de 256 × 256 pixels e cobre 512 × 384 m. A contagem de 1 a 6 m junto à rede exige a matriz de segmentos e não entra na soma dos prioritários.
+
+Para gerar os dois PDFs, use o clone completo, as dependências do mosaico de Lomba Grande e o acervo autorizado. Coloque `Recortes_256_Cristo_Rei_2.zip`, `Recortes_256_Sagrada_Familia.zip` e `Experimentos_R256.zip` em `DADOS`, ao lado da pasta `out/` com a grade e a matriz. O programa usa a camada de rede aérea auditada de cada região e verifica sua assinatura. Com a saída de `desde_imagens.py`, use `--novos` para ler os recortes e as redes sem os ZIPs.
+
+    python codigos/mapas/mosaicos59.py "$DADOS" "$DADOS/mapas59" --python-gdal "$PYTHON_GDAL" --fonte "$FONTE"
+
+O [gerador dos dois mapas](mosaicos59.py) recalcula a classificação, confere os 443 controles externos e compara as contagens de cada recorte com [recortes.csv](../../dados/recortes.csv). A pasta de saída precisa ser nova e fica fora do repositório. Só depois de conferir os mapas com as figuras da defesa o programa grava os dois arquivos.
 
 ### Mapas individuais dos slides 33 a 36 e 55
 

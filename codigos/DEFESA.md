@@ -1,10 +1,10 @@
 # Como conferir cada slide da Defesa
 
-A primeira coluna segue o rodapé da [Defesa](../docs/arquivos/defesa.pdf). A segunda indica a página física do PDF. A defesa tem 59 slides numerados em 68 páginas. As páginas 10, 13, 16, 29, 36, 43, 61 e 66 repetem o índice. A página 68 contém a declaração de uso de inteligência artificial. Esses nove quadros não recebem número de slide no [arquivo LaTeX](../defesa/main.tex).
+A primeira coluna segue o rodapé da [Defesa](../docs/arquivos/defesa.pdf). A segunda indica a página física do PDF. A defesa tem 60 slides numerados em 69 páginas. As páginas 10, 13, 16, 29, 36, 43, 61 e 67 repetem o índice. A página 69 contém a declaração de uso de inteligência artificial. Esses nove quadros não recebem número de slide no [arquivo LaTeX](../defesa/main.tex).
 
 [18 arquivos e respectivas fontes](INSUMOS.md) · [Executar desde as imagens](REPRODUCAO.md) · [Reproduzir as tabelas](README.md#começar-com-o-github) · [Conferir a divisão espacial](amostras/README.md)
 
-No clone completo, execute `python apoio/auditar_defesa.py` com o utilitário `pdftotext` do Poppler. O [verificador](../apoio/auditar_defesa.py) confere a versão do PDF, os rodapés, os destinos da matriz e a igualdade entre o ZIP do site e a árvore de arquivos. Acrescente `--compilado defesa/main.pdf` para comparar também os números de cada página recompilada.
+No clone completo, execute `python apoio/auditar_defesa.py` com o utilitário `pdftotext` do Poppler. O [verificador](../apoio/auditar_defesa.py) confere a versão do PDF, os rodapés, os destinos da matriz, o atlas, a auditoria de vistoria, a sequência das falas do roteiro e a igualdade entre o ZIP do site e a árvore de arquivos. Acrescente `--compilado defesa/main.pdf` para comparar também os números de cada página recompilada.
 
 ## Resultados da conferência
 
@@ -14,7 +14,7 @@ No clone completo, execute `python apoio/auditar_defesa.py` com o utilitário `p
 | [Amostragem](amostras/README.md) | Foram conferidos os 505 vínculos ponto–segmento. O [sorteio reconstruído](amostras/sorteio.py) reproduziu o CSV prévio, com as 1.200 posições de 21 estratos, na ordem original. A tabela de 1.091 referências antes do filtro foi reproduzida byte a byte. |
 | [Comparação dos métodos](medias/README.md) | As 536.300 previsões das 100 execuções passaram na conferência de integridade. Nos 443 segmentos externos, o TGDM chegou a 91,50% de acurácia média e 0,8610 de F1-macro. |
 | [Altura e rede](recortes/comparar.py) | A conferência por segmento incluiu os valores de altura, a distância à rede aérea completa e a classe de prioridade. Os totais coincidiram nos 5.698 recortes. |
-| [Mapas de vistoria](mapas/README.md) | Quatro painéis coincidiram byte a byte. No quinto, a ordem de desenho mudou, com igualdade de traços e pixels. O mosaico de Lomba Grande reproduziu os comandos da página e os 524.288 pixels do teste. |
+| [Mapas de vistoria](mapas/README.md) | Quatro painéis coincidiram byte a byte. No quinto, a ordem de desenho mudou, com igualdade de traços e pixels. O mosaico de Lomba Grande reproduziu os comandos da página e os 524.288 pixels do teste. A soma por recorte confirmou as 37 prioridades desse trecho, as 81 do trecho de Cristo Rei e as 34 do trecho de Sagrada Família. |
 
 As novas rotinas de reprodução reconstroem operações e comparam resultados com o acervo. Essa equivalência não comprova a autoria de cada programa histórico. A [origem das imagens](REPRODUCAO.md#limites-de-reprodução), a [seleção da amostra](amostras/README.md) e as [diferenças entre figuras](figuras/README.md) delimitam o que foi possível confirmar.
 
@@ -110,8 +110,9 @@ Para executar os cálculos e as conferências públicas, siga as [instruções d
 | 55 | 62 | [Fonte](../defesa/triagem2238.pdf) · [Acervo](mapas/triagem2238.py) | Recorte 2238. A tem 6 m e cruza a rede. B tem 16 m e fica a 1,89 m. Só B passa pelos dois critérios. |
 | 56 | 63 | [Teste externo](medias/README.md) · [Validação cruzada](validacao_cruzada/README.md) · [Campo](altura/campo.py) · [Triagem](recortes_vistoria.py) | O TGDM obteve 91,50% no teste externo e 85,91% na validação cruzada. A SVM com NDVI liderou em acurácia nos dois testes. O erro absoluto médio caiu de 2,06 m para 1,60 m. A faixa lateral acrescentou 4.290 indicações. |
 | 57 | 64 | [Referências](../dados/referencias.csv) · [Campo](../dados/campo.csv) · [Rede](rge/README.md) | Em Cristo Rei, 9 dos 131 segmentos eram gramíneas. As dez árvores medidas ficam no DF. Ainda falta medir a altura e a distância real aos cabos no RS. |
-| 58 | 65 | [Tabela](../dados/recortes.csv) · [Acervo](mapas/mosaico.py) | Nos recortes 2236–2239 e 2289–2292 de Lomba Grande, há 24 interseções e 13 casos laterais acima de 6 m. O mapa também destaca 31 casos de 1 a 6 m fora da triagem. Treinar em três regiões e testar na quarta é uma proposta de trabalho futuro. |
-| 59 | 67 | [Fonte](../dissertacao/bibliografia_dissertacao.bib) · [Tabela](../dados/README.md) | A bibliografia reúne os trabalhos citados. O [inventário dos 18 arquivos](INSUMOS.md) lista os insumos do RS, os caminhos e as condições de acesso. |
+| 58 | 65 | [Tabela](recortes_vistoria.py) · [Acervo](mapas/mosaico.py) | Nos recortes 2236–2239 e 2289–2292 de Lomba Grande, há 24 interseções e 13 casos laterais acima de 6 m. O mapa também destaca 31 casos de 1 a 6 m fora da triagem. Treinar em três regiões e testar na quarta é uma proposta de trabalho futuro. |
+| 59 | 66 | [Tabela](recortes_vistoria.py) · [Acervo](mapas/mosaicos59.py) · [Cristo Rei](../defesa/Cristo_Rei_5214.pdf) · [Sagrada Família](../defesa/Sagrada_Familia_855.pdf) | Cada mosaico reúne 12 recortes. Em Cristo Rei, 51 interseções e 30 casos laterais somam 81 prioridades. Em Sagrada Família, 22 e 12 somam 34. Os totais se referem aos trechos ilustrados. |
+| 60 | 68 | [Fonte](../dissertacao/bibliografia_dissertacao.bib) · [Tabela](../dados/README.md) | A bibliografia reúne os trabalhos citados. O [inventário dos 18 arquivos](INSUMOS.md) lista os insumos do RS, os caminhos e as condições de acesso. |
 
 ## Conferência dos exemplos da Área 1
 

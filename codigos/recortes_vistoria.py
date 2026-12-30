@@ -1,4 +1,4 @@
-"""Triagem por região dos slides 37, 53 e 54. Ver codigos/README.md."""
+"""Triagem por região e mosaico dos slides 37, 53, 54, 58 e 59. Ver codigos/README.md."""
 
 import argparse
 import csv
@@ -13,6 +13,14 @@ REGIOES = {
 }
 DADOS = Path(__file__).resolve().parents[1] / "dados"
 CAMPOS = ("seg", "cand", "g", "a", "nula", "baixa", "alta", "inter", "lat")
+
+# Slide, região, primeiro recorte de cada linha e totais de controle
+# (interseção, proximidade lateral, soma). Cada linha contém quatro recortes.
+MOSAICOS = (
+    (58, "2", (2236, 2289), (24, 13, 37)),
+    (59, "3", (5214, 5253, 5292), (51, 30, 81)),
+    (59, "1", (855, 895, 935), (22, 12, 34)),
+)
 
 
 def conferir(condicao, mensagem):
@@ -107,6 +115,42 @@ def resumir(dados):
     return grupos
 
 
+def conferir_mosaicos(dados):
+    """Confere apenas a janela de cada mapa, sem contar novamente na região."""
+    campos = ("reg", "tile", "linha", "coluna", "inter", "lat")
+    recortes = {}
+    for reg, r in ler(dados / "recortes.csv", campos):
+        tile = r["tile"]
+        conferir(tile not in recortes, f"Recorte repetido em {tile}")
+        recortes[tile] = (reg, r)
+
+    resultados = []
+    for slide, reg, inicios, esperado in MOSAICOS:
+        nome = REGIOES[reg]
+        inter = lat = 0
+        for i, inicio in enumerate(inicios):
+            for j in range(4):
+                tile = inicio + j
+                conferir(tile in recortes, f"Falta o recorte {tile} de {nome}")
+                regiao, r = recortes[tile]
+                conferir(reg == regiao, f"Região divergente no recorte {tile}")
+                if i == j == 0:
+                    linha, coluna = r["linha"], r["coluna"]
+                conferir(
+                    (r["linha"], r["coluna"]) == (linha + i, coluna + j),
+                    f"Posição divergente no recorte {tile} de {nome}",
+                )
+                inter += r["inter"]
+                lat += r["lat"]
+        valores = (inter, lat, inter + lat)
+        conferir(
+            valores == esperado,
+            f"Slide {slide}, {nome}. Totais calculados {valores}, esperados {esperado}",
+        )
+        resultados.append((slide, nome, 4 * len(inicios), *valores))
+    return resultados
+
+
 def percentual(n, d):
     return f"{100 * n / d:.2f}%".replace(".", ",") if d else "—"
 
@@ -116,7 +160,8 @@ if __name__ == "__main__":
     parser.add_argument(
         "--dados", type=Path, default=DADOS, help="Diretório com os dois CSV"
     )
-    grupos = resumir(parser.parse_args().dados)
+    dados = parser.parse_args().dados
+    grupos = resumir(dados)
     print(
         "Região | Interseções | Laterais | Prioritários | % dos arbóreos acima de 6 m"
     )
@@ -137,3 +182,6 @@ if __name__ == "__main__":
     )
     proporcao = 100 * total["lat"] / total["pri"]
     print(f"Parcela lateral entre os prioritários {proporcao:.1f}%".replace(".", ","))
+    print("Slide | Mosaico | Recortes | Interseções | Laterais | Prioritários")
+    for resultado in conferir_mosaicos(dados):
+        print(*resultado, sep=" | ")

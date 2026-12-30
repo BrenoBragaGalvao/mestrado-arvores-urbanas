@@ -6,8 +6,8 @@
 <title>TGDM · Árvores urbanas e rede elétrica | Breno Braga Galvão · UnB</title>
 <meta name="description" content="O TGDM distingue árvores de gramíneas em imagens Jilin-1. Explore os resultados em quatro regiões do RS, os mapas de triagem junto à rede elétrica e o modelo treinado.">
 <meta name="theme-color" content="#113f36">
-<link rel="stylesheet" href="estilo.css?v=53">
-<script defer src="mapas.js?v=53"></script>
+<link rel="stylesheet" href="estilo.css?v=60">
+<script defer src="mapas.js?v=60"></script>
 </head>
 <body id="inicio">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -35,7 +35,7 @@
       <p class="aviso">Os segmentos selecionados têm altura estimada acima de 6&nbsp;m e ficam a até 3&nbsp;m da rede aérea em planta. Só a vistoria em campo confirma se os galhos tocam os cabos.</p>
       <div class="acoes">
         <a class="primary" href="#resultados">Explorar resultados <span aria-hidden="true">↓</span></a>
-        <a href="arquivos/defesa.pdf?v=5917f9b1a5">Defesa em PDF <span aria-hidden="true"><i class="seta" aria-hidden="true"></i></span></a>
+        <a href="arquivos/defesa.pdf?v=8c769a6067">Defesa em PDF <span aria-hidden="true"><i class="seta" aria-hidden="true"></i></span></a>
       </div>
       <div class="credito"><strong>Breno Braga Galvão</strong> · Mestrado em Informática<br>Orientação de Díbio Leandro Borges</div>
     </div>
@@ -80,15 +80,16 @@
           </ul>
           <p>Jilin-1, CHMv2 e BDGD (RGE, 2025). SIRGAS 2000 / UTM 22S.</p>
           <ul class="mapas-fixos" aria-label="Abrir figura completa de cada região">
-            <li><a href="figuras/integracao-0.jpg?v=d9da933ed2">Área 1 · 99</a></li>
-            <li><a href="figuras/integracao-1.jpg?v=bd0fa46634">Sagrada Família · 871</a></li>
-            <li><a href="figuras/integracao-2.jpg?v=10daba7410">Lomba Grande · 2345</a></li>
-            <li><a href="figuras/integracao-3.jpg?v=46af03455d">Cristo Rei · 4252</a></li>
+            <li><a href="figuras/integracao-0.jpg?v=5bdf954b2c">Área 1 · 99</a></li>
+            <li><a href="figuras/integracao-1.jpg?v=b61573cc89">Sagrada Família · 871</a></li>
+            <li><a href="figuras/integracao-2.jpg?v=2c65fdb3de">Lomba Grande · 2345</a></li>
+            <li><a href="figuras/integracao-3.jpg?v=08fd1d2b03">Cristo Rei · 4252</a></li>
           </ul>
-          <p><a href="arquivos/atlas.pdf?v=841cc54b03">Abrir os quatro mapas e o mosaico de Lomba Grande</a></p>
+          <p><a href="#mosaicos">Comparar os trechos de Cristo Rei e Sagrada Família</a></p>
+          <p><a href="arquivos/atlas.pdf?v=292b026470">Abrir os quatro mapas regionais e os três mosaicos no atlas</a></p>
         </details>
       </figcaption>
-      <noscript><a href="arquivos/atlas.pdf?v=841cc54b03">Ver todos os mapas no atlas</a></noscript>
+      <noscript><a href="arquivos/atlas.pdf?v=292b026470">Ver todos os mapas no atlas</a></noscript>
     </figure>
   </section>
   <section class="escuro" id="resultados" aria-labelledby="regional">
@@ -122,7 +123,7 @@
           </div>
         </div>
       </div>
-      <p id="exemplo-triagem">No <a href="arquivos/defesa.pdf?v=5917f9b1a5#page=62">recorte 2238 de Lomba Grande</a>, a linha cruza o segmento A, cuja altura é igual ou inferior a 6 m. Só B entra na triagem. Ele tem 16 m de altura e fica a 1,89 m da linha.</p>
+      <p id="exemplo-triagem">No <a href="arquivos/defesa.pdf?v=8c769a6067#page=62">recorte 2238 de Lomba Grande</a>, a linha cruza o segmento A, cuja altura é igual ou inferior a 6 m. Só B entra na triagem. Ele tem 16 m de altura e fica a 1,89 m da linha.</p>
       <details class="expandir" id="porte">
         <summary>Consultar os valores por região</summary>
         <div class="rolagem" role="region" aria-label="Detalhamento da triagem" tabindex="0">
@@ -143,18 +144,58 @@
   </section>
 
   <section id="auditoria" class="wrap espacamento" aria-labelledby="titulo-auditoria">
-    <p class="kicker">Lomba Grande · Oito recortes vizinhos</p>
+    <p class="kicker">Mosaicos de vistoria</p>
     <h2 id="titulo-auditoria">O que a faixa lateral acrescenta?</h2>
     <div class="mosaico53">
-      <figure><a href="arquivos/defesa.pdf?v=5917f9b1a5#page=65"><img loading="lazy" src="figuras/mosaico.png" alt="Linhas aéreas e postes sobre oito recortes de Lomba Grande. Vermelho indica interseção e laranja indica a faixa lateral."></a>
+      <figure><a href="arquivos/defesa.pdf?v=8c769a6067#page=65"><img loading="lazy" src="figuras/mosaico.png" alt="Linhas aéreas e postes sobre oito recortes de Lomba Grande. Vermelho indica interseção e laranja indica a faixa lateral."></a>
       <figcaption>Recortes 2236–2239 e 2289–2292. Jilin-1, CHMv2 e BDGD (ANEEL/RGE, 2025).</figcaption></figure>
-      <div><h3>37 segmentos prioritários</h3>
-        <p>Neste trecho de 512 m × 256 m, a linha toca ou cruza <strong>24 segmentos</strong> em vermelho. Outros <strong>13</strong>, em laranja, estão a até 3 m da rede, sem tocá-la.</p>
+      <div><h3>37 segmentos prioritários em Lomba Grande</h3>
+        <p>Nestes oito recortes de Novo Hamburgo (512&nbsp;m × 256&nbsp;m), a linha toca ou cruza <strong>24 segmentos</strong> em vermelho. Outros <strong>13</strong>, em laranja, estão a até 3&nbsp;m da rede, sem tocá-la.</p>
         <p>Uma busca só por interseção deixaria de fora <strong>35,1%</strong> dos prioritários deste trecho. Nas quatro regiões, essa parcela é de <strong>36,8%</strong>.</p>
         <p>Em azul-claro estão os 31 segmentos de 1 a 6 m que ficam a até 3 m da linha. A altura os deixa fora da triagem.</p>
-        <p><a href="arquivos/auditoria.pdf?v=7c30fcf89d">Ver a aplicação dos critérios nos slides 53 a 55 e 58</a></p>
+        <p><a href="arquivos/defesa.pdf?v=8c769a6067#page=65">Ver o trecho de Lomba Grande no slide 58</a></p>
       </div>
     </div>
+    <section id="mosaicos" aria-labelledby="comparar-trechos">
+      <h3 id="comparar-trechos">Cristo Rei e Sagrada Família na mesma escala</h3>
+      <p>Cada mapa reúne <strong>12 recortes vizinhos</strong> e cobre 512&nbsp;m × 384&nbsp;m. As contagens destes trechos já fazem parte dos totais regionais.</p>
+      <div class="par-mapas">
+        <figure>
+          <div class="localidade"><h4>Cristo Rei <span>São Leopoldo</span></h4><strong>81 prioritários</strong></div>
+          <a href="figuras/cristo-rei-5214.jpg?v=c072b7558c" aria-label="Ampliar o mosaico de Cristo Rei">
+            <img loading="lazy" src="figuras/cristo-rei-5214.jpg?v=c072b7558c" width="1536" height="1152" alt="Em Cristo Rei, os segmentos prioritários acompanham a curva da rede junto à mata.">
+          </a>
+          <figcaption>
+            <ul class="legenda">
+              <li><i class="inter" aria-hidden="true"></i><span><strong>51</strong> por interseção</span></li>
+              <li><i class="lado" aria-hidden="true"></i><span><strong>30</strong> por proximidade</span></li>
+            </ul>
+            Recortes 5214–5217, 5253–5256 e 5292–5295.<br>
+            <a href="https://github.com/BrenoBragaGalvao/mestrado-arvores-urbanas/blob/main/defesa/Cristo_Rei_5214.pdf">Mapa de Cristo Rei em PDF</a>
+          </figcaption>
+        </figure>
+        <figure>
+          <div class="localidade"><h4>Sagrada Família <span>Caxias do Sul</span></h4><strong>34 prioritários</strong></div>
+          <a href="figuras/sagrada-familia-855.jpg?v=aea92ec9db" aria-label="Ampliar o mosaico de Sagrada Família">
+            <img loading="lazy" src="figuras/sagrada-familia-855.jpg?v=aea92ec9db" width="1536" height="1152" alt="Em Sagrada Família, a rede passa junto à mata ao sul do lago. O trecho em vermelho acompanha a linha aérea.">
+          </a>
+          <figcaption>
+            <ul class="legenda">
+              <li><i class="inter" aria-hidden="true"></i><span><strong>22</strong> por interseção</span></li>
+              <li><i class="lado" aria-hidden="true"></i><span><strong>12</strong> por proximidade</span></li>
+            </ul>
+            Recortes 855–858, 895–898 e 935–938.<br>
+            <a href="https://github.com/BrenoBragaGalvao/mestrado-arvores-urbanas/blob/main/defesa/Sagrada_Familia_855.pdf">Mapa de Sagrada Família em PDF</a>
+          </figcaption>
+        </figure>
+      </div>
+      <p>Os segmentos prioritários têm altura estimada acima de 6&nbsp;m. No mapa, a rede cruza ou toca os segmentos em vermelho e passa a até 3&nbsp;m dos segmentos em laranja. Os contornos em azul-claro indicam alturas de 1 a 6&nbsp;m, fora da triagem.</p>
+      <p class="nota">Os pontos e as linhas representam os postes e a rede aérea. Os três mosaicos combinam imagens Jilin-1, alturas do CHMv2 e dados da BDGD (ANEEL/RGE, 2025).</p>
+      <div class="acoes">
+        <a class="primary" href="arquivos/defesa.pdf?v=8c769a6067#page=66">Comparar os mapas no slide 59</a>
+        <a href="arquivos/auditoria.pdf?v=9ca512b00f">Critérios de vistoria nos slides 53 a 55, 58 e 59 <i class="seta" aria-hidden="true"></i></a>
+      </div>
+    </section>
   </section>
   <section class="wrap espacamento" id="metodo" aria-labelledby="fluxo">
     <p class="kicker">TGDM · Método de Diferenciação entre Árvores e Gramíneas</p>
@@ -202,6 +243,12 @@
       </div>
     </details>
 
+    <details class="expandir" id="limiares">
+      <summary>Por que usamos 0,2778 para o NDVI, 80% para o NIR e 50% para o ExG?</summary>
+      <p>Com 86 segmentos da Área 1 e semente 42, o percentil de 1,5% do NDVI obteve o maior F1-macro entre os seis percentis testados (0,9055). Ele corresponde ao corte de 0,2778.</p>
+      <p>Para o NIR, os cortes de 70%, 80% e 90% empataram com 80 acertos. Mantivemos o valor intermediário. Para o ExG, 40% e 50% deram 80 acertos. Com 60%, o total caiu para 79.</p>
+      <p><a href="arquivos/defesa.pdf?v=8c769a6067#page=20">Ver os testes dos limites nos slides 17 e 18</a></p>
+    </details>
   <article id="particoes">
     <div class="duas">
       <div><h3>Como separamos os dados?</h3>
@@ -214,8 +261,8 @@
     </div>
     <details class="expandir" id="escore-tgdm"><summary>Como o TGDM decide entre árvore e gramínea?</summary>
     <p>O escore é a média das estimativas da classe árvore nas 150 árvores de decisão do Extra Trees. Acima de 0,50 o modelo indica árvore. Até 0,50, indica gramínea. O escore expressa o apoio do modelo à classe árvore e não mede a área da copa.</p>
-    <p>No recorte 3924 de Lomba Grande, o segmento 48 recebeu 0,148 e o 82 recebeu 0,713. As duas previsões coincidiram com os rótulos conferidos pelo autor. Na distribuição do slide 45, a faixa acima de 0,40 até 0,60 reúne 58 dos 443 segmentos e 18 dos 31 erros (58,1%). Em novas aplicações, essa faixa pode orientar a revisão das previsões.</p>
-    <a href="arquivos/defesa.pdf?v=5917f9b1a5#page=49">Ver a fórmula e os exemplos</a></details>
+    <p>No recorte 3924 de Lomba Grande, o segmento 48 recebeu 0,148 e o 82 recebeu 0,713. As duas previsões coincidiram com os rótulos conferidos pelo autor. Na execução com semente 42 do <a href="arquivos/defesa.pdf?v=8c769a6067#page=51">slide 45</a>, a faixa acima de 0,40 até 0,60 reúne 58 dos 443 segmentos e 18 dos 31 erros (58,1%). Em novas aplicações, essa faixa pode orientar a revisão das previsões.</p>
+    <a href="arquivos/defesa.pdf?v=8c769a6067#page=49">Ver a fórmula e os exemplos</a></details>
     <details class="expandir" id="qian"><summary>O que muda ao ajustar o TGDI às imagens do RS?</summary>
     <p>O TGDI de Qian et al. (2020) combina brilho e textura. A escala de brilho do GeoEye-1, usado em Pequim, difere da escala do Jilin-1. No treino com 365 segmentos da Área 1, o melhor F1-macro ocorreu com o limiar de 486,29.</p>
 <div class="rolagem" tabindex="0" role="region" aria-label="Mesmo teste externo de 443 segmentos. O Extra Trees e a SVM com NDVI foram avaliados em 100 execuções."><table><caption>Mesmo teste externo de 443 segmentos. O Extra Trees e a SVM com NDVI foram avaliados em 100 execuções.</caption><thead><tr><th scope="col">Método</th><th scope="col">Acurácia</th><th scope="col">F1-macro</th></tr>
@@ -240,8 +287,8 @@
     <tr><th scope="row">SVM com NDVI</th><td>87,03%</td><td>0,8446</td></tr>
     <tr><th scope="row">Extra Trees sem NDVI</th><td>81,88%</td><td>0,8025</td></tr>
     <tr><th scope="row">TGDM (Extra Trees com NDVI)</th><td>85,91%</td><td>0,8447</td></tr></tbody></table></div>
-    <p>O TGDM superou o TGDI ajustado nas dez rodadas. A vantagem média foi de <strong>9,78 pontos percentuais</strong> (85,91% contra 76,13%). O desvio padrão amostral da acurácia do TGDM foi de 2,58 pontos percentuais. A SVM com NDVI alcançou a maior acurácia média (87,03%) e teve F1-macro próximo ao do TGDM (0,8446 e 0,8447, respectivamente).</p>
-    <p><a href="arquivos/defesa.pdf?v=5917f9b1a5#page=53">Ver a divisão dos recortes</a> · <a href="arquivos/defesa.pdf?v=5917f9b1a5#page=54">Ver o gráfico das dez rodadas</a> · <a href="https://github.com/BrenoBragaGalvao/mestrado-arvores-urbanas/tree/main/codigos/validacao_cruzada">Reproduzir as dez rodadas</a></p>
+    <p>O TGDM superou o TGDI ajustado nas dez rodadas. A vantagem média foi de <strong>9,78 pontos percentuais</strong> (85,91% contra 76,13%). O desvio padrão amostral da acurácia do TGDM foi de 2,58 pontos percentuais. A inclusão do NDVI no Extra Trees elevou a acurácia média em 4,03 pontos percentuais. A SVM com NDVI alcançou a maior acurácia média (87,03%) e teve F1-macro próximo ao do TGDM (0,8446 e 0,8447, respectivamente).</p>
+    <p><a href="arquivos/defesa.pdf?v=8c769a6067#page=53">Ver a divisão dos recortes</a> · <a href="arquivos/defesa.pdf?v=8c769a6067#page=54">Ver o gráfico das dez rodadas</a> · <a href="https://github.com/BrenoBragaGalvao/mestrado-arvores-urbanas/tree/main/codigos/validacao_cruzada">Reproduzir as dez rodadas</a></p>
     </details>
     <details class="expandir" id="resultados-regionais-cv"><summary>Por que o TGDM alcançou 85,91% nas dez rodadas e 91,42% nos 443 segmentos externos?</summary>
     <p>A média de <strong>85,91%</strong> inclui os 648 segmentos da Área 1 e dá o mesmo peso a cada rodada. Para calcular os resultados por região, reunimos as previsões de teste das dez rodadas.</p>
@@ -252,7 +299,7 @@
     <tr><th scope="row">Cristo Rei</th><td>47</td><td>118 de 131</td><td>90,08%</td><td>0,7126</td></tr>
     <tr><th scope="row">Área 1</th><td>266</td><td>533 de 648</td><td>82,25%</td><td>0,8271</td></tr></tbody></table></div>
     <p>Ao reunir as previsões de teste das três regiões externas, o TGDM acertou <strong>405 de 443</strong> na validação cruzada (91,42%, F1-macro de 0,8717). O treino incluiu outros recortes dessas três regiões. No teste geográfico original, treinamos apenas na Área 1 e obtivemos 91,50% em média nas 100 execuções.</p>
-    <a href="arquivos/defesa.pdf?v=5917f9b1a5#page=56">Ver os resultados por região no slide 50</a>
+    <a href="arquivos/defesa.pdf?v=8c769a6067#page=56">Ver os resultados por região no slide 50</a>
     </details>
     <details class="expandir" id="transferencia"><summary>Como o desempenho variou entre as três regiões no teste geográfico original?</summary>
     <p>O F1-macro dá o mesmo peso às duas classes. Calculamos a métrica em cada execução antes de tirar a média.</p>
@@ -262,6 +309,7 @@
 <tr><th scope="row">Cristo Rei</th><td>131</td><td>0,7369</td></tr>
 <tr><th scope="row">Três regiões reunidas</th><td>443</td><td>0,8610</td></tr>
 </tbody></table></div>
+    <p>Lomba Grande teve o maior F1-macro externo (0,9002). Em Cristo Rei, apenas 9 dos 131 segmentos eram de gramínea, o que limita a avaliação dessa classe. <a href="arquivos/defesa.pdf?v=8c769a6067#page=27">Ver as matrizes de confusão no slide 24</a>.</p>
     </details>
     <details class="expandir" id="modelos"><summary>Comparar os oito classificadores</summary>
     <h3 id="validacao-modelos">Validação na Área 1</h3>
@@ -292,12 +340,12 @@
     <p class="kicker">Estimativa de altura · CHMv2</p><h2 id="chm">Por que buscar a maior altura em 5 m?</h2>
     <div class="duas"><div><h3>O topo da copa pode estar deslocado</h3>
       <p>Na árvore CAN-07, a medição em campo foi de 9,50 m. O mapa indicou 6 m no ponto de referência e 10 m a 3,63 m dele. A busca no raio de 5 m reduziu o erro absoluto de 3,50 m para 0,50 m nesse exemplo.</p>
-      <p>Nas dez árvores da Candangolândia (DF), o erro absoluto médio caiu de 2,06 m para 1,60 m. Ainda é preciso verificar a precisão em campo no Rio Grande do Sul.</p>
-      <a href="arquivos/defesa.pdf?v=5917f9b1a5#page=57">Ver a imagem real da CAN-07</a></div>
+      <p>Nas dez árvores da Candangolândia (DF), o erro absoluto médio caiu de 2,06 m para 1,60 m. Com o raio de 5 m, a raiz do erro quadrático médio foi de 1,99 m e o viés foi de +0,14 m. Ainda é preciso verificar a precisão em campo no Rio Grande do Sul.</p>
+      <a href="arquivos/defesa.pdf?v=8c769a6067#page=57">Ver a imagem real da CAN-07</a></div>
       <div><h3>Aplicação nos 650.669 segmentos arbóreos do RS</h3>
         <p>Usamos o máximo do CHMv2 em um raio de 5 m a partir de um ponto interno de cada segmento. Em 150.401 casos, o mapa indicou 0 m. Pode ter faltado a detecção da copa ou o dado de altura. O porte ficou indeterminado.</p>
         <p>Outros 127.301 tiveram altura positiva de até 6 m. Para os <strong>372.967 acima de 6 m</strong>, calculamos a distância horizontal até a rede aérea.</p>
-        <a href="arquivos/defesa.pdf?v=5917f9b1a5#page=35">Conferir os resultados por região</a>
+        <a href="arquivos/defesa.pdf?v=8c769a6067#page=35">Conferir os resultados por região</a>
       </div>
     </div>
     <details class="expandir"><summary>Onde entram as equações alométricas?</summary>
@@ -312,16 +360,16 @@
     </div>
     <div>
       <ul class="arquivos">
-        <li><a href="arquivos/defesa.pdf?v=5917f9b1a5">Defesa · 59 slides <span>PDF <i class="seta" aria-hidden="true"></i></span></a></li>
-        <li><a href="arquivos/dissertacao.pdf?v=4039b21150">Dissertação <span>PDF <i class="seta" aria-hidden="true"></i></span></a></li>
-        <li><a href="arquivos/artigo.pdf?v=09a4d2e08d">Artigo <span>PDF <i class="seta" aria-hidden="true"></i></span></a></li>
-        <li><a href="arquivos/atlas.pdf?v=841cc54b03">Atlas das quatro regiões e mosaico <span>PDF <i class="seta" aria-hidden="true"></i></span></a></li>
-        <li><a href="arquivos/auditoria.pdf?v=7c30fcf89d">Aplicação dos critérios de vistoria <span>PDF <i class="seta" aria-hidden="true"></i></span></a></li>
-        <li><a href="arquivos/roteiro.pdf?v=918207276d">Roteiro da defesa <span>PDF <i class="seta" aria-hidden="true"></i></span></a></li>
+        <li><a href="arquivos/defesa.pdf?v=8c769a6067">Defesa · 60 slides <span>PDF <i class="seta" aria-hidden="true"></i></span></a></li>
+        <li><a href="arquivos/dissertacao.pdf?v=ef69d15d73">Dissertação <span>PDF <i class="seta" aria-hidden="true"></i></span></a></li>
+        <li><a href="arquivos/artigo.pdf?v=6f9e0f7b1e">Artigo <span>PDF <i class="seta" aria-hidden="true"></i></span></a></li>
+        <li><a href="arquivos/atlas.pdf?v=292b026470">Atlas das quatro regiões e três mosaicos <span>PDF <i class="seta" aria-hidden="true"></i></span></a></li>
+        <li><a href="arquivos/auditoria.pdf?v=9ca512b00f">Aplicação dos critérios de vistoria <span>PDF <i class="seta" aria-hidden="true"></i></span></a></li>
+        <li><a href="arquivos/roteiro.pdf?v=95ece5dfdb">Roteiro da defesa <span>PDF <i class="seta" aria-hidden="true"></i></span></a></li>
         <li><a href="https://github.com/BrenoBragaGalvao/mestrado-arvores-urbanas/tree/main/codigos">Códigos da pesquisa <span>GitHub <i class="seta" aria-hidden="true"></i></span></a></li>
         <li><a href="https://github.com/BrenoBragaGalvao/mestrado-arvores-urbanas/blob/main/codigos/INSUMOS.md">18 arquivos de origem e condições de acesso <span>GitHub <i class="seta" aria-hidden="true"></i></span></a></li>
         <li><a href="https://github.com/BrenoBragaGalvao/mestrado-arvores-urbanas/blob/main/codigos/DEFESA.md">Auditoria por slide <span>GitHub <i class="seta" aria-hidden="true"></i></span></a></li>
-        <li><a href="arquivos/TGDM.zip?v=8cab3b6756">Códigos, modelo e tabelas <span>ZIP <i class="seta" aria-hidden="true"></i></span></a></li>
+        <li><a href="arquivos/TGDM.zip?v=3bf2d376e8">Códigos, modelo e tabelas <span>ZIP <i class="seta" aria-hidden="true"></i></span></a></li>
         <li><a href="https://github.com/BrenoBragaGalvao/mestrado-arvores-urbanas/tree/main/codigos/tgdm">Implementação do TGDM <span>GitHub <i class="seta" aria-hidden="true"></i></span></a></li>
         <li><a href="https://github.com/BrenoBragaGalvao/mestrado-arvores-urbanas/tree/main/dados">Tabelas da pesquisa <span>GitHub <i class="seta" aria-hidden="true"></i></span></a></li>
       </ul>

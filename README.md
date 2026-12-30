@@ -3,7 +3,7 @@
 **Breno Braga Galvão** · Mestrado em Informática · Universidade de Brasília · 2026  
 Orientação de Díbio Leandro Borges
 
-[Defesa · 59 slides](docs/arquivos/defesa.pdf) · [Dissertação](docs/arquivos/dissertacao.pdf) · [Artigo IEEE](docs/arquivos/artigo.pdf) · [Site e mapas](https://brenobragagalvao.github.io/mestrado-arvores-urbanas/) · [Atlas](docs/arquivos/atlas.pdf) · [Roteiro](docs/arquivos/roteiro.pdf) · [18 arquivos de origem](codigos/INSUMOS.md) · [Códigos](#códigos-da-pesquisa)
+[Defesa · 60 slides](docs/arquivos/defesa.pdf) · [Dissertação](docs/arquivos/dissertacao.pdf) · [Artigo IEEE](docs/arquivos/artigo.pdf) · [Site e mapas](https://brenobragagalvao.github.io/mestrado-arvores-urbanas/) · [Atlas](docs/arquivos/atlas.pdf) · [Roteiro](docs/arquivos/roteiro.pdf) · [18 arquivos de origem](codigos/INSUMOS.md) · [Códigos](#códigos-da-pesquisa)
 
 ## Onde priorizar a vistoria?
 
@@ -21,9 +21,26 @@ Uma copa pode ocupar vários segmentos. Antes de intervir, a equipe deve conferi
 
 Cristo Rei concentra mais indicações. A Área 1 apresenta a maior proporção. [Mapas e contagens por região](docs/arquivos/defesa.pdf#page=38) · [Critérios e exemplos](docs/arquivos/auditoria.pdf)
 
+### Como ler os mosaicos de vistoria?
+
+Em vermelho, a linha toca ou cruza o segmento no mapa. Em laranja, o segmento fica ao lado da linha, a até 3 m. As duas cores indicam altura estimada acima de 6 m. Os contornos em azul-claro mostram segmentos de 1 a 6 m, fora da triagem. Os pontos e as linhas representam os postes e a rede aérea.
+
 ![Oito recortes de Lomba Grande com a rede aérea, segmentos em interseção e na faixa lateral](docs/figuras/mosaico.png)
 
-**[Lomba Grande, slide 58](docs/arquivos/defesa.pdf#page=65).** Neste trecho de 512 m × 256 m, 24 segmentos acima de 6 m estão em interseção (vermelho) e 13 na faixa lateral (laranja). Os 13 correspondem a 35,1% dos 37 prioritários do trecho. Em azul-claro, 31 segmentos de 1 a 6 m ficam fora da triagem. Fontes da figura — Jilin-1, CHMv2 e BDGD (ANEEL/RGE, 2025).
+**[Lomba Grande, slide 58](docs/arquivos/defesa.pdf#page=65).** Nos oito recortes de Novo Hamburgo (512 m × 256 m), a triagem indicou **37 segmentos prioritários**. São 24 por interseção e 13 por proximidade lateral (35,1%). Outros 31 ficaram fora da triagem por terem altura de 1 a 6 m.
+
+**[Cristo Rei e Sagrada Família, slide 59](docs/arquivos/defesa.pdf#page=66).** Cada mapa reúne 12 recortes vizinhos em quatro colunas e três linhas (512 m × 384 m). As contagens de cada trecho já fazem parte dos totais regionais.
+
+| Cristo Rei, São Leopoldo | Sagrada Família, Caxias do Sul |
+|---|---|
+| [![A rede acompanha a curva junto à mata em Cristo Rei](docs/figuras/cristo-rei-5214.jpg)](defesa/Cristo_Rei_5214.pdf) | [![A rede passa junto à mata ao sul do lago em Sagrada Família](docs/figuras/sagrada-familia-855.jpg)](defesa/Sagrada_Familia_855.pdf) |
+| **81 segmentos prioritários** | **34 segmentos prioritários** |
+| 51 por interseção e 30 por proximidade | 22 por interseção e 12 por proximidade |
+| [Mapa de Cristo Rei em PDF](defesa/Cristo_Rei_5214.pdf) | [Mapa de Sagrada Família em PDF](defesa/Sagrada_Familia_855.pdf) |
+
+Os mosaicos combinam imagens Jilin-1, alturas do CHMv2 e a rede aérea da BDGD (ANEEL/RGE, 2025).
+
+[Comparar e ampliar os mapas no site](https://brenobragagalvao.github.io/mestrado-arvores-urbanas/#mosaicos) · [Consultar as contagens por recorte](dados/recortes.csv)
 
 ## Como o TGDM identifica árvores e gramíneas?
 
@@ -32,7 +49,9 @@ Os 5.698 recortes Jilin-1 de 256 × 256 pixels cobrem 93,36 km². O Quickshift a
 1. **Seleção de vegetação.** O filtro exige NDVI médio de pelo menos 0,2778, NIR acima do verde em pelo menos 80% dos pixels e ExG positivo em pelo menos 50%. Passaram 866.513 segmentos.
 2. **Classificação.** O Extra Trees combina brilho médio, densidade de bordas no NIR e NDVI médio. A média das estimativas de 150 árvores de decisão define o escore. Acima de 0,50, a classe é árvore. Até 0,50, é gramínea. O modelo classificou 650.669 segmentos como árvore e 215.844 como gramínea.
 
-[Etapas do método](docs/arquivos/defesa.pdf#page=17) · [Escore e exemplos](docs/arquivos/defesa.pdf#page=49) · [Tabelas e campos](dados/README.md)
+Na validação com 86 segmentos da Área 1 e semente 42, o percentil de 1,5% do NDVI obteve o maior F1-macro entre os seis percentis testados. Para o NIR, os cortes de 70%, 80% e 90% empataram com 80 acertos. Mantivemos o valor intermediário. Para o ExG, 40% e 50% deram 80 acertos, enquanto 60% reduziu o total para 79.
+
+[Etapas do método](docs/arquivos/defesa.pdf#page=17) · [Teste do NDVI](docs/arquivos/defesa.pdf#page=20) · [Testes do NIR e do ExG](docs/arquivos/defesa.pdf#page=21) · [Escore e exemplos](docs/arquivos/defesa.pdf#page=49) · [Tabelas e campos](dados/README.md)
 
 ## Como avaliamos a transferência geográfica?
 
@@ -54,7 +73,9 @@ A pesquisa usou 1.082 [referências com origem registrada](codigos/amostras/READ
 
 Os resultados do Extra Trees e da SVM com NDVI são médias de 100 execuções. O limiar do TGDI passou de 380 em Pequim a 486,29 no ajuste com o treino do RS. Frente a esse segundo limiar, a vantagem média do TGDM foi de **13,62 pontos percentuais** de acurácia. A inclusão do NDVI no Extra Trees acrescentou 2,17 pontos percentuais.
 
-[Oito classificadores](docs/arquivos/defesa.pdf#page=23) · [Comparação com o TGDI](docs/arquivos/defesa.pdf#page=47)
+Lomba Grande teve o maior F1-macro médio do TGDM no teste externo (0,9002), seguida de Sagrada Família (0,8281) e Cristo Rei (0,7369). Em Cristo Rei, apenas 9 dos 131 segmentos eram de gramínea, o que limita a avaliação dessa classe.
+
+[Oito classificadores](docs/arquivos/defesa.pdf#page=23) · [Matrizes de confusão](docs/arquivos/defesa.pdf#page=27) · [Comparação com o TGDI](docs/arquivos/defesa.pdf#page=47)
 
 ## O que mudou na validação cruzada?
 
@@ -72,7 +93,7 @@ Partimos de **1.091 segmentos em 413 recortes rotulados**, antes do filtro que h
 | Extra Trees sem NDVI | 81,88% | 0,8025 |
 | TGDM (Extra Trees com NDVI) | 85,91% | 0,8447 |
 
-O TGDM superou o TGDI ajustado nas dez rodadas. A vantagem média foi de **9,78 pontos percentuais** (85,91% contra 76,13%). O desvio padrão amostral da acurácia do TGDM foi de 2,58 pontos percentuais. A SVM com NDVI alcançou a maior acurácia média (87,03%) e teve F1-macro próximo ao do TGDM (0,8446 e 0,8447, respectivamente).
+O TGDM superou o TGDI ajustado nas dez rodadas. A vantagem média foi de **9,78 pontos percentuais** (85,91% contra 76,13%). O desvio padrão amostral da acurácia do TGDM foi de 2,58 pontos percentuais. A inclusão do NDVI no Extra Trees elevou a acurácia média em 4,03 pontos percentuais. A SVM com NDVI alcançou a maior acurácia média (87,03%) e teve F1-macro próximo ao do TGDM (0,8446 e 0,8447, respectivamente).
 
 Ao reunir as previsões de teste das três regiões externas, o TGDM acertou **405 de 443** na validação cruzada (91,42%, F1-macro de 0,8717). O treino incluiu outros recortes dessas três regiões. No teste geográfico original, treinamos apenas na Área 1 e obtivemos 91,50% em média nas 100 execuções.
 
@@ -96,13 +117,13 @@ A média de **85,91%** inclui os 648 segmentos da Área 1 e dá o mesmo peso a c
 
 O topo da copa pode estar deslocado em relação ao ponto interno do segmento. Por isso, usamos o maior valor do CHMv2 em um raio de 5 m. Dos 650.669 segmentos arbóreos, 150.401 tiveram valor zero, 127.301 tiveram altura positiva de até 6 m e 372.967 ficaram acima de 6 m. Uma copa pode ter passado despercebida ou o dado pode estar ausente. O porte dos segmentos com valor zero ficou indeterminado.
 
-Nas dez árvores da Candangolândia (DF), o erro absoluto médio caiu de 2,06 m no ponto para 1,60 m com a busca em 5 m. A precisão no RS ainda requer verificação em campo. A comparação de 11 famílias de equações alométricas foi complementar.
+Nas dez árvores da Candangolândia (DF), o erro absoluto médio caiu de 2,06 m no ponto para 1,60 m com a busca em 5 m. Nesse raio, a raiz do erro quadrático médio foi de 1,99 m e o viés foi de +0,14 m. A precisão no RS ainda requer verificação em campo. A comparação de 11 famílias de equações alométricas foi complementar.
 
 [Altura nas quatro regiões](docs/arquivos/defesa.pdf#page=35) · [Exemplo CAN-07](docs/arquivos/defesa.pdf#page=57)
 
 ## Documentos editáveis
 
-[Resultados e Discussão · slides 38 a 54](docs/arquivos/defesa.pdf#page=44) · [Conclusões · slides 55 a 58](docs/arquivos/defesa.pdf#page=62)
+[Resultados e Discussão · slides 38 a 54](docs/arquivos/defesa.pdf#page=44) · [Conclusões · slides 55 a 59](docs/arquivos/defesa.pdf#page=62)
 
 | Fonte | Como gerar |
 |---|---|
@@ -114,11 +135,11 @@ Nas dez árvores da Candangolândia (DF), o erro absoluto médio caiu de 2,06 m 
 | [Pacote de códigos e tabelas](apoio/pacote.py) | Executar `python apoio/pacote.py` na raiz do repositório Git |
 | [Site](docs/index.html) e [mapas interativos](docs/mapas.js) | Servir o diretório docs por HTTP |
 
-As fontes científicas e os créditos constam no [slide 59](docs/arquivos/defesa.pdf#page=67).
+As fontes científicas e os créditos constam no [slide 60](docs/arquivos/defesa.pdf#page=68).
 
 ## Declaração de uso de inteligência artificial
 
-O ChatGPT (OpenAI) auxiliou na elaboração e na revisão do código em Python, na pesquisa bibliográfica, na redação e na revisão dos textos, na análise visual e na preparação das figuras. No teste externo, conferi visualmente os 443 segmentos e confirmei os rótulos de referência. O Codex (GPT-6) auxiliou na revisão deste material. Nenhuma ferramenta de IA é autora ou coautora. A responsabilidade pela originalidade, precisão e integridade do trabalho é minha. [Declaração da defesa](docs/arquivos/defesa.pdf#page=65)
+O ChatGPT (OpenAI) auxiliou na elaboração e na revisão do código em Python, na pesquisa bibliográfica, na redação e na revisão dos textos, na análise visual e na preparação das figuras. No teste externo, conferi visualmente os 443 segmentos e confirmei os rótulos de referência. O Codex (GPT-6) auxiliou na revisão deste material. Nenhuma ferramenta de IA é autora ou coautora. A responsabilidade pela originalidade, precisão e integridade do trabalho é minha. [Declaração da defesa](docs/arquivos/defesa.pdf#page=69)
 
 ## Códigos da pesquisa
 
@@ -139,7 +160,7 @@ Para refazer as médias com as tabelas públicas, execute [conferir.py](codigos/
 | [Validação cruzada](codigos/validacao_cruzada/) | [Reproduzir as dez rodadas](experimentos/validacao_cruzada.py) · [Testar a divisão e as métricas](experimentos/testes_validacao_cruzada.py) |
 | [Altura das árvores](codigos/altura/) | [Consultar o CHMv2 no RS](codigos/altura/rs.py) · [Comparar com as medições de campo](codigos/altura/campo.py) |
 | [Proximidade da rede elétrica](codigos/rge/) | [Calcular distâncias](codigos/rge/recalcular.py) · [Conferir a triagem por região](codigos/recortes_vistoria.py) |
-| [Mapas de vistoria](codigos/mapas/) | [Gerar mapas individuais](codigos/mapas/individuais.py) · [Montar o mosaico de Lomba Grande](codigos/mapas/mosaico.py) |
+| [Mapas de vistoria](codigos/mapas/) | [Gerar mapas individuais](codigos/mapas/individuais.py) · [Montar o mosaico de Lomba Grande](codigos/mapas/mosaico.py) · [Montar os mosaicos de Cristo Rei e Sagrada Família](codigos/mapas/mosaicos59.py) |
 
 [Índice completo dos códigos de análise](codigos/README.md#arquivos-por-etapa) · [Códigos por slide da defesa](codigos/README.md#códigos-por-slide) · [Dicionário de dados](dados/README.md)
 

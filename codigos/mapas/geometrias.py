@@ -1,21 +1,24 @@
 import csv
 import json
+import sys
 
 from osgeo import gdal, ogr
 
 ogr.UseExceptions()
 gdal.UseExceptions()
-net = ogr.Open("lomba_grande_novo_hamburgo.gpkg")
+rede_gpkg = sys.argv[1] if len(sys.argv) > 1 else "lomba_grande_novo_hamburgo.gpkg"
+net = ogr.Open(rede_gpkg)
 reg = net.GetLayerByName("linhas")
 post = net.GetLayerByName("postes")
 src = gdal.Open("rgb.vrt")
 x, dx, _, y, _, dy = src.GetGeoTransform()
-assert dx == 0.5 and dy == -0.5 and src.RasterXSize == 1024 and src.RasterYSize == 512
+assert dx == 0.5 and dy == -0.5 and src.RasterXSize == 1024 and src.RasterYSize in (512, 768)
+sul = y + src.RasterYSize * dy
 gdata = {"left": x, "top": y, "lines": [], "poles": [], "polys": []}
-reg.SetSpatialFilterRect(x - 3, y - 259, x + 515, y + 3)
+reg.SetSpatialFilterRect(x - 3, sul - 3, x + 515, y + 3)
 linelist = [f.GetGeometryRef().Clone() for f in reg]
 gdata["lines"] = [json.loads(g.ExportToJson())["coordinates"] for g in linelist]
-post.SetSpatialFilterRect(x, y - 256, x + 512, y)
+post.SetSpatialFilterRect(x, sul, x + 512, y)
 gdata["poles"] = [
     json.loads(f.GetGeometryRef().ExportToJson())["coordinates"] for f in post
 ]
