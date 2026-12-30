@@ -1,6 +1,6 @@
 # Rede aérea e triagem de campo
 
-Nos slides 32 a 37 e 53 a 56, a triagem exige altura estimada **acima de 6 m** e distância horizontal **de até 3 m** da linha aérea. Um toque ou cruzamento no mapa é uma interseção. Uma distância positiva de até 3 m define a faixa lateral. O resultado é de **11.664 segmentos prioritários**, dos quais 7.374 estão em interseção e 4.290 na faixa lateral.
+Nos slides 32 a 37, 53 a 55 e 58, a triagem exige altura estimada **acima de 6 m** e distância horizontal **de até 3 m** da linha aérea. Um toque ou cruzamento no mapa é uma interseção. Uma distância positiva de até 3 m define a faixa lateral. O resultado é de **11.664 segmentos prioritários**, dos quais 7.374 estão em interseção e 4.290 na faixa lateral.
 
 Execute os comandos na raiz do projeto, em um ambiente virtual com Python 3.12.
 

@@ -60,7 +60,7 @@
   \fi
   \noindent\hyperlink{#4}{%
     \fcolorbox{\bordacaixa}{\fundocaixa}{%
-      \parbox[c][1.09cm][c]{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+      \ifnum#1>6\relax\def\alturaIndice{.579cm}\else\def\alturaIndice{1.09cm}\fi\parbox[c][\alturaIndice][c]{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
         \hspace{.05cm}\parbox[c]{.90cm}{\centering\color{\corNumero}\Large\bfseries #1}%
         \hspace{.11cm}\parbox[c]{\dimexpr\linewidth-1.18cm\relax}{%
           \raggedright{\color{\corTitulo}\pesoTitulo\strut #2}%
@@ -108,13 +108,14 @@
     \begin{column}{.486\linewidth}
       \entradaIndiceGeral{05}{Proposta 2}{Estimativa de Altura}{sec-proposta2}
       \entradaIndiceGeral{06}{Integração Final}{Porte e Proximidade com a Rede Elétrica}{sec-integracao}
-      \entradaIndiceGeral{07}{Conclusões}{}{sec-conclusoes}
-      \entradaIndiceGeral{08}{Referências Bibliográficas}{}{sec-referencias}
+      \entradaIndiceGeral{07}{Resultados e Discussão}{}{sec-resultados}
+      \entradaIndiceGeral{08}{Conclusões}{}{sec-conclusoes}
+      \entradaIndiceGeral{09}{Referências Bibliográficas}{}{sec-referencias}
     \end{column}
   \end{columns}
 }
 
-% O primeiro índice é o slide 2. Os sete retornos não renumeram a defesa.
+% O primeiro índice é o slide 2. Os oito retornos não renumeram a defesa.
 \AtBeginSection[]{%
   \begingroup
   \renewcommand{\secaoRodape}{Árvores urbanas e rede elétrica}%
@@ -1719,9 +1720,33 @@ Dos 372.967 segmentos com \textbf{mais de 6~m} de altura, \tv{3,13\%} ficam a \t
 \destaque{\textbf{Cristo Rei} tem mais segmentos prioritários. A \textbf{Área 1} tem a maior proporção.}
 \end{frame}
 
-\section{Conclusões}\renewcommand{\secaoRodape}{07 \enspace Conclusões}
+\section{Resultados e Discussão}
+\renewcommand{\secaoRodape}{07 \enspace Resultados e Discussão}
 
-\begin{frame}[label=sec-conclusoes]{Conclusões — O que se manteve fora da Área 1?}
+% Cabeçalho local com o tema e o subtópico à direita.
+\begingroup
+\definecolor{azulTemaDefesa}{HTML}{345980}
+\newcommand{\temaResultado}[2]{%
+  \AddToHookNext{shipout/foreground}{%
+    \begingroup
+    \normalfont\sffamily\fontsize{10bp}{11bp}\selectfont
+    \put(344.98bp,-27.568bp){\color{white}\rule{108.563bp}{27.569bp}}%
+    \put(345.54bp,-13.508bp){\color{azulTemaDefesa}\rule{108.003bp}{13.509bp}}%
+    \put(345.54bp,-27.568bp){\color{floresta}\rule{108.003bp}{13.509bp}}%
+    \put(345.54bp,-9.48bp){\makebox[108bp][c]{\color{white}\adjustbox{max width=99bp}{\fontsize{9.1bp}{10bp}\selectfont#1}}}%
+    \put(345.54bp,-23.54bp){\makebox[108bp][c]{\color{white}\adjustbox{max width=99bp}{\fontsize{9.7bp}{10bp}\selectfont\bfseries#2}}}%
+    \endgroup
+  }%
+}
+\addtobeamertemplate{frametitle}{%
+  \let\tituloOriginalResultado\insertframetitle
+  \def\insertframetitle{%
+    \raisebox{.8bp}{\adjustbox{max width=328bp}{%
+      \fontsize{13.1}{15}\selectfont\tituloOriginalResultado}}%
+  }%
+}{}
+\temaResultado{Proposta 1\enspace\textbf{Vegetação}}{Teste externo}
+\begin{frame}[label=sec-resultados]{Resultados e Discussão — O que mudou fora da Área 1?}
 \small\raggedright
 {\large\tv{F1-macro médio do TGDM em 100 execuções}}\par
 \medskip
@@ -1750,7 +1775,8 @@ Com NDVI, o \textbf{Extra Trees} liderou a validação da Área 1. Nas três reg
 \end{block}
 \end{frame}
 
-\begin{frame}{Conclusões — O que diferencia o TGDM do TGDI?}
+\temaResultado{Proposta 1\enspace\textbf{Vegetação}}{Índice e método}
+\begin{frame}{Resultados e Discussão — Como o TGDM difere do TGDI?}
 \begin{columns}[T,onlytextwidth]
 \begin{column}{.456\linewidth}
 {\large\strut\ta{TGDI} {\color{azulGuia}de} \doi{10.1016/j.ufug.2020.126661}{Qian et al. (2020)}\par}
@@ -1791,7 +1817,8 @@ Para separar árvores de gramíneas, usamos o NDVI como terceiro atributo do Ext
 \end{frame}
 
 % Qian et al. (2020), resumo, métodos 1 a 3 e Fig. 1. Resultados próprios dos slides 19 e 21.
-\begin{frame}{Conclusões — Como os resultados se comparam aos do TGDI?}
+\temaResultado{Proposta 1\enspace\textbf{Vegetação}}{Estudo de Qian}
+\begin{frame}{Resultados e Discussão — O que Qian observou em Pequim?}
 \small\raggedright
 O \textbf{TGDI} (\textit{Tree-Grass Differentiation Index}) combina informação espectral e textura para distinguir árvores de gramíneas.
 \par\bigskip
@@ -1815,11 +1842,35 @@ Em Pequim, o TGDI elevou a acurácia do método supervisionado em \textbf{4 pont
 
 % Início da comparação adicional com Qian et al. (2020).
 \begingroup
-\begin{frame}{Conclusões — O ganho do TGDI em Pequim se repetiu no RS?}
+\temaResultado{Proposta 1\enspace\textbf{Vegetação}}{Efeito do TGDI}
+\begin{frame}{Resultados e Discussão — O ganho de Pequim se repetiu no RS?}
 \small\raggedright
-Adaptamos os métodos de \doi{10.1016/j.ufug.2020.126661}{Qian et al. (2020)} às imagens Jilin-1 do RS. Na Área 1, usamos \textbf{365 segmentos no treino} e \textbf{86 na validação}. Para o Extra Trees, calculamos as médias de 100 execuções.
-\par\vspace{4pt}
+Adaptamos os métodos de \doi{10.1016/j.ufug.2020.126661}{Qian et al. (2020)} às imagens Jilin-1 do RS.
+\par\vspace{8pt}
 {\centering\small\renewcommand{\arraystretch}{1.00}\setlength{\tabcolsep}{0pt}\setlength{\aboverulesep}{1.75bp}\setlength{\belowrulesep}{2.6bp}
+\begin{tabular}{@{}l*{5}{>{\centering\arraybackslash}m{.146\linewidth}}@{}}
+\toprule
+\makebox[.268\linewidth][l]{} & \textbf{Pequim} & \multicolumn{2}{c}{\ta{Validação na Área 1}} & \multicolumn{2}{c}{\tv{Três regiões externas}}\\
+\cmidrule(lr){2-2}\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+\textbf{Método} & Acurácia & Acurácia & F1-macro & Acurácia & F1-macro\\
+\midrule
+SVM sem TGDI & 84,00\% & 76,74\% & 0,7032 & 77,43\% & 0,6598\\
+SVM com TGDI & 88,00\% & 67,44\% & 0,6221 & 77,43\% & 0,6570\\
+TGDI por limiar (380) & \tv{90,50\%} & 36,05\% & 0,3562 & 43,34\% & 0,4315\\
+TGDI por limiar (\textbf{486,29}) & — & 70,93\% & 0,6124 & 77,88\% & 0,6858\\
+\midrule
+Extra Trees sem NDVI & — & 88,38\% & 0,8474 & 89,33\% & 0,8341\\
+\makebox[.268\linewidth][l]{\scalebox{.88}[.96]{\tv{TGDM (Extra Trees com NDVI)}}} & — & \tv{91,73\%} & \tv{0,8883} & \tv{91,50\%} & \tv{0,8610}\\
+\bottomrule
+\end{tabular}\par}
+\vspace{4pt}
+{\footnotesize\color{ardosia}Usamos \textbf{365 segmentos no treino} e \textbf{86 na validação}. As médias do Extra Trees vêm de 100 execuções.\par}
+\destaque{Com o TGDI, a SVM caiu de \textbf{66 para 58 acertos} na validação e manteve \textbf{343 de 443} no teste.}
+\note{%
+\small\raggedright
+Na Área 1, treinamos a SVM com 365 segmentos. Sem o TGDI, acertamos 66 dos 86 segmentos de validação. Com o índice, acertamos 58. No teste externo, as duas versões acertaram 343 de 443.\par\medskip
+Para consulta, a tabela reúne também os resultados por limiar e as médias de 100 execuções do Extra Trees. O F1-macro dá o mesmo peso a árvores e gramíneas.\par\medskip
+{\centering\scriptsize\renewcommand{\arraystretch}{1.00}\setlength{\tabcolsep}{0pt}\setlength{\aboverulesep}{1.75bp}\setlength{\belowrulesep}{2.6bp}
 \begin{tabular}{@{}l*{5}{>{\centering\arraybackslash}m{.146\linewidth}}@{}}
 \toprule
 \makebox[.268\linewidth][l]{} & \textbf{Pequim} & \multicolumn{2}{c}{\ta{Validação na Área 1}} & \multicolumn{2}{c}{\tv{Três regiões externas}}\\
@@ -1835,9 +1886,9 @@ Extra Trees sem NDVI & — & 88,38\% & 0,8474 & 89,33\% & 0,8341\\
 Extra Trees com NDVI & — & \tv{91,73\%} & \tv{0,8883} & \tv{91,50\%} & \tv{0,8610}\\
 \bottomrule
 \end{tabular}\par}
-\vspace{3pt}
-{\footnotesize\color{ardosia}O teste externo reúne \textbf{443 segmentos} de Sagrada Família, Lomba Grande e Cristo Rei. A acurácia é a proporção de acertos. O F1-macro dá o mesmo peso ao F1 de árvores e ao de gramíneas.\par}
-\destaque{O TGDI aumentou a acurácia da SVM em Pequim, mas reduziu os acertos de \textbf{66 para 58} na validação da Área 1. No teste externo, as duas versões da SVM acertaram \textbf{343 dos 443 segmentos}.}
+\par\smallskip
+O teste externo abrange Sagrada Família, Lomba Grande e Cristo Rei.
+}
 \end{frame}
 
 \endgroup
@@ -1846,7 +1897,8 @@ Extra Trees com NDVI & — & \tv{91,73\%} & \tv{0,8883} & \tv{91,50\%} & \tv{0,8
 % TGDM, método proposto. Os ensaios por região, município e par são complementares.
 \begingroup
 \newcommand{\notatg}[1]{\par\smallskip{\scriptsize\color{ardosia}\raggedright #1\par}}
-\begin{frame}{Conclusões — Como distinguir árvores de gramíneas?}
+\temaResultado{Proposta 1\enspace\textbf{Vegetação}}{Limiares de decisão}
+\begin{frame}{Resultados e Discussão — Que limiar separa as classes?}
 \fontsize{10.5}{12}\selectfont\centering
 \definecolor{azulIndice}{HTML}{345980}
 \begingroup
@@ -1881,7 +1933,8 @@ Nos \textbf{365 segmentos de treino} da Área 1, o limiar de \textbf{486,29} obt
 \end{block}
 \end{frame}
 
-\begin{frame}{Conclusões — Como calculamos o escore de cada segmento?}
+\temaResultado{Proposta 1\enspace\textbf{Vegetação}}{Escore do TGDM}
+\begin{frame}{Resultados e Discussão — Como calcular o escore do TGDM?}
 \centering
 {\fontsize{12}{13}\selectfont
 $\displaystyle
@@ -1934,7 +1987,8 @@ $\textcolor{azulGuia}{\overline{\mathrm{NDVI}}_s}$ & NDVI médio & 0,6591
 \end{block}
 \end{frame}
 
-\begin{frame}{Conclusões — Como o escore define a classe de cada segmento?}
+\temaResultado{Proposta 1\enspace\textbf{Vegetação}}{Classificação}
+\begin{frame}{Resultados e Discussão — Como o escore define a classe?}
 \small\raggedright
 O escore é a média das estimativas das \textbf{150 árvores de decisão} do Extra Trees. Ele indica o apoio do modelo à classe árvore e não mede a área coberta pela copa.
 \par\medskip
@@ -1966,7 +2020,8 @@ O escore é a média das estimativas das \textbf{150 árvores de decisão} do Ex
 \destaque{Até \textbf{0,50}, o TGDM indica \textbf{gramínea}. Acima de \textbf{0,50}, indica \tv{árvore}.\\Essa regra reproduziu as \textbf{443 previsões} do Extra Trees na execução com a semente 42.}
 \end{frame}
 
-\begin{frame}{Conclusões — Em que faixa do escore se concentram os erros?}
+\temaResultado{Proposta 1\enspace\textbf{Vegetação}}{Análise dos erros}
+\begin{frame}{Resultados e Discussão — Onde se concentram os erros?}
 \centering
 \begin{adjustbox}{width=.98\linewidth}
 \begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=0pt,font=\footnotesize,text=ardosia}]
@@ -2004,7 +2059,8 @@ A revisão visual pode começar nessa faixa, que reúne \textbf{58 dos 443 segme
 \end{block}
 \end{frame}
 
-\begin{frame}{Conclusões — O TGDM superou o TGDI?}
+\temaResultado{Proposta 1\enspace\textbf{Vegetação}}{Ganho de acurácia}
+\begin{frame}{Resultados e Discussão — O TGDM superou o TGDI?}
 \raggedright
 Ajustamos os métodos na \textbf{Área 1}. No teste externo, comparamos os resultados nos mesmos \textbf{443 segmentos} de Sagrada Família, Lomba Grande e Cristo Rei.
 \par\vspace{7bp}
@@ -2045,11 +2101,12 @@ F1-macro & {\color{azulGuia}0,6858} & 0,8341 & \tv{0,8610}\\
 \begingroup
 \setbeamerfont{block title}{size=\fontsize{11.7}{13.6}\selectfont}
 \setbeamerfont{block body}{size=\fontsize{10.35}{12.2}\selectfont}
-\begin{frame}{Validação cruzada — Como dividimos os recortes?}
+\temaResultado{Validação cruzada}{Divisão em 10 grupos}
+\begin{frame}{Resultados e Discussão — Como dividimos os recortes?}
 \raggedright
-{\fontsize{10.8}{13.2}\selectfont Sorteamos os \textbf{5.698 recortes} em \textbf{10 grupos}, cada um com amostras das quatro regiões.\par}
+{\fontsize{10.8}{13}\selectfont Sorteamos os \textbf{5.698 recortes} em \textbf{10 grupos}, cada um com amostras das quatro regiões.\par}
 \vspace{2.3pt}
-{\color{ardosia}\small Avaliamos \textbf{1.091 segmentos} de \textbf{413 recortes rotulados}.\par}
+{\small\color{ardosia}Avaliamos \textbf{1.091 segmentos} de \textbf{413 recortes rotulados}.\par}
 \vspace{8pt}
 \begin{columns}[c,onlytextwidth]
 \begin{column}{.509\linewidth}
@@ -2073,22 +2130,23 @@ F1-macro & {\color{azulGuia}0,6858} & 0,8341 & \tv{0,8610}\\
 \begin{column}{.428\linewidth}
 \raggedright
 {\large\tv{Em cada rodada}\par}
-\vspace{5pt}
-{\fontsize{11.7}{14}\selectfont
-\chave{floresta!26}{\textbf{8 grupos} para treino}\par\vspace{4.1pt}
-\chave{azulGuia}{\textbf{1 grupo} para validação}\par\vspace{4.1pt}
+\vspace{4.9pt}
+{\fontsize{11.7}{14.1}\selectfont
+\chave{floresta!26}{\textbf{8 grupos} para treino}\par\vspace{4pt}
+\chave{azulGuia}{\textbf{1 grupo} para validação}\par\vspace{4pt}
 \chave{ocre}{\textbf{1 grupo} para teste}\par}
 \vspace{8pt}
-{\normalsize\color{ardosia}Testamos cada grupo \textbf{uma vez}.\par}
+{\color{ardosia}Testamos cada grupo \textbf{uma vez}.\par}
 \end{column}
 \end{columns}
-\vspace{3pt}
+\par\vspace{3pt}
 \begin{block}{Por que 10 grupos?}
 \raggedright
 Com 10 grupos, usamos cerca de \textbf{80\% dos recortes no treino}. Com 5, seriam \textbf{60\%}.
 \end{block}
-\vspace{1.2pt}
-{\footnotesize\color{ardosia}Validação cruzada estratificada (\textit{10-fold}) \enspace$\cdot$\enspace \href{https://ijcai.org/proceedings/1995/0147.pdf}{\ta{Kohavi (1995)}}\par}
+\par\vspace{1.2pt}
+{\footnotesize\color{ardosia}Validação cruzada estratificada (\textit{10-fold}) \enspace$\cdot$\enspace\href{https://ijcai.org/proceedings/1995/0147.pdf}{\ta{Kohavi (1995)}}\par}
+\vspace{-.3pt}
 \end{frame}
 
 % Acurácias calculadas por rodada em resultados/metricas.csv, por_treino, teste.
@@ -2100,7 +2158,8 @@ Com 10 grupos, usamos cerca de \textbf{80\% dos recortes no treino}. Com 5, seri
  \node[anchor=north,yshift=-4.0pt,fill=white,inner xsep=1.1pt,font=\fontsize{9.4}{10}\selectfont\bfseries,text=azulGuia] at (#1,#3) {#5};
  \node[anchor=north,yshift=-3.2pt] at (#1,70) {#1};%
 }
-\begin{frame}{Validação cruzada — O TGDM manteve a vantagem sobre o TGDI?}
+\temaResultado{Validação cruzada}{Acurácia por rodada}
+\begin{frame}{Resultados e Discussão — O TGDM manteve a vantagem?}
 \raggedright
 {\small\color{ardosia}\textbf{Acurácia no teste (\%)}\hfill
 {\color{floresta}$\bullet$}~\tv{TGDM}\qquad\chave{azulGuia}{\ta{TGDI com limiar ajustado no treino}}\par}
@@ -2132,7 +2191,8 @@ O TGDM atingiu \textbf{85,91\%} de acurácia média e o TGDI, \textbf{76,13\%}. 
 \end{frame}
 
 % Resultados anteriores nos slides 21, 41 e 46. Validação cruzada em resultados/resumo.csv.
-\begin{frame}{Validação cruzada — Como os métodos se comparam?}
+\temaResultado{Validação cruzada}{Acurácia e F1-macro}
+\begin{frame}{Resultados e Discussão — Como os métodos se comparam?}
 \raggedright
 {\centering\fontsize{9.7}{11.2}\selectfont\renewcommand{\arraystretch}{1.08}
 \setlength{\tabcolsep}{0pt}
@@ -2145,7 +2205,7 @@ O TGDM atingiu \textbf{85,91\%} de acurácia média e o TGDI, \textbf{76,13\%}. 
 \textbf{Método} & Acurácia & F1-macro & Acurácia & F1-macro\\
 \midrule
 TGDI com limiar de 380 & 43,34\% & 0,4315 & 45,32\% & 0,4385\\
-\ta{TGDI com limiar ajustado} & \ta{77,88\%} & \ta{0,6858} & \ta{76,13\%} & \ta{0,7359}\\
+\ta{TGDI com limiar ajustado (490,48)} & \ta{77,88\%} & \ta{0,6858} & \ta{76,13\%} & \ta{0,7359}\\
 SVM sem TGDI & 77,43\% & 0,6598 & 80,87\% & 0,7811\\
 SVM com TGDI & 77,43\% & 0,6570 & 81,55\% & 0,7864\\
 \midrule
@@ -2154,7 +2214,8 @@ Extra Trees sem NDVI & 89,33\% & 0,8341 & 81,88\% & 0,8025\\
 \tv{TGDM (Extra Trees com NDVI)} & \tv{91,50\%} & \tv{0,8610} & \tv{85,91\%} & \tv{0,8447}\\
 \bottomrule
 \end{tabular}\par}
-\vspace{2pt}
+\vspace{1.5pt}
+{\centering\fontsize{8.6}{10}\selectfont\color{ardosia}No teste externo, usamos o limiar de \textbf{486,29}. Na validação cruzada, \textbf{490,48} é a média dos 10 limiares.\par}
 \begin{block}{A SVM com NDVI teve a maior acurácia nos dois testes}
 \raggedright
 Na validação cruzada, a SVM com NDVI e o TGDM tiveram F1-macro quase idêntico. O NDVI elevou a acurácia média do Extra Trees em \textbf{4,03 pontos percentuais}.
@@ -2162,7 +2223,8 @@ Na validação cruzada, a SVM com NDVI e o TGDM tiveram F1-macro quase idêntico
 \end{frame}
 
 % Subconjunto idêntico de 443 referências. Predições reunidas, não média das rodadas.
-\begin{frame}{Validação cruzada — E nos mesmos 443 segmentos do teste externo?}
+\temaResultado{Validação cruzada}{Resultados por região}
+\begin{frame}{Resultados e Discussão — E nos mesmos 443 segmentos?}
 \raggedright
 \begin{columns}[T,onlytextwidth]
 \begin{column}{.475\linewidth}
@@ -2204,7 +2266,8 @@ Incluímos os \textbf{648 segmentos da Área~1} e demos o mesmo peso a cada roda
 \end{frame}
 \endgroup
 
-\begin{frame}{Conclusões — Por que usar um raio de 5 metros no CHMv2?}
+\temaResultado{Proposta 2\enspace\textbf{Altura}}{Raio de busca}
+\begin{frame}{Resultados e Discussão — Por que usar um raio de 5 m?}
 \raggedright
 O topo da copa pode não coincidir com o ponto de referência. Para compensar esse deslocamento, buscamos a \textbf{maior altura} em um \textbf{raio de 5 m} ao redor do ponto.
 \par\vspace{6bp}
@@ -2263,7 +2326,8 @@ Buscamos o maior valor do CHMv2 para cada um dos \textbf{650.669 segmentos arbó
 \end{frame}
 
 % Brandt et al. (2026), Tabela 2. Resultados próprios dos slides 22 a 24.
-\begin{frame}{Conclusões — Como interpretar o erro do CHMv2?}
+\temaResultado{Proposta 2\enspace\textbf{Altura}}{Erro de estimativa}
+\begin{frame}{Resultados e Discussão — Qual foi o erro do CHMv2?}
 \raggedright
 {\large\bfseries\color{ardosia}Erro absoluto médio da altura da copa\par}
 \bigskip
@@ -2290,7 +2354,8 @@ Buscamos o maior valor do CHMv2 para cada um dos \textbf{650.669 segmentos arbó
 \end{frame}
 
 % Rodrigues et al. (2026), seções 3.5 a 3.7. Proporções calculadas com os segmentos do slide 31.
-\begin{frame}{Conclusões — O que muda ao incluir a faixa lateral?}
+\temaResultado{Integração final}{Distância à rede}
+\begin{frame}{Resultados e Discussão — O que muda com a faixa lateral?}
 \small\raggedright
 \begin{columns}[t,onlytextwidth]
 \column{.48\linewidth}\raggedright
@@ -2318,7 +2383,8 @@ Nas quatro regiões, \textbf{36,8\% dos segmentos prioritários} estão na faixa
 \end{block}
 \end{frame}
 
-\begin{frame}{Conclusões — Onde começar a vistoria?}
+\temaResultado{Integração final}{Prioridades por região}
+\begin{frame}{Resultados e Discussão — Onde começar a vistoria?}
 \small\raggedright
 \begin{columns}[t,onlytextwidth]
 \column{.475\linewidth}
@@ -2356,82 +2422,149 @@ Sagrada Família&\textcolor{azulGuia!38}{\rule{22.665bp}{6.8bp}}&3,44\%\\
 A equipe deve conferir os limites das copas, agrupar os segmentos de cada árvore e medir a distância real entre cada copa e os cabos.
 \end{block}
 \end{frame}
+\endgroup
 
-% Caso ilustrativo da base da pesquisa em Lomba Grande, recorte 2238, dois segmentos.
-% Sistema de referência SIRGAS 2000 / UTM 22 S. A = sid 135. B = sid 116.
-% As duas vistas usam a mesma janela da imagem Jilin-1 e os mesmos polígonos.
-\begin{frame}{Conclusões — Qual é a contribuição original da pesquisa?}
-\small\raggedright
-O \textbf{TGDM} atingiu \textbf{91,50\% de acurácia média} em 100 execuções nos 443 segmentos externos. Para priorizar a vistoria, combinamos a classificação com a altura do CHMv2 e a distância horizontal à rede.
-\par\medskip
+\section{Conclusões}
+\renewcommand{\secaoRodape}{08 \enspace Conclusões}
+
+% Cabeçalho local com o tema e o subtópico à direita.
 \begingroup
-
+\definecolor{azulTemaDefesa}{HTML}{345980}
+\newcommand{\temaConclusao}[2]{%
+  \AddToHookNext{shipout/foreground}{%
+    \begingroup
+    \normalfont\sffamily\fontsize{10bp}{11bp}\selectfont
+    \put(344.98bp,-27.568bp){\color{white}\rule{108.563bp}{27.569bp}}%
+    \put(345.54bp,-13.508bp){\color{azulTemaDefesa}\rule{108.003bp}{13.509bp}}%
+    \put(345.54bp,-27.568bp){\color{floresta}\rule{108.003bp}{13.509bp}}%
+    \put(345.54bp,-9.48bp){\makebox[108bp][c]{\color{white}\adjustbox{max width=99bp}{\fontsize{9.1bp}{10bp}\selectfont#1}}}%
+    \put(345.54bp,-23.54bp){\makebox[108bp][c]{\color{white}\adjustbox{max width=99bp}{\fontsize{9.7bp}{10bp}\selectfont\bfseries#2}}}%
+    \endgroup
+  }%
+}
+\addtobeamertemplate{frametitle}{%
+  \let\tituloOriginalConclusao\insertframetitle
+  \def\insertframetitle{%
+    \raisebox{.8bp}{\adjustbox{max width=328bp}{%
+      \fontsize{13.1}{15}\selectfont\tituloOriginalConclusao}}%
+  }%
+}{}
+% O exemplo usa o mesmo recorte 2238 e os mesmos polígonos nos dois painéis.
+\temaConclusao{Vegetação e rede}{Contribuição original}
+\begin{frame}[label=sec-conclusoes]{Conclusões — O que a pesquisa propõe?}
+\small\raggedright
+Propusemos o \textbf{TGDM} para distinguir árvores de gramíneas a partir do \textbf{brilho}, das \textbf{bordas} e do \textbf{NDVI}. Para selecionar locais de vistoria, combinamos a classificação com a altura estimada e a distância à rede.
+\par\smallskip
 \begin{columns}[T,onlytextwidth]
 \begin{column}{.481\linewidth}
 \centering
-{\normalsize\strut\ta{Apenas interseção}}\par\smallskip
+{\normalsize\strut\ta{Apenas interseção no mapa}}\par\smallskip
 \includegraphics[page=1,width=\linewidth]{triagem2238.pdf}\par\smallskip
-\scalebox{0.94}[1]{\textbf{A} cruza a linha e tem altura igual ou inferior a \textbf{6~m}.}
+A linha cruza \ta{A}, cuja altura é de até \textbf{6~m}.
 \end{column}
 \begin{column}{.481\linewidth}
 \centering
-{\normalsize\strut\tv{Altura e distância}}\par\smallskip
+{\normalsize\strut\tv{Altura e distância à rede}}\par\smallskip
 \includegraphics[page=2,width=\linewidth]{triagem2238.pdf}\par\smallskip
-\textbf{B} tem \textbf{16~m} e fica a \textbf{1,89~m} da linha.
+\tv{B} tem \textbf{16~m} e fica a \textbf{1,89~m} da linha.
 \end{column}
 \end{columns}
-\endgroup
-\par\medskip
-\destaque{Dos dois, \textbf{só B entra na triagem}. A altura supera 6~m e a distância à rede é de até 3~m.}
+\par
+\destaque{\textbf{Só B entra na triagem.} Sua altura supera \textbf{6~m} e a distância horizontal à rede é de \textbf{até 3~m}.}
 \par\smallskip
 {\scriptsize\centering\color{ardosia}Lomba Grande, recorte 2238. Jilin-1, CHMv2 e rede aérea da BDGD (ANEEL/RGE, 2025).\par}
 \end{frame}
 
-\begin{frame}{Conclusões — Onde priorizar a vistoria em Lomba Grande?}
+\temaConclusao{Síntese da pesquisa}{Principais resultados}
+\begin{frame}{Conclusões — O que os testes mostraram?}
 \raggedright
-\textbf{Oito recortes vizinhos} de $256\times256$ pixels cobrem uma área de \textbf{512~m $\times$ 256~m}.
-\par\vspace{2bp}
+{\large\tv{Acurácia média na classificação de árvores e gramíneas}\par}
+\medskip
+\begingroup
+\setlength{\tabcolsep}{0pt}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrr@{}}
+\toprule
+\textbf{Avaliação} & \ta{TGDI ajustado} & \tv{TGDM} & \textbf{SVM com NDVI} \\
+\midrule
+Teste externo\enspace{\small(443 segmentos)} & 77,88\% & \tv{91,50\%} & \textbf{93,00\%}\\
+Validação cruzada\enspace{\small(1.091 segmentos)} & 76,13\% & \tv{85,91\%} & \textbf{87,03\%}\\
+\bottomrule
+\end{tabular*}\par
+\endgroup
+\medskip
+O \tv{TGDM} superou o \ta{TGDI ajustado} nas dez rodadas da validação cruzada.\par A \textbf{SVM com NDVI} teve a maior acurácia média nos dois testes.
+\par\bigskip
 \begin{columns}[T,onlytextwidth]
-\begin{column}{.686\linewidth}
-\includegraphics[width=\linewidth]{mosaico2238.pdf}\par
-\vspace{1bp}
-{\scriptsize\color{ardosia}Jilin-1, CHMv2 e BDGD (ANEEL/RGE, 2025).\hfill Recortes 2236--2239 e 2289--2292.\par}
+\begin{column}{.469\linewidth}\raggedright
+{\large\strut\ta{Altura das copas}}\par\vspace{3pt}
+{\color{azulGuia}\hrule height .7pt}\vspace{5pt}
+Nas dez árvores do DF, o erro absoluto médio caiu de \textbf{2,06~m} para \ta{1,60~m} ao usar o máximo em um raio de 5~m.
 \end{column}
-\begin{column}{.292\linewidth}
-\begin{adjustbox}{width=\linewidth}
-\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=0pt,anchor=west,text=ardosia,font=\small}]
-\definecolor{carmim}{HTML}{FD2F43}
-\definecolor{ambar}{HTML}{FF9F00}
-\definecolor{azulclaro}{HTML}{90E9FF}
-\path[use as bounding box] (0,-156) rectangle (126,0);
-\node[font=\normalsize\bfseries] at (0,-6) {Altura acima de 6 m};
-\draw[ardosia!45,line width=.45bp] (0,-15)--(126,-15);
-\fill[carmim,rounded corners=1bp] (0,-30) rectangle (9,-21);
-\node[font=\small\bfseries] at (14,-25.5) {24 em interseção};
-\node[font=\fontsize{9}{11}\selectfont] at (14,-38) {A linha toca ou cruza};
-\node[font=\fontsize{9}{11}\selectfont] at (14,-48) {o segmento no mapa.};
-\fill[ambar,rounded corners=1bp] (0,-67) rectangle (9,-58);
-\node[font=\small\bfseries] at (14,-62.5) {13 na faixa lateral};
-\node[font=\fontsize{9}{11}\selectfont] at (14,-75) {Até 3 m da linha,};
-\node[font=\fontsize{9}{11}\selectfont] at (14,-85) {sem tocá-la.};
-\node[font=\normalsize\bfseries] at (0,-101) {Altura de 1 a 6 m};
-\draw[ardosia!45,line width=.45bp] (0,-109)--(126,-109);
-\draw[draw=ardosia,fill=azulclaro,line width=.6bp,rounded corners=1bp] (0,-124) rectangle (9,-115);
-\node[font=\small\bfseries] at (14,-119.5) {31 fora da triagem};
-\node[font=\fontsize{9}{11}\selectfont] at (14,-132) {Até 3 m da rede.};
-\draw[ardosia!35,line width=.4bp] (0,-141)--(126,-141);
-\draw[ardosia,line width=2.4bp] (0,-151)--(14,-151);
-\draw[white,line width=.9bp] (0,-151)--(14,-151);
-\draw[white,fill=ardosia,line width=.55bp] (7,-151) circle (2.5bp);
-\node[font=\fontsize{9.5}{11}\selectfont] at (20,-151) {Poste e linha aérea};
-\end{tikzpicture}\end{adjustbox}
+\begin{column}{.49\linewidth}\raggedright
+{\large\strut\tv{Prioridade de vistoria}}\par\vspace{3pt}
+{\color{floresta}\hrule height .7pt}\vspace{5pt}
+Dos \textbf{11.664 segmentos prioritários}, \tv{4.290 (36,8\%)} entraram na seleção apenas pela proximidade com a rede.
 \end{column}
 \end{columns}
-\par\vspace{0bp}
-\destaque{Sem a faixa lateral, \textbf{13 dos 37 segmentos prioritários (35,1\%)} ficariam de fora.}
 \end{frame}
 
-\section{Referências Bibliográficas}\renewcommand{\secaoRodape}{08 \enspace Referências Bibliográficas}
+\temaConclusao{Alcance do estudo}{Limitações}
+\begin{frame}{Conclusões — Quais são os limites do estudo?}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.536\linewidth}\raggedright
+{\large\ta{Amostra de gramíneas}}\par\smallskip
+Em Cristo Rei, só \textbf{9 dos 131 segmentos} eram de gramínea. Essa amostra é pequena para avaliar a classe com precisão.
+\par\medskip
+{\large\ta{Altura das copas}}\par\smallskip
+Medimos \textbf{dez árvores no DF}. Ainda falta avaliar o erro do CHMv2 no RS.
+\par\medskip
+{\large\ta{Distância até os cabos}}\par\smallskip
+O mapa mostra a distância horizontal. A equipe precisa medir em campo a distância real entre a copa e os cabos.
+\end{column}
+\begin{column}{.422\linewidth}\centering
+\includegraphics[width=\linewidth]{img/arvore_linha_transmisao_real.jpg}\par\smallskip
+{\scriptsize\color{ardosia}Equatorial Energia Pará (2024).\par}
+\medskip
+{\small\tv{Uma copa pode ocupar vários segmentos da imagem.}\par}
+\end{column}
+\end{columns}
+\end{frame}
+
+\definecolor{carmimFuturo}{HTML}{FD2F43}
+\definecolor{ambarFuturo}{HTML}{FF9F00}
+\definecolor{azulFuturo}{HTML}{90E9FF}
+\temaConclusao{Validação em campo}{Trabalhos futuros}
+\begin{frame}{Conclusões — Quais são os próximos passos?}
+\raggedright
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.531\linewidth}\raggedright
+{\small\strut\ta{37 prioritários em 8 recortes de Lomba Grande}}\par\smallskip
+\includegraphics[width=\linewidth]{mosaico2238.pdf}\par
+\smallskip
+{\footnotesize
+\chave{carmimFuturo}{\textbf{24} em interseção}\hfill\chave{ambarFuturo}{\textbf{13} na faixa lateral}\par
+\smallskip\chave{azulFuturo}{\textbf{31} fora da triagem, com altura de 1 a 6~m}\par}
+\smallskip
+{\scriptsize\color{ardosia}Jilin-1, CHMv2 e BDGD (ANEEL/RGE, 2025).\par}
+\end{column}
+\begin{column}{.435\linewidth}\raggedright\small
+{\normalsize\strut\tv{Testar uma região por vez}}\par\smallskip
+Ampliar a amostra de gramíneas. Em cada rodada, treinar em três regiões e testar na quarta.
+\par\medskip
+{\normalsize\tv{Medir árvores no RS}}\par\smallskip
+Conferir as estimativas de altura, sobretudo perto do limite de 6~m.
+\par\medskip
+{\normalsize\tv{Verificar a triagem}}\par\smallskip
+Comparar a distância real aos cabos em árvores dentro e fora da seleção.
+\end{column}
+\end{columns}
+\par\smallskip
+\destaque{\textbf{O mapa indica onde vistoriar.} A equipe decide se é preciso intervir após a visita ao local.}
+\end{frame}
+\endgroup
+
+\section{Referências Bibliográficas}\renewcommand{\secaoRodape}{09 \enspace Referências Bibliográficas}
 
 \begin{frame}[label=sec-referencias]{Referências Bibliográficas — Estudos e fontes de dados}
 \small\raggedright

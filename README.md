@@ -3,7 +3,7 @@
 **Breno Braga Galvão** · Mestrado em Informática · Universidade de Brasília · 2026  
 Orientação de Díbio Leandro Borges
 
-[Defesa](docs/arquivos/defesa.pdf) · [Dissertação](docs/arquivos/dissertacao.pdf) · [Artigo IEEE](docs/arquivos/artigo.pdf) · [Site e mapas](https://brenobragagalvao.github.io/mestrado-arvores-urbanas/) · [Atlas](docs/arquivos/atlas.pdf) · [Roteiro](docs/arquivos/roteiro.pdf) · [18 arquivos de origem](codigos/INSUMOS.md) · [Códigos](#códigos-da-pesquisa)
+[Defesa · 59 slides](docs/arquivos/defesa.pdf) · [Dissertação](docs/arquivos/dissertacao.pdf) · [Artigo IEEE](docs/arquivos/artigo.pdf) · [Site e mapas](https://brenobragagalvao.github.io/mestrado-arvores-urbanas/) · [Atlas](docs/arquivos/atlas.pdf) · [Roteiro](docs/arquivos/roteiro.pdf) · [18 arquivos de origem](codigos/INSUMOS.md) · [Códigos](#códigos-da-pesquisa)
 
 ## Onde priorizar a vistoria?
 
@@ -23,7 +23,7 @@ Cristo Rei concentra mais indicações. A Área 1 apresenta a maior proporção.
 
 ![Oito recortes de Lomba Grande com a rede aérea, segmentos em interseção e na faixa lateral](docs/figuras/mosaico.png)
 
-**Lomba Grande, slide 56.** Neste trecho de 512 m × 256 m, 24 segmentos acima de 6 m estão em interseção (vermelho) e 13 na faixa lateral (laranja). Os 13 correspondem a 35,1% dos 37 prioritários do trecho. Em azul-claro, 31 segmentos de 1 a 6 m ficam fora da triagem. Fontes da figura — Jilin-1, CHMv2 e BDGD (ANEEL/RGE, 2025).
+**[Lomba Grande, slide 58](docs/arquivos/defesa.pdf#page=65).** Neste trecho de 512 m × 256 m, 24 segmentos acima de 6 m estão em interseção (vermelho) e 13 na faixa lateral (laranja). Os 13 correspondem a 35,1% dos 37 prioritários do trecho. Em azul-claro, 31 segmentos de 1 a 6 m ficam fora da triagem. Fontes da figura — Jilin-1, CHMv2 e BDGD (ANEEL/RGE, 2025).
 
 ## Como o TGDM identifica árvores e gramíneas?
 
@@ -44,31 +44,53 @@ A pesquisa usou 1.082 [referências com origem registrada](codigos/amostras/READ
 
 | Método nos mesmos 443 segmentos | Acurácia | F1-macro |
 |---|---:|---:|
-| TGDI por limiar de 380 | 43,34% | 0,4315 |
-| TGDI por limiar de 486,29 | 77,88% | 0,6858 |
+| TGDI com limiar de 380 | 43,34% | 0,4315 |
+| TGDI com limiar de 486,29 | 77,88% | 0,6858 |
+| SVM sem TGDI | 77,43% | 0,6598 |
+| SVM com TGDI | 77,43% | 0,6570 |
+| SVM com NDVI | 93,00% | 0,8877 |
 | Extra Trees sem NDVI | 89,33% | 0,8341 |
-| **TGDM · Extra Trees com NDVI** | **91,50%** | **0,8610** |
+| TGDM (Extra Trees com NDVI) | 91,50% | 0,8610 |
 
-As duas linhas do Extra Trees representam médias de 100 execuções. O limiar do TGDI passou de 380 em Pequim a 486,29 no ajuste com o treino do RS. Frente a esse segundo limiar, a vantagem média do TGDM foi de **13,62 pontos percentuais** de acurácia. A inclusão do NDVI no Extra Trees acrescentou 2,17 pontos percentuais.
+Os resultados do Extra Trees e da SVM com NDVI são médias de 100 execuções. O limiar do TGDI passou de 380 em Pequim a 486,29 no ajuste com o treino do RS. Frente a esse segundo limiar, a vantagem média do TGDM foi de **13,62 pontos percentuais** de acurácia. A inclusão do NDVI no Extra Trees acrescentou 2,17 pontos percentuais.
 
 [Oito classificadores](docs/arquivos/defesa.pdf#page=23) · [Comparação com o TGDI](docs/arquivos/defesa.pdf#page=47)
 
 ## O que mudou na validação cruzada?
 
-O teste externo mede o desempenho em outras regiões. A validação cruzada avalia novos recortes de regiões que também participaram do treino. Os 5.698 recortes foram sorteados em dez grupos. Em cada rodada, oito grupos serviram para treino, um para validação e um para teste. Cada grupo foi testado uma vez.
+Para avaliar novos recortes das mesmas regiões, sorteamos os 5.698 recortes em dez grupos, considerando a região e a presença de rótulos. Mantivemos juntos os segmentos de cada recorte. Em cada rodada, usamos oito grupos para treino, um para validação e um para teste. Cada grupo serviu de teste uma vez.
 
-As dez rodadas avaliaram 1.091 segmentos de 413 recortes, antes do filtro original. As 11 rejeições do filtro ajustado em cada treino contaram como erros. O TGDM superou o TGDI ajustado em todas as rodadas.
+Partimos de **1.091 segmentos em 413 recortes rotulados**, antes do filtro que havia selecionado 1.082 segmentos para a análise original. Ajustamos os limiares de NDVI e TGDI apenas no treino de cada rodada. Os dez limiares do TGDI tiveram média de **490,48**. Contamos as 11 rejeições do filtro nos testes como erros.
 
 | Método | Acurácia média | F1-macro médio |
 |---|---:|---:|
+| TGDI com limiar de 380 | 45,32% | 0,4385 |
 | TGDI com limiar ajustado no treino | 76,13% | 0,7359 |
+| SVM sem TGDI | 80,87% | 0,7811 |
+| SVM com TGDI | 81,55% | 0,7864 |
+| SVM com NDVI | 87,03% | 0,8446 |
 | Extra Trees sem NDVI | 81,88% | 0,8025 |
-| TGDM | **85,91%** | **0,8447** |
-| SVM com NDVI | **87,03%** | 0,8446 |
+| TGDM (Extra Trees com NDVI) | 85,91% | 0,8447 |
 
-Ao reunir as previsões para os mesmos 443 segmentos externos, o TGDM acertou **405 de 443** (91,42%, F1-macro de 0,8717). Esse resultado inclui outros recortes dessas regiões no treino. Os 91,50% do teste externo original usam treino só na Área 1.
+O TGDM superou o TGDI ajustado nas dez rodadas. A vantagem média foi de **9,78 pontos percentuais** (85,91% contra 76,13%). O desvio padrão amostral da acurácia do TGDM foi de 2,58 pontos percentuais. A SVM com NDVI alcançou a maior acurácia média (87,03%) e teve F1-macro próximo ao do TGDM (0,8446 e 0,8447, respectivamente).
 
-[Slides 47 a 50](docs/arquivos/defesa.pdf#page=53) · [Como reproduzir as dez rodadas](codigos/validacao_cruzada/README.md)
+Ao reunir as previsões de teste das três regiões externas, o TGDM acertou **405 de 443** na validação cruzada (91,42%, F1-macro de 0,8717). O treino incluiu outros recortes dessas três regiões. No teste geográfico original, treinamos apenas na Área 1 e obtivemos 91,50% em média nas 100 execuções.
+
+<details>
+<summary>Resultados do TGDM por região na validação cruzada</summary>
+
+A média de **85,91%** inclui os 648 segmentos da Área 1 e dá o mesmo peso a cada rodada. Para calcular os resultados por região, reunimos as previsões de teste das dez rodadas.
+
+| Região | Recortes | Acertos | Acurácia | F1-macro |
+|---|---:|---:|---:|---:|
+| Sagrada Família | 50 | 128 de 142 | 90,14% | 0,8399 |
+| Lomba Grande | 50 | 159 de 170 | 93,53% | 0,9257 |
+| Cristo Rei | 47 | 118 de 131 | 90,08% | 0,7126 |
+| Área 1 | 266 | 533 de 648 | 82,25% | 0,8271 |
+
+</details>
+
+[Divisão dos recortes](docs/arquivos/defesa.pdf#page=53) · [Gráfico das dez rodadas](docs/arquivos/defesa.pdf#page=54) · [Comparação dos métodos](docs/arquivos/defesa.pdf#page=55) · [Resultados por região](docs/arquivos/defesa.pdf#page=56) · [Como reproduzir](codigos/validacao_cruzada/README.md)
 
 ## De onde vem a altura?
 
@@ -80,6 +102,8 @@ Nas dez árvores da Candangolândia (DF), o erro absoluto médio caiu de 2,06 m 
 
 ## Documentos editáveis
 
+[Resultados e Discussão · slides 38 a 54](docs/arquivos/defesa.pdf#page=44) · [Conclusões · slides 55 a 58](docs/arquivos/defesa.pdf#page=62)
+
 | Fonte | Como gerar |
 |---|---|
 | [Artigo](artigo/main.tex) | pdfLaTeX na pasta artigo |
@@ -90,7 +114,7 @@ Nas dez árvores da Candangolândia (DF), o erro absoluto médio caiu de 2,06 m 
 | [Pacote de códigos e tabelas](apoio/pacote.py) | Executar `python apoio/pacote.py` na raiz do repositório Git |
 | [Site](docs/index.html) e [mapas interativos](docs/mapas.js) | Servir o diretório docs por HTTP |
 
-As fontes científicas e os créditos constam no [slide 57](docs/arquivos/defesa.pdf#page=64).
+As fontes científicas e os créditos constam no [slide 59](docs/arquivos/defesa.pdf#page=67).
 
 ## Declaração de uso de inteligência artificial
 

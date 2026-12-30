@@ -33,21 +33,23 @@ O [programa principal](conferir.py) usa as [tabelas públicas](../dados/README.m
 
 [Consultar a auditoria slide por slide](DEFESA.md) · [Executar desde as imagens](REPRODUCAO.md)
 
-Os números seguem o rodapé da [Defesa](https://brenobragagalvao.github.io/mestrado-arvores-urbanas/arquivos/defesa.pdf). O ZIP do site inclui os códigos, o modelo e as tabelas. Para acessar também os documentos e as fontes das figuras, use o [repositório completo](https://github.com/BrenoBragaGalvao/mestrado-arvores-urbanas).
+Os números seguem o rodapé da [Defesa de 59 slides](https://brenobragagalvao.github.io/mestrado-arvores-urbanas/arquivos/defesa.pdf). O ZIP do site inclui os códigos, o modelo e as tabelas. Para acessar também os documentos e as fontes das figuras, use o [repositório completo](https://github.com/BrenoBragaGalvao/mestrado-arvores-urbanas).
 
 | Slides | Rotina | Com o repositório público | Com os dados de origem |
 |---|---|---|---|
 | 6–9, 14–19 e 25 | [Grade e recortes](recortes/README.md), [segmentação](segmentacao/README.md) e [filtro](tgdm/README.md) | Refaz o sorteio em 21 estratos, as divisões e as nove combinações do filtro. Soma os candidatos nos 78 recortes de validação. | Gera a grade a partir de oito ortoimagens. Refaz o Quickshift e os cinco atributos nos 5.698 recortes e compara os rótulos de 1.179.357 segmentos. |
 | 20–24 e 38 | [Classificação](medias/README.md) | Treina os oito classificadores e verifica as médias e a assinatura das 536.300 previsões. | Compara cada previsão com o respectivo registro do experimento. |
 | 26–31, 51 e 52 | [Altura, campo e alometria](altura/README.md) | Refaz as métricas das dez árvores do DF e os ajustes alométricos. Confere as classes de altura por recorte no RS. | Repete as consultas ao CHMv2, inclusive o máximo em 5 m, e a conferência do exemplo CAN-07. |
-| 32–37 e 53–56 | [Rede](rge/README.md), [triagem](recortes_vistoria.py) e [mapas](mapas/README.md) | Verifica as contagens com os controles de distância e os exemplos dos mapas. | Refaz a geometria da rede e as distâncias. Os geradores de figuras têm instruções próprias. |
+| 32–37, 53–55 e 58 | [Rede](rge/README.md), [triagem](recortes_vistoria.py) e [mapas](mapas/README.md) | Verifica as contagens com os controles de distância e os exemplos dos mapas. | Refaz a geometria da rede e as distâncias. Os geradores de figuras têm instruções próprias. |
 | 39–42 e 46 | [TGDI e SVM](medias/README.md) | Avalia os 366 cortes de treino, seleciona 486,29 e compara os métodos do RS nas mesmas amostras. | Reextrai os atributos [PAN e MSS](medias/pan/README.md) das quatro cenas e verifica os 866.513 candidatos. |
 | 43–45 | [Escores do TGDM](tgdm/escores.py) | Confere os 443 escores, a decisão do segmento 82 e a faixa com 18 dos 31 erros. | O modelo e os atributos desses exemplos já estão disponíveis no GitHub. |
 | 47–50 | [Validação cruzada](validacao_cruzada/README.md) | Refaz as dez rodadas, incluindo os controles de Qian e a análise dos 443 segmentos. | Compara a extração original das bandas com as 1.091 referências. |
 
+Os slides 38 a 54 correspondem a **Resultados e Discussão**. Nas **Conclusões**, o slide 55 aplica a regra de vistoria, o 56 sintetiza os resultados, o 57 discute as limitações e o 58 apresenta o mosaico e os próximos passos. O slide 59 reúne as fontes.
+
 ### Como conferir o resultado
 
-A divisão é fixa. A Área 1 forneceu 365 referências de treino, 86 de validação e 188 de teste interno. Os 443 exemplos externos vieram de Sagrada Família, Lomba Grande e Cristo Rei. O autor [conferiu visualmente os 443 segmentos](amostras/README.md#conferência-visual-dos-443-segmentos-externos) nas imagens RGB e confirmou os rótulos sugeridos com auxílio de IA. As 100 execuções repetem o ajuste nas mesmas partições. A comparação dos slides 41 e 46 usa o treino, a validação e o teste externo.
+No teste geográfico, a divisão é fixa. A Área 1 forneceu 365 referências de treino, 86 de validação e 188 de teste interno. Os 443 exemplos externos vieram de Sagrada Família, Lomba Grande e Cristo Rei. O autor [conferiu visualmente os 443 segmentos](amostras/README.md#conferência-visual-dos-443-segmentos-externos) nas imagens RGB e confirmou os rótulos sugeridos com auxílio de IA. As 100 execuções repetem o ajuste nas mesmas partições. A comparação dos slides 41 e 46 usa o treino, a validação e o teste externo.
 
 | Teste externo | Acurácia | F1-macro |
 |---|---:|---:|
@@ -55,6 +57,8 @@ A divisão é fixa. A Área 1 forneceu 365 referências de treino, 86 de valida�
 | TGDI com corte de 486,29 | 77,88% | 0,6858 |
 | Extra Trees sem NDVI, média de 100 execuções | 89,33% | 0,8341 |
 | TGDM com NDVI, média de 100 execuções | **91,50%** | **0,8610** |
+
+Na **validação cruzada**, os mesmos 443 segmentos renderam 405 acertos (91,42%) quando o treino também incluiu outros recortes das mesmas regiões. Com os 1.091 segmentos das quatro regiões, o TGDM atingiu 85,91% de acurácia média nas dez rodadas, com F1-macro de 0,8447. O TGDI ajustado atingiu 76,13%, com F1-macro de 0,7359. A média dos limiares ajustados nos dez treinos foi de 490,48. Consulte os [arquivos de saída por slide](validacao_cruzada/README.md#conferir-os-resultados-da-defesa).
 
 A triagem parte de 650.669 segmentos arbóreos. Dos 372.967 com altura estimada acima de 6 m, 7.374 tocam ou cruzam a rede e 4.290 estão na faixa lateral até 3 m. A soma é **11.664 segmentos prioritários**.
 

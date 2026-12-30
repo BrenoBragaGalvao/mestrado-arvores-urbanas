@@ -7,7 +7,7 @@
 | 33 a 36 | O verificador recuperado confere os oito exemplos A e B e os 49 segmentos prioritários em 51 partes. A reclassificação dos 768 segmentos dos recortes 99, 871, 2345 e 4252 confirmou 35 interseções e 14 casos laterais. |
 | 37 | A rotina de triagem de [verificar.py](../verificar.py) confere as somas dos 5.698 recortes. Foram 7.374 interseções e 4.290 casos laterais, totalizando 11.664 prioridades. |
 | 55 | No recorte 2238, A corresponde ao segmento 135, com 6 m e distância zero. B corresponde ao 116, com 16 m e distância de 1,89 m. Entre os dois, apenas B passa pela triagem. |
-| 56 | O gerador recuperado reproduziu [mosaico2238.pdf](https://github.com/BrenoBragaGalvao/mestrado-arvores-urbanas/blob/main/defesa/mosaico2238.pdf). A sequência de comandos da página e os 524.288 pixels renderizados em 1.024 × 512 coincidiram com a figura da defesa. |
+| 58 | O gerador recuperado reproduziu [mosaico2238.pdf](https://github.com/BrenoBragaGalvao/mestrado-arvores-urbanas/blob/main/defesa/mosaico2238.pdf). A sequência de comandos da página e os 524.288 pixels renderizados em 1.024 × 512 coincidiram com a figura da defesa. |
 
 A geração dos cinco mapas individuais a partir dos recortes privados reproduziu **byte por byte** os quatro arquivos `prioridades0.pdf` a `prioridades3.pdf` e as duas páginas de [triagem2238.pdf](https://github.com/BrenoBragaGalvao/mestrado-arvores-urbanas/blob/main/defesa/triagem2238.pdf). A base espacial já contém os atributos e as alturas estimadas.
 

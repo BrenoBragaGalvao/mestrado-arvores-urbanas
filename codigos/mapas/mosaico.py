@@ -1,4 +1,4 @@
-"""Refaz o mosaico de Lomba Grande e verifica os exemplos dos slides 55 e 56."""
+"""Refaz o mosaico de Lomba Grande e verifica os exemplos dos slides 55 e 58."""
 
 import argparse
 import hashlib
@@ -158,7 +158,7 @@ def conferir_pdf(pdf):
             "Desenho vetorial diferente do mapa da defesa"
         )
         print(
-            "Slide 56, comandos da página e todos os pixels em 1024 × 512 conferidos."
+            "Slide 58, comandos da página e todos os pixels em 1024 × 512 conferidos."
         )
 
 

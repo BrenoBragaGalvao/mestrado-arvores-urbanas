@@ -15,7 +15,7 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
 
-# Ordem do PDF de 57 slides. Cada retorno ao índice ocupa 2 segundos.
+# Ordem do PDF de 59 slides. Cada retorno ao índice ocupa 2 segundos.
 # Cada tupla contém o número, os segundos de ensaio, o assunto e a fala.
 blocos = [
 ("Onde começar a vistoria?", "Ao apresentar os mapas, diferencie recorte, segmento e árvore. A unidade classificada é o segmento.", [
@@ -109,57 +109,64 @@ blocos = [
 (37,22,"Resultado das quatro regiões",
 "Identifiquei 7.374 interseções e 4.290 segmentos na faixa lateral. Os dois grupos somam 11.664 segmentos prioritários para vistoria. Isso representa 3,13% dos segmentos com altura estimada acima de seis metros."),
 ]),
-("TGDM e TGDI em comparação", "O limiar 486,29 foi ajustado no treino da Área 1 para o TGDI. O corte 0,50 se aplica ao escore do TGDM.", [
-(0,2,"Índice geral · 07 Conclusões",""),
-(38,19,"Transferência geográfica",
-"Em cada execução, treinei o modelo na Área 1 e apliquei sem novo ajuste nas demais regiões. O F1-macro médio do TGDM foi de 0,8883 na validação e 0,8610 no teste externo."),
-(39,21,"Índice e método",
-"O TGDI de Qian combina brilho e textura numa fórmula fixa. No TGDM, o Extra Trees aprende a combinar o brilho médio, a densidade de bordas no infravermelho e o NDVI médio de cada candidato."),
-(40,17,"O resultado de Pequim",
-"Em Pequim, incluir o TGDI elevou a acurácia da SVM de 84% para 88%. Para comparar os métodos aqui, precisei testá-los nas mesmas imagens do Rio Grande do Sul."),
-(41,25,"A comparação no RS",
-"Na validação da Área 1, a SVM passou de 66 para 58 acertos ao incluir o TGDI. No teste externo, as duas versões acertaram 343 dos 443 segmentos. Observem agora as duas linhas que aplicam um limiar diretamente ao índice."),
-(42,26,"Por que há dois limiares do TGDI?",
-"O brilho tem escalas diferentes nos sensores GeoEye-1 e Jilin-1. Além do valor de 380 usado em Pequim, testei um corte ajustado nos 365 segmentos de treino da Área 1. O melhor F1-macro ocorreu em 486,29. Valores abaixo desse limite indicam árvore."),
-(43,26,"O escore do segmento 82",
-"Cada árvore de decisão dá uma estimativa entre zero e um para a classe árvore. Aqui aparecem as três primeiras. Para o segmento 82, dividi a soma das 150 estimativas por 150. A média foi de aproximadamente 0,713."),
-(44,21,"Do escore à classe",
-"No recorte 3924, o TGDM acertou as duas classes que conferi nas imagens. O segmento 48 recebeu 0,148 e ficou como gramínea. O 82 recebeu 0,713 e ficou como árvore. Até 0,50, a classe é gramínea."),
-(45,18,"Por onde começar a revisão visual?",
-"A faixa destacada reúne 58 dos 443 segmentos. Nela ocorreram 18 dos 31 erros deste gráfico, ou 58,1%. Isso sugere conferir primeiro os casos próximos do limiar de decisão."),
+("TGDM e TGDI em comparação", "O corte 486,29 foi ajustado na Área 1 para o TGDI. O valor 0,50 se aplica ao escore do TGDM.", [
+(0,2,"Índice geral · 07 Resultados e Discussão",""),
+(38,17,"O que mudou fora da Área 1?",
+"Nas 100 execuções, o F1-macro médio do TGDM passou de 0,8883 na validação para 0,8610 nas três regiões externas. Apliquei o modelo sem novo ajuste."),
+(39,17,"Como o TGDM difere do TGDI?",
+"O TGDI de Qian combina brilho e textura numa fórmula fixa. No TGDM, o Extra Trees aprende a combinar brilho, densidade de bordas no infravermelho e NDVI."),
+(40,15,"O que Qian observou em Pequim?",
+"Em Pequim, o TGDI elevou a acurácia da SVM de 84% para 88%. Para verificar se esse ganho se repetia, testei as duas versões no Rio Grande do Sul."),
+(41,18,"O ganho de Pequim se repetiu no RS?",
+"Na validação da Área 1, a SVM caiu de 66 para 58 acertos ao incluir o TGDI. No teste externo, as duas versões acertaram 343 dos 443 segmentos."),
+(42,20,"Que limiar separa as classes?",
+"A escala do brilho muda entre os sensores. Por isso, além do corte de 380 usado em Pequim, ajustei o TGDI na Área 1. O melhor limiar no treino foi 486,29. Abaixo dele, a classe é árvore."),
+(43,18,"Como calcular o escore do TGDM?",
+"Cada árvore de decisão atribui um valor entre zero e um à classe árvore. No segmento 82, a média das 150 estimativas foi de aproximadamente 0,713."),
+(44,18,"Como o escore define a classe?",
+"Até 0,50, o TGDM indica gramínea. Acima disso, indica árvore. Em Lomba Grande, o segmento 48 recebeu 0,148 e o 82 recebeu 0,713. Os dois resultados coincidiram com os rótulos."),
+(45,17,"Onde se concentram os erros?",
+"A faixa perto do limiar reúne 58 dos 443 segmentos. Nela ocorreram 18 dos 31 erros desta execução. Eu começaria a revisão visual por esses casos."),
 ]),
-("Validação cruzada por recorte", "Cada recorte entrou no teste uma única vez, com todos os seus segmentos juntos. A média de 85,91% dá o mesmo peso a cada rodada.", [
-(46,27,"Quanto o TGDM superou o TGDI?",
-"Nos mesmos 443 segmentos, o TGDI ajustado no RS atingiu 77,88% de acurácia. O Extra Trees sem NDVI chegou a 89,33% e, com NDVI, a 91,50%. O ganho total foi de 13,62 pontos percentuais. Desses, 2,17 vieram da inclusão do NDVI."),
-(47,24,"Como formamos os dez grupos?",
-"Sorteamos os 5.698 recortes em dez grupos. Reservando um para validação e outro para teste, sobram oito para treino, cerca de 80% dos recortes. Com cinco grupos, sobrariam 60%. Avaliamos 1.091 segmentos em 413 recortes rotulados."),
-(48,20,"O TGDM manteve a vantagem?",
-"Em cada rodada, ajustei os limiares de NDVI e TGDI só no treino. O TGDM superou o TGDI nas dez rodadas. A acurácia média foi de 85,91% contra 76,13%, contando as 11 rejeições do filtro como erros."),
-(49,23,"Que diferença fez o NDVI?",
-"Na validação cruzada, incluir o NDVI elevou a acurácia do Extra Trees em 4,03 pontos percentuais. A SVM com NDVI liderou em acurácia, com 87,03%. O F1-macro ficou quase igual ao do TGDM."),
-(50,25,"Por que as médias são diferentes?",
-"No teste externo, treinei só na Área 1 e obtive 91,50%. Na validação cruzada, incluí outros recortes das mesmas regiões no treino. O TGDM acertou 405 dos 443, ou 91,42%. A média de 85,91% inclui os 648 segmentos da Área 1."),
+("Teste externo e validação cruzada", "Na validação cruzada, 490,48 é a média dos dez limiares do TGDI. Cada rodada tem o mesmo peso na média de acurácia.", [
+(46,22,"O TGDM superou o TGDI?",
+"No teste externo, o TGDI ajustado alcançou 77,88% de acurácia e o TGDM, 91,50%. Dos 13,62 pontos percentuais de diferença, 2,17 vieram da inclusão do NDVI no Extra Trees."),
+(47,24,"Como dividimos os recortes?",
+"Dividi os 5.698 recortes em dez grupos com amostras das quatro regiões. Usei oito grupos para treino, um para validação e um para teste. Cada grupo entrou no teste uma vez. Avaliei 1.091 segmentos de 413 recortes rotulados."),
+(48,24,"O TGDM manteve a vantagem?",
+"O TGDM superou o TGDI ajustado nas dez rodadas, com acurácia média de 85,91% contra 76,13%. A diferença foi de 9,78 pontos percentuais. O desvio padrão do TGDM foi de 2,58 pontos percentuais. Contei as 11 rejeições do filtro como erros."),
+(49,23,"Como os métodos se comparam?",
+"Na validação cruzada, a SVM com NDVI liderou em acurácia, com 87,03%. No F1-macro, os dois métodos ficaram muito próximos. O TGDM obteve 0,8447 e a SVM, 0,8446."),
+(50,25,"E nos mesmos 443 segmentos?",
+"Com treino só na Área 1, a média foi de 91,50%. Ao incluir outros recortes das três regiões no treino, o TGDM acertou 405 dos mesmos 443 segmentos, ou 91,42%. A média de 85,91% considera os 1.091 segmentos das quatro regiões."),
 ]),
-("O que muda na vistoria", "Dos 11.664 segmentos prioritários, 36,8% estão na faixa lateral. No mosaico de oito recortes, essa parcela é de 35,1%.", [
-(51,26,"Por que usar o raio de cinco metros?",
-"Na CAN-07, medi 9,50 metros em campo. O mapa indicou seis metros em A e dez em B, a 3,63 metros de A. A busca no raio de cinco metros aproximou a estimativa da medição. Apliquei essa busca aos segmentos arbóreos no RS."),
-(52,22,"O que posso concluir sobre o erro?",
-"Nas mesmas dez árvores do DF, o erro absoluto médio caiu de 2,06 metros no ponto para 1,60 metro no raio. Brandt e colegas usaram outra amostra e levantamento a laser. Ainda é preciso conferir a precisão no RS."),
-(53,18,"Contribuição da faixa lateral",
-"Se a busca ficasse restrita às interseções, deixaria de fora 4.290 dos 11.664 segmentos prioritários. Isso corresponde a 36,8% do total das quatro regiões."),
-(54,18,"Número de indicações e proporção regional",
-"Cristo Rei teve mais indicações, 4.469. Já na Área 1, a proporção entre os segmentos acima de seis metros foi a maior, 13,94%. São duas formas de orientar a vistoria."),
-(55,25,"Por que só B entra na triagem?",
-"A linha cruza A, mas sua altura estimada é igual ou inferior a seis metros. B tem 16 metros e fica a 1,89 metro da linha. Combinar a classificação, a altura e a distância muda qual dos dois eu seleciono."),
-(56,28,"Oito recortes de Lomba Grande",
-"Em vermelho estão 24 interseções. Em laranja, 13 casos laterais. Juntos, são 37 segmentos prioritários neste trecho. Os 31 em azul-claro ficam fora pelo porte. Em campo, a equipe precisa agrupar os segmentos de cada árvore e verificar a distância real aos cabos."),
-(0,2,"Índice geral · 08 Referências bibliográficas",""),
-(57,13,"Referências e encerramento",
-"O inventário indica onde obter os 18 arquivos do RS e quais exigem autorização. Agradeço à banca e fico à disposição para perguntas."),
+("Altura das copas e prioridade de vistoria", "Cada segmento representa parte da imagem. Na vistoria, a equipe precisa identificar quais segmentos pertencem à mesma árvore.", [
+(51,21,"Por que usar um raio de 5 m?",
+"Na árvore CAN-07, medi 9,50 metros. O mapa indicou seis metros no ponto A e dez em B, a 3,63 metros de A. A busca no raio de cinco metros aproximou a estimativa da medição."),
+(52,19,"Qual foi o erro do CHMv2?",
+"Nas dez árvores do Distrito Federal, o erro absoluto médio caiu de 2,06 metros no ponto para 1,60 metro com o máximo no raio. Brandt e colegas usaram outra amostra, com referência a laser."),
+(53,16,"O que muda com a faixa lateral?",
+"Se eu considerasse apenas as interseções, deixaria de fora 4.290 dos 11.664 segmentos prioritários. Isso representa 36,8% das indicações nas quatro regiões."),
+(54,18,"Onde começar a vistoria?",
+"Cristo Rei teve o maior número de indicações, 4.469. Já na Área 1, a proporção foi a maior. Ali, 13,94% dos segmentos acima de seis metros ficaram perto da rede."),
+]),
+("Conclusões e encerramento", "No mosaico, 13 dos 37 segmentos prioritários estão na faixa lateral. A decisão de intervir depende da verificação em campo.", [
+(0,2,"Índice geral · 08 Conclusões",""),
+(55,24,"O que a pesquisa propõe?",
+"Propus o TGDM para distinguir árvores de gramíneas e combinei a classificação com a altura e a distância à rede. Aqui, a linha cruza A, mas só B entra na triagem. Ele tem 16 metros e fica a 1,89 metro da linha."),
+(56,23,"O que os testes mostraram?",
+"O TGDM superou o TGDI ajustado nas dez rodadas. A SVM com NDVI teve a maior acurácia nos dois testes. Para a vistoria, o principal resultado foi que mais de um terço dos segmentos prioritários entrou pela proximidade lateral."),
+(57,21,"Quais são os limites do estudo?",
+"Em Cristo Rei, havia apenas nove referências de gramínea. Conferi as alturas em dez árvores do Distrito Federal e ainda falta fazer essa medição no Rio Grande do Sul. O mapa mostra apenas a distância horizontal até a rede."),
+(58,27,"Quais são os próximos passos?",
+"Dos 37 segmentos prioritários deste mosaico, 24 cruzam a linha e 13 estão na faixa lateral. Quero medir alturas e distâncias aos cabos no RS, ampliar a amostra de gramíneas e testar uma região por vez, treinando nas outras três."),
+(0,2,"Índice geral · 09 Referências Bibliográficas",""),
+(59,13,"Estudos e fontes de dados",
+"O inventário indica onde obter os 18 arquivos de origem e quais exigem autorização. Agradeço à banca e fico à disposição para perguntas."),
 ]),
 ]
 
-# A página 65 contém esta declaração, sem número de slide.
+# A página 68 contém esta declaração, sem número de slide.
 declaracao = [
     ("Apoio à programação", "O ChatGPT (OpenAI) auxiliou na elaboração e na revisão do código em Python."),
     ("Apoio à pesquisa e à redação", "Também contei com seu apoio na pesquisa bibliográfica, na redação e na revisão dos textos, na análise visual e na preparação das figuras."),
@@ -184,10 +191,10 @@ def horario(segundos):
 
 def criar(destino):
     rows = [row for _, _, lista in blocos for row in lista]
-    if [row[0] for row in rows if row[0]] != list(range(1, 58)):
+    if [row[0] for row in rows if row[0]] != list(range(1, 60)):
         raise ValueError("A numeração dos slides não corresponde à defesa.")
-    if sum(row[1] for row in rows) != 1200 or sum(row[0] == 0 for row in rows) != 7:
-        raise ValueError("Verifique o total de 20 minutos e os sete retornos ao índice.")
+    if sum(row[1] for row in rows) != 1200 or sum(row[0] == 0 for row in rows) != 8:
+        raise ValueError("Verifique o total de 20 minutos e os oito retornos ao índice.")
     pasta_fontes = Path(reportlab.__file__).resolve().parent / "fonts"
     for chave, fonte in [("Texto", "Vera.ttf"), ("Titulo", "VeraBd.ttf")]:
         pdfmetrics.registerFont(TTFont(chave, str(pasta_fontes / fonte)))
@@ -196,7 +203,7 @@ def criar(destino):
     arquivo = Canvas(str(destino), pagesize=A4, pageCompression=1, invariant=1)
     arquivo.setTitle("Árvores urbanas e rede elétrica | Roteiro de defesa em 20 minutos")
     arquivo.setAuthor("Breno Braga Galvão")
-    arquivo.setSubject("57 slides, sete retornos ao índice e declaração de uso de IA")
+    arquivo.setSubject("59 slides, oito retornos ao índice e declaração de uso de IA")
     arquivo.setCreator("Roteiro para ensaio da defesa de mestrado em Informática")
 
     def texto(x, y, frase, tam=10, cor=ESCURO, negrito=False, direita=False):
@@ -235,7 +242,7 @@ def criar(destino):
     inicio = 0
     for ordem, (titulo, dica, lista) in enumerate(blocos, 1):
         fim = inicio + sum(tempo for _, tempo, _, _ in lista)
-        pagina(ordem, titulo, "Ensaio de 20 minutos   /   57 slides   /   O horário indica o início de cada fala.",
+        pagina(ordem, titulo, "Ensaio de 20 minutos   /   59 slides   /   O horário indica o início de cada fala.",
                horario(inicio)+"  –  "+horario(fim))
         barra(MARGEM, 114, LIVRE, 3, LINHA)
         barra(MARGEM + LIVRE*inicio/1200, 114, LIVRE*(fim-inicio)/1200, 3, VERDE)
@@ -288,7 +295,7 @@ def criar(destino):
         y = paragrafo(MARGEM+ajuste, y, fala, 12.5, 20, LIVRE-2*ajuste, ESCURO, i == 3) + 20
     arquivo.showPage()
     arquivo.save()
-    print(f"{destino.name} | {paginas} páginas | {len(rows)-7} slides | {horario(inicio)}")
+    print(f"{destino.name} | {paginas} páginas | {len(rows)-8} slides | {horario(inicio)}")
 
 if __name__ == "__main__":
     if len(sys.argv)>2:

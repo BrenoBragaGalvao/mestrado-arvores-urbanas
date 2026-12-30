@@ -1,6 +1,6 @@
 # Como conferir cada slide da Defesa
 
-A primeira coluna segue o rodapé da [Defesa](../docs/arquivos/defesa.pdf). A segunda indica a página física do PDF. As páginas 10, 13, 16, 29, 36, 43 e 63 repetem o índice. A página 65 contém a declaração de uso de inteligência artificial. Esses oito quadros não recebem número de slide no [arquivo LaTeX](../defesa/main.tex).
+A primeira coluna segue o rodapé da [Defesa](../docs/arquivos/defesa.pdf). A segunda indica a página física do PDF. A defesa tem 59 slides numerados em 68 páginas. As páginas 10, 13, 16, 29, 36, 43, 61 e 66 repetem o índice. A página 68 contém a declaração de uso de inteligência artificial. Esses nove quadros não recebem número de slide no [arquivo LaTeX](../defesa/main.tex).
 
 [18 arquivos e respectivas fontes](INSUMOS.md) · [Executar desde as imagens](REPRODUCAO.md) · [Reproduzir as tabelas](README.md#começar-com-o-github) · [Conferir a divisão espacial](amostras/README.md)
 
@@ -32,7 +32,7 @@ Para executar os cálculos e as conferências públicas, siga as [instruções d
 | Slide | Página | Evidência | O que conferir |
 |---:|---:|---|---|
 | 1 | 1 | [Fonte](../defesa/main.tex) | Capa, autoria, orientação, banca e instituição. |
-| 2 | 2 | [Fonte](../defesa/main.tex) | O índice organiza as oito seções. |
+| 2 | 2 | [Fonte](../defesa/main.tex) | O índice organiza as nove seções. A seção 07 reúne Resultados e Discussão, a 08 traz as Conclusões e a 09 lista as Referências Bibliográficas. |
 | 3 | 3 | [Fonte](../defesa/img/arvore_linha_transmisao_real.jpg) | A fotografia ilustra o problema. A sobreposição em planta não confirma contato físico. |
 | 4 | 4 | [Fonte](../defesa/r256/areas.pdf) · [Acervo](recortes/recortar_256.py) · [Figura](figuras/introducao.py) | Seis ortoimagens recebidas prontas cobrem três regiões. O recorte da Área 1 em Sagrada Família completa as quatro áreas de estudo. Cada lado tem 256 pixels de 0,5 m, equivalentes a 128 m. |
 | 5 | 5 | [Tabela](verificar.py) · [Acervo](recortes/grade_256.py) · [Figura](figuras/introducao.py) | 5.698 posições distintas, com 16.384 m² cada, somam 93,356032 km². |
@@ -81,7 +81,7 @@ Para executar os cálculos e as conferências públicas, siga as [instruções d
 | 36 | 41 | [Tabela](mapas/conferir.py) · [Acervo](mapas/individuais.py) | Cristo Rei, recorte 4252. Dez interseções e cinco casos laterais. B fica a 1,60 m da linha. |
 | 37 | 42 | [Tabela](recortes_vistoria.py) · [Acervo](recortes/triagem.py) | 7.374 interseções e 4.290 casos laterais somam 11.664 prioridades, ou 3,13% dos segmentos acima de 6 m. |
 
-## Conclusões e referências
+## Resultados e Discussão
 
 | Slide | Página | Evidência | O que conferir |
 |---:|---:|---|---|
@@ -94,17 +94,24 @@ Para executar os cálculos e as conferências públicas, siga as [instruções d
 | 44 | 50 | [Cálculo](tgdm/escores.py) · [Tabela](../dados/referencias.csv) | Os segmentos 48 e 82 do recorte 3924 têm escores de 0,148 e 0,713. As duas previsões coincidem com as classes conferidas pelo autor. Ver a nota do slide 9. |
 | 45 | 51 | [Cálculo](tgdm/escores.py) | Na execução com semente 42, a faixa de escore acima de 0,40 até 0,60 contém 58 dos 443 segmentos e 18 dos 31 erros (58,1%). |
 | 46 | 52 | [Cálculo](medias/reproduzir.py) | TGDI recalibrado, Extra Trees sem NDVI e TGDM atingem 77,88%, 89,33% e 91,50%. O ganho total é de 13,62 pontos percentuais. |
-| 47 | 53 | [Divisão em grupos](../experimentos/validacao_cruzada.py) | Dez grupos com semente 42. Cada rodada reserva um para teste e um para validação. Os 413 recortes rotulados contêm 1.091 segmentos antes do filtro. |
-| 48 | 54 | [Rodadas](validacao_cruzada/README.md) | O TGDM superou o TGDI ajustado nas dez rodadas. Acurácias médias de 85,91% e 76,13%. As 11 rejeições contam como erros. |
-| 49 | 55 | [Comparação](validacao_cruzada/README.md) · [Complemento](../dados/tgdi_complemento.csv) | Na validação cruzada, a SVM com NDVI alcançou 87,03% e F1-macro de 0,8446. O TGDM obteve F1-macro de 0,8447. |
-| 50 | 56 | [Previsões reunidas](validacao_cruzada/README.md) | Nos mesmos 443 segmentos, o TGDM acertou 405 (91,42%, F1-macro de 0,8717). No teste geográfico, a acurácia média foi de 91,50%, com treino apenas na Área 1. |
+| 47 | 53 | [Divisão em grupos](../experimentos/validacao_cruzada.py) | Sorteio estratificado por região e presença de rótulos, com semente 42. Cada rodada usa oito grupos de treino, um de validação e um de teste. Os 413 recortes rotulados contêm 1.091 segmentos antes do filtro. |
+| 48 | 54 | [Rodadas](validacao_cruzada/README.md) | O TGDM superou o TGDI ajustado nas dez rodadas. Acurácias médias de 85,91% e 76,13%. A vantagem média foi de 9,78 pontos percentuais, com desvio padrão de 2,58 pontos percentuais para a acurácia do TGDM. As 11 rejeições contam como erros. |
+| 49 | 55 | [Comparação](validacao_cruzada/README.md) · [Complemento](../dados/tgdi_complemento.csv) | Na validação cruzada, a SVM com NDVI alcançou 87,03% e F1-macro de 0,8446. O TGDM obteve F1-macro de 0,8447. Os dez limiares do TGDI tiveram média de 490,48. O teste externo original usou 486,29. |
+| 50 | 56 | [Previsões reunidas](validacao_cruzada/README.md) | Reunir as previsões de teste por região. Nos mesmos 443 segmentos externos, o TGDM acertou 405 (91,42%, F1-macro de 0,8717). No teste geográfico, a acurácia média foi de 91,50%, com treino apenas na Área 1. |
 | 51 | 57 | [Cálculo](altura/campo.py) · [Acervo](altura/figura47.py) | A CAN-07 mede 9,50 m. O mapa indica 6 m no ponto e 10 m a 3,63 m dele. O mesmo raio de busca de 5 m foi usado no RS. |
 | 52 | 58 | [Cálculo](altura/campo.py) · [Fonte](../dissertacao/bibliografia_dissertacao.bib) | O erro absoluto médio no DF cai de 2,06 m para 1,60 m. Os 3,0 m de Brandt et al. usam outra amostra e outra referência. |
 | 53 | 59 | [Tabela](recortes_vistoria.py) · [Acervo](rge/recalcular.py) | Os 4.290 casos laterais correspondem a 36,8% das 11.664 prioridades. |
 | 54 | 60 | [Tabela](recortes_vistoria.py) | Cristo Rei tem o maior total, 4.469. A Área 1 tem a maior proporção, 13,94% dos segmentos acima de 6 m. |
-| 55 | 61 | [Fonte](../defesa/triagem2238.pdf) · [Acervo](mapas/triagem2238.py) | Recorte 2238. A tem 6 m e cruza a rede. B tem 16 m e fica a 1,89 m. Só B passa pelos dois critérios. |
-| 56 | 62 | [Tabela](../dados/recortes.csv) · [Acervo](mapas/mosaico.py) | Nos recortes 2236–2239 e 2289–2292 de Lomba Grande, há 24 interseções e 13 casos laterais acima de 6 m. O mapa também destaca 31 casos de 1 a 6 m fora da triagem. |
-| 57 | 64 | [Fonte](../dissertacao/bibliografia_dissertacao.bib) · [Tabela](../dados/README.md) | A bibliografia reúne os trabalhos citados. O [inventário dos 18 arquivos](INSUMOS.md) lista os insumos do RS, os caminhos e as condições de acesso. |
+
+## Conclusões e referências
+
+| Slide | Página | Evidência | O que conferir |
+|---:|---:|---|---|
+| 55 | 62 | [Fonte](../defesa/triagem2238.pdf) · [Acervo](mapas/triagem2238.py) | Recorte 2238. A tem 6 m e cruza a rede. B tem 16 m e fica a 1,89 m. Só B passa pelos dois critérios. |
+| 56 | 63 | [Teste externo](medias/README.md) · [Validação cruzada](validacao_cruzada/README.md) · [Campo](altura/campo.py) · [Triagem](recortes_vistoria.py) | O TGDM obteve 91,50% no teste externo e 85,91% na validação cruzada. A SVM com NDVI liderou em acurácia nos dois testes. O erro absoluto médio caiu de 2,06 m para 1,60 m. A faixa lateral acrescentou 4.290 indicações. |
+| 57 | 64 | [Referências](../dados/referencias.csv) · [Campo](../dados/campo.csv) · [Rede](rge/README.md) | Em Cristo Rei, 9 dos 131 segmentos eram gramíneas. As dez árvores medidas ficam no DF. Ainda falta medir a altura e a distância real aos cabos no RS. |
+| 58 | 65 | [Tabela](../dados/recortes.csv) · [Acervo](mapas/mosaico.py) | Nos recortes 2236–2239 e 2289–2292 de Lomba Grande, há 24 interseções e 13 casos laterais acima de 6 m. O mapa também destaca 31 casos de 1 a 6 m fora da triagem. Treinar em três regiões e testar na quarta é uma proposta de trabalho futuro. |
+| 59 | 67 | [Fonte](../dissertacao/bibliografia_dissertacao.bib) · [Tabela](../dados/README.md) | A bibliografia reúne os trabalhos citados. O [inventário dos 18 arquivos](INSUMOS.md) lista os insumos do RS, os caminhos e as condições de acesso. |
 
 ## Conferência dos exemplos da Área 1
 

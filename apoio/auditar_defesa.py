@@ -10,7 +10,7 @@ BASE = Path(__file__).resolve().parents[1]
 ARQUIVOS = BASE / "docs/arquivos"
 INDICE = BASE / "codigos/DEFESA.md"
 # PDF publicado no repositório com a procedência dos dados e o link do inventário.
-ASSINATURA = "c1e44bd947aea94fe676ef00799e9ff862fe6fdc26cdc1a09ab6b3273020943e"
+ASSINATURA = "5917f9b1a5fcd4e5de9c818bc9df7e34f8ebd52842816fb130bbf6ed30448fba"
 
 
 def paginas(pdf):
@@ -25,11 +25,11 @@ def conferir_pdf(compilado):
     original = paginas(pdf)
     indice = INDICE.read_text(encoding="utf-8")
     registros = [(int(i), int(p)) for i, p in re.findall(r"^\| (\d+) \| (\d+) \|", indice, re.M)]
-    if len(original) != 65 or [i for i, p in registros] != list(range(1, 58)):
+    if len(original) != 68 or [i for i, p in registros] != list(range(1, 60)):
         raise ValueError("Paginação ou sequência de slides incompleta")
     rodapes = []
     for numero, pagina in enumerate(original, 1):
-        m = re.search(r"(\d+)\s*/\s*57\s*$", pagina)
+        m = re.search(r"(\d+)\s*/\s*59\s*$", pagina)
         if m:
             rodapes.append((int(m[1]), numero))
     if rodapes != registros:

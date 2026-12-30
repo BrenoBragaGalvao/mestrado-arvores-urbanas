@@ -9,10 +9,10 @@ pub=docs/'arquivos'
 d=fitz.open(pub/'defesa.pdf')
 pages={}
 for page in d:
- match=re.search(r'(\d+)\s*/\s*57\b',page.get_text().strip())
+ match=re.search(r'(\d+)\s*/\s*59\b',page.get_text().strip())
  if match: pages[int(match[1])]=page.number
-assert list(pages)==list(range(1,58)) and len(d)==65
-for nome,slides,titulo in [('atlas',[33,34,35,36,37,56],'Atlas das quatro regiões e mosaico de Lomba Grande'),('auditoria',[53,54,55,56],'Aplicação dos critérios de vistoria')]:
+assert list(pages)==list(range(1,60)) and len(d)==68
+for nome,slides,titulo in [('atlas',[33,34,35,36,37,58],'Atlas das quatro regiões e mosaico de Lomba Grande'),('auditoria',[53,54,55,58],'Aplicação dos critérios de vistoria')]:
  out=fitz.open()
  for slide in slides:
   i=pages[slide]

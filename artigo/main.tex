@@ -21,12 +21,12 @@
 \author{\IEEEauthorblockN{\autores}
 \IEEEauthorblockA{Departamento de Ciência da Computação, Universidade de Brasília\\Brasília, DF, Brasil}}
 \maketitle
-\setlength{\textfloatsep}{14pt plus 2pt minus 2pt}
-\setlength{\dbltextfloatsep}{14pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{11pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{11pt plus 2pt minus 2pt}
 
 \renewcommand{\abstractname}{Resumo}
 \begin{abstract}
-Para orientar a vistoria da vegetação próxima à rede elétrica, propomos o \emph{Tree--Grass Discrimination Method} (TGDM) para distinguir árvores de gramíneas e combinamos a classificação com a altura estimada pelo CHMv2 e a distância horizontal à rede aérea. Analisamos 5.698 recortes Jilin-1 de quatro regiões do Rio Grande do Sul. Escolhemos o Extra Trees na validação da Área~1 e avaliamos a transferência para outras três regiões. Nos 443 segmentos externos, o TGDM obteve acurácia média de 91,50\% e F1-macro médio de 0,8610 em 100 execuções. Sua acurácia superou em 13,62 pontos percentuais a do \emph{Tree--Grass Differentiation Index} (TGDI) com limiar de 486,29 ajustado no treino. Dos 372.967 segmentos arbóreos com altura estimada acima de 6\,m, 11.664 estavam a até 3\,m da rede. Uma busca restrita às interseções deixaria de fora 4.290 desses segmentos (36,8\%). A triagem orienta as vistorias. A confirmação do contato entre copa e cabo exige verificação em campo.
+O \emph{Tree--Grass Discrimination Method} (TGDM) distingue árvores de gramíneas para orientar vistorias da rede elétrica. Analisamos 5.698 recortes Jilin-1 de quatro regiões do Rio Grande do Sul. Com treino na Área~1 e teste em 443 segmentos das demais regiões, o TGDM atingiu acurácia média de 91,50\% e F1-macro de 0,8610 em 100 execuções. Superou o \emph{Tree--Grass Differentiation Index} (TGDI) ajustado em 13,62 pontos percentuais de acurácia. Na validação cruzada em dez grupos, com 1.091 segmentos das quatro regiões, obteve 85,91\% e F1-macro de 0,8447. Dos 372.967 segmentos arbóreos com altura estimada pelo CHMv2 acima de 6\,m, 11.664 ficaram a até 3\,m da rede em planta. Restringir a triagem às interseções excluiria 36,8\% das indicações. A distância real aos cabos requer verificação em campo.
 \end{abstract}
 \begin{IEEEkeywords}
 Árvores urbanas, sensoriamento remoto, altura de copa, rede elétrica, transferência geográfica.
@@ -35,7 +35,7 @@ Para orientar a vistoria da vegetação próxima à rede elétrica, propomos o \
 \begin{otherlanguage}{english}
 \renewcommand{\abstractname}{Abstract}
 \begin{abstract}
-To prioritize field inspections of vegetation near power lines, we propose the Tree--Grass Discrimination Method (TGDM) to distinguish trees from grass and combine its predictions with CHMv2 canopy height estimates and horizontal distances to overhead lines. We analyzed 5,698 Jilin-1 tiles from four areas in Rio Grande do Sul, Brazil. We selected Extra Trees on the validation set in Area~1 and assessed transfer to the other three areas. Across 100 runs on the same 443 external segments, TGDM achieved a mean accuracy of 91.50\% and a mean macro-F1 of 0.8610. Its accuracy exceeded that of the Tree--Grass Differentiation Index (TGDI) by 13.62 percentage points when the TGDI threshold was set to 486.29 on the training set. Of 372,967 tree segments with estimated heights above 6\,m, 11,664 were within 3\,m of a mapped line. Restricting screening to intersections would have excluded 4,290 of those segments (36.8\%). Screening helps prioritize inspections. Confirming contact between crowns and conductors requires field verification.
+The Tree--Grass Discrimination Method (TGDM) distinguishes trees from grass to guide power line inspections. We analyzed 5,698 Jilin-1 tiles from four areas in southern Brazil. Trained in Area~1 and tested on 443 segments from the other areas, TGDM averaged 91.50\% accuracy and 0.8610 macro-F1 over 100 runs. Accuracy exceeded that of the calibrated Tree--Grass Differentiation Index (TGDI) by 13.62 percentage points. In ten-fold cross-validation on 1,091 segments from all four areas, TGDM averaged 85.91\% accuracy and 0.8447 macro-F1. Of 372,967 tree segments with CHMv2 height estimates above 6\,m, 11,664 lay within 3\,m of a mapped line. Screening only for intersections would miss 36.8\% of these candidates. Actual clearance requires field verification.
 \end{abstract}
 \renewcommand{\IEEEkeywordsname}{Index Terms}
 \begin{IEEEkeywords}
@@ -272,7 +272,13 @@ O TGDI reduziu os acertos da SVM de 66 para 58 na validação da Área~1. No tes
 
 Sem NDVI, o Extra Trees atingiu 89,33\% de acurácia média externa, 11,45 pontos percentuais acima do TGDI ajustado. Com NDVI, ganhou mais 2,17 pontos e chegou a 91,50\%, vantagem de 13,62 pontos percentuais.
 
-Na \href{https://ijcai.org/proceedings/1995/0147.pdf}{validação cruzada}, sorteamos os 5.698 recortes em dez grupos com as quatro regiões. Usamos oito para treino, um para validação e um para teste por rodada. Avaliamos 1.091 segmentos de 413 recortes, contando 11 rejeições como erros. O TGDM superou o TGDI ajustado nas dez rodadas (acurácias médias de 85,91\% e 76,13\%). A SVM com NDVI atingiu 87,03\%. Com outros recortes dessas regiões no treino, o TGDM acertou 405 dos 443 segmentos externos (91,42\%).
+\subsection{Validação cruzada por recorte}
+
+Na \href{https://ijcai.org/proceedings/1995/0147.pdf}{validação cruzada}, sorteamos os 5.698 recortes em dez grupos por região e presença de rótulos. Mantivemos juntos os segmentos de cada recorte. Em cada rodada, usamos oito grupos para treino, um para validação e um para teste. Cada grupo serviu de teste uma vez. Ajustamos os limiares de NDVI e TGDI só no treino. O limiar médio do TGDI foi 490,48.
+
+Avaliamos 1.091 segmentos de 413 recortes rotulados. Contamos as 11 rejeições do filtro no teste como erros. O TGDM atingiu 85,91\% de acurácia média (desvio padrão de 2,58 pontos percentuais) e F1-macro de 0,8447. Superou o TGDI ajustado (76,13\% e 0,7359) nas dez rodadas, por 9,78 pontos percentuais em média. A SVM com NDVI liderou em acurácia (87,03\%). Seu F1-macro foi de 0,8446.
+
+Nos mesmos 443 segmentos do teste externo, o TGDM acertou 405 (91,42\%, F1-macro de 0,8717). Desta vez, outros recortes dessas regiões participaram do treino.
 
 \begin{table*}[!t]
 \quadrodados
@@ -296,7 +302,7 @@ Total&5.698&1.179.357&866.513&650.669&215.844&150.401&127.301&372.967\\
 
 \subsection{Aplicação às quatro regiões}
 
-O Quickshift delimitou 1.179.357 segmentos. O filtro selecionou 866.513 candidatos (73,47\%). O TGDM classificou 650.669 como árvore (75,09\%) e 215.844 como gramínea (24,91\%). A fração de candidatos entre os segmentos variou de 33,03\% na Área~1 a 89,80\% em Lomba Grande. A Tabela~\ref{tab:regional} apresenta os totais de cada etapa por região.
+O filtro reteve 866.513 dos 1.179.357 segmentos (73,47\%). O TGDM classificou 75,09\% como árvore e 24,91\% como gramínea. A taxa de seleção variou de 33,03\% na Área~1 a 89,80\% em Lomba Grande (Tabela~\ref{tab:regional}).
 
 \begin{figure*}[!t]
 \centering
@@ -356,11 +362,11 @@ A Fig.~\ref{fig:triagem} retoma o exemplo da introdução. No mesmo trecho de Lo
 
 \subsection{O que muda com o uso do NDVI?}
 
-A maior parte da diferença de acurácia em relação ao TGDI recalibrado já apareceu quando o Extra Trees combinou apenas brilho e textura. Mantidos o filtro e os segmentos, acrescentar o NDVI ao classificador trouxe mais 2,17 pontos percentuais. O NDVI pode ajudar a separar árvores de gramíneas com brilho e textura semelhantes.
+Brilho e textura já deram ao Extra Trees a maior parte da vantagem sobre o TGDI ajustado. Com o mesmo filtro e os mesmos segmentos, o NDVI acrescentou 2,17 pontos percentuais à acurácia.
 
-Comparar as acurácias de 90,50\% em Pequim e 91,50\% no RS misturaria diferenças de método, sensor e localidade. A comparação nos mesmos 443 segmentos usa o limiar de 486,29 estimado no treino. Também distingue a SVM avaliada com e sem TGDI da SVM RBF que participou da seleção entre os oito classificadores.
+As acurácias de Pequim e do RS refletem diferenças de método, sensor e localidade. Por isso, comparamos os métodos nos mesmos 443 segmentos e distinguimos a SVM com e sem TGDI da SVM RBF avaliada entre os oito classificadores.
 
-O desempenho variou entre regiões. Em Cristo Rei, por exemplo, as 122 referências de árvore têm mais peso na acurácia do que as nove de gramínea. O F1-macro dá igual peso às classes, tornando mais visíveis as dificuldades de distinguir gramíneas nesse conjunto.
+Em Cristo Rei, 122 árvores pesam mais na acurácia que nove gramíneas. O F1-macro dá igual peso às classes e evidencia os erros nas gramíneas.
 
 \balance
 \subsection{Alcance da conferência de altura}
@@ -379,9 +385,9 @@ A equipe de vistoria deve conferir os limites das copas, agrupar os segmentos de
 
 \section{Conclusões}
 
-Após o treino na Área~1, o TGDM alcançou acurácia média de 91,50\% e F1-macro médio de 0,8610 nos 443 segmentos externos em 100 execuções. A acurácia superou a do TGDI com limiar de 486,29 em 13,62 pontos percentuais. A SVM RBF obteve o maior F1-macro externo entre os oito classificadores avaliados com NDVI.
+Com treino na Área~1, o TGDM atingiu 91,50\% de acurácia média e F1-macro de 0,8610 nos 443 segmentos externos, superando o TGDI ajustado em 13,62 pontos percentuais. A SVM RBF com NDVI liderou em F1-macro externo. Na validação cruzada, o TGDM superou o TGDI ajustado nas dez rodadas, com médias de 85,91\% e 76,13\% de acurácia, respectivamente.
 
-Ao integrar a classificação, a estimativa de altura e a distância horizontal à rede, identificamos 11.664 segmentos prioritários. Uma seleção restrita às interseções deixaria de fora 36,8\% desse conjunto. A contribuição da faixa lateral está em indicar locais adicionais para verificação em campo.
+Identificamos 11.664 segmentos prioritários com base na classe, na altura e na distância à rede. Considerar apenas interseções excluiria 36,8\% das indicações de vistoria.
 
 \section*{Dados e código}
 O \href{https://github.com/BrenoBragaGalvao/mestrado-arvores-urbanas}{GitHub} reúne o código e as \href{https://github.com/BrenoBragaGalvao/mestrado-arvores-urbanas/blob/main/codigos/INSUMOS.md}{fontes dos 18 arquivos}~\cite{galvao,brandt,bdgd}. São seis ortoimagens, cinco arquivos do limite da Área~1, quatro cenas L1, dois rasters CHMv2 e o ZIP da BDGD/RGE. O limite da Área~1 e as imagens exigem autorização.
